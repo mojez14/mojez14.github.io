@@ -357,3 +357,17 @@ main{margin-inline-start:146px;max-width:none}
 .calpage .nbs{margin-top:14px}
 .cli{padding-top:10px}
 .clt span{color:var(--mut)}
+
+/* single quiet line under the calendar */
+.cline{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.cle{display:flex;flex-direction:column;font-size:14px;line-height:1.9}
+.cle b{font-weight:800}
+.cle span{color:var(--mut)}
+.cline.sel .cle+.cle{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+/* desktop: greeting spans the top, search+stats in one row */
+@media(min-width:961px){
+.toprow{grid-template-columns:1fr}
+.tops{flex-direction:row;align-items:center;gap:18px}
+.search{flex:1}
+.sline{margin:0;white-space:nowrap}
+}

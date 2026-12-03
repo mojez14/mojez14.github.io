@@ -41,34 +41,37 @@ function cal(){
   if(dt===CALSEL)cl+=' sel';
   cells+='<button type="button" class="'+cl+'" onclick="calpick(\''+dt+'\')">'+d+'</button>'}
  var ym=y+'-'+z(m+1);
- var list=ev.filter(function(x){return x.date&&x.date.slice(0,7)===ym});
- if(CALSEL)list=list.filter(function(x){return x.date===CALSEL});
- var kinds={};list.forEach(function(x){kinds[x.kind||'important']=1});var mixed=Object.keys(kinds).length>1;
- var li=list.length?list.map(function(x){var meta=[x.time?'<bdi dir="ltr">'+e(x.time)+'</bdi>':'',x.place?e(x.place):'',x.note?e(x.note):''].filter(Boolean).join(' · ');return '<div class="cli k-'+e(x.kind||'important')+'"><span class="cld mono" dir="ltr">'+e(x.date.slice(8))+'</span><div class="clt"><b>'+e(x.title)+'</b>'+(meta?'<span>'+meta+'</span>':'')+'</div>'+(mixed?'<span class="tag">'+e(KINDL[x.kind]||x.kind)+'</span>':'')+'</div>'}).join(''):'<p class="cln">مفيش مواعيد مهمة الشهر ده.</p>';
+var panel='';
+ if(CALSEL&&byD[CALSEL]){
+  panel='<div class="cline sel">'+byD[CALSEL].map(function(x){var meta=[x.time?'<bdi dir="ltr">'+e(x.time)+'</bdi>':'',x.place?e(x.place):'',x.note?e(x.note):''].filter(Boolean).join(' · ');return '<div class="cle"><b>'+e(x.title)+'</b>'+(meta?'<span>'+meta+'</span>':'')+'</div>'}).join('')+'</div>'
+ }else{
+  var nx=nextExam();
+  if(nx)panel='<div class="cline"><div class="cle"><span class="clb">أقرب امتحان:</span> <b>'+e(nx.title)+'</b><span>'+e(nx.dtxt)+(nx.time?' · <bdi dir="ltr">'+e(nx.time)+'</bdi>':'')+(nx.place?' · '+e(nx.place):'')+'</span></div></div>'
+ }
  return '<section class="cal blk"><div class="cal-h"><b>'+AMON[m]+' '+y+'</b><span class="cal-n"><button type="button" onclick="calnav(1)" aria-label="الشهر اللي فات">&#8249;</button><button type="button" onclick="calnav(-1)" aria-label="الشهر الجاي">&#8250;</button></span></div>'+
  '<div class="cwd">'+AWD.map(function(w){return '<span>'+w+'</span>'}).join('')+'</div><div class="cgrid">'+cells+'</div>'+
- '<div class="clist">'+li+'</div></section>'+notes()}
+ panel+'</section>'+notes()}
 function notes(){
  var nt=(C.notes||[]).slice().sort(function(a,b){var pa=(a.pin||!a.date)?0:1,pb=(b.pin||!b.date)?0:1;return pa-pb||String(b.date||'').localeCompare(String(a.date||''))});
  if(!nt.length)return '';
  return '<section class="nbs">'+nt.map(function(n){return '<div class="nbx blk"><span class="tag'+(n.date?'':' t-pink')+'">'+e(n.date||'مثبت')+'</span><p>'+e(n.text)+'</p></div>'}).join('')+'</section>'}
 window.calnav=function(d){CALOFF+=d;CALSEL='';route()};
-window.calpick=function(dt){CALSEL=CALSEL===dt?'':dt;route()};
+window.calpick=function(dt){var ev=C.events||[],has=0,i;for(i=0;i<ev.length;i++)if(ev[i]&&ev[i].date===dt){has=1;break}if(!has)return;CALSEL=CALSEL===dt?'':dt;route()};
 function nextExam(){
  var ev=(C.events||[]).filter(function(x){return x&&x.date}),now=new Date();
  var td=now.getFullYear()+'-'+z(now.getMonth()+1)+'-'+z(now.getDate());
  ev=ev.filter(function(x){return x.date>=td}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
  if(!ev.length)return null;var p=ev[0].date.split('-');
- return {title:ev[0].title,dtxt:(+p[2])+' '+AMON[(+p[1])-1]}}
+ return {title:ev[0].title,dtxt:(+p[2])+' '+AMON[(+p[1])-1],time:ev[0].time||'',place:ev[0].place||''}}
 function row(s,i){
  return '<a class="rowc blk" data-n="'+e(s.name+' '+s.english)+'" href="#/s/'+e(s.id)+'"><span class="ric c-'+col(i)+' mono">'+z(i+1)+'</span><span class="rtt"><b>'+e(s.name)+'</b><span class="en">'+e(s.english)+'</span></span><span class="rmt">'+countFiles(s)+' ملف</span><span class="rgo">افتح المادة'+ARR+'</span></a>'}
 window.qfilter=function(v){v=(v||'').replace(/^\s+|\s+$/g,'');[].forEach.call(document.querySelectorAll('#rows .rowc'),function(a){a.style.display=!v||a.getAttribute('data-n').indexOf(v)>-1?'':'none'})};
 var SIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
 var FIG='<svg class="fig" viewBox="0 0 120 130" fill="none" aria-hidden="true"><circle cx="60" cy="34" r="20" stroke="#17181f" stroke-width="3"/><path d="M52 30c1.5 2.5 4 2.5 5 0M63 30c1.5 2.5 4 2.5 5 0" stroke="#17181f" stroke-width="2.5" stroke-linecap="round"/><path d="M54 42c3.5 3 8.5 3 12 0" stroke="#17181f" stroke-width="2.5" stroke-linecap="round"/><path d="M60 54c-14 0-22 9-22 22v14h44V76c0-13-8-22-22-22z" fill="#17181f"/><path d="M38 66c-6 2-10 8-10 15" stroke="#17181f" stroke-width="3" stroke-linecap="round"/><path d="M82 66c7-3 12-9 13-17" stroke="#17181f" stroke-width="3" stroke-linecap="round"/><circle cx="97" cy="44" r="5" fill="#ff7aa8"/><path d="M30 110h60" stroke="#e5e3da" stroke-width="3" stroke-linecap="round"/></svg>';
 function home(){
- var t=stat(),nx=nextExam(),nm=visitorName();
+ var t=stat(),nm=visitorName();
  return '<div class="toprow">'+
- '<section class="greet blk"><div class="greet-t"><span class="tag">'+e(C.site.tagline)+'</span><h1>أهلاً بيك'+(nm?' يا '+e(nm):'')+'</h1><b class="gline">'+e(C.site.hero)+'</b>'+(nx?'<p class="gnext">أقرب امتحان: <b>'+e(nx.title)+'</b> · '+e(nx.dtxt)+'</p>':'')+'<div class="btns"><a class="btn" href="#/subjects">روح للمواد'+ARR+'</a></div><button type="button" class="gedit" onclick="askName(1)">غيّر الاسم</button></div>'+FIG+'</section>'+
+ '<section class="greet blk"><div class="greet-t"><span class="tag">'+e(C.site.tagline)+'</span><h1>أهلاً بيك'+(nm?' يا '+e(nm):'')+'</h1><b class="gline">'+e(C.site.hero)+'</b>'+'<div class="btns"><a class="btn" href="#/subjects">روح للمواد'+ARR+'</a></div><button type="button" class="gedit" onclick="askName(1)">غيّر الاسم</button></div>'+FIG+'</section>'+
  '<div class="tops"><label class="search blk">'+SIC+'<input id="q" type="search" placeholder="دوّر على مادة…" oninput="qfilter(this.value)"></label>'+
  '<p class="sline"><b class="mono">'+z(t.s)+'</b> مواد · <b class="mono">'+z(t.f)+'</b> ملف جاهز للتحميل</p></div></div>'+
  '<div class="home-grid"><div class="hg-main">'+
