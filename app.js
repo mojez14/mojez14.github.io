@@ -67,7 +67,7 @@ var FIG='<svg class="fig" viewBox="0 0 120 130" fill="none" aria-hidden="true"><
 function home(){
  var t=stat(),nx=nextExam(),nm=visitorName();
  return '<div class="toprow">'+
- '<section class="greet blk"><div class="greet-t"><span class="tag">'+e(C.site.tagline)+'</span><h1>أهلاً بيك'+(nm?' يا '+e(nm):'')+'</h1><b class="gline">'+e(C.site.hero)+'</b>'+(nx?'<p class="gnext">أقرب امتحان: <b>'+e(nx.title)+'</b> · '+e(nx.dtxt)+'</p>':'')+'<div class="btns"><a class="btn" href="#/subjects">روح للمواد'+ARR+'</a><a class="btn white" href="#/calendar">التقويم'+ARR+'</a></div><button type="button" class="gedit" onclick="askName(1)">غيّر الاسم</button></div>'+FIG+'</section>'+
+ '<section class="greet blk"><div class="greet-t"><span class="tag">'+e(C.site.tagline)+'</span><h1>أهلاً بيك'+(nm?' يا '+e(nm):'')+'</h1><b class="gline">'+e(C.site.hero)+'</b>'+(nx?'<p class="gnext">أقرب امتحان: <b>'+e(nx.title)+'</b> · '+e(nx.dtxt)+'</p>':'')+'<div class="btns"><a class="btn" href="#/subjects">روح للمواد'+ARR+'</a></div><button type="button" class="gedit" onclick="askName(1)">غيّر الاسم</button></div>'+FIG+'</section>'+
  '<div class="tops"><label class="search blk">'+SIC+'<input id="q" type="search" placeholder="دوّر على مادة…" oninput="qfilter(this.value)"></label>'+
  '<p class="sline"><b class="mono">'+z(t.s)+'</b> مواد · <b class="mono">'+z(t.f)+'</b> ملف جاهز للتحميل</p></div></div>'+
  '<div class="home-grid"><div class="hg-main">'+
@@ -121,7 +121,7 @@ m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" s
 function shell(){
  var old=document.querySelector('header.top');
  var hd=document.createElement('header');hd.className='hd';
- hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">Briefy</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/subjects" data-r="subjects">'+IC.b+'<span>المواد</span></a><a href="#/calendar" data-r="calendar">'+IC.c+'<span>التقويم</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>روشتة</span></a></nav><a class="hd-cta" href="#/contact" data-r="contact">'+IC.m+'<span>تواصل</span></a>';
+ hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">Briefy</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/subjects" data-r="subjects">'+IC.b+'<span>المواد</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>روشتة</span></a></nav><a class="hd-cta" href="#/contact" data-r="contact">'+IC.m+'<span>تواصل</span></a>';
  old.parentNode.replaceChild(hd,old);
  var f=document.getElementById('foot');f.className='ft';f.innerHTML='<span class="tag t-lime">BRIEFY</span>'}
 function route(){
