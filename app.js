@@ -132,6 +132,6 @@ function route(){
  var act=r==='s'?'subjects':r;
  [].forEach.call(document.querySelectorAll('[data-r]'),function(a){a.classList.toggle('on',a.getAttribute('data-r')===act)});
  document.title=(r==='s'&&sub(h[1])?sub(h[1]).name+' | ':'')+C.site.name}
-fetch('content.json').then(function(r){return r.json()}).then(function(j){C=j;shell();
+fetch('content.json?v=20261204a').then(function(r){return r.json()}).then(function(j){C=j;shell();
  window.addEventListener('hashchange',route);route();if(!visitorName())askName()}).catch(function(){app.innerHTML='<p class="loading">مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.</p>'});
 })();

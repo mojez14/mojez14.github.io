@@ -1,6 +1,6 @@
-@font-face{font-family:Cairo;src:url(assets/cairo.woff) format("woff");font-weight:200 1000;font-display:swap}
-@font-face{font-family:"Space Mono";src:url(assets/spacemono-400.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"Space Mono";src:url(assets/spacemono-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Cairo;src:url(assets/cairo.woff?v=20261204a) format("woff");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(assets/spacemono-400.ttf?v=20261204a) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(assets/spacemono-700.ttf?v=20261204a) format("truetype");font-weight:700;font-display:swap}
 :root{color-scheme:light;
 --ink:#17181f;--mut:#6f7268;--bg:#f4f3ee;--card:#fff;--line:#eae8e0;
 --dark:#17181f;--pink:#ff7aa8;
