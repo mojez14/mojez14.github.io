@@ -3,11 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
 <title>Briefy</title>
+<meta name="theme-color" content="#17181f">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Briefy">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://briefy14.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://briefy14.github.io/">
+<link rel="preload" href="assets/cairo.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css" id="css">
 </head>
-<body style="font-family:sans-serif;background:#f5f1e6;color:#0a0a0a;text-align:center;padding:4rem 1rem;line-height:2">
-<h1 style="font-size:2.2rem;margin:0 0 1rem">Briefy</h1>
-<p>الموقع بينتقل هنا قريب.<br>لو الصفحة دي ظهرت على موبايلك، ابعت لمحمد.</p>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="dot"></span>Briefy</a>
+  <nav id="nav">
+    <a href="#/subjects" data-r="subjects">المواد</a>
+    <a href="#/practical" data-r="practical">جدول العملي</a>
+    <a href="#/doctors" data-r="doctors">روشتة</a>
+    <a href="#/contact" data-r="contact">تواصل</a>
+  </nav>
+</header>
+<main id="app"><p class="loading">جاري التحميل…</p></main>
+<footer class="foot" id="foot"></footer>
+<script src="app.js" defer onerror="document.getElementById('app').innerHTML='<p class=loading>الصفحة ماتحملتش صح، جرب تحديث الصفحة.</p>'"></script>
 </body>
 </html>
