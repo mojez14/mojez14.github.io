@@ -229,3 +229,93 @@ main{padding:20px 14px 48px}
 .nbs{display:flex;flex-direction:column;gap:12px;margin-top:14px}
 .nbx{padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;border-radius:var(--rs)}
 .nbx p{margin:0;font-size:14.5px;font-weight:700;line-height:1.8}
+
+/* ===== v3: reference-1 structure ===== */
+.hd svg{width:18px;height:18px;flex:none}
+.hd-nav a{gap:8px}
+main{max-width:1180px}
+/* entrance motion: soft fade + slight rise */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.blk,.tile,.rowc{animation:rise .45s cubic-bezier(.2,.7,.3,1) both}
+.rowc:nth-child(2){animation-delay:.04s}.rowc:nth-child(3){animation-delay:.08s}.rowc:nth-child(4){animation-delay:.12s}.rowc:nth-child(5){animation-delay:.16s}.rowc:nth-child(6){animation-delay:.2s}.rowc:nth-child(7){animation-delay:.24s}.rowc:nth-child(8){animation-delay:.28s}
+.btn,.rowc,.cal-n button,.cd,.chipl,.dl,.yt a{transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:active,.rowc:active,.cal-n button:active,.cd:active{transform:scale(.97)}
+.cgrid{transition:opacity .18s ease}
+.cd{transition:background .15s ease,transform .1s ease}
+.cli{animation:rise .3s ease both}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* top row: greeting + search/tiles */
+.toprow{display:grid;grid-template-columns:1.45fr 1fr;gap:20px}
+.greet{position:relative;padding:26px 28px;display:flex;align-items:center;gap:18px}
+.greet-t{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.greet h1{font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.4}
+.gline{font-size:19px;font-weight:800;color:#3c3e45}
+.gnext{margin:0;font-size:15px;color:var(--mut)}
+.gnext b{color:var(--ink)}
+.gedit{background:none;border:0;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gedit:hover{color:var(--ink)}
+.fig{width:104px;height:auto;flex:none;align-self:flex-end}
+.tops{display:flex;flex-direction:column;gap:14px}
+.search{display:flex;align-items:center;gap:10px;padding:0 18px;border-radius:var(--r)}
+.search svg{width:18px;height:18px;color:var(--mut);flex:none}
+.search input{flex:1;min-width:0;border:0;background:none;font:inherit;min-height:54px;outline:none;color:var(--ink)}
+.search input::placeholder{color:var(--mut)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1}
+.tile{border-radius:var(--r);padding:14px 18px;display:flex;align-items:baseline;gap:10px;box-shadow:var(--shadow)}
+.tile b{font-size:40px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.tile span{font-size:12.5px;font-weight:800;color:#5c5e66}
+/* subject rows */
+.rows{display:flex;flex-direction:column;gap:12px}
+.rowc{display:flex;align-items:center;gap:14px;padding:12px 16px;text-decoration:none;border-radius:var(--rs)}
+.rowc:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(23,24,31,.05),0 14px 30px rgba(23,24,31,.09)}
+.ric{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.rtt{flex:1;min-width:0;display:flex;flex-direction:column}
+.rtt b{font-size:17px;font-weight:800;line-height:1.5}
+.rmt{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+.rgo{background:var(--dark);color:#fff;border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.rgo .ar{width:15px;height:15px}
+/* home grid: main column + side column */
+.home-grid{display:flex;flex-direction:column;gap:22px;margin-top:24px}
+.hg-side{order:-1;margin-top:0;display:flex;flex-direction:column;gap:14px}
+.sec.first{margin-top:0}
+@media(min-width:961px){
+.home-grid{display:grid;grid-template-columns:1fr 330px;align-items:start}
+.hg-side{order:0;position:sticky;top:16px}
+}
+/* name gate overlay */
+.ng-ov{position:fixed;inset:0;z-index:60;background:rgba(244,243,238,.9);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;animation:rise .3s ease both}
+.ng-card{width:100%;max-width:380px;padding:30px 26px;display:flex;flex-direction:column;gap:16px;align-items:stretch;text-align:center}
+.ng-card .wm{font-weight:1000;font-size:30px;letter-spacing:-.03em;direction:ltr}
+.ng-card p{margin:0;font-size:18px;font-weight:800}
+.ng-card input{font:inherit;font-weight:700;min-height:52px;padding:8px 16px;border:1px solid var(--line);border-radius:14px;background:#f7f6f1;outline:none;text-align:center}
+.ng-card input:focus{border-color:var(--ink);background:#fff}
+/* phone */
+@media(max-width:960px){.toprow{grid-template-columns:1fr}}
+@media(max-width:520px){
+.greet{padding:22px 20px}
+.fig{width:82px}
+.rmt{display:none}
+.tile b{font-size:32px}
+}
+@media(max-width:380px){.rgo{display:none}}
+/* desktop rail */
+@media(min-width:961px){
+.hd{position:fixed;top:16px;bottom:16px;inset-inline-start:16px;z-index:40;width:118px;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:24px;padding:22px 12px}
+.hd-brand{flex-direction:column;padding:0;min-height:0;gap:2px}
+.hd-brand .wm{display:none}
+.hd-brand::before{content:"B";font-weight:1000;font-size:30px;letter-spacing:-.03em;line-height:1.1;direction:ltr}
+.hd-brand .logo{margin:2px 0 0}
+.hd-nav{flex-direction:column;align-items:stretch;padding:0;margin-top:22px;gap:6px;width:100%;overflow:visible}
+.hd-nav a{flex-direction:column;gap:5px;padding:10px 4px;min-height:0;font-size:12.5px;border-radius:14px;text-align:center}
+.hd-nav a svg{width:20px;height:20px}
+.hd-cta{margin:auto 0 0;flex-direction:column;gap:5px;padding:10px 4px;min-height:0;font-size:12.5px;border-radius:14px;align-self:stretch;justify-content:center;text-align:center}
+main{margin-inline-start:146px;max-width:none}
+.ft{margin-inline-start:146px}
+}
+.tile span{flex:1;min-width:0;line-height:1.55}
+.greet .tag{white-space:normal}
+.greet-t{flex:1}
+.tops,.greet{min-width:0}
