@@ -10,7 +10,8 @@
   "hero_en": "Your subjects are ready, tap here",
   "about_en": "I'm Muhamad, I'm with you at the faculty, and the idea started from the heart of the struggle with packed sections and long lectures! Why did I make this site? To save you from the mess of WhatsApp and Telegram groups and the time wasted hunting for a lecture or a section you're missing. Everything is organized and in a clear place, with no hassle and without pestering the admins and the doctors (people have commitments too).",
   "disclaimer_en": "Rights & honesty: all lectures and scientific materials on this site belong to our dear doctors and professors. What do I do? This site is a personal, free initiative for students; my main goal is simply to collect and organize the materials to make it easier for our colleagues to reach them, nothing more. If any change is needed: if a doctor or any faculty member would like to edit or remove any of their material, they can contact us right away at motoon144@gmail.com and the request will be carried out in seconds.",
-  "subjectsIntro_en": "This term we have 7 subjects: Anatomy and Histology are the core subjects at three hours each, while General Chemistry, Biophysics, Biology and Language & Terminology are one-term subjects at two hours each, plus Community Issues."
+  "subjectsIntro_en": "This term we have 7 subjects: Anatomy and Histology are the core subjects at three hours each, while General Chemistry, Biophysics, Biology and Language & Terminology are one-term subjects at two hours each, plus Community Issues.",
+  "hero_f": "موادك جاهزة، دوسي هنا"
  },
  "subjects": [
   {
@@ -718,7 +719,8 @@
   "note": "الترشيحات دي خلاصة تجربة وأراء إخواتنا السينيورز اللي سبقونا في الكلية.",
   "title_en": "Guide",
   "heading_en": "If you're lost and need help, this page is for you.",
-  "note_en": "These picks are the distilled experience and opinions of our senior colleagues who were at the faculty before us."
+  "note_en": "These picks are the distilled experience and opinions of our senior colleagues who were at the faculty before us.",
+  "heading_f": "لو انتي تايهة ومحتاجة مساعدة الصفحة دي ليكي."
  },
  "contact": {
   "email": "motoon144@gmail.com"

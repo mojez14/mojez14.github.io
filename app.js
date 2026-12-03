@@ -1,17 +1,18 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261204f';
+var VER='20261204g';
 var STR={
 en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email'},
-ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:'أهلاً بيك',changeName:'غيّر الاسم',goSubjects:'روح للمواد',searchPh:'دوّر على مادة…',statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:'افتح المادة',nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:'تواصل معنا',ngAsk:'إيه اسمك؟',ngEdit:'غيّر اسمك',ngPh:'اكتب اسمك هنا',ngGo:'كمّل',ngBoy:'ولد',ngGirl:'بنت',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:'مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.',prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:'تواصل معنا بالإيميل'}};
+ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل']}};
 function getLang(){try{return localStorage.getItem('briefy-lang')||'en'}catch(x){return 'en'}}
 var L=getLang();
 window.setLang=function(l){if(l===L)return;try{localStorage.setItem('briefy-lang',l)}catch(x){}location.reload()};
 document.documentElement.lang=L==='ar'?'ar':'en';
 document.documentElement.dir=L==='ar'?'rtl':'ltr';
-function t(k){return STR[L][k]||STR.ar[k]||k}
-function sv(k){var v=C.site[L==='ar'?k:k+'_en'];return v||C.site[k]||''}
-function dp(k){var v=C.doctorsPage[L==='ar'?k:k+'_en'];return v||C.doctorsPage[k]||''}
+function gF(){return visitorGender()==='g'?1:0}
+function t(k){var v=STR[L][k]||STR.ar[k]||k;if(v instanceof Array)v=v[gF()];return v}
+function sv(k){if(L==='ar'&&visitorGender()==='g'&&C.site[k+'_f'])return C.site[k+'_f'];var v=C.site[L==='ar'?k:k+'_en'];return v||C.site[k]||''}
+function dp(k){if(L==='ar'&&visitorGender()==='g'&&C.doctorsPage[k+'_f'])return C.doctorsPage[k+'_f'];var v=C.doctorsPage[L==='ar'?k:k+'_en'];return v||C.doctorsPage[k]||''}
 function nm(s){return L==='ar'?s.name:(s.english||s.name)}
 function nm2(s){return L==='ar'?s.english:(s.english?s.name:'')}
 function dchip(d){return L==='ar'?e(d.title)+' '+e(d.name):e(d.te||d.title)+' '+e(d.ne||d.name)}
