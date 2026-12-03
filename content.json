@@ -1,719 +1,725 @@
 {
-  "site": {
-    "name": "Briefy",
-    "tagline": "خاص بطلاب بيطري السادات الاهلية (الفرقة الاولى)",
-    "hero": "موادك جاهزة، دوس هنا",
-    "about": "أنا محمد معاكم في الكلية، والفكرة بدأت معايا من قلب المعاناة مع زنقة السكاشن وطول المحاضرات! ليه عملت الموقع ده؟ عشان اريحك من تشتيت جروبات الواتس والتليجرام وتوفر الوقت اللي بيضيع وانت بتدور علي محاضره او سكشن ناقصك..كل حاجة مترتبة ومكانها واضح من غير تعب ومنوجعش دماغ الادمنز والدكاترة (الناس عندها التزامات بردوا).",
-    "disclaimer": "الحقوق والأمانة: كل المحاضرات والمواد العلمية اللي على الموقع ده هي ملك لدكاترتنا وأساتذتنا الأفاضل. أنا بعمل إيه؟: الموقع ده عبارة عن مبادرة شخصية ومجانية للطلاب، وهدفي الأساسي هو بس اجمع وأنظم المواد عشان أسهل على زمايلنا الوصول ليها ومش أكتر. لو في أي تعديل مطلوب: لو سيادة الدكتور أو أي حد من أعضاء هيئة التدريس حب يعدل أو يشيل أي مادة تخصه، يقدر يكلمنا فوراً على الإيميل motoon144@gmail.com وهنفذ طلبه في ثواني.",
-    "subjectsIntro": "الترم ده معانا ٧ مواد ، الاناتومي والهيستولوجي هما المواد الأساسية كل ماده ثلاث ساعات أما الكيمياء العامة والبيوفيزياء والبيولوجي واللغة والمصطلحات فدول مواد ترم واحد فقط كل ماده ساعتين ، وقضايا مجتمعية."
-  },
-  "subjects": [
+ "site": {
+  "name": "Briefy",
+  "tagline": "خاص بطلاب بيطري السادات الاهلية (الفرقة الاولى)",
+  "hero": "موادك جاهزة، دوس هنا",
+  "about": "أنا محمد معاكم في الكلية، والفكرة بدأت معايا من قلب المعاناة مع زنقة السكاشن وطول المحاضرات! ليه عملت الموقع ده؟ عشان اريحك من تشتيت جروبات الواتس والتليجرام وتوفر الوقت اللي بيضيع وانت بتدور علي محاضره او سكشن ناقصك..كل حاجة مترتبة ومكانها واضح من غير تعب ومنوجعش دماغ الادمنز والدكاترة (الناس عندها التزامات بردوا).",
+  "disclaimer": "الحقوق والأمانة: كل المحاضرات والمواد العلمية اللي على الموقع ده هي ملك لدكاترتنا وأساتذتنا الأفاضل. أنا بعمل إيه؟: الموقع ده عبارة عن مبادرة شخصية ومجانية للطلاب، وهدفي الأساسي هو بس اجمع وأنظم المواد عشان أسهل على زمايلنا الوصول ليها ومش أكتر. لو في أي تعديل مطلوب: لو سيادة الدكتور أو أي حد من أعضاء هيئة التدريس حب يعدل أو يشيل أي مادة تخصه، يقدر يكلمنا فوراً على الإيميل motoon144@gmail.com وهنفذ طلبه في ثواني.",
+  "subjectsIntro": "الترم ده معانا ٧ مواد ، الاناتومي والهيستولوجي هما المواد الأساسية كل ماده ثلاث ساعات أما الكيمياء العامة والبيوفيزياء والبيولوجي واللغة والمصطلحات فدول مواد ترم واحد فقط كل ماده ساعتين ، وقضايا مجتمعية."
+ },
+ "subjects": [
+  {
+   "id": "anatomy",
+   "name": "أناتومي",
+   "english": "Anatomy",
+   "doctors": [
     {
-      "id": "anatomy",
-      "name": "أناتومي",
-      "english": "Anatomy",
-      "doctors": [
-        {
-          "name": "سهام سعيد",
-          "title": "دكتور"
-        },
-        {
-          "name": "فاطمه عبدالمنعم",
-          "title": "ط.ب"
-        },
-        {
-          "name": "شروق طارق",
-          "title": "ط.ب"
-        }
-      ],
-      "youtube": [
-        {
-          "name": "خالد الشوجي",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@dr.khaledshoghy"
-        },
-        {
-          "name": "فاطمه الخولي",
-          "kind": "عملي",
-          "url": "https://www.youtube.com/@FatimaAlkhouly-e8q"
-        },
-        {
-          "name": "انور الشافعي",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@anwarelshafey5828/videos"
-        }
-      ],
-      "books": [
-        {
-          "title": "سكاشن الاناتومي كاملة",
-          "files": [
-            {
-              "name": "سكاشن الأناتومي.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/book/01-سكاشن_الأناتومي.pdf"
-            }
-          ]
-        }
-      ],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "lecture 1 1st year 1st term.pptx",
-              "type": "pptx",
-              "path": "files/anatomy/lecture/01-lecture_1_1st_year_1st_term.pptx"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": []
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "lecture 3 arthrology.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/lecture/03-lecture_3_arthrology.pdf"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الرابعة",
-          "files": [
-            {
-              "name": "lecture 4 Myology.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/lecture/04-lecture_4_Myology.pdf"
-            }
-          ]
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [
-            {
-              "name": "Anatomy_Section_1 فرقة اولى اهلية.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/section/01-Anatomy_Section_1_فرقة_اولى_اهلية.pdf"
-            }
-          ]
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": []
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": [
-            {
-              "name": "Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/section/03-Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf"
-            }
-          ]
-        },
-        {
-          "title": "السكشن الرابع",
-          "files": []
-        },
-        {
-          "title": "السكشن الخامس",
-          "files": [
-            {
-              "name": "ANATOMY SEC 4    فرقة اولى.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/section/05-ANATOMY_SEC_4_فرقة_اولى.pdf"
-            }
-          ]
-        }
-      ],
-      "banks": [
-        {
-          "title": "MCQ",
-          "files": [
-            {
-              "name": "General anatomy MCQ .docx",
-              "type": "docx",
-              "path": "files/anatomy/bank/01-General_anatomy_MCQ_.docx"
-            }
-          ]
-        }
-      ]
+     "name": "سهام سعيد",
+     "title": "دكتور"
     },
     {
-      "id": "histology",
-      "name": "هيستولوجي",
-      "english": "Histology",
-      "doctors": [
-        {
-          "name": "امين حسانين",
-          "title": "دكتور"
-        },
-        {
-          "name": "ريهام حسن",
-          "title": "دكتور"
-        },
-        {
-          "name": "ايه زكريا",
-          "title": "ط.ب"
-        }
-      ],
-      "youtube": [
-        {
-          "name": "خالد المسلماني",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@prof.dr.khaledelmosalamy-histo"
-        },
-        {
-          "name": "ايمان نبيل",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@dr.imannabil"
-        }
-      ],
-      "books": [
-        {
-          "title": "كتاب النظري",
-          "files": [
-            {
-              "name": "Lectures Cytology  Histology (A).pdf",
-              "type": "pdf",
-              "path": "files/histology/book/01-Lectures_Cytology_Histology_(A).pdf"
-            }
-          ]
-        },
-        {
-          "title": "كتاب العملي",
-          "files": [
-            {
-              "name": "Practical Cytology Histology A.pdf",
-              "type": "pdf",
-              "path": "files/histology/book/02-Practical_Cytology_Histology_A.pdf"
-            }
-          ]
-        }
-      ],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "1. Cytology (Text).pdf",
-              "type": "pdf",
-              "path": "files/histology/lecture/01-1._Cytology_(Text).pdf"
-            },
-            {
-              "name": "1. Cytology PDF lecture.pdf",
-              "type": "pdf",
-              "path": "files/histology/lecture/01-1._Cytology_PDF_lecture.pdf"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "2.  Epithelial tissue (Nat. Vet I).pdf",
-              "type": "pdf",
-              "path": "files/histology/lecture/02-2._Epithelial_tissue_(Nat._Vet_I).pdf"
-            }
-          ]
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [
-            {
-              "name": "Mordecai histology Section 1 -10   .pdf",
-              "type": "pdf",
-              "path": "files/histology/section/01-Mordecai_histology_Section_1_-10_.pdf"
-            }
-          ]
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": [
-            {
-              "name": "practical section of cytology.pdf",
-              "type": "pdf",
-              "path": "files/histology/section/02-practical_section_of_cytology.pdf"
-            }
-          ]
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": [
-            {
-              "name": "practical section of epithelium1.pdf",
-              "type": "pdf",
-              "path": "files/histology/section/03-practical_section_of_epithelium1.pdf"
-            }
-          ]
-        }
-      ],
-      "banks": []
+     "name": "فاطمه عبدالمنعم",
+     "title": "ط.ب"
     },
     {
-      "id": "biology",
-      "name": "بيولوجي",
-      "english": "Biology",
-      "doctors": [
-        {
-          "name": "نجوى شريبة",
-          "title": "دكتور"
-        },
-        {
-          "name": "يسرا محمد العبد",
-          "title": "ط.ب"
-        },
-        {
-          "name": "اسماء السيد محمد",
-          "title": "ط.ب"
-        }
-      ],
-      "youtube": [
-        {
-          "name": "ولاء سرحان",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@DrWalaaSarhan"
-        },
-        {
-          "name": "محمد الطويل",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@ettaweel"
-        }
-      ],
-      "books": [
-        {
-          "title": "الكتاب النظري",
-          "files": [
-            {
-              "name": "Biology lectures.pdf",
-              "type": "pdf",
-              "path": "files/biology/book/01-Biology_lectures.pdf"
-            }
-          ]
-        },
-        {
-          "title": "الكتاب العملى",
-          "files": [
-            {
-              "name": "Practical Animal biology.pdf",
-              "type": "pdf",
-              "path": "files/biology/book/02-Practical_Animal_biology.pdf"
-            }
-          ]
-        }
-      ],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "lec1 introduction to animal biology.pdf",
-              "type": "pdf",
-              "path": "files/biology/lecture/01-lec1_introduction_to_animal_biology.pdf"
-            },
-            {
-              "name": "lecture1.pdf",
-              "type": "pdf",
-              "path": "files/biology/lecture/01-lecture1.pdf"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "Lec 2.pdf",
-              "type": "pdf",
-              "path": "files/biology/lecture/02-Lec_2.pdf"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "Lec 3.pdf",
-              "type": "pdf",
-              "path": "files/biology/lecture/03-Lec_3.pdf"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الرابعة",
-          "files": [
-            {
-              "name": "Lec 4.pdf",
-              "type": "pdf",
-              "path": "files/biology/lecture/04-Lec_4.pdf"
-            }
-          ]
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [
-            {
-              "name": "Section 1.pdf",
-              "type": "pdf",
-              "path": "files/biology/section/01-Section_1.pdf"
-            }
-          ]
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": []
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": []
-        },
-        {
-          "title": "السكشن الرابع",
-          "files": []
-        },
-        {
-          "title": "السكشن الخامس",
-          "files": []
-        }
-      ],
-      "banks": [
-        {
-          "title": "MCQ",
-          "files": [
-            {
-              "name": "1 Qiestion Banck of Animal Biology.pdf",
-              "type": "pdf",
-              "path": "files/biology/bank/01-1_Qiestion_Banck_of_Animal_Biology.pdf"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "biophysics",
-      "name": "بيوفيزياء",
-      "english": "Biophysics",
-      "doctors": [
-        {
-          "name": "سعيد القطلاوي",
-          "title": "دكتور"
-        },
-        {
-          "name": "ساره علي عبدالمنعم",
-          "title": "دكتور"
-        },
-        {
-          "name": "احمد مصطفي السيد",
-          "title": "أ"
-        }
-      ],
-      "youtube": [
-        {
-          "name": "احمد النجار",
-          "kind": "عملي",
-          "url": "https://www.youtube.com/@ahmedelnagar333"
-        }
-      ],
-      "books": [],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "1.pdf",
-              "type": "pdf",
-              "path": "files/biophysics/lecture/01-1.pdf"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "2.pdf",
-              "type": "pdf",
-              "path": "files/biophysics/lecture/02-2.pdf"
-            }
-          ]
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": []
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": []
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": []
-        }
-      ],
-      "banks": []
-    },
-    {
-      "id": "general-chemistry",
-      "name": "الكيمياء العامة",
-      "english": "General Chemistry",
-      "doctors": [
-        {
-          "name": "فايز عيسي",
-          "title": "دكتور"
-        },
-        {
-          "name": "خالد الكيلاني",
-          "title": "دكتور"
-        },
-        {
-          "name": "هاجر ياسر",
-          "title": "ط.ب"
-        },
-        {
-          "name": "فاطمه محمد صابر",
-          "title": "ط.ب"
-        }
-      ],
-      "youtube": [
-        {
-          "name": "ولاء سرحان",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@DrWalaaSarhan"
-        },
-        {
-          "name": "محمد الطويل",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@ettaweel"
-        }
-      ],
-      "books": [],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "Lect 1 & 2.pdf",
-              "type": "pdf",
-              "path": "files/general-chemistry/lecture/01-Lect_1_&_2.pdf"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "Lect 3.pdf",
-              "type": "pdf",
-              "path": "files/general-chemistry/lecture/02-Lect_3.pdf"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "Lecture 4.pdf",
-              "type": "pdf",
-              "path": "files/general-chemistry/lecture/03-Lecture_4.pdf"
-            }
-          ]
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [
-            {
-              "name": "Mordecai bio chemistry Section Lab Safety  1-10 .pdf",
-              "type": "pdf",
-              "path": "files/general-chemistry/section/01-Mordecai_bio_chemistry_Section_Lab_Safety_1-10_.pdf"
-            }
-          ]
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": []
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": []
-        }
-      ],
-      "banks": []
-    },
-    {
-      "id": "terminology",
-      "name": "لغة ومصطلحات",
-      "english": "Terminology",
-      "doctors": [
-        {
-          "name": "عباس فتحي",
-          "title": "دكتور"
-        }
-      ],
-      "youtube": [],
-      "books": [],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "1 Parts of the medical term-1.pdf",
-              "type": "pdf",
-              "path": "files/terminology/lecture/01-1_Parts_of_the_medical_term-1.pdf"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "1 Parts of the medical term -2.pdf",
-              "type": "pdf",
-              "path": "files/terminology/lecture/02-1_Parts_of_the_medical_term_-2.pdf"
-            }
-          ]
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "2 Positional terms.pdf",
-              "type": "pdf",
-              "path": "files/terminology/lecture/03-2_Positional_terms.pdf"
-            }
-          ]
-        }
-      ],
-      "sections": [],
-      "banks": []
-    },
-    {
-      "id": "community",
-      "name": "قضايا مجتمعية",
-      "english": "",
-      "doctors": [],
-      "youtube": [],
-      "books": [],
-      "lectures": [],
-      "sections": [],
-      "banks": []
+     "name": "شروق طارق",
+     "title": "ط.ب"
     }
-  ],
-  "doctorsPage": {
-    "title": "روشتة",
-    "heading": "لو انت تايه ومحتاج مساعدة الصفحة دي ليك.",
-    "note": "الترشيحات دي خلاصة تجربة وأراء إخواتنا السينيورز اللي سبقونا في الكلية."
-  },
-  "contact": {
-    "email": "motoon144@gmail.com"
-  },
-  "practical": {
-    "title": "جدول العملي",
-    "columns": [
-      "التاريخ",
-      "المقررات",
-      "موعد الامتحان",
-      "المكان"
-    ],
-    "rows": [
+   ],
+   "youtube": [
+    {
+     "name": "خالد الشوجي",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@dr.khaledshoghy"
+    },
+    {
+     "name": "فاطمه الخولي",
+     "kind": "عملي",
+     "url": "https://www.youtube.com/@FatimaAlkhouly-e8q"
+    },
+    {
+     "name": "انور الشافعي",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@anwarelshafey5828/videos"
+    }
+   ],
+   "books": [
+    {
+     "title": "سكاشن الاناتومي كاملة",
+     "files": [
       {
-        "date": "الأحد 2026/12/13",
-        "courses": [
-          "خلية وأنسجة (أ) — Cytology & Histology (A)"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "معمل الخلية والأنسجة (الحكومية)"
-      },
-      {
-        "date": "الاثنين 2026/12/14",
-        "courses": [
-          "فيزياء حيوي — Biophysics"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "معمل الفيزياء الحيوي"
-      },
-      {
-        "date": "الثلاثاء 2026/12/15",
-        "courses": [
-          "فسيولوجي (أ) — Physiology A"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "معمل الفسيولوجي (الحكومية)"
-      },
-      {
-        "date": "الخميس 2026/12/17",
-        "courses": [
-          "كيمياء عامة — General Chemistry"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "معامل الكيمياء الحيوية (الحكومية)"
-      },
-      {
-        "date": "الأحد 2026/12/20",
-        "courses": [
-          "بيولوجيا (علوم حيوان) — Biology (Zoology)"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "معمل الخلية والأنسجة (الأهلية)"
-      },
-      {
-        "date": "الاثنين 2026/12/21",
-        "courses": [
-          "تشريح وأجنة (أ) — Anatomy & Embryology (A)",
-          "تشريح وأجنة (ب) — Anatomy & Embryology (B)"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "المشرحة (الحكومية)"
+       "name": "سكاشن الأناتومي.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/book/01-سكاشن_الأناتومي.pdf"
       }
-    ]
-  },
-  "events": [
-    {
-      "date": "2026-12-13",
-      "title": "امتحان: خلية وأنسجة (أ)",
-      "kind": "exam",
-      "note": "2:00 - 9:30 - معمل الخلية والأنسجة (الحكومية)"
-    },
-    {
-      "date": "2026-12-14",
-      "title": "امتحان: فيزياء حيوي",
-      "kind": "exam",
-      "note": "2:00 - 9:30 - معمل الفيزياء الحيوي"
-    },
-    {
-      "date": "2026-12-15",
-      "title": "امتحان: فسيولوجي (أ)",
-      "kind": "exam",
-      "note": "2:00 - 9:30 - معمل الفسيولوجي (الحكومية)"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "امتحان: كيمياء عامة",
-      "kind": "exam",
-      "note": "2:00 - 9:30 - معامل الكيمياء الحيوية (الحكومية)"
-    },
-    {
-      "date": "2026-12-20",
-      "title": "امتحان: بيولوجيا (علوم حيوان)",
-      "kind": "exam",
-      "note": "2:00 - 9:30 - معمل الخلية والأنسجة (الأهلية)"
-    },
-    {
-      "date": "2026-12-21",
-      "title": "امتحان: تشريح وأجنة (أ)",
-      "kind": "exam",
-      "note": "2:00 - 9:30 - المشرحة (الحكومية)"
+     ]
     }
+   ],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "lecture 1 1st year 1st term.pptx",
+       "type": "pptx",
+       "path": "files/anatomy/lecture/01-lecture_1_1st_year_1st_term.pptx"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": []
+    },
+    {
+     "title": "المحاضره الثالثة",
+     "files": [
+      {
+       "name": "lecture 3 arthrology.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/lecture/03-lecture_3_arthrology.pdf"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الرابعة",
+     "files": [
+      {
+       "name": "lecture 4 Myology.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/lecture/04-lecture_4_Myology.pdf"
+      }
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "title": "السكشن الاول",
+     "files": [
+      {
+       "name": "Anatomy_Section_1 فرقة اولى اهلية.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/section/01-Anatomy_Section_1_فرقة_اولى_اهلية.pdf"
+      }
+     ]
+    },
+    {
+     "title": "السكشن الثاني",
+     "files": []
+    },
+    {
+     "title": "السكشن الثالث",
+     "files": [
+      {
+       "name": "Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/section/03-Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf"
+      }
+     ]
+    },
+    {
+     "title": "السكشن الرابع",
+     "files": []
+    },
+    {
+     "title": "السكشن الخامس",
+     "files": [
+      {
+       "name": "ANATOMY SEC 4    فرقة اولى.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/section/05-ANATOMY_SEC_4_فرقة_اولى.pdf"
+      }
+     ]
+    }
+   ],
+   "banks": [
+    {
+     "title": "MCQ",
+     "files": [
+      {
+       "name": "General anatomy MCQ .docx",
+       "type": "docx",
+       "path": "files/anatomy/bank/01-General_anatomy_MCQ_.docx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "histology",
+   "name": "هيستولوجي",
+   "english": "Histology",
+   "doctors": [
+    {
+     "name": "امين حسانين",
+     "title": "دكتور"
+    },
+    {
+     "name": "ريهام حسن",
+     "title": "دكتور"
+    },
+    {
+     "name": "ايه زكريا",
+     "title": "ط.ب"
+    }
+   ],
+   "youtube": [
+    {
+     "name": "خالد المسلماني",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@prof.dr.khaledelmosalamy-histo"
+    },
+    {
+     "name": "ايمان نبيل",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@dr.imannabil"
+    }
+   ],
+   "books": [
+    {
+     "title": "كتاب النظري",
+     "files": [
+      {
+       "name": "Lectures Cytology  Histology (A).pdf",
+       "type": "pdf",
+       "path": "files/histology/book/01-Lectures_Cytology_Histology_(A).pdf"
+      }
+     ]
+    },
+    {
+     "title": "كتاب العملي",
+     "files": [
+      {
+       "name": "Practical Cytology Histology A.pdf",
+       "type": "pdf",
+       "path": "files/histology/book/02-Practical_Cytology_Histology_A.pdf"
+      }
+     ]
+    }
+   ],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "1. Cytology (Text).pdf",
+       "type": "pdf",
+       "path": "files/histology/lecture/01-1._Cytology_(Text).pdf"
+      },
+      {
+       "name": "1. Cytology PDF lecture.pdf",
+       "type": "pdf",
+       "path": "files/histology/lecture/01-1._Cytology_PDF_lecture.pdf"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [
+      {
+       "name": "2.  Epithelial tissue (Nat. Vet I).pdf",
+       "type": "pdf",
+       "path": "files/histology/lecture/02-2._Epithelial_tissue_(Nat._Vet_I).pdf"
+      }
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "title": "السكشن الاول",
+     "files": [
+      {
+       "name": "Mordecai histology Section 1 -10   .pdf",
+       "type": "pdf",
+       "path": "files/histology/section/01-Mordecai_histology_Section_1_-10_.pdf"
+      }
+     ]
+    },
+    {
+     "title": "السكشن الثاني",
+     "files": [
+      {
+       "name": "practical section of cytology.pdf",
+       "type": "pdf",
+       "path": "files/histology/section/02-practical_section_of_cytology.pdf"
+      }
+     ]
+    },
+    {
+     "title": "السكشن الثالث",
+     "files": [
+      {
+       "name": "practical section of epithelium1.pdf",
+       "type": "pdf",
+       "path": "files/histology/section/03-practical_section_of_epithelium1.pdf"
+      }
+     ]
+    }
+   ],
+   "banks": []
+  },
+  {
+   "id": "biology",
+   "name": "بيولوجي",
+   "english": "Biology",
+   "doctors": [
+    {
+     "name": "نجوى شريبة",
+     "title": "دكتور"
+    },
+    {
+     "name": "يسرا محمد العبد",
+     "title": "ط.ب"
+    },
+    {
+     "name": "اسماء السيد محمد",
+     "title": "ط.ب"
+    }
+   ],
+   "youtube": [
+    {
+     "name": "ولاء سرحان",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@DrWalaaSarhan"
+    },
+    {
+     "name": "محمد الطويل",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@ettaweel"
+    }
+   ],
+   "books": [
+    {
+     "title": "الكتاب النظري",
+     "files": [
+      {
+       "name": "Biology lectures.pdf",
+       "type": "pdf",
+       "path": "files/biology/book/01-Biology_lectures.pdf"
+      }
+     ]
+    },
+    {
+     "title": "الكتاب العملى",
+     "files": [
+      {
+       "name": "Practical Animal biology.pdf",
+       "type": "pdf",
+       "path": "files/biology/book/02-Practical_Animal_biology.pdf"
+      }
+     ]
+    }
+   ],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "lec1 introduction to animal biology.pdf",
+       "type": "pdf",
+       "path": "files/biology/lecture/01-lec1_introduction_to_animal_biology.pdf"
+      },
+      {
+       "name": "lecture1.pdf",
+       "type": "pdf",
+       "path": "files/biology/lecture/01-lecture1.pdf"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [
+      {
+       "name": "Lec 2.pdf",
+       "type": "pdf",
+       "path": "files/biology/lecture/02-Lec_2.pdf"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الثالثة",
+     "files": [
+      {
+       "name": "Lec 3.pdf",
+       "type": "pdf",
+       "path": "files/biology/lecture/03-Lec_3.pdf"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الرابعة",
+     "files": [
+      {
+       "name": "Lec 4.pdf",
+       "type": "pdf",
+       "path": "files/biology/lecture/04-Lec_4.pdf"
+      }
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "title": "السكشن الاول",
+     "files": [
+      {
+       "name": "Section 1.pdf",
+       "type": "pdf",
+       "path": "files/biology/section/01-Section_1.pdf"
+      }
+     ]
+    },
+    {
+     "title": "السكشن الثاني",
+     "files": []
+    },
+    {
+     "title": "السكشن الثالث",
+     "files": []
+    },
+    {
+     "title": "السكشن الرابع",
+     "files": []
+    },
+    {
+     "title": "السكشن الخامس",
+     "files": []
+    }
+   ],
+   "banks": [
+    {
+     "title": "MCQ",
+     "files": [
+      {
+       "name": "1 Qiestion Banck of Animal Biology.pdf",
+       "type": "pdf",
+       "path": "files/biology/bank/01-1_Qiestion_Banck_of_Animal_Biology.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biophysics",
+   "name": "بيوفيزياء",
+   "english": "Biophysics",
+   "doctors": [
+    {
+     "name": "سعيد القطلاوي",
+     "title": "دكتور"
+    },
+    {
+     "name": "ساره علي عبدالمنعم",
+     "title": "دكتور"
+    },
+    {
+     "name": "احمد مصطفي السيد",
+     "title": "أ"
+    }
+   ],
+   "youtube": [
+    {
+     "name": "احمد النجار",
+     "kind": "عملي",
+     "url": "https://www.youtube.com/@ahmedelnagar333"
+    }
+   ],
+   "books": [],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "1.pdf",
+       "type": "pdf",
+       "path": "files/biophysics/lecture/01-1.pdf"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [
+      {
+       "name": "2.pdf",
+       "type": "pdf",
+       "path": "files/biophysics/lecture/02-2.pdf"
+      }
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "title": "السكشن الاول",
+     "files": []
+    },
+    {
+     "title": "السكشن الثاني",
+     "files": []
+    },
+    {
+     "title": "السكشن الثالث",
+     "files": []
+    }
+   ],
+   "banks": []
+  },
+  {
+   "id": "general-chemistry",
+   "name": "الكيمياء العامة",
+   "english": "General Chemistry",
+   "doctors": [
+    {
+     "name": "فايز عيسي",
+     "title": "دكتور"
+    },
+    {
+     "name": "خالد الكيلاني",
+     "title": "دكتور"
+    },
+    {
+     "name": "هاجر ياسر",
+     "title": "ط.ب"
+    },
+    {
+     "name": "فاطمه محمد صابر",
+     "title": "ط.ب"
+    }
+   ],
+   "youtube": [
+    {
+     "name": "ولاء سرحان",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@DrWalaaSarhan"
+    },
+    {
+     "name": "محمد الطويل",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@ettaweel"
+    }
+   ],
+   "books": [],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "Lect 1 & 2.pdf",
+       "type": "pdf",
+       "path": "files/general-chemistry/lecture/01-Lect_1_&_2.pdf"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [
+      {
+       "name": "Lect 3.pdf",
+       "type": "pdf",
+       "path": "files/general-chemistry/lecture/02-Lect_3.pdf"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الثالثة",
+     "files": [
+      {
+       "name": "Lecture 4.pdf",
+       "type": "pdf",
+       "path": "files/general-chemistry/lecture/03-Lecture_4.pdf"
+      }
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "title": "السكشن الاول",
+     "files": [
+      {
+       "name": "Mordecai bio chemistry Section Lab Safety  1-10 .pdf",
+       "type": "pdf",
+       "path": "files/general-chemistry/section/01-Mordecai_bio_chemistry_Section_Lab_Safety_1-10_.pdf"
+      }
+     ]
+    },
+    {
+     "title": "السكشن الثاني",
+     "files": []
+    },
+    {
+     "title": "السكشن الثالث",
+     "files": []
+    }
+   ],
+   "banks": []
+  },
+  {
+   "id": "terminology",
+   "name": "لغة ومصطلحات",
+   "english": "Terminology",
+   "doctors": [
+    {
+     "name": "عباس فتحي",
+     "title": "دكتور"
+    }
+   ],
+   "youtube": [],
+   "books": [],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "1 Parts of the medical term-1.pdf",
+       "type": "pdf",
+       "path": "files/terminology/lecture/01-1_Parts_of_the_medical_term-1.pdf"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [
+      {
+       "name": "1 Parts of the medical term -2.pdf",
+       "type": "pdf",
+       "path": "files/terminology/lecture/02-1_Parts_of_the_medical_term_-2.pdf"
+      }
+     ]
+    },
+    {
+     "title": "المحاضره الثالثة",
+     "files": [
+      {
+       "name": "2 Positional terms.pdf",
+       "type": "pdf",
+       "path": "files/terminology/lecture/03-2_Positional_terms.pdf"
+      }
+     ]
+    }
+   ],
+   "sections": [],
+   "banks": []
+  },
+  {
+   "id": "community",
+   "name": "قضايا مجتمعية",
+   "english": "",
+   "doctors": [],
+   "youtube": [],
+   "books": [],
+   "lectures": [],
+   "sections": [],
+   "banks": []
+  }
+ ],
+ "doctorsPage": {
+  "title": "روشتة",
+  "heading": "لو انت تايه ومحتاج مساعدة الصفحة دي ليك.",
+  "note": "الترشيحات دي خلاصة تجربة وأراء إخواتنا السينيورز اللي سبقونا في الكلية."
+ },
+ "contact": {
+  "email": "motoon144@gmail.com"
+ },
+ "practical": {
+  "title": "جدول العملي",
+  "columns": [
+   "التاريخ",
+   "المقررات",
+   "موعد الامتحان",
+   "المكان"
   ],
-  "notes": []
+  "rows": [
+   {
+    "date": "الأحد 2026/12/13",
+    "courses": [
+     "خلية وأنسجة (أ) — Cytology & Histology (A)"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "معمل الخلية والأنسجة (الحكومية)"
+   },
+   {
+    "date": "الاثنين 2026/12/14",
+    "courses": [
+     "فيزياء حيوي — Biophysics"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "معمل الفيزياء الحيوي"
+   },
+   {
+    "date": "الثلاثاء 2026/12/15",
+    "courses": [
+     "فسيولوجي (أ) — Physiology A"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "معمل الفسيولوجي (الحكومية)"
+   },
+   {
+    "date": "الخميس 2026/12/17",
+    "courses": [
+     "كيمياء عامة — General Chemistry"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "معامل الكيمياء الحيوية (الحكومية)"
+   },
+   {
+    "date": "الأحد 2026/12/20",
+    "courses": [
+     "بيولوجيا (علوم حيوان) — Biology (Zoology)"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "معمل الخلية والأنسجة (الأهلية)"
+   },
+   {
+    "date": "الاثنين 2026/12/21",
+    "courses": [
+     "تشريح وأجنة (أ) — Anatomy & Embryology (A)",
+     "تشريح وأجنة (ب) — Anatomy & Embryology (B)"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "المشرحة (الحكومية)"
+   }
+  ]
+ },
+ "events": [
+  {
+   "date": "2026-12-13",
+   "title": "امتحان: خلية وأنسجة (أ)",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "معمل الخلية والأنسجة (الحكومية)"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "امتحان: فيزياء حيوي",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "معمل الفيزياء الحيوي"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "امتحان: فسيولوجي (أ)",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "معمل الفسيولوجي (الحكومية)"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "امتحان: كيمياء عامة",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "معامل الكيمياء الحيوية (الحكومية)"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "امتحان: بيولوجيا (علوم حيوان)",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "معمل الخلية والأنسجة (الأهلية)"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "امتحان: تشريح وأجنة (أ)",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "المشرحة (الحكومية)"
+  }
+ ],
+ "notes": []
 }

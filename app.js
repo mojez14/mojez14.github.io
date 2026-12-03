@@ -43,7 +43,7 @@ function cal(){
  var ym=y+'-'+z(m+1);
  var list=ev.filter(function(x){return x.date&&x.date.slice(0,7)===ym});
  if(CALSEL)list=list.filter(function(x){return x.date===CALSEL});
- var li=list.length?list.map(function(x){return '<div class="cli k-'+e(x.kind||'important')+'"><span class="cld mono" dir="ltr">'+e(x.date.slice(8))+'</span><div class="clt"><b>'+e(x.title)+'</b>'+(x.note?'<span>'+e(x.note)+'</span>':'')+'</div><span class="tag">'+e(KINDL[x.kind]||x.kind)+'</span></div>'}).join(''):'<p class="cln">مفيش مواعيد مهمة الشهر ده.</p>';
+ var li=list.length?list.map(function(x){var meta=[x.time?'<bdi dir="ltr">'+e(x.time)+'</bdi>':'',x.place?e(x.place):'',x.note?e(x.note):''].filter(Boolean).join(' · ');return '<div class="cli k-'+e(x.kind||'important')+'"><span class="cld mono" dir="ltr">'+e(x.date.slice(8))+'</span><div class="clt"><b>'+e(x.title)+'</b>'+(meta?'<span>'+meta+'</span>':'')+'</div><span class="tag">'+e(KINDL[x.kind]||x.kind)+'</span></div>'}).join(''):'<p class="cln">مفيش مواعيد مهمة الشهر ده.</p>';
  return '<section class="cal blk"><div class="cal-h"><b>'+AMON[m]+' '+y+'</b><span class="cal-n"><button type="button" onclick="calnav(1)" aria-label="الشهر اللي فات">&#8249;</button><button type="button" onclick="calnav(-1)" aria-label="الشهر الجاي">&#8250;</button></span></div>'+
  '<div class="cwd">'+AWD.map(function(w){return '<span>'+w+'</span>'}).join('')+'</div><div class="cgrid">'+cells+'</div>'+
  '<div class="clist">'+li+'</div></section>'+notes()}
@@ -67,9 +67,9 @@ var FIG='<svg class="fig" viewBox="0 0 120 130" fill="none" aria-hidden="true"><
 function home(){
  var t=stat(),nx=nextExam(),nm=visitorName();
  return '<div class="toprow">'+
- '<section class="greet blk"><div class="greet-t"><span class="tag">'+e(C.site.tagline)+'</span><h1>أهلاً بيك'+(nm?' يا '+e(nm):'')+'</h1><b class="gline">'+e(C.site.hero)+'</b>'+(nx?'<p class="gnext">أقرب امتحان: <b>'+e(nx.title)+'</b> · '+e(nx.dtxt)+'</p>':'')+'<div class="btns"><a class="btn" href="#/subjects">روح للمواد'+ARR+'</a><a class="btn white" href="#/practical">جدول العملي'+ARR+'</a></div><button type="button" class="gedit" onclick="askName(1)">غيّر الاسم</button></div>'+FIG+'</section>'+
+ '<section class="greet blk"><div class="greet-t"><span class="tag">'+e(C.site.tagline)+'</span><h1>أهلاً بيك'+(nm?' يا '+e(nm):'')+'</h1><b class="gline">'+e(C.site.hero)+'</b>'+(nx?'<p class="gnext">أقرب امتحان: <b>'+e(nx.title)+'</b> · '+e(nx.dtxt)+'</p>':'')+'<div class="btns"><a class="btn" href="#/subjects">روح للمواد'+ARR+'</a><a class="btn white" href="#/calendar">التقويم'+ARR+'</a></div><button type="button" class="gedit" onclick="askName(1)">غيّر الاسم</button></div>'+FIG+'</section>'+
  '<div class="tops"><label class="search blk">'+SIC+'<input id="q" type="search" placeholder="دوّر على مادة…" oninput="qfilter(this.value)"></label>'+
- '<div class="tiles"><div class="tile c-pink"><b class="mono">'+z(t.s)+'</b><span>مواد</span></div><div class="tile c-yellow"><b class="mono">'+z(t.f)+'</b><span>ملف جاهز للتحميل</span></div></div></div></div>'+
+ '<p class="sline"><b class="mono">'+z(t.s)+'</b> مواد · <b class="mono">'+z(t.f)+'</b> ملف جاهز للتحميل</p></div></div>'+
  '<div class="home-grid"><div class="hg-main">'+
  '<section class="sec first"><div class="sh"><h2 class="hbox">المواد</h2><span class="tag">'+z(t.s)+' / '+z(t.s)+'</span></div><div class="rows" id="rows">'+C.subjects.map(row).join('')+'</div></section>'+
  '<section class="two"><div class="note-wrap c-purple blk"><span class="tag t-white">ABOUT</span><div class="polaroid"><h2>ليه الموقع ده؟</h2><p>'+e(C.site.about)+'</p><p class="sig">— محمد</p></div></div>'+
@@ -121,13 +121,13 @@ m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" s
 function shell(){
  var old=document.querySelector('header.top');
  var hd=document.createElement('header');hd.className='hd';
- hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">Briefy</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/subjects" data-r="subjects">'+IC.b+'<span>المواد</span></a><a href="#/practical" data-r="practical">'+IC.c+'<span>جدول العملي</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>روشتة</span></a></nav><a class="hd-cta" href="#/contact" data-r="contact">'+IC.m+'<span>تواصل</span></a>';
+ hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">Briefy</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/subjects" data-r="subjects">'+IC.b+'<span>المواد</span></a><a href="#/calendar" data-r="calendar">'+IC.c+'<span>التقويم</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>روشتة</span></a></nav><a class="hd-cta" href="#/contact" data-r="contact">'+IC.m+'<span>تواصل</span></a>';
  old.parentNode.replaceChild(hd,old);
  var f=document.getElementById('foot');f.className='ft';f.innerHTML='<span class="tag t-lime">BRIEFY</span>'}
 function route(){
  var h=(location.hash||'#/').slice(2).split('/'),r=h[0]||'home',html;
  if(r==='home')html=home();else if(r==='subjects')html=subjects();else if(r==='s')html=subject(decodeURIComponent(h[1]||''));
- else if(r==='practical')html=practical();else if(r==='doctors')html=doctors();else if(r==='contact')html=contact();else html=home();
+ else if(r==='calendar')html='<div class="calpage">'+cal()+'</div>';else if(r==='doctors')html=doctors();else if(r==='contact')html=contact();else html=home();
  app.innerHTML=html;window.scrollTo(0,0);
  var act=r==='s'?'subjects':r;
  [].forEach.call(document.querySelectorAll('[data-r]'),function(a){a.classList.toggle('on',a.getAttribute('data-r')===act)});

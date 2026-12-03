@@ -319,3 +319,39 @@ main{margin-inline-start:146px;max-width:none}
 .greet .tag{white-space:normal}
 .greet-t{flex:1}
 .tops,.greet{min-width:0}
+
+/* ===== v4: calm monochrome ===== */
+*{animation:none!important;transition:none!important}
+.cgrid{transition:opacity .12s linear!important}
+.btn:hover,.rowc:hover{transform:none}
+.btn:active,.rowc:active,.cal-n button:active,.cd:active{transform:none}
+.rowc:hover{box-shadow:var(--shadow)}
+.chipl:hover,.yt a:hover,.crumbs a:hover{background:#f1f0ea}
+.note-wrap,.rights,.cta{background:#fff;color:var(--ink)}
+.cta .btn{background:var(--dark);color:#fff;border-color:var(--dark)}
+.sh2,.dc-h{background:#fff}
+.prow .tag{background:#f1f0ea}
+.tag.t-pink,.tag.t-yellow,.tag.t-purple,.tag.t-lime{background:#f1f0ea}
+.ric{background:#f1f0ea!important;color:var(--ink)}
+.rows .rowc:first-child .ric{background:#fdeef4!important}
+.hd-cta{background:#fff;color:var(--ink)}
+.hd-cta.on,.hd-cta:hover{background:#f1f0ea}
+.cd.has::after{background:var(--pink)!important}
+/* density: more air, smaller greeting, plainer stats */
+.greet{padding:20px 22px;gap:14px}
+.greet h1{font-size:clamp(24px,3vw,30px)}
+.gline{font-size:16.5px}
+.gnext{font-size:14px}
+.fig{width:64px}
+.btns .btn{min-height:44px;font-size:15.5px;padding:7px 20px}
+.sline{margin:2px 4px 0;font-size:14.5px;color:var(--mut);font-weight:700}
+.sline b{color:var(--ink);font-size:16px}
+.sec{margin-top:56px}
+.sec.first{margin-top:0}
+.home-grid{gap:28px;margin-top:32px}
+.rows{gap:16px}
+.rowc{padding:16px 18px}
+.two{margin-top:56px}
+@media(max-width:520px){.fig{width:56px}}
+.calpage{max-width:560px;margin:0 auto}
+.calpage .nbs{margin-top:14px}
