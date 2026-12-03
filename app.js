@@ -43,7 +43,8 @@ function cal(){
  var ym=y+'-'+z(m+1);
  var list=ev.filter(function(x){return x.date&&x.date.slice(0,7)===ym});
  if(CALSEL)list=list.filter(function(x){return x.date===CALSEL});
- var li=list.length?list.map(function(x){var meta=[x.time?'<bdi dir="ltr">'+e(x.time)+'</bdi>':'',x.place?e(x.place):'',x.note?e(x.note):''].filter(Boolean).join(' · ');return '<div class="cli k-'+e(x.kind||'important')+'"><span class="cld mono" dir="ltr">'+e(x.date.slice(8))+'</span><div class="clt"><b>'+e(x.title)+'</b>'+(meta?'<span>'+meta+'</span>':'')+'</div><span class="tag">'+e(KINDL[x.kind]||x.kind)+'</span></div>'}).join(''):'<p class="cln">مفيش مواعيد مهمة الشهر ده.</p>';
+ var kinds={};list.forEach(function(x){kinds[x.kind||'important']=1});var mixed=Object.keys(kinds).length>1;
+ var li=list.length?list.map(function(x){var meta=[x.time?'<bdi dir="ltr">'+e(x.time)+'</bdi>':'',x.place?e(x.place):'',x.note?e(x.note):''].filter(Boolean).join(' · ');return '<div class="cli k-'+e(x.kind||'important')+'"><span class="cld mono" dir="ltr">'+e(x.date.slice(8))+'</span><div class="clt"><b>'+e(x.title)+'</b>'+(meta?'<span>'+meta+'</span>':'')+'</div>'+(mixed?'<span class="tag">'+e(KINDL[x.kind]||x.kind)+'</span>':'')+'</div>'}).join(''):'<p class="cln">مفيش مواعيد مهمة الشهر ده.</p>';
  return '<section class="cal blk"><div class="cal-h"><b>'+AMON[m]+' '+y+'</b><span class="cal-n"><button type="button" onclick="calnav(1)" aria-label="الشهر اللي فات">&#8249;</button><button type="button" onclick="calnav(-1)" aria-label="الشهر الجاي">&#8250;</button></span></div>'+
  '<div class="cwd">'+AWD.map(function(w){return '<span>'+w+'</span>'}).join('')+'</div><div class="cgrid">'+cells+'</div>'+
  '<div class="clist">'+li+'</div></section>'+notes()}

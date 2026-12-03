@@ -1,4 +1,4 @@
-var CACHEx='briefy-20261204b';
+var CACHEx='briefy-20261204c';
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){
  e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==CACHEx)return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
@@ -10,7 +10,7 @@ self.addEventListener('fetch',function(e){
  var u;try{u=new URL(r.url)}catch(x){return}
  if(u.origin!==location.origin)return;
  if(isHTML(r)||isData(u)){
-  e.respondWith(fetch(r).then(function(res){
+  e.respondWith(fetch(r,{cache:'no-cache'}).then(function(res){
    if(res&&res.ok){var c=res.clone();caches.open(CACHEx).then(function(ca){ca.put(r,c)})}
    return res}).catch(function(){return caches.match(r)}));
   return}

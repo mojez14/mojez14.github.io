@@ -355,3 +355,5 @@ main{margin-inline-start:146px;max-width:none}
 @media(max-width:520px){.fig{width:56px}}
 .calpage{max-width:560px;margin:0 auto}
 .calpage .nbs{margin-top:14px}
+.cli{padding-top:10px}
+.clt span{color:var(--mut)}
