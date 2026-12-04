@@ -645,3 +645,8 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .tm-room-m svg{display:block}
 .tm-room-m.muted{opacity:.6}
 .tm-room-spk{display:inline-block;width:5px;height:5px;border-radius:50%;background:#2f6b3a;margin-inline-start:3px;animation:rmPulse 1s ease-in-out infinite}
+
+/* page header: the title pill is the page label, no second chip beside it */
+#app .hp-head{padding:0 2px 10px}
+#app .hp-head h1.hbox{display:inline-block}
+#app .hp-head .intro{margin-top:10px}
