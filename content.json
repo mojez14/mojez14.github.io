@@ -6015,6 +6015,337 @@
       }
      ]
     }
+   },
+   {
+    "title": "خريطة المحاضرة الرابعة",
+    "title_en": "Lecture 4 map",
+    "type": "map",
+    "subject": "general-chemistry",
+    "id": "lecture-4",
+    "tree": {
+     "t": "Chemistry: Lecture 4 (Hydrocarbons: alkanes, alkenes, alkynes and aromatics)",
+     "a": "كيمياء: المحاضرة الرابعة (الهيدروكربونات: الألكانات والألكينات والألكاينات والأروماتية)",
+     "c": [
+      {
+       "t": "Classes of hydrocarbons",
+       "a": "أصناف الهيدروكربونات",
+       "c": [
+        {
+         "t": "Aliphatic",
+         "a": "أليفاتية",
+         "d": "Hydrocarbons are divided into aliphatic and aromatic. Aliphatic hydrocarbons include alkanes, alkenes, alkynes and cyclic hydrocarbons.",
+         "da": "الهيدروكربونات بتتقسم لأليفاتية وأروماتية. الأليفاتية بتشمل الألكانات والألكينات والألكاينات والهيدروكربونات الحلقية."
+        },
+        {
+         "t": "Aromatic",
+         "a": "أروماتية",
+         "d": "Aromatic hydrocarbons are the benzene family, covered at the end of the lecture.",
+         "da": "الهيدروكربونات الأروماتية هي عيلة البنزين، وهنتكلم عنها في آخر المحاضرة."
+        }
+       ]
+      },
+      {
+       "t": "Alkanes CnH2n+2",
+       "a": "الألكانات CnH2n+2",
+       "c": [
+        {
+         "t": "IUPAC naming rules",
+         "a": "قواعد تسمية IUPAC",
+         "d": "Alkanes have the general formula CnH2n+2. IUPAC naming: find the longest continuous chain as the parent name, number the chain from the end nearer the first branch, name each substituent with its position number, and list substituents alphabetically.",
+         "da": "الألكانات صيغتها العامة CnH2n+2. تسمية IUPAC: بنحدد أطول سلسلة متصلة كاسم أصلي، بنرقم السلسلة من الطرف الأقرب لأول تفرع، بنسمي كل متفرع مع رقم مكانه، وبنرتب المتفرعات أبجدياً."
+        },
+        {
+         "t": "Alkyl groups",
+         "a": "مجموعات الألكيل",
+         "d": "Unbranched alkyl groups are named by replacing -ane with -yl: methyl, ethyl, propyl, butyl, and so on.",
+         "da": "مجموعات الألكيل غير المتفرعة بتتسمى باستبدال -ane بـ -yl: ميثيل، إيثيل، بروبيل، بيوتيل، وهكذا."
+        },
+        {
+         "t": "Cycloalkanes",
+         "a": "الألكانات الحلقية",
+         "d": "Cycloalkanes are named by adding the prefix cyclo- to the alkane name: cyclopropane, cyclobutane, cyclopentane, cyclohexane.",
+         "da": "الألكانات الحلقية بتتسمى بإضافة السابقة cyclo- لاسم الألكان: سيكلوبروبان، سيكلوبيوتان، سيكلوبنتان، سيكلوهكسان."
+        },
+        {
+         "t": "Branched alkyl groups",
+         "a": "مجموعات الألكيل المتفرعة",
+         "d": "Common branched groups approved by IUPAC: isopropyl, isobutyl, sec-butyl and tert-butyl; also neopentyl.",
+         "da": "المجموعات المتفرعة الشائعة المعتمدة من IUPAC: أيزوبروبيل، أيزوبيوتيل، سيك-بيوتيل، تيرت-بيوتيل؛، وكمان نيوبنتيل."
+        },
+        {
+         "t": "Constitutional isomers",
+         "a": "المتماكبات الدستورية",
+         "d": "Constitutional isomers have the same molecular formula but different connectivity: butane and isobutane are C4H10; pentane, isopentane and neopentane are C5H12.",
+         "da": "المتماكبات الدستورية ليها نفس الصيغة الجزيئية لكن ترتيب الروابط مختلف: البيوتان والأيزوبيوتان الاتنين C4H10؛، والبنتان والأيزوبنتان والنيوبنتان التلاتة C5H12."
+        },
+        {
+         "t": "Classification of hydrogen",
+         "a": "تصنيف الهيدروجين",
+         "d": "A hydrogen is primary (1 degree) on a carbon attached to one carbon, secondary (2 degree) on a carbon attached to two, and tertiary (3 degree) on a carbon attached to three.",
+         "da": "الهيدروجين بيبقى أولي (1°) لما يكون على كربون مرتبطة بكربون واحدة، ثانوي (2°) لما تكون مرتبطة باتنين، وثالثي (3°) لما تكون مرتبطة بتلاتة."
+        },
+        {
+         "t": "Physical properties",
+         "a": "الخواص الفيزيائية",
+         "d": "Alkanes C1-C4 are gases, C5-C17 are liquids, C18 and above are solids. Boiling and melting points rise with molecular size because of dispersion forces. Density is less than 1, so alkanes float on water, and they are insoluble in water.",
+         "da": "الألكانات من C1 لـ C4 غازات، من C5 لـ C17 سوائل، ومن C18 فأكتر مواد صلبة. درجات الغليان والانصهار بتزيد مع حجم الجزيء بسبب قوى التشتت. الكثافة أقل من 1 فبتطفو على المية، وهي غير ذائبة في المية."
+        },
+        {
+         "t": "Preparation",
+         "a": "التحضير",
+         "c": [
+          {
+           "t": "Hydrogenation of alkenes",
+           "a": "هدرجة الألكينات",
+           "d": "Alkenes add hydrogen over a metal catalyst to give alkanes.",
+           "da": "الألكينات بتضيف هيدروجين على حفاز معدني وتدي ألكانات."
+          },
+          {
+           "t": "Reduction of alkyl halides",
+           "a": "اختزال هاليدات الألكيل",
+           "d": "Alkyl halides are reduced to alkanes through a Grignard reagent or with a metal plus acid.",
+           "da": "هاليدات الألكيل بتتختزل لألكانات عن طريق كاشف جرينيارد أو بمعدن مع حمض."
+          }
+         ]
+        },
+        {
+         "t": "Reactions",
+         "a": "التفاعلات",
+         "c": [
+          {
+           "t": "Halogenation",
+           "a": "الهلجنة",
+           "d": "Free-radical halogenation replaces H by Cl or Br. Reactivity: Cl2 > Br2. Ease of H abstraction: 3 degree > 2 degree > 1 degree > CH4, which explains the bromination proportions on the slide. The chain mechanism has initiation and propagation steps.",
+           "da": "الهلجنة بالجذور الحرة بتستبدل H بـ Cl أو Br. النشاط: Cl2 > Br2. سهولة سحب الهيدروجين: 3° > 2° > 1° > CH4، وده بيفسر نسب البرومة في الشريحة. الميكانيكية السلسلية فيها خطوتا بدء وانتشار."
+          },
+          {
+           "t": "Combustion",
+           "a": "الاحتراق",
+           "d": "Alkanes burn in oxygen giving carbon dioxide and water; the reaction is strongly exothermic.",
+           "da": "الألكانات بتحترق في الأكسجين وتدي ثاني أكسيد الكربون ومية؛، والتفاعل طارد للحرارة بشدة."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Alkenes CnH2n",
+       "a": "الألكينات CnH2n",
+       "c": [
+        {
+         "t": "Naming",
+         "a": "التسمية",
+         "d": "Alkenes have the general formula CnH2n and the ending -ene. IUPAC: number the chain from the end nearer the double bond and give the double bond the lowest number. Common names: ethylene, propylene, isobutylene. Cycloalkenes are named like cycloalkenes with the double bond between C1 and C2.",
+         "da": "الألكينات صيغتها العامة CnH2n ونهايتها -ene. تسمية IUPAC: بنرقم السلسلة من الطرف الأقرب للرابطة المزدوجة وندي الرابطة المزدوجة أقل رقم. أسماء شائعة: إيثيلين، بروبيلين، أيزوبيوتيلين. الألكينات الحلقية بتتسمى بحيث الرابطة المزدوجة بين C1، C2."
+        },
+        {
+         "t": "Cis-trans isomerism",
+         "a": "التماكب الهندسي (سيس-ترانس)",
+         "d": "Geometric isomerism appears when each doubly bonded carbon carries two different groups. The slide prints the dipole moments of cis-2-butene as 0.33 D and trans-2-butene as 0.37 D (as written).",
+         "da": "التماكب الهندسي بيظهر لما كل كربون من كربوني الرابطة المزدوجة يحمل مجموعتين مختلفتين. الشريحة مطبوع فيها العزم ثنائي القطب لـ سيس-2-بيوتين 0.33 D، ترانس-2-بيوتين 0.37 D (زي ما هو مكتوب)."
+        },
+        {
+         "t": "Physical properties",
+         "a": "الخواص الفيزيائية",
+         "d": "Physical properties of alkenes are similar to alkanes: insoluble in water, less dense than water, boiling points rise with size.",
+         "da": "خواص الألكينات الفيزيائية شبه الألكانات: غير ذائبة في المية، أقل كثافة من المية، ودرجات الغليان بتزيد مع الحجم."
+        },
+        {
+         "t": "Preparation",
+         "a": "التحضير",
+         "c": [
+          {
+           "t": "Dehydrohalogenation",
+           "a": "نزع الهيدروهاليد",
+           "d": "Alkyl halides lose HX with alcoholic KOH; ease: 3 degree > 2 degree > 1 degree.",
+           "da": "هاليدات الألكيل بتفقد HX مع KOH كحولي؛، السهولة: 3° > 2° > 1°."
+          },
+          {
+           "t": "Dehydration of alcohols",
+           "a": "نزع المية من الكحولات",
+           "d": "Alcohols lose water with acid and heat, or over Al2O3 at 350-400 degrees; ease: 3 degree > 2 degree > 1 degree.",
+           "da": "الكحولات بتفقد مية مع حمض وتسخين، أو على Al2O3 عند 350-400 درجة؛، السهولة: 3° > 2° > 1°."
+          },
+          {
+           "t": "Reduction of alkynes",
+           "a": "اختزال الألكاينات",
+           "d": "Alkynes are reduced to alkenes: Na or Li in NH3 gives the trans alkene, while H2 over Pd gives the cis alkene.",
+           "da": "الألكاينات بتتختزل لألكينات: Na أو Li في NH3 بيدي الألكين الترانس، بينما H2 على Pd بيدي السيس."
+          }
+         ]
+        },
+        {
+         "t": "Reactions",
+         "a": "التفاعلات",
+         "c": [
+          {
+           "t": "Catalytic hydrogenation",
+           "a": "الهدرجة الحفزية",
+           "d": "Addition of H2 over a metal catalyst (Pt, Pd or Ni) converts alkenes to alkanes.",
+           "da": "إضافة H2 على حفاز معدني (Pt أو Pd أو Ni) بتحول الألكينات لألكانات."
+          },
+          {
+           "t": "Halogen addition",
+           "a": "إضافة الهالوجين",
+           "d": "Cl2 and Br2 add across the double bond to give vicinal dihalides; iodine fails to add.",
+           "da": "Cl2، Br2 بتضيف على الرابطة المزدوجة وتدي ثنائي هاليد متجاور؛، اليود بيفشل في الإضافة."
+          },
+          {
+           "t": "HX addition - Markovnikov",
+           "a": "إضافة HX - قاعدة ماركونيكوف",
+           "d": "Markovnikov rule: H goes to the carbon that already has more hydrogens. The two-step mechanism passes through a carbonium ion; stability: 3 degree > 2 degree > 1 degree > methyl, because the alkyl group G releases electrons and stabilizes the positive charge.",
+           "da": "قاعدة ماركونيكوف: الهيدروجين بيروح للكربون اللي عليها هيدروجين أكتر أصلاً. الميكانيكية ذات الخطوتين بتعدي بأيون كربونيوم؛، الاستقرار: 3° > 2° > 1° > ميثيل، لأن مجموعة الألكيل G بتدفع إلكترونات وبتثبت الشحنة الموجبة."
+          },
+          {
+           "t": "Hydration",
+           "a": "الإماهة",
+           "d": "Acid-catalyzed addition of water converts alkenes to alcohols, following Markovnikov orientation.",
+           "da": "إضافة المية بحفاز حمضي بتحول الألكينات لكحولات، بنفس توجه ماركونيكوف."
+          },
+          {
+           "t": "Halohydrin formation",
+           "a": "تكوين الهالوهيدرين",
+           "d": "X2 with H2O adds X and OH across the double bond to give a halohydrin.",
+           "da": "X2 مع H2O بتضيف X، OH على الرابطة المزدوجة وتدي هالوهيدرين."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Alkynes CnH2n-2",
+       "a": "الألكاينات CnH2n-2",
+       "c": [
+        {
+         "t": "Naming",
+         "a": "التسمية",
+         "d": "Alkynes have the general formula CnH2n-2 and the ending -yne. They can be named as acetylene derivatives (methylacetylene, dimethylacetylene) or by IUPAC rules like alkenes with -yne.",
+         "da": "الألكاينات صيغتها العامة CnH2n-2 ونهايتها -yne. ممكن تتسمى كمشتقات الأسيتيلين (ميثيل أسيتيلين، ثنائي ميثيل أسيتيلين) أو بقواعد IUPAC زي الألكينات مع -yne."
+        },
+        {
+         "t": "Preparation",
+         "a": "التحضير",
+         "c": [
+          {
+           "t": "Dehydrohalogenation of dihalides",
+           "a": "نزع الهيدروهاليد من ثنائي الهاليد",
+           "d": "Alkyl dihalides lose two HX with KOH then NaNH2 to give the alkyne.",
+           "da": "ثنائي هاليد الألكيل بيفقد اتنين HX مع KOH وبعدين NaNH2 ويدي الألكاين."
+          },
+          {
+           "t": "Sodium acetylides plus alkyl halides",
+           "a": "أسيتيليدات الصوديوم مع هاليدات الألكيل",
+           "d": "Sodium acetylides react with primary alkyl halides to build longer alkynes.",
+           "da": "أسيتيليدات الصوديوم بتتفاعل مع هاليدات الألكيل الأولية وتبني ألكاينات أطول."
+          },
+          {
+           "t": "Dehalogenation of tetrahalides",
+           "a": "نزع الهالوجين من رباعي الهاليد",
+           "d": "Tetrahalides lose X2 with zinc to give the alkyne.",
+           "da": "رباعي الهاليد بيفقد X2 مع الزنك ويدي الألكاين."
+          }
+         ]
+        },
+        {
+         "t": "Reactions",
+         "a": "التفاعلات",
+         "c": [
+          {
+           "t": "Hydrogen addition",
+           "a": "إضافة الهيدروجين",
+           "d": "Alkynes add H2: H2 over Pd gives the cis alkene; Na or Li in NH3 gives the trans alkene.",
+           "da": "الألكاينات بتضيف H2: H2 على Pd بيدي الألكين السيس؛، Na أو Li في NH3 بيدي الترانس."
+          },
+          {
+           "t": "Halogen and HX addition",
+           "a": "إضافة الهالوجين و HX",
+           "d": "Halogens add across the triple bond, and HX adds twice following Markovnikov orientation.",
+           "da": "الهالوجينات بتضيف على الرابطة الثلاثية، و HX بيضيف مرتين بنفس توجه ماركونيكوف."
+          },
+          {
+           "t": "Hydration",
+           "a": "الإماهة",
+           "d": "With HgSO4 and H2SO4 water adds to the triple bond: acetylene gives acetaldehyde and propyne gives acetone.",
+           "da": "مع HgSO4، H2SO4 المية بتضيف على الرابطة الثلاثية: الأسيتيلين بيدي أسيتالدهيد والبروباين بيدي أسيتون."
+          },
+          {
+           "t": "Acidity of terminal alkynes",
+           "a": "حموضة الألكاينات الطرفية",
+           "d": "Terminal alkynes act as acids. Heavy metal acetylides form with Ag+ and Cu+ and serve for identification of terminal alkynes (silver acetylide, cuprous acetylide). Alkali metal acetylides form with Na or NaNH2 (sodium acetylide, sodium isopropylacetylide).",
+           "da": "الألكاينات الطرفية بتتصرف كأحماض. أسيتيليدات المعادن الثقيلة بتتكون مع Ag+، Cu+ وبتستخدم للتعرف على الألكاينات الطرفية (أسيتيليد الفضة، أسيتيليد النحاس الأحادي). أسيتيليدات المعادن القلوية بتتكون مع Na أو NaNH2 (أسيتيليد الصوديوم، أسيتيليد أيزوبروبيل الصوديوم)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Aromatic compounds",
+       "a": "المركبات الأروماتية",
+       "c": [
+        {
+         "t": "Benzene and Kekule",
+         "a": "البنزين وكيكوليه",
+         "d": "Benzene has the molecular formula C6H6, six carbon atoms and six hydrogen atoms. In 1858, August Kekule (University of Bonn) proposed that carbon atoms can join to form chains, and in 1865 he answered the question of benzene: the chain closes into a ring.",
+         "da": "البنزين صيغته الجزيئية C6H6، ست ذرات كربون وست هيدروجين. سنة 1858 أوجست كيكوليه (جامعة بون) اقترح إن ذرات الكربون تقدر تتصل وتكوّن سلاسل، وسنة 1865 أجاب على سؤال البنزين: السلسلة بتتقفل في حلقة."
+        },
+        {
+         "t": "Nomenclature",
+         "a": "التسمية",
+         "d": "Many derivatives are named by prefixing the substituent to -benzene (chlorobenzene, bromobenzene, iodobenzene, nitrobenzene); others have special names: methylbenzene is always toluene, aminobenzene is aniline, hydroxybenzene is phenol, plus benzoic acid and benzenesulfonic acid.",
+         "da": "مشتقات كتير بتتسمى بإضافة اسم المتفرع قبل -benzene (كلوروبنزين، بروموبنزين، يودوبنزين، نيتروبنزين)؛، وأخرى ليها أسماء خاصة: ميثيل بنزين دايماً تولوين، أمينوبنزين أنيلين، هيدروكسي بنزين فينول، وكمان حمض البنزويك وحمض البنزين سلفونيك."
+        },
+        {
+         "t": "Ortho, meta, para",
+         "a": "أورثو وميتا وبارا",
+         "d": "Disubstituted benzenes use ortho, meta and para for the relative positions (o-dibromobenzene, m-dibromobenzene, p-dibromobenzene). Two different groups are named successively ending with -benzene: p-bromoiodobenzene, m-chloronitrobenzene, p-chlorobenzenesulfonic acid. A group giving a special name yields names like nitrotoluene or bromophenol. More than two groups take numbers with the lowest possible values, substituents listed alphabetically with hyphenated numbers.",
+         "da": "البنزينات ثنائية الاستبدال بتستخدم أورثو وميتا وبارا للمواضع النسبية (o-, m-, p-ثنائي بروموبنزين). المجموعتان المختلفتان بتتسموا ورا بعض وتنتهي بـ -benzene: p-برومويودوبنزين، m-كلورونيتروبنزين، p-كلوروبنزين حمض سلفونيك. المجموعة اللي بتدي اسم خاص بتنتج أسماء زي نيتروتولوين أو بروموفينول. أكتر من مجموعتين بتاخد أرقام بأقل قيم ممكنة والمتفرعات أبجدياً مع أرقام موصولة بشرطة."
+        },
+        {
+         "t": "Electrophilic aromatic substitution",
+         "a": "الاستبدال الأروماتي المحب للإلكترونات",
+         "c": [
+          {
+           "t": "Nitration",
+           "a": "النترنة",
+           "d": "Benzene reacts with concentrated nitric acid and concentrated sulfuric acid; the sulfuric acid increases the concentration of the electrophile, the nitronium ion NO2+.",
+           "da": "البنزين بيتفاعل مع حمض النيتريك المركز وحمض الكبريتيك المركز؛، الكبريتيك بيزود تركيز المحب للإلكترونات، أيون النيترونيوم NO2+."
+          },
+          {
+           "t": "Sulfonation",
+           "a": "السلفنة",
+           "d": "Benzene reacts with fuming sulfuric acid (sulfuric acid with added SO3) at room temperature to give benzenesulfonic acid; concentrated sulfuric acid alone also works but more slowly.",
+           "da": "البنزين بيتفاعل مع حمض الكبريتيك المدخن (كبريتيك مضاف له SO3) في درجة حرارة الغرفة ويدي حمض البنزين سلفونيك؛، الكبريتيك المركز لوحده كمان بيشتغل لكن أبطأ."
+          },
+          {
+           "t": "Halogenation",
+           "a": "الهلجنة",
+           "d": "Needs a Lewis acid: AlCl3 or FeCl3 for chlorination, FeBr3 for bromination. The Lewis acid makes the halogen a stronger electrophile. Ar means aryl, an aromatic group attached directly to ring carbon.",
+           "da": "محتاجة حمض لويس: AlCl3 أو FeCl3 للكلورة، FeBr3 للبرومة. حمض لويس بيخلي الهالوجين محب أقوى للإلكترونات. Ar يعني أريل، مجموعة أروماتية مرتبطة مباشرة بكربون الحلقة."
+          },
+          {
+           "t": "Friedel-Crafts alkylation",
+           "a": "ألكلة فريدل-كرافتس",
+           "d": "Alkyl halides with a Lewis acid attach an alkyl group to the ring; AlCl4- is a better leaving group than Cl-. Other Lewis acids work too: BF3, SnCl4, HF and even H+.",
+           "da": "هاليدات الألكيل مع حمض لويس بتوصل مجموعة ألكيل بالحلقة؛، AlCl4- مجموعة راحلة أفضل من Cl-. أحماض لويس تانية كمان بتشتغل: BF3، SnCl4، HF وحتى H+."
+          },
+          {
+           "t": "Friedel-Crafts acylation",
+           "a": "أسلة فريدل-كرافتس",
+           "d": "Acylation substitutes an acyl group (RCO-) onto the ring; the acyl group must be an electrophile, and acyl chlorides easily form RCO+ with the positive charge on carbon.",
+           "da": "الأسلة بتستبدل مجموعة أسيل (RCO-) على الحلقة؛، مجموعة الأسيل لازم تكون محبة للإلكترونات، وكلوريدات الأسيل بتكوّن RCO+ بسهولة والشحنة الموجبة على الكربون."
+          }
+         ]
+        },
+        {
+         "t": "Orientation",
+         "a": "التوجيه",
+         "d": "Any group attached to the ring affects its reactivity and determines the orientation of the next substitution. An activating group makes the ring more reactive than benzene and directs attack chiefly to ortho and para positions (ortho, para director). A deactivating group makes the ring less reactive and directs attack chiefly to meta (meta director).",
+         "da": "أي مجموعة مرتبطة بالحلقة بتأثر على نشاطها وبتحدد توجه الاستبدال الجاي. المجموعة المنشطة بتخلي الحلقة أنشط من البنزين وبتوجه الهجوم أساساً لمواضع أورثو وبارا (موجه أورثو، بارا). المجموعة المعطلة بتخلي الحلقة أقل نشاطاً وبتوجه الهجوم أساساً لميتا (موجه ميتا)."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -12956,6 +13287,257 @@
        [
         "Rearrangement: reorganization of a molecule into an isomer. Example: heating an alkene with strong acid gives an isomeric alkene; the double bond and a hydrogen change position and a methyl group moves between carbons.",
         "إعادة الترتيب: إعادة تنظيم الجزيء لمتماكب. مثال: تسخين ألكين مع حمض قوي بيدي ألكين متماكب؛، الرابطة المزدوجة وهيدروجين بيغيروا مكانهم ومجموعة ميثيل بتتنقل بين الكربونات."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "subject": "general-chemistry",
+    "id": "lecture-4-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الرابعة",
+    "title_en": "Lecture 4 Summary",
+    "terms": [
+     [
+      "Hydrocarbon",
+      "هيدروكربون"
+     ],
+     [
+      "Alkane",
+      "ألكان"
+     ],
+     [
+      "Alkene",
+      "ألكين"
+     ],
+     [
+      "Alkyne",
+      "ألكاين"
+     ],
+     [
+      "Aromatic compound",
+      "مركب أروماتي"
+     ],
+     [
+      "Constitutional isomer",
+      "متماكب دستوري"
+     ],
+     [
+      "Markovnikov's rule",
+      "قاعدة ماركونيكوف"
+     ],
+     [
+      "Carbonium ion",
+      "أيون كربونيوم"
+     ],
+     [
+      "Halogenation",
+      "الهلجنة"
+     ],
+     [
+      "Hydrogenation",
+      "الهدرجة"
+     ],
+     [
+      "Electrophilic aromatic substitution",
+      "الاستبدال الأروماتي المحب للإلكترونات"
+     ],
+     [
+      "Friedel-Crafts reaction",
+      "تفاعل فريدل-كرافتس"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Hydrocarbon classes and alkane naming",
+      "a": "أصناف الهيدروكربونات وتسمية الألكانات",
+      "pts": [
+       [
+        "Hydrocarbons divide into aliphatic (alkanes, alkenes, alkynes, cyclic) and aromatic (the benzene family). Alkanes have the general formula CnH2n+2.",
+        "الهيدروكربونات بتتقسم لأليفاتية (ألكانات، ألكينات، ألكاينات، حلقية) وأروماتية (عيلة البنزين). الألكانات صيغتها العامة CnH2n+2."
+       ],
+       [
+        "IUPAC naming: choose the longest continuous chain as parent, number from the end nearer the first branch, and list substituents alphabetically with position numbers.",
+        "تسمية IUPAC: اختار أطول سلسلة متصلة كأصل، رقم من الطرف الأقرب لأول تفرع، ورتب المتفرعات أبجدياً بأرقام مواضعها."
+       ],
+       [
+        "Unbranched alkyl groups end in -yl (methyl, ethyl, propyl, butyl). IUPAC-approved branched groups: isopropyl, isobutyl, sec-butyl, tert-butyl; also neopentyl. Cycloalkanes take the prefix cyclo-.",
+        "مجموعات الألكيل غير المتفرعة بتنتهي بـ -yl (ميثيل، إيثيل، بروبيل، بيوتيل). المجموعات المتفرعة المعتمدة من IUPAC: أيزوبروبيل، أيزوبيوتيل، سيك-بيوتيل، تيرت-بيوتيل؛، وكمان نيوبنتيل. الألكانات الحلقية بتاخد السابقة cyclo-."
+       ],
+       [
+        "Constitutional isomers share a molecular formula but differ in connectivity: butane/isobutane (C4H10), pentane/isopentane/neopentane (C5H12).",
+        "المتماكبات الدستورية بتشارك نفس الصيغة الجزيئية لكن بتختلف في ترتيب الروابط: بيوتان/أيزوبيوتان (C4H10)، بنتان/أيزوبنتان/نيوبنتان (C5H12)."
+       ],
+       [
+        "Hydrogens classify as primary, secondary or tertiary by the number of carbons attached to their carbon.",
+        "الهيدروجينات بتتصنف أولية أو ثانوية أو ثالثية حسب عدد الكربونات المرتبطة بكربونتها."
+       ]
+      ]
+     },
+     {
+      "t": "Physical properties of alkanes",
+      "a": "الخواص الفيزيائية للألكانات",
+      "pts": [
+       [
+        "Boiling and melting points rise with molecular size because of dispersion forces. Density is less than 1 so alkanes float on water, and they are insoluble in water.",
+        "درجات الغليان والانصهار بتزيد مع حجم الجزيء بسبب قوى التشتت. الكثافة أقل من 1 فبتطفو على المية، وهي غير ذائبة في المية."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Size",
+         "الحجم"
+        ],
+        [
+         "State",
+         "الحالة"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "C1 - C4",
+          "C1 - C4"
+         ],
+         [
+          "Gases",
+          "غازات"
+         ]
+        ],
+        [
+         [
+          "C5 - C17",
+          "C5 - C17"
+         ],
+         [
+          "Liquids",
+          "سوائل"
+         ]
+        ],
+        [
+         [
+          "C18 and above",
+          "C18 فأكتر"
+         ],
+         [
+          "Solids",
+          "مواد صلبة"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Preparation and reactions of alkanes",
+      "a": "تحضير الألكانات وتفاعلاتها",
+      "pts": [
+       [
+        "Preparation: (1) hydrogenation of alkenes over a metal catalyst; (2) reduction of alkyl halides through a Grignard reagent or with metal plus acid.",
+        "التحضير: (1) هدرجة الألكينات على حفاز معدني؛، (2) اختزال هاليدات الألكيل عن طريق كاشف جرينيارد أو بمعدن مع حمض."
+       ],
+       [
+        "Halogenation is a free-radical chain reaction (initiation, then propagation). Reactivity Cl2 > Br2, and ease of H abstraction 3 degree > 2 degree > 1 degree > CH4, matching the bromination proportions on the slide.",
+        "الهلجنة تفاعل سلسلي بالجذور الحرة (بدء ثم انتشار). النشاط Cl2 > Br2، وسهولة سحب الهيدروجين 3° > 2° > 1° > CH4، وده مطابق لنسب البرومة في الشريحة."
+       ],
+       [
+        "Combustion in oxygen gives CO2 and water and is strongly exothermic.",
+        "الاحتراق في الأكسجين بيدي CO2 ومية وهو طارد للحرارة بشدة."
+       ]
+      ]
+     },
+     {
+      "t": "Alkenes: naming and cis-trans isomerism",
+      "a": "الألكينات: التسمية والتماكب الهندسي",
+      "pts": [
+       [
+        "Alkenes are CnH2n with the ending -ene; number the chain to give the double bond the lowest number. Common names: ethylene, propylene, isobutylene. Cycloalkenes keep the double bond between C1 and C2.",
+        "الألكينات CnH2n ونهايتها -ene؛، رقم السلسلة بحيث الرابطة المزدوجة تاخد أقل رقم. أسماء شائعة: إيثيلين، بروبيلين، أيزوبيوتيلين. الألكينات الحلقية بتحافظ على الرابطة المزدوجة بين C1، C2."
+       ],
+       [
+        "Geometric (cis-trans) isomerism appears when each doubly bonded carbon carries two different groups. Slide values: cis-2-butene 0.33 D, trans-2-butene 0.37 D (as printed).",
+        "التماكب الهندسي (سيس-ترانس) بيظهر لما كل كربون مزدوجة الارتباط تحمل مجموعتين مختلفتين. قيم الشريحة: سيس-2-بيوتين 0.33 D، ترانس-2-بيوتين 0.37 D (زي ما هو مطبوع)."
+       ],
+       [
+        "Physical properties resemble alkanes: insoluble in water, less dense than water.",
+        "الخواص الفيزيائية شبه الألكانات: غير ذائبة في المية وأقل كثافة منها."
+       ]
+      ]
+     },
+     {
+      "t": "Preparation and reactions of alkenes",
+      "a": "تحضير الألكينات وتفاعلاتها",
+      "pts": [
+       [
+        "Preparation: (1) dehydrohalogenation of alkyl halides with alcoholic KOH (ease 3 degree > 2 degree > 1 degree); (2) dehydration of alcohols with acid and heat or over Al2O3 at 350-400 degrees (same ease order); (3) reduction of alkynes, Na or Li in NH3 giving the trans alkene and H2 over Pd the cis alkene.",
+        "التحضير: (1) نزع الهيدروهاليد من هاليدات الألكيل مع KOH كحولي (السهولة 3° > 2° > 1°)؛، (2) نزع المية من الكحولات مع حمض وتسخين أو على Al2O3 عند 350-400 درجة (نفس الترتيب)؛، (3) اختزال الألكاينات، Na أو Li في NH3 بيدي الترانس و H2 على Pd بيدي السيس."
+       ],
+       [
+        "Reactions: (1) catalytic hydrogenation over Pt, Pd or Ni; (2) addition of Cl2 or Br2 (iodine fails); (3) addition of HX following Markovnikov rule through a carbonium ion two-step mechanism - stability 3 degree > 2 degree > 1 degree > methyl because the alkyl group G releases electrons; (4) acid-catalyzed hydration to alcohols; (5) halohydrin formation with X2 plus H2O.",
+        "التفاعلات: (1) الهدرجة الحفزية على Pt أو Pd أو Ni؛، (2) إضافة Cl2 أو Br2 (اليود بيفشل)؛، (3) إضافة HX بقاعدة ماركونيكوف عبر ميكانيكية أيون الكربونيوم ذات الخطوتين - الاستقرار 3° > 2° > 1° > ميثيل لأن مجموعة الألكيل G بتدفع إلكترونات؛، (4) الإماهة الحمضية لكحولات؛، (5) تكوين الهالوهيدرين مع X2، H2O."
+       ]
+      ]
+     },
+     {
+      "t": "Alkynes",
+      "a": "الألكاينات",
+      "pts": [
+       [
+        "Alkynes are CnH2n-2 with the ending -yne, named as acetylene derivatives or by IUPAC rules.",
+        "الألكاينات CnH2n-2 ونهايتها -yne، بتتسمى كمشتقات أسيتيلين أو بقواعد IUPAC."
+       ],
+       [
+        "Preparation: (1) dehydrohalogenation of alkyl dihalides with KOH then NaNH2; (2) sodium acetylides with primary alkyl halides; (3) dehalogenation of tetrahalides with zinc.",
+        "التحضير: (1) نزع الهيدروهاليد من ثنائي هاليد الألكيل مع KOH ثم NaNH2؛، (2) أسيتيليدات الصوديوم مع هاليدات الألكيل الأولية؛، (3) نزع الهالوجين من رباعي الهاليد مع الزنك."
+       ],
+       [
+        "Reactions: H2 addition (H2/Pd cis, Na or Li/NH3 trans), halogen addition, HX added twice with Markovnikov orientation, and hydration with HgSO4/H2SO4 - acetylene gives acetaldehyde, propyne gives acetone.",
+        "التفاعلات: إضافة H2 (H2/Pd سيس، Na أو Li/NH3 ترانس)، إضافة الهالوجين، إضافة HX مرتين بتوجه ماركونيكوف، والإماهة مع HgSO4/H2SO4 - الأسيتيلين بيدي أسيتالدهيد والبروباين بيدي أسيتون."
+       ],
+       [
+        "Terminal alkynes are acidic: heavy metal acetylides with Ag+ or Cu+ identify terminal alkynes, and alkali metal acetylides form with Na or NaNH2.",
+        "الألكاينات الطرفية حمضية: أسيتيليدات المعادن الثقيلة مع Ag+ أو Cu+ بتكشف الألكاينات الطرفية، وأسيتيليدات المعادن القلوية بتتكون مع Na أو NaNH2."
+       ]
+      ]
+     },
+     {
+      "t": "Aromatic compounds and nomenclature",
+      "a": "المركبات الأروماتية وتسميتها",
+      "pts": [
+       [
+        "Benzene is C6H6. In 1858 Kekule proposed carbon chains, and in 1865 he answered the benzene question: the chain closes into a ring.",
+        "البنزين C6H6. سنة 1858 كيكوليه اقترح سلاسل الكربون، وسنة 1865 أجاب على سؤال البنزين: السلسلة بتتقفل في حلقة."
+       ],
+       [
+        "Names: substituent plus -benzene (chlorobenzene, bromobenzene, iodobenzene, nitrobenzene), or special names - toluene (methylbenzene), aniline (aminobenzene), phenol (hydroxybenzene), benzoic acid, benzenesulfonic acid.",
+        "الأسماء: المتفرع زائد -benzene (كلوروبنزين، بروموبنزين، يودوبنزين، نيتروبنزين)، أو أسماء خاصة - تولوين (ميثيل بنزين)، أنيلين (أمينوبنزين)، فينول (هيدروكسي بنزين)، حمض البنزويك، حمض البنزين سلفونيك."
+       ],
+       [
+        "Disubstituted rings use ortho, meta, para (o-, m-, p-dibromobenzene); two different groups end with -benzene (p-bromoiodobenzene, m-chloronitrobenzene, p-chlorobenzenesulfonic acid), and special-name bases give names like nitrotoluene or bromophenol. More than two groups use the lowest possible numbers with alphabetical order.",
+        "الحلقات ثنائية الاستبدال بتستخدم أورثو وميتا وبارا (o-, m-, p-ثنائي بروموبنزين)؛، المجموعتان المختلفتان بتنتهي بـ -benzene (p-برومويودوبنزين، m-كلورونيتروبنزين، p-كلوروبنزين حمض سلفونيك)، والقواعد ذات الأسماء الخاصة بتدي أسماء زي نيتروتولوين أو بروموفينول. أكتر من مجموعتين بتاخد أقل أرقام ممكنة بالترتيب الأبجدي."
+       ]
+      ]
+     },
+     {
+      "t": "Electrophilic aromatic substitution and orientation",
+      "a": "الاستبدال الأروماتي المحب للإلكترونات والتوجيه",
+      "pts": [
+       [
+        "Nitration: concentrated HNO3 plus concentrated H2SO4 generates the nitronium ion NO2+. Sulfonation: fuming sulfuric acid (with SO3) at room temperature gives benzenesulfonic acid.",
+        "النترنة: HNO3 مركز مع H2SO4 مركز بينتج أيون النيترونيوم NO2+. السلفنة: حمض الكبريتيك المدخن (مع SO3) في درجة حرارة الغرفة بيدي حمض البنزين سلفونيك."
+       ],
+       [
+        "Halogenation needs a Lewis acid (AlCl3, FeCl3 for chlorination; FeBr3 for bromination) to make the halogen a stronger electrophile. Ar means aryl, an aromatic group attached directly to ring carbon.",
+        "الهلجنة محتاجة حمض لويس (AlCl3، FeCl3 للكلورة؛، FeBr3 للبرومة) عشان تخلي الهالوجين محب أقوى للإلكترونات. Ar يعني أريل، مجموعة أروماتية مرتبطة مباشرة بكربون الحلقة."
+       ],
+       [
+        "Friedel-Crafts alkylation attaches alkyl groups (AlCl4- is a better leaving group; BF3, SnCl4, HF and even H+ also work). Friedel-Crafts acylation attaches an acyl group RCO- using acyl chlorides, which easily form RCO+.",
+        "ألكلة فريدل-كرافتس بتوصل مجموعات ألكيل (AlCl4- مجموعة راحلة أفضل؛، BF3، SnCl4، HF وحتى H+ كمان بتشتغل). أسلة فريدل-كرافتس بتوصل مجموعة أسيل RCO- باستخدام كلوريدات الأسيل اللي بتكوّن RCO+ بسهولة."
+       ],
+       [
+        "Orientation: an activating group makes the ring more reactive than benzene and directs ortho, para; a deactivating group makes it less reactive and directs meta.",
+        "التوجيه: المجموعة المنشطة بتخلي الحلقة أنشط من البنزين وبتوجه أورثو، بارا؛، المعطلة بتخليها أقل نشاطاً وبتوجه ميتا."
        ]
       ]
      }
