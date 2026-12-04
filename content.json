@@ -46,21 +46,27 @@
           "kind": "نظري",
           "url": "https://www.youtube.com/@dr.khaledshoghy",
           "name_en": "Khaled El-Shogy",
-          "kind_en": "Theory"
+          "kind_en": "Theory",
+          "title": "دكتور",
+          "te": "Dr."
         },
         {
           "name": "فاطمه الخولي",
           "kind": "عملي",
           "url": "https://www.youtube.com/@FatimaAlkhouly-e8q",
           "name_en": "Fatma El-Khouly",
-          "kind_en": "Practical"
+          "kind_en": "Practical",
+          "title": "دكتور",
+          "te": "Dr."
         },
         {
           "name": "انور الشافعي",
           "kind": "نظري",
           "url": "https://www.youtube.com/@anwarelshafey5828/videos",
           "name_en": "Anwar El-Shafey",
-          "kind_en": "Theory"
+          "kind_en": "Theory",
+          "title": "دكتور",
+          "te": "Dr."
         }
       ],
       "books": [
@@ -227,14 +233,18 @@
           "kind": "نظري",
           "url": "https://www.youtube.com/@prof.dr.khaledelmosalamy-histo",
           "name_en": "Khaled El-Mosalamy",
-          "kind_en": "Theory"
+          "kind_en": "Theory",
+          "title": "دكتور",
+          "te": "Dr."
         },
         {
           "name": "ايمان نبيل",
           "kind": "نظري",
           "url": "https://www.youtube.com/@dr.imannabil",
           "name_en": "Iman Nabil",
-          "kind_en": "Theory"
+          "kind_en": "Theory",
+          "title": "دكتور",
+          "te": "Dr."
         }
       ],
       "books": [
@@ -365,14 +375,18 @@
           "kind": "نظري",
           "url": "https://www.youtube.com/@DrWalaaSarhan",
           "name_en": "Walaa Sarhan",
-          "kind_en": "Theory"
+          "kind_en": "Theory",
+          "title": "دكتور",
+          "te": "Dr."
         },
         {
           "name": "محمد الطويل",
           "kind": "نظري",
           "url": "https://www.youtube.com/@ettaweel",
           "name_en": "Mohamed El-Taweel",
-          "kind_en": "Theory"
+          "kind_en": "Theory",
+          "title": "دكتور",
+          "te": "Dr."
         }
       ],
       "books": [
@@ -536,7 +550,9 @@
           "kind": "عملي",
           "url": "https://www.youtube.com/@ahmedelnagar333",
           "name_en": "Ahmed El-Naggar",
-          "kind_en": "Practical"
+          "kind_en": "Practical",
+          "title": "دكتور",
+          "te": "Dr."
         }
       ],
       "books": [],
@@ -635,14 +651,18 @@
           "kind": "نظري",
           "url": "https://www.youtube.com/@DrWalaaSarhan",
           "name_en": "Walaa Sarhan",
-          "kind_en": "Theory"
+          "kind_en": "Theory",
+          "title": "دكتور",
+          "te": "Dr."
         },
         {
           "name": "محمد الطويل",
           "kind": "نظري",
           "url": "https://www.youtube.com/@ettaweel",
           "name_en": "Mohamed El-Taweel",
-          "kind_en": "Theory"
+          "kind_en": "Theory",
+          "title": "دكتور",
+          "te": "Dr."
         }
       ],
       "books": [],
