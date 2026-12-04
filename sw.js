@@ -1,7 +1,7 @@
-var CACHEx='mojez-20261206B';
+var CACHEx='mojez-20261206C';
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){
- e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==CACHEx)return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
+ e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k.indexOf('mojez-')===0&&k!==CACHEx)return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 function isHTML(r){return r.mode==='navigate'||r.destination==='document'}
 function isData(u){return u.pathname.indexOf('/content.json')>-1}
 function isStatic(u){return u.search.indexOf('v=')>-1||/\.(woff2?|ttf|png|ico|svg|webmanifest)$/.test(u.pathname)}
