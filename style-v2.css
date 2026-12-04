@@ -433,4 +433,4 @@ html,body{overflow-x:clip}
 .ng-card .ng-err{margin:-6px 0 0;font-size:13.5px;font-weight:800;color:#8C3A2E;line-height:1.5}
 
 /* Arabic header: wordmark flush to the right edge, dot to its left */
-html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-end}
+html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
