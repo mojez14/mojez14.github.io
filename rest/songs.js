@@ -3,7 +3,7 @@ var list=[],cur=-1,au=null,bound=false,CACHE='rest-songs',lb=null;
 var box=document.getElementById('songs'),pl=document.getElementById('plist'),pp=document.getElementById('pp'),nx=document.getElementById('nx'),ttl=document.getElementById('ttl'),seek=document.getElementById('seek');
 function mmss(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function render(){pl.textContent='';list.forEach(function(t,i){var b=document.createElement('button');b.type='button';if(i===cur)b.className='cur';var n=document.createElement('span');n.textContent=(i+1)+'. '+t.title+(t.artist?' - '+t.artist:'');b.appendChild(n);b.onclick=function(){play(i)};pl.appendChild(b)})}
-function ensure(){if(au)return;au=new Audio();au.preload='none';au.playsInline=true;
+function ensure(){if(au)return;au=new Audio();window.__au=au;au.preload='none';au.playsInline=true;
  au.addEventListener('ended',function(){play((cur+1)%list.length)});
  au.addEventListener('timeupdate',function(){if(au.duration)seek.value=Math.round(au.currentTime/au.duration*1000)});
  au.addEventListener('play',function(){pp.textContent='⏸';window.__audioOn&&window.__audioOn(true)});
