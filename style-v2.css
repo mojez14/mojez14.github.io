@@ -38,8 +38,7 @@ h1.hbox{font-size:30px;line-height:1.4}
 .btn .ar{flex:none}
 .btn .ar [stroke]{stroke:currentColor}
 /* header: the one dark element */
-.hd{position:fixed;top:0;inset-inline:0;z-index:50;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"b n c";background:var(--dark);color:#fff}
-body{padding-top:60px}
+.hd{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"b n c";background:var(--dark);color:#fff}
 .hd-brand{grid-area:b;display:flex;align-items:center;gap:8px;direction:ltr;padding:0 20px;font-weight:900;font-size:24px;text-decoration:none;min-height:60px;color:#fff}
 .hd-brand .wm{font-weight:1000;font-size:26px;letter-spacing:-.03em;line-height:1.15}
 .logo{width:10px;height:10px;background:var(--pink);display:inline-block;border-radius:2px;margin-bottom:4px;align-self:center}
@@ -53,11 +52,9 @@ body{padding-top:60px}
 .hd-cta .ar{width:16px;height:16px}
 @media(max-width:700px){
 .hd{grid-template-columns:1fr auto;grid-template-areas:"b c" "n n"}
-body{padding-top:92px}
-.hd-brand{min-height:50px;font-size:20px}
-.hd-brand .wm{font-size:23px}
-.hd-nav{padding:0 10px 6px}
-.hd-nav a{min-height:32px;padding:0 13px;font-size:14px}
+.hd-brand{min-height:56px;font-size:22px}
+.hd-nav{padding:0 10px 10px}
+.hd-nav a{min-height:34px;padding:0 13px;font-size:14px}
 .hd-cta{padding:0 16px;margin-inline-end:10px}
 }
 main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
@@ -306,8 +303,7 @@ main{max-width:1180px}
 @media(max-width:380px){.rgo{display:none}}
 /* desktop rail */
 @media(min-width:961px){
-.hd{position:fixed;top:16px;bottom:16px;inset-inline-start:16px;inset-inline-end:auto;z-index:40;width:118px;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:24px;padding:22px 12px}
-body{padding-top:0}
+.hd{position:fixed;top:16px;bottom:16px;inset-inline-start:16px;z-index:40;width:118px;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:24px;padding:22px 12px}
 .hd-brand{flex-direction:column;padding:0;min-height:0;gap:2px}
 .hd-brand .wm{display:none}
 .hd-brand::before{content:"B";font-weight:1000;font-size:30px;letter-spacing:-.03em;line-height:1.1;direction:ltr}
