@@ -46,7 +46,7 @@ function applyState(m){
  if(m.song&&window.PondSongs){
   var s=m.song,cur=PondSongs.now();
   var drift=Math.abs((cur.pos||0)-(s.pos||0));
-  if(s.file&&(s.file!==cur.file||(s.playing&&!cur.playing)||drift>2.5)){PondSongs.playFile(s.file,s.pos,s.playing);appliedSong=s.file}
+  if(s.file&&(s.file!==cur.file||(s.playing&&!cur.playing)||(drift>4&&s.pos>1))){PondSongs.playFile(s.file,s.pos,s.playing);appliedSong=s.file}
   else if(!s.playing&&cur.playing)PondSongs.pause();
  }
  if(m.reqs)renderReqs(m.reqs);
