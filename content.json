@@ -930,8 +930,8 @@
  "revision": {
   "mindmaps": [
    {
-    "title": "المحاضرة الأولى",
-    "title_en": "Lecture 1",
+    "title": "خريطة المحاضرة الأولى",
+    "title_en": "Lecture 1 map",
     "type": "map",
     "tree": {
      "t": "Anatomy: Lecture 1",
@@ -1577,8 +1577,8 @@
     "credit_ar": "تحت إشراف الأستاذة الدكتورة سهام سعيد حداد، كلية الطب البيطري، جامعة مدينة السادات الأهلية."
    },
    {
-    "title": "المحاضرة الثانية",
-    "title_en": "Lecture 2",
+    "title": "خريطة المحاضرة الثانية",
+    "title_en": "Lecture 2 map",
     "type": "map",
     "subject": "anatomy",
     "id": "lecture-2",
@@ -2444,8 +2444,8 @@
     }
    },
    {
-    "title": "المحاضرة الثالثة",
-    "title_en": "Lecture 3",
+    "title": "خريطة المحاضرة الثالثة",
+    "title_en": "Lecture 3 map",
     "type": "map",
     "subject": "anatomy",
     "id": "lecture-3",
@@ -2843,8 +2843,8 @@
     }
    },
    {
-    "title": "المحاضرة الرابعة",
-    "title_en": "Lecture 4",
+    "title": "خريطة المحاضرة الرابعة",
+    "title_en": "Lecture 4 map",
     "type": "map",
     "subject": "anatomy",
     "id": "lecture-4",
@@ -3148,8 +3148,8 @@
     }
    },
    {
-    "title": "المحاضرة الأولى",
-    "title_en": "Lecture 1",
+    "title": "خريطة المحاضرة الأولى",
+    "title_en": "Lecture 1 map",
     "type": "map",
     "subject": "histology",
     "id": "lecture-1",
@@ -3611,8 +3611,8 @@
     }
    },
    {
-    "title": "المحاضرة التانية",
-    "title_en": "Lecture 2",
+    "title": "خريطة المحاضرة التانية",
+    "title_en": "Lecture 2 map",
     "type": "map",
     "subject": "histology",
     "id": "lecture-2",
@@ -3952,8 +3952,8 @@
     }
    },
    {
-    "title": "المحاضرة الأولى",
-    "title_en": "Lecture 1",
+    "title": "خريطة المحاضرة الأولى",
+    "title_en": "Lecture 1 map",
     "type": "map",
     "subject": "biology",
     "id": "lecture-1",
@@ -4157,8 +4157,8 @@
     }
    },
    {
-    "title": "المحاضرة الثانية",
-    "title_en": "Lecture 2",
+    "title": "خريطة المحاضرة الثانية",
+    "title_en": "Lecture 2 map",
     "type": "map",
     "subject": "biology",
     "id": "lecture-2",
@@ -4390,8 +4390,8 @@
     }
    },
    {
-    "title": "المحاضرة الثالثة",
-    "title_en": "Lecture 3",
+    "title": "خريطة المحاضرة الثالثة",
+    "title_en": "Lecture 3 map",
     "type": "map",
     "subject": "biology",
     "id": "lecture-3",
@@ -4565,8 +4565,8 @@
     }
    },
    {
-    "title": "المحاضرة الرابعة",
-    "title_en": "Lecture 4",
+    "title": "خريطة المحاضرة الرابعة",
+    "title_en": "Lecture 4 map",
     "type": "map",
     "subject": "biology",
     "id": "lecture-4",
@@ -4824,8 +4824,8 @@
     }
    },
    {
-    "title": "المحاضرة الأولى",
-    "title_en": "Lecture 1",
+    "title": "خريطة المحاضرة الأولى",
+    "title_en": "Lecture 1 map",
     "type": "map",
     "subject": "biophysics",
     "id": "lecture-1",
@@ -5113,8 +5113,8 @@
     }
    },
    {
-    "title": "المحاضرة الثانية",
-    "title_en": "Lecture 2",
+    "title": "خريطة المحاضرة الثانية",
+    "title_en": "Lecture 2 map",
     "type": "map",
     "subject": "biophysics",
     "id": "lecture-2",
@@ -5420,8 +5420,8 @@
     }
    },
    {
-    "title": "المحاضرة الأولى",
-    "title_en": "Lecture 1",
+    "title": "خريطة المحاضرة الأولى",
+    "title_en": "Lecture 1 map",
     "type": "map",
     "subject": "general-chemistry",
     "id": "lecture-1",
@@ -5691,8 +5691,8 @@
     }
    },
    {
-    "title": "كيمياء: المحاضرة التانية",
-    "title_en": "Chemistry: Lecture 2",
+    "title": "خريطة المحاضرة التانية",
+    "title_en": "Lecture 2 map",
     "type": "map",
     "subject": "general-chemistry",
     "id": "lecture-2",
@@ -5890,8 +5890,8 @@
     }
    },
    {
-    "title": "كيمياء: المحاضرة التالتة",
-    "title_en": "Chemistry: Lecture 3",
+    "title": "خريطة المحاضرة التالتة",
+    "title_en": "Lecture 3 map",
     "type": "map",
     "subject": "general-chemistry",
     "id": "lecture-3",
