@@ -196,7 +196,7 @@ function director(t){var playing=!!AU.on&&AU.level>.05;
 function burst(f){fish.forEach(function(k){k.spd=Math.min(120,k.spd+f*22)})}
 var last=performance.now(),acc=0,fcount=0,avoid=null;
 function frame(t){
- if(!document.body.classList.contains('pond-on')){last=t;requestAnimationFrame(frame);return}var dt=Math.min(.05,(t-last)/1000);acc+=t-last;last=t;fcount++;
+ if(document.hidden){last=t;requestAnimationFrame(frame);return}var dt=Math.min(.05,(t-last)/1000);acc+=t-last;last=t;fcount++;
  if(fcount===90){var avg=acc/90;acc=0;fcount=0;if(avg>26&&!LOW){LOW=true;resize()}else if(avg>30&&LOW&&TARGET>12){fish.length=Math.max(12,Math.round(fish.length*.85));reassign()}}
  if(!warmAt)warmAt=t;auUpdate(t);director(t);schoolUpdate(dt,t);
  water(t);drawPads(t);

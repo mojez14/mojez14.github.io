@@ -535,10 +535,6 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 /* pixel study timer */
 @font-face{font-family:"Px";src:url(assets/pixel.woff2?v=20261205V) format("woff2");font-display:swap}
 .px{font-family:"Px",var(--mono);letter-spacing:.02em}
-.tm-modesw{display:flex;gap:6px;justify-content:flex-end;align-items:center;margin:14px 0 0}
-.tm-modesw .tm-mlbl{font-size:.74rem;color:var(--mut);margin-inline-end:auto}
-.tm-modesw .tm-mbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 14px;min-height:32px;font:600 .78rem Cairo,sans-serif}
-.tm-modesw .tm-mbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tm-card{background:var(--card);border:3px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);padding:16px 14px;margin-top:14px}
 .tm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .tm-today{font-size:11px}

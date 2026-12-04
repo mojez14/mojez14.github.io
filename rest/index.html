@@ -2,19 +2,44 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>موجز · البركة</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="../favicon.ico">
-<style>html,body{margin:0;height:100%;background:#3fb5c8;color:#184E4E;font-family:system-ui,sans-serif;display:grid;place-items:center;text-align:center;padding:24px}body{font-weight:700}a{color:#F2E5C3;background:#184E4E;border-radius:999px;padding:10px 22px;text-decoration:none;display:inline-block;margin-top:12px}</style>
-<script>
-(function(){
- try{localStorage.setItem('mojez-timer-mode','pond')}catch(e){}
- try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{if(r.scope.indexOf('/rest/')===0)r.unregister()}catch(e){}})})}}catch(e){}
- try{if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){try{if(k.indexOf('fish-')===0)caches.delete(k)}catch(e){}})})}catch(e){}
- setTimeout(function(){location.replace('../#/timer')},80);
-})();
-</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>rest · موجز</title>
+<meta name="theme-color" content="#184E4E">
+<link rel="icon" href="../favicon.ico"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../pond.css?v=20261207E">
 </head>
-<body><div><p>البركة بقت جوه صفحة المؤقت.</p><a href="../#/timer">افتح المؤقت</a></div></body>
+<body>
+<div id="mzbar"><a class="mzb" href="../"><i></i>موجز</a><span class="mzt">rest</span><button id="mzlang" type="button">EN</button></div>
+<canvas id="pond"></canvas>
+<div id="hint">المس الميّة وسيب السمك يجيلك</div>
+<div id="dock">
+  <div id="panel" class="sunk">
+    <div class="psec"><div class="phead" id="ph-timer">المؤقت</div><div id="tmBox"></div></div>
+    <div class="psec"><div class="phead" id="ph-songs">الأغاني</div>
+      <div id="songs" class="open"><div class="np"><button class="ctl" id="pp" type="button" aria-label="تشغيل">▶</button><button class="ctl" id="nx" type="button" aria-label="التالية">⏭</button><b id="ttl"></b></div><input id="seek" type="range" min="0" max="1000" value="0"><div id="plist"></div></div>
+    </div>
+    <div class="psec"><div class="phead" id="ph-room">الغرفة</div><div id="roomBox"></div></div>
+  </div>
+  <button id="menuTog" type="button" aria-label="القائمة" aria-expanded="false"><i></i></button>
+</div>
+<script src="../pond.js?v=20261207E"></script>
+<script src="../songs.js?v=20261207E"></script>
+<script src="../pond-timer.js?v=20261207E"></script>
+<script>(function(){
+var p=document.getElementById('panel'),b=document.getElementById('menuTog'),P=window.__pond,KEY='mojez-pond-panel';
+function avoid(){if(!P||!P.avoid)return;if(p.classList.contains('sunk')){P.avoid(null);return}var r=p.getBoundingClientRect();if(r.width<10){P.avoid(null);return}P.avoid({x:r.left,y:r.top,w:r.width,h:r.height})}
+function setOpen(open,silent){
+ p.classList.toggle('sunk',!open);b.setAttribute('aria-expanded',open?'true':'false');
+ try{localStorage.setItem(KEY,open?'1':'0')}catch(e){}
+ if(!silent&&P&&P.ripple){var r=p.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;[0,90,180].forEach(function(d,i){setTimeout(function(){P.ripple(x+(i-1)*28,y+(open?i*10:-i*10),.55-i*.1)},d)})}
+ setTimeout(avoid,60);setTimeout(avoid,360)}
+b.onclick=function(){setOpen(p.classList.contains('sunk'))};
+window.addEventListener('resize',avoid);window.addEventListener('scroll',avoid,{passive:true});
+var st=null;try{st=localStorage.getItem(KEY)}catch(e){}
+setOpen(st===null?false:st==='1',true);
+var lb=document.getElementById('mzlang');
+lb.onclick=function(){var L='ar';try{L=localStorage.getItem('briefy-lang')||'ar'}catch(e){};L=(L==='ar')?'en':'ar';try{localStorage.setItem('briefy-lang',L)}catch(e){};location.reload()};
+try{var L0=localStorage.getItem('briefy-lang')||'ar';if(L0==='en'){document.getElementById('ph-timer').textContent='TIMER';document.getElementById('ph-songs').textContent='SONGS';document.getElementById('ph-room').textContent='ROOM';lb.textContent='AR'}}catch(e){}
+})();</script>
+</body>
 </html>

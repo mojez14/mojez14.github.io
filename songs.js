@@ -1,6 +1,7 @@
 (function(){
 var built=[],mine=[],cur=null,au=null,bound=false,CACHE='mojez-songs',curUrl=null,seq=0;
-var box=document.getElementById('songs');if(!box)return;var pl=document.getElementById('plist'),pp=document.getElementById('pp'),nx=document.getElementById('nx'),ttl=document.getElementById('ttl'),seek=document.getElementById('seek');
+var box=document.getElementById('songs');if(!box)return;
+var BASE=(function(){var ss=document.querySelectorAll('script[src]'),u='';for(var i=0;i<ss.length;i++){if(/songs\.js/.test(ss[i].src))u=ss[i].getAttribute('src').replace(/songs\.js.*$/,'')}return u})();var pl=document.getElementById('plist'),pp=document.getElementById('pp'),nx=document.getElementById('nx'),ttl=document.getElementById('ttl'),seek=document.getElementById('seek');
 // ---- IndexedDB: 'meta' (small rows listed in UI) + 'blobs' (audio, read one at a time)
 var dbp=null;
 function db(){if(dbp)return dbp;dbp=new Promise(function(res,rej){try{var q=indexedDB.open('rest-songs-db',1);q.onupgradeneeded=function(){var d=q.result;d.createObjectStore('meta',{keyPath:'id',autoIncrement:true});d.createObjectStore('blobs')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}});return dbp}
@@ -25,7 +26,7 @@ function ensure(){if(au)return;au=new Audio();window.__au=au;au.preload='none';a
  au.addEventListener('pause',function(){pp.textContent='▶';window.__audioOn&&window.__audioOn(false)});
  if(!bound&&window.__audioBind){try{window.__audioBind(au);bound=true}catch(e){}}}
 function freeUrl(){if(curUrl){URL.revokeObjectURL(curUrl);curUrl=null}}
-function srcBuilt(t){return caches.open(CACHE).then(function(c){return c.match(t.file).then(function(r){if(r)return r;return fetch(t.file).then(function(x){if(!x.ok)throw 0;return c.put(t.file,x.clone()).then(function(){return x})})})}).then(function(r){return r.blob()}).then(function(b){return URL.createObjectURL(b)}).catch(function(){return t.file})}
+function srcBuilt(t){var u=BASE+t.file;return caches.open(CACHE).then(function(c){return c.match(u).then(function(r){if(r)return r;return fetch(u).then(function(x){if(!x.ok)throw 0;return c.put(u,x.clone()).then(function(){return x})})})}).then(function(r){return r.blob()}).then(function(b){return URL.createObjectURL(b)}).catch(function(){return u})}
 function srcMine(t){return getBlob(t.id).then(function(b){if(!b)throw 0;return URL.createObjectURL(b)})}
 function play(t){ensure();if(!t)return;var my=++seq;cur=t;t.bad=false;ttl.textContent=t.title;render();
  return(t.kind==='u'?srcMine(t):srcBuilt(t)).then(function(u){if(my!==seq){if(u.indexOf('blob:')===0)URL.revokeObjectURL(u);return}
@@ -44,7 +45,7 @@ pp.onclick=function(){ensure();if(!cur){var l=all();if(l.length)play(l[0]);retur
 nx.onclick=function(){next()};
 seek.oninput=function(){if(au&&au.duration)au.currentTime=au.duration*seek.value/1000};
 var sb=document.getElementById('songBtn');if(sb)sb.onclick=function(){box.classList.toggle('open');this.classList.toggle('on',box.classList.contains('open'));var h=document.getElementById('hint');if(h)h.style.display='none'};
-fetch('songs.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){built=j.map(function(x){x.kind='b';return x});render()}).catch(function(){});
+fetch(BASE+'songs.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){built=j.map(function(x){x.kind='b';return x});render()}).catch(function(){});
 getAllMeta().then(function(m){mine=m.map(function(x){return{kind:'u',id:x.id,title:x.name,artist:''}});render()}).catch(function(){});
 render();
 })();
