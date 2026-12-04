@@ -1576,7 +1576,515 @@
     "credit_ar": "تحت إشراف الأستاذة الدكتورة سهام سعيد حداد، كلية الطب البيطري، جامعة مدينة السادات الأهلية."
    }
   ],
-  "summaries": [],
+  "summaries": [
+   {
+    "subject": "anatomy",
+    "id": "lecture-1-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الأولى",
+    "title_en": "Lecture 1 summary",
+    "terms": [
+     [
+      "Anatomy: to cut apart",
+      "التشريح: التقطيع"
+     ],
+     [
+      "Cytology / Histology",
+      "علم الخلايا / علم الأنسجة"
+     ],
+     [
+      "Splanchnology",
+      "علم الأحشاء"
+     ],
+     [
+      "Dorsal ≠ Ventral",
+      "ظهري ≠ بطني"
+     ],
+     [
+      "Cranial / Caudal / Rostral",
+      "جمجمي / ذيلي / منقاري"
+     ],
+     [
+      "Proximal / Distal",
+      "قريب / بعيد"
+     ],
+     [
+      "Median plane",
+      "المستوى المنصف"
+     ],
+     [
+      "Mare, stallion, foal",
+      "فرس، حصان فحل، مهر"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "General Introduction",
+      "a": "مقدمة عامة",
+      "pts": [
+       [
+        "Anatomy is the study of the form and structure of the body. Embryology is the study of how the body develops before birth.",
+        "التشريح هو دراسة شكل الجسم وبنيته، والأجنة (Embryology) هي دراسة نمو الجسم قبل الولادة."
+       ],
+       [
+        "The word anatomy means \"to cut apart\".",
+        "كلمة \"تشريح\" معناها التقطيع أو القطع (to cut apart)."
+       ],
+       [
+        "Studied on preserved carcasses or living animals, macroscopically or microscopically.",
+        "بتتدرس على الذبائح المحفوظة (preserved carcasses) أو الحيوانات الحية (living animals)، بالعين المجردة (macro) أو بالمجهر (microscopically)."
+       ]
+      ]
+     },
+     {
+      "t": "Reference Books",
+      "a": "المراجع العلمية",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Book",
+         "الكتاب"
+        ],
+        [
+         "Author",
+         "المؤلف"
+        ]
+       ],
+       "r": [
+        [
+         "The Viscera of the Domestic Mammals",
+         "Nickel, Schummer, Seiferle"
+        ],
+        [
+         "Textbook of Veterinary Anatomy",
+         "Dyce, Sack, Wensing"
+        ],
+        [
+         "Applied Veterinary Anatomy",
+         "de Lahunta, Habel"
+        ],
+        [
+         "Atlas of Veterinary Anatomy for Veterinary Students",
+         "Ashraf Sobhy Saber"
+        ],
+        [
+         "Comparative Veterinary Anatomy: Illustrated Tables",
+         "Ashraf Sobhy Saber, Menoufia University"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Domestic Animal Species",
+      "a": "أنواع الحيوانات الأليفة",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Group",
+         "الفئة"
+        ],
+        [
+         "Examples",
+         "أمثلة"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Herbivores · Equidae",
+          "آكلات أعشاب · الخيول"
+         ],
+         "Horse, donkey, mule"
+        ],
+        [
+         [
+          "Herbivores · Large ruminants",
+          "مجترات كبيرة"
+         ],
+         "Ox / Cow"
+        ],
+        [
+         [
+          "Herbivores · Small ruminants",
+          "مجترات صغيرة"
+         ],
+         "Sheep, goat"
+        ],
+        [
+         [
+          "Herbivores · Tylopoda",
+          "ذات الخف"
+         ],
+         "Camels, Llama"
+        ],
+        [
+         [
+          "Carnivores · Canines",
+          "آكلات لحوم · الكلبيات"
+         ],
+         "Dogs"
+        ],
+        [
+         [
+          "Carnivores · Felines",
+          "السنوريات"
+         ],
+         "Cats"
+        ],
+        [
+         [
+          "Omnivores",
+          "آكلات كل شيء"
+         ],
+         "Swine / Pigs, Human"
+        ],
+        [
+         [
+          "Camel species",
+          "أنواع الجمال"
+         ],
+         "Camelus dromedarius: one hump. Camelus bactrianus: two humps"
+        ],
+        [
+         [
+          "Lama species",
+          "أنواع اللاما"
+         ],
+         "Llama, Guanaco, Alpaca, Vicuna"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Branches of Anatomical Study",
+      "a": "فروع علم التشريح",
+      "pts": [
+       [
+        "Macroscopic (Gross) anatomy: simple dissection with scalpels, forceps and scissors, by the naked eye or hand lenses.",
+        "التشريح العيني/الكبير: تشريح بسيط بالمشارط والملاقط والمقصات، بالعين المجردة أو بعدسات يدوية."
+       ],
+       [
+        "Microscopical anatomy: minute structure of cells (Cytology) and tissues (Histology) using microscopes.",
+        "التشريح المجهري: التراكيب الدقيقة للخلايا (Cytology) والأنسجة (Histology) باستخدام المجاهر."
+       ]
+      ]
+     },
+     {
+      "t": "How to Study Macroscopic Anatomy",
+      "a": "طرق دراسة التشريح العيني",
+      "pts": [
+       [
+        "Topographical anatomy: one region of the body at a time.",
+        "التشريح الطبوغرافي: دراسة منطقة واحدة من الجسم."
+       ],
+       [
+        "Systematic anatomy: the body as systems (table below).",
+        "التشريح الجهازي: الجسم كأجهزة (الجدول تحت)."
+       ],
+       [
+        "Other fields: applied/clinical, surgical, surface, comparative, special, instrumental (endoscope, radiography, CAT, ultrasonography, NMR), developmental/embryology.",
+        "مجالات تانية: التطبيقي أو السريري، الجراحي، السطحي، المقارن، الخاص، الآلي (المنظار، الأشعة، المقطعي، الموجات فوق الصوتية، الرنين)، وتشريح التطور أو الأجنة."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "System",
+         "العلم"
+        ],
+        [
+         "Studies",
+         "يدرس"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Osteology",
+          "علم العظام"
+         ],
+         "Skeleton (bones & cartilages)"
+        ],
+        [
+         [
+          "Syndesmology (Arthrology)",
+          "علم المفاصل"
+         ],
+         "Joints"
+        ],
+        [
+         [
+          "Myology",
+          "علم العضلات"
+         ],
+         "Muscles and accessory structures"
+        ],
+        [
+         [
+          "Splanchnology",
+          "علم الأحشاء"
+         ],
+         "Viscera: digestive, respiratory, urogenital, endocrine"
+        ],
+        [
+         [
+          "Angiology",
+          "علم الأوعية"
+         ],
+         "Heart, arteries, veins, lymphatics, spleen"
+        ],
+        [
+         [
+          "Neuroanatomy",
+          "علم الأعصاب"
+         ],
+         "Nervous system"
+        ],
+        [
+         [
+          "Esthesiology",
+          "علم الحواس"
+         ],
+         "Eye and ear"
+        ],
+        [
+         [
+          "Common integument",
+          "الغلاف المشترك"
+         ],
+         "Skin and its structures"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Anatomical Directions",
+      "a": "الاتجاهات التشريحية",
+      "pts": [
+       [
+        "Directional terms come in opposing pairs and describe relative position.",
+        "المصطلحات الاتجاهية بتيجي في أزواج متقابلة وبتوصف المكان النسبي."
+       ],
+       [
+        "-al = adjective (dorsal). -ad = adverb, toward (dorsad).",
+        "النهاية al صفة (Dorsal)، والنهاية ad ظرف بمعنى \"نحو\" (Dorsad)."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Pair",
+         "الزوج"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Dorsal / Ventral",
+          "ظهري / بطني"
+         ],
+         "Toward the back / toward the belly"
+        ],
+        [
+         [
+          "Medial / Lateral",
+          "إنسي / وحشي"
+         ],
+         "Toward the midline / away from it, to the side"
+        ],
+        [
+         [
+          "Cranial / Caudal",
+          "جمجمي / ذيلي"
+         ],
+         "Toward the cranium / toward the tail"
+        ],
+        [
+         [
+          "Rostral",
+          "منقاري / خطمي"
+         ],
+         "Toward the nose (head only)"
+        ],
+        [
+         [
+          "Proximal / Distal",
+          "قريب / بعيد"
+         ],
+         "Toward the trunk / away from it (limbs, tail)"
+        ],
+        [
+         [
+          "Palmar / Plantar",
+          "راحي / أخمصي"
+         ],
+         "Ground surface of the manus / of the pes"
+        ],
+        [
+         [
+          "Dexter / Sinister",
+          "أيمن / أيسر"
+         ],
+         "Right / left"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Anatomical Planes",
+      "a": "المستويات التشريحية",
+      "pts": [
+       [
+        "Frontal plane is not a recommended term for the dorsal plane.",
+        "لا يُفضل استخدام مصطلح المستوى الجبهي (frontal plane)."
+       ],
+       [
+        "The same trunk planes apply to the head.",
+        "نفس مستويات الجذع تنطبق على الرأس."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Plane",
+         "المستوى"
+        ],
+        [
+         "Divides",
+         "يقسم"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Median",
+          "المنصف"
+         ],
+         "Trunk into equal right and left halves"
+        ],
+        [
+         [
+          "Paramedian (Sagittal)",
+          "المجاور للوسط / السهمي"
+         ],
+         "Parallel to the median plane"
+        ],
+        [
+         [
+          "Transverse",
+          "المستعرض"
+         ],
+         "Right angles to the long axis: cranial and caudal parts"
+        ],
+        [
+         [
+          "Dorsal (Horizontal)",
+          "الظهري / الأفقي"
+         ],
+         "Right angles to median and transverse: dorsal and ventral parts"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Common Animal Terms",
+      "a": "مصطلحات الحيوانات الشائعة",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Animal",
+         "الحيوان"
+        ],
+        [
+         "Male",
+         "الذكر"
+        ],
+        [
+         "Female",
+         "الأنثى"
+        ],
+        [
+         "Young",
+         "الصغير"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Dog",
+          "كلبيات / آكلات لحوم"
+         ],
+         "dog",
+         "bitch",
+         "puppy"
+        ],
+        [
+         [
+          "Cat",
+          "سنوريات / آكلات لحوم"
+         ],
+         "tom",
+         "queen",
+         "kitten"
+        ],
+        [
+         [
+          "Pig",
+          "خنازير / آكلات لحوم وأعشاب"
+         ],
+         "boar",
+         "sow",
+         "pig"
+        ],
+        [
+         [
+          "Horse",
+          "خيول / آكلات أعشاب"
+         ],
+         "stallion",
+         "mare",
+         "foal"
+        ],
+        [
+         [
+          "Cattle",
+          "مجترات كبيرة / آكلات أعشاب"
+         ],
+         "ox (bull)",
+         "cow",
+         "calf"
+        ],
+        [
+         [
+          "Sheep",
+          "مجترات صغيرة / آكلات أعشاب"
+         ],
+         "ram",
+         "ewe",
+         "lamb"
+        ],
+        [
+         [
+          "Goat",
+          "مجترات صغيرة / آكلات أعشاب (كبش/ماعز)"
+         ],
+         "buck",
+         "doe",
+         "kid"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ],
   "quizzes": []
  }
 }

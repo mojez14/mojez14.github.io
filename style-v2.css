@@ -486,3 +486,18 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 
 .mm-cr{margin:2px 0 0;font-size:13px;line-height:1.5;font-weight:600;opacity:.8;display:flex;flex-direction:column;gap:2px}
 .mm-cr span{display:block}
+
+.sm-sec,.sm-terms{padding:18px 16px;margin:14px 0}
+.sm-sec h2,.sm-terms h2{margin:0 0 10px;font-size:18px;line-height:1.5;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.sm-sec h2 .tag{margin-bottom:4px}
+.sm-en{display:block;text-align:left}.sm-ar{display:block;color:var(--mut);text-align:right}
+.sm-sec h2 .sm-ar{align-self:stretch}
+.sm-pts{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:10px}
+.sm-pts li{border-top:1px dashed var(--line);padding-top:8px;font-size:15px;line-height:1.7}
+.sm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sm-chip{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px 12px;font-size:14px;line-height:1.55}
+.sm-tw{overflow-x:auto;margin-top:6px}
+.sm-t{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}
+.sm-t th,.sm-t td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+.sm-t th{font-size:12px;border-top:0;color:var(--mut)}
+.sm-t .sm-ar{font-size:12.5px;font-weight:600}
