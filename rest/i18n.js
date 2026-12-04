@@ -123,7 +123,7 @@ function start(){if(obs)return;obs=new MutationObserver(function(ms){ms.forEach(
  if(m.type==='characterData'){nodeT(m.target);}
  else{m.addedNodes.forEach(function(n){if(n.nodeType===1){walk(n);attrs(n.parentNode||document.body);}else if(n.nodeType===3)nodeT(n);});}})});
  obs.observe(document.body,{subtree:true,childList:true,characterData:true});}
-function apply(){walk(document.body);attrs(document.body);var t=tr(document.title);if(t)document.title=t;start();}
+function apply(){walk(document.body);attrs(document.body);var t=tr(document.title);if(t)document.title=t;if(window.updPrayer){try{window.updPrayer()}catch(e){}}start();}
 var btn=document.getElementById('mzlang');
 function paint(){btn.textContent=lang()==='ar'?'EN':'عربي';}
 btn.onclick=function(){if(lang()==='ar'){try{localStorage.setItem('briefy-lang','en')}catch(e){}paint();apply();}
