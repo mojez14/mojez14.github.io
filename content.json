@@ -6141,8 +6141,8 @@
         {
          "t": "Cis-trans isomerism",
          "a": "التماكب الهندسي (سيس-ترانس)",
-         "d": "Geometric isomerism appears when each doubly bonded carbon carries two different groups. The slide prints the dipole moments of cis-2-butene as 0.33 D and trans-2-butene as 0.37 D (as written).",
-         "da": "التماكب الهندسي بيظهر لما كل كربون من كربوني الرابطة المزدوجة يحمل مجموعتين مختلفتين. الشريحة مطبوع فيها العزم ثنائي القطب لـ سيس-2-بيوتين 0.33 D، ترانس-2-بيوتين 0.37 D (زي ما هو مكتوب)."
+         "d": "Geometric isomerism appears when each doubly bonded carbon carries two different groups. Cis-2-butene has a dipole moment of 0.33 D, while trans-2-butene is about 0 D: the trans molecule is symmetrical, so the two C-CH3 dipoles cancel out.",
+         "da": "التماكب الهندسي بيظهر لما كل كربون من كربوني الرابطة المزدوجة يحمل مجموعتين مختلفتين. سيس-2-بيوتين عزمه ثنائي القطب 0.33 D، أما ترانس-2-بيوتين فحوالي 0 D لأن الجزيء متماثل فالعزمين بيلغوا بعض."
         },
         {
          "t": "Physical properties",
@@ -13674,8 +13674,8 @@
         "الألكينات CnH2n ونهايتها -ene؛، رقم السلسلة بحيث الرابطة المزدوجة تاخد أقل رقم. أسماء شائعة: إيثيلين، بروبيلين، أيزوبيوتيلين. الألكينات الحلقية بتحافظ على الرابطة المزدوجة بين C1، C2."
        ],
        [
-        "Geometric (cis-trans) isomerism appears when each doubly bonded carbon carries two different groups. Slide values: cis-2-butene 0.33 D, trans-2-butene 0.37 D (as printed).",
-        "التماكب الهندسي (سيس-ترانس) بيظهر لما كل كربون مزدوجة الارتباط تحمل مجموعتين مختلفتين. قيم الشريحة: سيس-2-بيوتين 0.33 D، ترانس-2-بيوتين 0.37 D (زي ما هو مطبوع)."
+        "Geometric (cis-trans) isomerism appears when each doubly bonded carbon carries two different groups. Cis-2-butene 0.33 D; trans-2-butene about 0 D (the trans molecule is symmetrical, so the two C-CH3 dipoles cancel).",
+        "التماكب الهندسي (سيس-ترانس) بيظهر لما كل كربون مزدوجة الارتباط تحمل مجموعتين مختلفتين. سيس-2-بيوتين 0.33 D؛ ترانس-2-بيوتين حوالي 0 D (جزيء الترانس متماثل فالعزمين بيلغوا بعض)."
        ],
        [
         "Physical properties resemble alkanes: insoluble in water, less dense than water.",
