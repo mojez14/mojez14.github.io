@@ -12,7 +12,8 @@
     "disclaimer_en": "Rights & honesty: all lectures and scientific materials on this site belong to our dear doctors and professors. What do I do? This site is a personal, free initiative for students; my main goal is simply to collect and organize the materials to make it easier for our colleagues to reach them, nothing more. If any change is needed: if a doctor or any faculty member would like to edit or remove any of their material, they can contact us right away at motoon144@gmail.com and the request will be carried out in seconds.",
     "subjectsIntro_en": "This term we have 7 subjects: Anatomy and Histology are the core subjects at three hours each, while General Chemistry, Biophysics, Biology and Language & Terminology are one-term subjects at two hours each, plus Community Issues.",
     "hero_f": "خاص بطلاب بيطري السادات الأهلية (الفرقة الأولى)",
-    "logUrl": ""
+    "logUrl": "https://api.web3forms.com/submit",
+    "logKey": "770a5f8e-d9f9-428e-a320-146bcc1ae4b2"
   },
   "subjects": [
     {
