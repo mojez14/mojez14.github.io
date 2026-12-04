@@ -26,48 +26,46 @@ function pillMic(){var b=$('tm-room');if(!b)return;var m=$('tm-room-m');
  m.className='tm-room-m'+(mic==='muted'?' muted':'')+(peerSpk?' spk':'')}
 function dot(){pillMic();var b=$('tm-room');if(b){b.classList.toggle('on',!!joined&&link==='ok');b.classList.toggle('re',!!joined&&link==='re')}var n=$('tm-room-n');if(n){n.hidden=!(isMain&&reqs.length)}}
 
-/* both sides start on the same signalling server; the backup is only used when the first cannot be reached */
-var HOSTS=[null,{host:'peerjs.92k.de',port:443,secure:true,path:'/'}],srv=0;
+/* room state lives on a public MQTT relay, so neither phone has to stay awake for the room to exist */
+var BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],bi=0;
 var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},
  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
- {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
- {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]};
-var reg='',regAt=0,downAt=0,lastErr='',pass=0;
-function setReg(v){if(v==='down'&&reg!=='down')downAt=Date.now();reg=v;if(v==='up')regAt=Date.now();srvRow()}
-function peerLive(){
- if(!peer||peer.destroyed||peer.disconnected)return false;
- try{var s=peer.socket;if(!s)return false;if(typeof s._wsOpen==='function'&&!s._wsOpen())return false;
-  var w=s._socket||s._ws;if(w&&w.readyState!=null&&w.readyState!==1)return false}catch(e){}
- return true}
+ {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}]};
+var mq=null,mqUp=false,me=Math.random().toString(36).slice(2,8),seen={},topic='',reg='',lastN=-1;
+function pub(m,retain){try{if(mq&&mqUp)mq.publish(topic+'/'+(m.t==='st'?'st':'p'),JSON.stringify(m),{qos:0,retain:!!retain})}catch(e){}}
+function broadcast(m){if(m&&typeof m==='object'&&!m.from)m.from=me;pub(m)}
+function send(c,m){broadcast(m)}
+function peerCount(){var n=0,now=Date.now();Object.keys(seen).forEach(function(k){if(k!==me&&now-seen[k].t<15000)n++});return n}
+function mainSeen(){var n=0;Object.keys(seen).forEach(function(k){if(k!==me&&seen[k].main&&Date.now()-seen[k].t<15000)n++});return n}
+function setReg(v){reg=v;srvRow()}
 function srvRow(){
  var el=$('rmSrv');if(!el)return;
- if(!isMain||!joined){el.hidden=true;return}
+ if(!joined){el.hidden=true;return}
  el.hidden=false;el.className='rm-srv'+(reg==='down'?' bad':reg==='wait'?' wait':'');
- el.innerHTML='<i></i><span>'+esc(reg==='up'?T('الغرفة متسجلة على السيرفر','Room registered with the server'):reg==='down'?T('السيرفر مش شايف الغرفة · بجرب أرجع','Server cannot see the room · retrying'):T('بسجل الغرفة على السيرفر…','Registering the room…'))+(srv?' · '+T('سيرفر بديل','backup server'):'')+'</span>';
- el.onclick=function(){if(isMain&&joined&&reg!=='up')rehost()};}
+ el.innerHTML='<i></i><span>'+esc(reg==='up'?T('الغرفة على السيرفر · شغالة','Room is on the server · running'):reg==='down'?T('السيرفر مش متوصل · بجرب أرجع','Server not connected · retrying'):T('بوصل بالسيرفر…','Connecting to the server…'))+'</span>';}
 function ensureLib(cb){
+ if(window.mqtt)return cb();
+ var s=document.createElement('script');s.src='vendor/mqtt.min.js?v='+(window.__VER||'1');s.onload=function(){cb()};s.onerror=function(){cb('lib')};document.head.appendChild(s)}
+function ensurePeer(cb){
  if(window.Peer)return cb();
  var s=document.createElement('script');s.src='vendor/peerjs.min.js?v='+(window.__VER||'1');s.onload=function(){cb()};s.onerror=function(){cb('lib')};document.head.appendChild(s)}
-
-function startPeer(id,cb){
- var done=false,watch;
- try{var o={debug:0,config:ICE};var H=HOSTS[srv];if(H){o.host=H.host;o.port=H.port;o.secure=H.secure;o.path=H.path}peer=new Peer(id,o)}catch(e){cb('fail');return}
- peer.on('open',function(){if(done)return;done=true;clearTimeout(watch);cb('ok')});
- peer.on('error',function(e){
-  var t=e&&e.type||'';
-  if(!done){done=true;clearTimeout(watch);cb(t==='unavailable-id'?'taken':'fail');return}
-  if(t==='peer-unavailable'){lastErr='nf';if(!isMain&&!joined)status(T('مش لاقي الغرفة على السيرفر…','Cannot find the room on the server…'),'bad')}
-  else if(t==='unavailable-id'){if(isMain&&joined&&reg!=='up')setTimeout(function(){rehost(1)},1200)}
-  else if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'){status(T('الاتصال قطع، بجرب تاني…','Connection lost, retrying…'),'bad')}});
- peer.on('call',onCall);
- peer.on('open',function(){if(joined&&isMain)setLink('ok')});
- peer.on('disconnected',function(){if(joined&&isMain){setLink('re');status(T('الاتصال قطع، بجرب أرجع…','Connection lost, reconnecting…'),'bad')}try{peer.reconnect()}catch(e){}});
- watch=setTimeout(function(){if(done)return;done=true;try{peer.destroy()}catch(e){}cb('timeout')},7000)}
-
-function send(c,m){try{if(c&&c.open)c.send(m)}catch(e){}}
-function broadcast(m){conns.forEach(function(c){send(c,m)})}
-function stateMsg(){return{t:'st',timer:TM?TM.snapshot():null,song:SP?SP.now():null}}
-function pushState(){if(!isMain||!conns.length)return;var now=Date.now();if(now-lastSend<350)return;lastSend=now;broadcast(stateMsg())}
+function busJoin(cb){
+ topic='mojez/v2/'+code;mqUp=false;seen={};
+ ensureLib(function(err){
+  if(err)return cb('lib');
+  var c;
+  try{c=mqtt.connect(BROKERS[bi],{clientId:'mojez'+me+Math.random().toString(36).slice(2,6),clean:true,keepalive:30,connectTimeout:9000,reconnectPeriod:4000,protocolVersion:4})}catch(e){return cb('fail')}
+  mq=c;var done=false;
+  c.on('connect',function(){mqUp=true;setReg('up');
+   c.subscribe(topic+'/+',{qos:0},function(){if(!done){done=true;cb('ok')}});
+   if(joined)hello()});
+  c.on('message',function(t,pl){var m=null;try{m=JSON.parse(pl.toString())}catch(e){return}onData(null,m)});
+  c.on('close',function(){mqUp=false;if(joined)setReg('down')});
+  c.on('error',function(){});
+  setTimeout(function(){if(!done){done=true;cb('timeout')}},13000)})}
+function hello(){pub({t:'here',from:me,main:isMain?1:0,mic:micId()})}
+function stateMsg(){return{t:'st',timer:TM?TM.snapshot():null,song:SP?SP.now():null,reqs:reqs,from:me}}
+function pushState(){if(!isMain||!mqUp)return;var now=Date.now();if(now-lastSend<350)return;lastSend=now;pub(stateMsg(),true)}
 
 function tKey(t){if(!t||!t.run)return'';var r=t.run;return [r.phase,r.endAt,r.dur,r.endAt?0:r.remain,t.min].join('|')}
 function applyState(m){
@@ -123,73 +121,40 @@ function chatSend(){
  var i=$('rmChatIn');if(!i)return;var tx=(i.value||'').replace(/\s+$/,'');if(!tx.trim())return;
  i.value='';var m={t:'chat',w:isMain?'main':'guest',x:tx.slice(0,400)};
  chatLine(m.w,m.x);
- conns.forEach(function(c){send(c,m)})}
+ broadcast(m)}
 function chatClear(){var l=$('rmChatList');if(l)l.innerHTML='';var i=$('rmChatIn');if(i)i.value=''}
 
 function onData(c,m){
  if(!m||!m.t)return;
- lastRx=Date.now();if(!isMain&&joined&&link!=='ok'){setLink('ok');status(T('متصل بالغرفة','In the room'),'ok')}
- if(m.t==='hi'){if(isMain){send(c,stateMsg());send(c,{t:'reqs',list:reqs});notify(T('حد دخل الغرفة','Someone joined the room'),T('الكود ','Code ')+code)}status(T('متصل · ','Connected · ')+conns.length+' '+T('جهاز','device(s)'),'ok');return}
- if(m.t==='st'){applyState(m);return}
- if(m.t==='req'){if(isMain){reqs.push(m);renderReqs(reqs);broadcast({t:'reqs',list:reqs})}return}
+ lastRx=Date.now();
+ if(m.t==='here'&&m.from&&m.from!==me){
+  var isNew=!seen[m.from];seen[m.from]={t:Date.now(),main:!!m.main,mic:m.mic||''};
+  if(isNew&&isMain){notify(T('حد دخل الغرفة','Someone joined the room'),T('الكود ','Code ')+code);pub(stateMsg(),true)}}
+ if(m.t==='here'){
+  if(isMain){pub(stateMsg(),true)}
+  else if(m.main&&!joined){joined=true;msg('');view()}
+  if(!isMain)setLink(mainSeen()?'ok':'re');
+  status(T('متصل · ','Connected · ')+peerCount()+' '+T('جهاز','device(s)'),'ok');return}
+ if(m.t==='st'){if(m.from!==me)applyState(m);if(!isMain)setLink('ok');return}
+ if(m.t==='req'){if(isMain&&m.from!==me){reqs.push(m);renderReqs(reqs);pub(stateMsg(),true)}return}
  if(m.t==='reqs'){renderReqs(m.list||[]);return}
- if(m.t==='chat'){if(m.x)chatLine(m.w==='main'?'main':'guest',String(m.x).slice(0,400));if(isMain)conns.forEach(function(x){if(x!==c)send(x,m)});return}}
+ if(m.t==='chat'){if(m.x&&m.from!==me)chatLine(m.w==='main'?'main':'guest',String(m.x).slice(0,400));return}}
 
-function wireConn(c){
- conns.push(c);
- c.on('data',function(m){onData(c,m)});
- c.on('close',function(){conns=conns.filter(function(x){return x!==c});
-  if(isMain){status(T('جهاز خرج · ','Device left · ')+conns.length,'');return}
-  if(joined&&!gone){setLink('re');status(T('الاتصال قطع، بجرب أرجع…','Connection lost, reconnecting…'),'bad');notify(T('الاتصال قطع','The connection dropped'),T('بجرب أرجع للغرفة ','Rejoining room ')+code);scheduleRejoin()}});
- c.on('error',function(){});
- c.on('open',function(){if(isMain){send(c,stateMsg());if(mic!=='off')setTimeout(callAll,400)}})}
+function busWatch(){
+ if(!joined||gone)return;
+ if(!mqUp){setReg('down');return}
+ setReg('up');
+ var n=peerCount();
+ if(isMain){if(n!==lastN){lastN=n;status(n?T('متصل · ','Connected · ')+n+' '+T('جهاز','device(s)'):T('مستني حد يدخل…','Waiting for a phone…'),'ok');dot()}return}
+ if(mainSeen()){setLink('ok');status(T('متصل · ','Connected · ')+n+' '+T('جهاز','device(s)'),'ok')}
+ else{setLink('re');status(T('بستنى الأساسي…','Waiting for the main phone…'),'bad')}}
 
-function scheduleRejoin(){
- if(retryT||gone||isMain)return;
- retryT=setTimeout(function(){retryT=null;if(gone||!joined||isMain)return;
-  if(++tries>60){status(T('مش قادر أرجع للغرفة. اخرج وادخل تاني.','Could not get back in. Leave and join again.'),'bad');return}
-  try{if(peer)peer.destroy()}catch(e){}peer=null;conns=[];
-  lastKick=Date.now();connectGuest(true)},Math.min(2500+tries*400,9000))}
-function rejoinNow(){
- if(gone||!joined||isMain)return;if(Date.now()-lastKick<5000)return;
- clearTimeout(retryT);retryT=null;tries=0;lastKick=Date.now();setLink('re');status(T('بجرب أرجع للغرفة…','Reconnecting…'),'bad');
- try{if(peer)peer.destroy()}catch(e){}peer=null;conns=[];connectGuest(true)}
-/* the phone froze the page, or the server dropped us: check the registration itself, not just the flag */
-function hostHealth(){
- if(!joined||gone||!isMain)return;
- if(peerLive()){if(reg!=='up')setReg('up');return}
- setReg('down');setLink('re');
- if(peer&&!peer.destroyed){try{peer.reconnect()}catch(e){}}
- /* the channel to the other phone is separate from the server socket: keep it while it still works */
- if(conns.some(function(c){return c.open}))return;
- if(Date.now()-downAt>2500)rehost()}
-function rehost(n){
- if(gone||!joined||!isMain)return;
- n=typeof n==='number'?n:0;
- if(rehosting&&!n)return;
- rehosting=true;setReg('down');setLink('re');
- if(!n)status(T('بجرب أرجع للغرفة…','Getting the room back…'),'bad');
- try{if(peer)peer.destroy()}catch(e){}peer=null;
- ensureLib(function(err){
-  if(err){rehosting=false;if(!gone)setTimeout(function(){rehost(1)},3000);return}
-  startPeer(peerId(code,true),function(res){
-   if(res==='ok'){rehosting=false;peer.on('connection',wireConn);setLink('ok');setReg('up');micResume();
-    status(conns.length?T('رجعنا للغرفة ','Back in room ')+code:T('مستني حد يدخل…','Waiting for a phone…'),'ok');return}
-   try{if(peer)peer.destroy()}catch(e){}peer=null;
-   /* 'taken' means the server still holds our own old session: it drops within seconds, so keep asking */
-   if(!gone)setTimeout(function(){rehost(Math.min(n+1,4))},res==='taken'?2500:Math.min(2000+n*800,6000));
-   else rehosting=false})})}
-/* the phone froze the page (WhatsApp, lock screen): check the link as soon as we are back */
 function wake(){
  if(!joined||gone)return;
- if(isMain){setTimeout(hostHealth,700)}
- else{var open=conns.some(function(c){return c.open});
-  if(!open)rejoinNow();
-  else{var t0=lastRx;conns.forEach(function(c){send(c,{t:'hi',n:T('موبايل تاني','Second phone')})});setTimeout(function(){if(joined&&!isMain&&lastRx===t0)rejoinNow()},3000)}}}
-function watchdog(){
- if(!joined||gone)return;
- if(isMain){hostHealth();return}
- if(Date.now()-lastRx>12000&&!retryT){rejoinNow()}}
+ if(!mqUp){if(mq){try{mq.reconnect()}catch(e){}}else busJoin(function(r){if(r==='ok')hello()});return}
+ hello();
+ if(mic!=='off')setTimeout(micResume,400)}
+function watchdog(){busWatch()}
 
 function view(){
  var idle=$('rmIdle'),live=$('rmLive');if(!idle||!live)return;
@@ -202,56 +167,32 @@ function view(){
 function unlockAudio(){try{if(SP&&SP.unlock)SP.unlock()}catch(e){}}
 
 function host(n){
- if(typeof n!=='number')n=0; /* the click event is passed in: never treat it as a retry count */
+ if(typeof n!=='number')n=0;
  if(!n&&busy)return;unlockAudio();
  if(!navigator.onLine){busy=false;msg(T('مفيش نت دلوقتي','No connection right now'),1);return}
- busy=true;gone=false;joined=false;isMain=true;
+ busy=true;gone=false;joined=false;isMain=true;lastN=-1;
  if(!n){code=code4();msg(T('بجهز الغرفة…','Setting up…'));setReg('wait')}else msg(T('بجرب تاني…','Trying again…'));
- ensureLib(function(err){
-  if(err){busy=false;isMain=false;msg(T('مش قادر أحمّل مكتبة الاتصال، اتأكد من النت','Could not load the connection library, check the internet'),1);return}
-  startPeer(peerId(code,true),function(res){
-   if(res!=='ok'){
-    try{if(peer)peer.destroy()}catch(e){}peer=null;
-    /* 'taken' means the id is held by another session: wait for it to drop, then take a new code */
-    if(res==='taken'&&n<2){setTimeout(function(){host(n+1)},1300);return}
-    if(res==='taken'){code=code4();setTimeout(function(){host(n+1)},400);return}
-    /* the server did not answer: keep the same code and try the backup server once */
-    if(srv===0&&n>=1){srv=1;setTimeout(function(){host(n+1)},400);return}
-    if(n<6){setTimeout(function(){host(n+1)},1500);return}
-    busy=false;isMain=false;setReg('down');msg(T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'),1);return}
-   busy=false;peer.on('connection',wireConn);
-   joined=true;save();msg('');view();setLink('ok');setReg('up');status(T('مستني حد يدخل…','Waiting for a phone…'),'')})})}
+ busJoin(function(res){
+  if(res!=='ok'){busy=false;isMain=false;setReg('down');msg(T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'),1);return}
+  busy=false;joined=true;save();msg('');view();setLink('ok');setReg('up');hello();pub(stateMsg(),true);
+  status(T('مستني حد يدخل…','Waiting for a phone…'),'')})}
 
 function connectGuest(silent,n){
- n=n||0;if(!n)lastErr='';
- ensureLib(function(err){
-  if(err){busy=false;if(!silent)msg(T('مش قادر أحمّل مكتبة الاتصال، اتأكد من النت','Could not load the connection library, check the internet'),1);else scheduleRejoin();return}
-  startPeer(peerId(code,false),function(res){
-   if(res!=='ok'){busy=false;try{if(peer)peer.destroy()}catch(e){}peer=null;
-    if(silent){scheduleRejoin();return}
-    if(n<2){setTimeout(function(){connectGuest(false,n+1)},1500);return}
-    isMain=false;msg(res==='timeout'||res==='fail'?T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'):T('مش عارف أدخل، جرّب تاني','Could not join, try again'),1);return}
-   var c0=peer.connect(peerId(code,true),{reliable:true}),opened=false,failed=false;
-   function giveUp(){
-    if(opened||failed||gone||joined)return;failed=true;
-    try{if(peer)peer.destroy()}catch(e){}peer=null;
-    if(silent){scheduleRejoin();return}
-    /* the phone that made the room may still be opening it, or may be away from the browser: keep looking */
-    if(n<11){msg(lastErr==='nf'?T('مش لاقي الغرفة على السيرفر… سيبها مفتوحة','Cannot find the room on the server… keep this open'):T('بدوّر على الغرفة… سيبها مفتوحة','Looking for the room… keep this open'));setTimeout(function(){connectGuest(false,n+1)},5200);return}
-    /* a full minute on the main server: one more pass on the backup, in case the room was made there */
-    if(pass===0&&HOSTS.length>1){pass=1;srv=1;lastErr='';msg(T('بجرب سيرفر تاني…','Trying a backup server…'));setTimeout(function(){connectGuest(false,0)},700);return}
-    busy=false;msg(lastErr==='nf'?T('مش لاقي الغرفة على السيرفر. اتأكد إن الكود صح وإن اللي عملها لسه فاتح الصفحة، أو ابعتله يفتح لينك الغرفة.','Cannot find the room on the server. Check the code and that the other phone still has the page open, or use the room link.'):T('الغرفة على السيرفر بس الاتصال مش بيكمل. خلي التليفون اللي عملها فاتح المتصفح قصاده، وجرب تاني.','The room is on the server but the link will not open. Keep the browser in front on the other phone and try again.'),1)}
-   c0.on('open',function(){if(failed)return;opened=true;busy=false;joined=true;tries=0;lastT='';lastS='';lastRx=Date.now();save();msg('');wireConn(c0);view();setLink('re');status(T('بوصل الاتصال…','Connecting…'),'');micResume();
-    /* the channel can open before the other side is listening: keep saying hi until something comes back */
-    var t0=Date.now(),tries2=0;
-    function ping(){if(gone||!joined)return;if(lastRx>t0+50)return;
-     if(++tries2>4){status(T('الاتصال مش مستقر، بجرب أرجع…','The link is not stable, reconnecting…'),'bad');setLink('re');rejoinNow();return}
-     conns.forEach(function(c){send(c,{t:'hi',n:T('موبايل تاني','Second phone')})});
-     setTimeout(ping,2200)}
-    ping();
-    if(!silent)setTimeout(close,1400)});
-   c0.on('error',giveUp);
-   setTimeout(function(){if(!opened)giveUp()},4000)})})}
+ n=n||0;
+ busJoin(function(res){
+  if(res!=='ok'){
+   if(silent){setTimeout(function(){connectGuest(true,n+1)},3000);return}
+   if(n<2){setTimeout(function(){connectGuest(false,n+1)},1500);return}
+   busy=false;msg(T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'),1);return}
+  hello();
+  if(silent){joined=true;view();setLink('re')}
+  var t0=Date.now();
+  (function waitHost(){
+   if(gone)return;
+   if(mainSeen()){busy=false;if(!joined){joined=true;msg('');view()}setLink('ok');status(T('متصل بالغرفة','In the room'),'ok');if(!silent)setTimeout(close,1400);return}
+   if(Date.now()-t0>62000){busy=false;msg(T('مش لاقي الغرفة. اتأكد إن الكود صح وإن اللي عملها فاتح الصفحة، أو استعمل لينك الغرفة.','Cannot find the room. Check the code and that the other phone has the page open, or use the room link.'),1);return}
+   msg(T('بدوّر على الغرفة… سيبها مفتوحة','Looking for the room… keep this open'));
+   setTimeout(waitHost,1500)})()})}
 
 function join(){
  if(busy)return;unlockAudio();
@@ -260,7 +201,7 @@ function join(){
  var c=raw.toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(c.length<4){msg(T('اكتب الكود كامل (٤ حروف)','Type the full 4-letter code'),1);return}
  if(!navigator.onLine){msg(T('مفيش نت دلوقتي','No connection right now'),1);return}
- busy=true;gone=false;tries=0;msg(T('بجرب أدخل…','Connecting…'));code=c;isMain=false;joined=false;pass=0;srv=0;lastErr='';
+ busy=true;gone=false;tries=0;msg(T('بجرب أدخل…','Connecting…'));code=c;isMain=false;joined=false;
  connectGuest(false,0)}
 
 var wl=null;
@@ -269,10 +210,12 @@ function dropAwake(){try{if(wl){wl.release();wl=null}}catch(e){}}
 
 function leave(){
  stopMic();peerSpk=false;try{if(remoteEl){remoteEl.srcObject=null}}catch(e){}clearInterval(spkT);micUI();
- gone=true;clearTimeout(retryT);retryT=null;dropAwake();
- reg='';downAt=0;pass=0;srv=0;rehosting=false;lastErr='';
+ gone=true;dropAwake();
+ try{if(isMain&&mq&&mqUp)mq.publish(topic+'/st','',{qos:0,retain:true})}catch(e){}
+ try{if(mq)mq.end(true)}catch(e){}
+ mq=null;mqUp=false;topic='';seen={};reg='';lastN=-1;
  try{if(peer)peer.destroy()}catch(e){}
- peer=null;conns=[];joined=false;isMain=false;code='';reqs=[];busy=false;rehosting=false;link='off';dot();
+ peer=null;conns=[];joined=false;isMain=false;code='';reqs=[];busy=false;link='off';dot();
  try{localStorage.removeItem(KEY)}catch(e){}
  chatClear();msg('');view()}
 
@@ -289,12 +232,24 @@ function micErr(e){var n=e&&e.name||'';
  return n==='NotAllowedError'||n==='SecurityError'?T('المايك مش مسموح. فعّله من إعدادات المتصفح وجرّب تاني.','Mic is blocked. Allow it in the browser settings and try again.'):
   n==='NotFoundError'||n==='OverconstrainedError'?T('مفيش مايك على الجهاز ده.','No microphone found on this device.'):
   n==='NotReadableError'?T('المايك مشغول في تطبيق تاني.','The microphone is in use by another app.'):T('مقدرتش أفتح المايك.','Could not open the microphone.')}
+function micId(){return 'mojezmic-'+code+(isMain?'-h':'-g'+me)}
+function ensureMicPeer(cb){
+ if(peer&&!peer.destroyed&&peer.open){if(cb)cb('ok');return}
+ ensurePeer(function(e){
+  if(e){if(cb)cb('fail');return}
+  try{peer=new Peer(micId(),{debug:0,config:ICE})}catch(x){if(cb)cb('fail');return}
+  peer.on('call',onCall);peer.on('error',function(){});
+  peer.on('open',function(){if(cb)cb('ok')});
+  setTimeout(function(){if(cb&&(!peer||!peer.open))cb('fail')},8000)})}
 function callAll(){
- if(!mStream||!peer||peer.destroyed||!joined)return;
- var targets=isMain?conns.filter(function(c){return c.open}).map(function(c){return c.peer}):[peerId(code,true)];
- targets.forEach(function(t){try{if(outCalls[t])outCalls[t].close()}catch(e){}
-  var c;try{c=peer.call(t,mStream)}catch(e){return}
-  if(!c)return;outCalls[t]=c;c.on('close',function(){if(outCalls[t]===c)delete outCalls[t]});c.on('error',function(){})})}
+ if(!mStream||!joined)return;
+ ensureMicPeer(function(r){
+  if(r!=='ok'){vtxt(T('الصوت مش متاح دلوقتي، الغرفة شغالة عادي.','Audio is not available right now; the room works anyway.'));return}
+  var targets=isMain?Object.keys(seen).filter(function(k){return seen[k].mic}).map(function(k){return seen[k].mic}):['mojezmic-'+code+'-h'];
+  targets.forEach(function(t){if(!t)return;
+   try{if(outCalls[t])outCalls[t].close()}catch(e){}
+   var c;try{c=peer.call(t,mStream)}catch(e){return}
+   if(!c)return;outCalls[t]=c;c.on('close',function(){if(outCalls[t]===c)delete outCalls[t]});c.on('error',function(){})})})}
 function playRemote(st){
  if(!remoteEl){remoteEl=document.createElement('audio');remoteEl.id='rmRemote';remoteEl.autoplay=true;remoteEl.setAttribute('playsinline','');remoteEl.hidden=true;document.body.appendChild(remoteEl)}
  remoteEl.srcObject=st;
@@ -314,7 +269,7 @@ function micTap(){
  if(mic==='muted'){if(mStream&&mStream.getAudioTracks().some(function(t){return t.readyState==='live'})){mic='on';mStream.getAudioTracks().forEach(function(t){t.enabled=true});micUI();return}mic='off'}
  /* off: ask for the mic right here, inside the tap */
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){vtxt(T('المتصفح ده مش بيدعم المايك هنا.','This browser cannot use the mic here.'));return}
- micBusy=true;vtxt(T('بفتح المايك…','Opening the mic…'));
+ micBusy=true;ensureMicPeer();vtxt(T('بفتح المايك…','Opening the mic…'));
  try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(function(st){
   micBusy=false;if(!joined){st.getTracks().forEach(function(t){t.stop()});return}
@@ -385,7 +340,7 @@ function build(){
  $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
  $('rmIn').addEventListener('keydown',function(e){if(e.key==='Enter')join()});
- $('rmLink').onclick=function(){var b=this,url=location.origin+location.pathname+'?v='+(window.__VER||'')+'#/timer?r='+String(code||'')+(srv?'&s='+srv:'');
+ $('rmLink').onclick=function(){var b=this,url=location.origin+location.pathname+'?v='+(window.__VER||'')+'#/timer?r='+String(code||'');
   function done(){b.textContent=T('اتنسخ اللينك','Link copied');setTimeout(function(){b.textContent=T('لينك الغرفة','Room link')},1600)}
   function fb(){try{var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){msg(url,0)}}
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,fb);else fb()}catch(e){fb()}};
@@ -399,7 +354,7 @@ function build(){
   w.innerHTML='<p class="rm-hint">'+T('اختار أغنية تطلبها','Pick a song to request')+'</p>';
   l.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='rm-b alt rm-pick';b.textContent=t.title+(t.artist?' - '+t.artist:'');
    b.onclick=function(){var r={t:'req',id:Math.random().toString(36).slice(2,8),file:t.file,title:t.title,n:T('موبايل تاني','Second phone')};
-    conns.forEach(function(c){send(c,r)});w.innerHTML='<p class="rm-hint">'+T('اتبعت الطلب للأساسي','Request sent to the main phone')+'</p>'};
+    broadcast(r);w.innerHTML='<p class="rm-hint">'+T('اتبعت الطلب للأساسي','Request sent to the main phone')+'</p>'};
    w.appendChild(b)})};
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)close()});
  micUI();view()}
@@ -413,7 +368,7 @@ function init(o){
  if(SP&&SP.init)SP.init();
  if(TM&&TM.onchange)TM.onchange(pushState);
  if(SP&&SP.onchange)SP.onchange(pushState);
- if(!init.t){init.t=setInterval(pushState,4000);wdT=setInterval(watchdog,3000);
+ if(!init.t){init.t=setInterval(pushState,4000);wdT=setInterval(watchdog,3000);setInterval(function(){if(joined&&mqUp)hello()},5000);
   document.addEventListener('visibilitychange',function(){if(!SP)return;if(document.visibilityState==='hidden'){init.wp=!!SP.now().playing}else if(init.wp&&joined&&!SP.now().playing&&SP.resume){setTimeout(function(){SP.resume()},300)}});
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){wake();if(joined)keepAwake()}});
   window.addEventListener('pageshow',function(){wake()});window.addEventListener('focus',function(){wake()});
@@ -421,20 +376,16 @@ function init(o){
   window.addEventListener('offline',function(){if(joined){setLink('re');status(T('مفيش نت','No connection'),'bad')}})}}
 
 function linkCode(){var m=/(?:[?&]r=)([A-Za-z0-9]{4})/.exec(location.hash||'');return m?m[1].toUpperCase():''}
-function linkSrv(){var m=/(?:[?&]s=)([0-9])/.exec(location.hash||'');return m?Math.max(0,Math.min(+m[1],HOSTS.length-1)):0}
 function restore(){
  var lc=linkCode();
- if(lc&&!joined&&!busy){code=lc;isMain=false;joined=false;gone=false;build();ov._lang=L;ov.hidden=false;busy=true;srv=linkSrv();pass=0;msg(T('بجرب أدخل…','Connecting…'));view();connectGuest(false,0);return}
+ if(lc&&!joined&&!busy){code=lc;isMain=false;joined=false;gone=false;build();ov._lang=L;ov.hidden=false;busy=true;msg(T('بجرب أدخل…','Connecting…'));view();connectGuest(false,0);return}
  var sv=loadSaved();if(!sv||!sv.code||joined||busy)return;
  code=sv.code;gone=false;
- if(sv.main){isMain=true;busy=true;ensureLib(function(e){if(e){busy=false;return}
-  (function reg(n){startPeer(peerId(code,true),function(r){
-   if(r==='ok'){busy=false;peer.on('connection',wireConn);joined=true;view();setLink('ok');setReg('up');status(T('رجعنا للغرفة ','Back in room ')+code,'ok');return}
-   try{if(peer)peer.destroy()}catch(x){}peer=null;
-   /* the server may still hold the old session for a few seconds: keep asking, never give up silently */
-   if(n<14&&!gone){setReg('down');setTimeout(function(){reg(n+1)},1800);return}
-   busy=false;isMain=false;setReg('down');msg(T('السيرفر مش بيرد. اقفل الغرفة وافتحها تاني.','The server is not answering. Close the room and open it again.'),1)})})(0)})}
- else{isMain=false;busy=true;joined=true;connectGuest(true)}}
+ if(sv.main){isMain=true;busy=true;setReg('wait');
+  busJoin(function(r){busy=false;
+   if(r!=='ok'){isMain=false;setReg('down');return}
+   joined=true;view();setLink('ok');setReg('up');hello();pub(stateMsg(),true);status(T('مستني حد يدخل…','Waiting for a phone…'),'')})}
+ else{isMain=false;busy=true;joined=true;connectGuest(true,0)}}
 
 window.addEventListener('pagehide',function(){stopMic(true)});
 window.MojezRoom={init:init,open:open,close:close,isOpen:isOpen,restore:restore,isJoined:function(){return joined}};
