@@ -23,6 +23,8 @@ h1,h2,p{margin:0}
 /* seven subject tints, all mixed from #184E4E into #F2E5C3 */
 .c-t1{background:#E1D9BA}.c-t2{background:#D3D0B3}.c-t3{background:#C6C7AC}.c-t4{background:#B9BEA5}
 .c-t5{background:#ACB59E}.c-t6{background:#9BA994}.c-t7{background:#899D8B}
+.hd-brand .wm:lang(ar){letter-spacing:0}
+html[dir=rtl] .hd-brand .wm{letter-spacing:0;font-weight:800}
 .tag.t-t1{background:#E1D9BA}.tag.t-t2{background:#D3D0B3}.tag.t-t3{background:#C6C7AC}
 .tag.t-t4{background:#B9BEA5}.tag.t-t5{background:#ACB59E}.tag.t-t6{background:#9BA994}.tag.t-t7{background:#899D8B}
 
