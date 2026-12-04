@@ -68,7 +68,8 @@
       {
        "name": "سكاشن الأناتومي.pdf",
        "type": "pdf",
-       "path": "files/anatomy/book/01-سكاشن_الأناتومي.pdf"
+       "path": "files/anatomy/book/01-سكاشن_الأناتومي.pdf",
+       "url": "https://mojez.odoo.com/web/content/992?unique=b209642fceb052d44b656bf8b2f1599604dfedcb&download=true"
       }
      ],
      "e": "Complete anatomy dissections"
@@ -81,7 +82,8 @@
       {
        "name": "lecture 1 1st year 1st term.pptx",
        "type": "pptx",
-       "path": "files/anatomy/lecture/01-lecture_1_1st_year_1st_term.pptx"
+       "path": "files/anatomy/lecture/01-lecture_1_1st_year_1st_term.pptx",
+       "url": "https://mojez.odoo.com/web/content/990?unique=6f0e47a7c196568fdabe6bb1d5e05476002fec8c&download=true"
       }
      ],
      "e": "Lecture 1"
@@ -97,7 +99,8 @@
       {
        "name": "lecture 3 arthrology.pdf",
        "type": "pdf",
-       "path": "files/anatomy/lecture/03-lecture_3_arthrology.pdf"
+       "path": "files/anatomy/lecture/03-lecture_3_arthrology.pdf",
+       "url": "https://mojez.odoo.com/web/content/995?unique=5da285f1facf6bfcc4aff5fb0eb9606459fec295&download=true"
       }
      ],
      "e": "Lecture 3"
@@ -108,7 +111,8 @@
       {
        "name": "lecture 4 Myology.pdf",
        "type": "pdf",
-       "path": "files/anatomy/lecture/04-lecture_4_Myology.pdf"
+       "path": "files/anatomy/lecture/04-lecture_4_Myology.pdf",
+       "url": "https://mojez.odoo.com/web/content/994?unique=88327e559951b2ad5d194d0cccba900e5f5cc3e3&download=true"
       }
      ],
      "e": "Lecture 4"
@@ -121,7 +125,8 @@
       {
        "name": "Anatomy_Section_1 فرقة اولى اهلية.pdf",
        "type": "pdf",
-       "path": "files/anatomy/section/01-Anatomy_Section_1_فرقة_اولى_اهلية.pdf"
+       "path": "files/anatomy/section/01-Anatomy_Section_1_فرقة_اولى_اهلية.pdf",
+       "url": "https://mojez.odoo.com/web/content/991?unique=97786436fc58cd9fcc0ae3275f60048a30c6baf3&download=true"
       }
      ],
      "e": "Section 1"
@@ -137,7 +142,8 @@
       {
        "name": "Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf",
        "type": "pdf",
-       "path": "files/anatomy/section/03-Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf"
+       "path": "files/anatomy/section/03-Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf",
+       "url": "https://mojez.odoo.com/web/content/993?unique=5edac812e41e98f49e235874b8b97bd13a0d3530&download=true"
       }
      ],
      "e": "Section 3"
@@ -153,7 +159,8 @@
       {
        "name": "ANATOMY SEC 4    فرقة اولى.pdf",
        "type": "pdf",
-       "path": "files/anatomy/section/05-ANATOMY_SEC_4_فرقة_اولى.pdf"
+       "path": "files/anatomy/section/05-ANATOMY_SEC_4_فرقة_اولى.pdf",
+       "url": "https://mojez.odoo.com/web/content/1374?unique=b89ce716b040fc480c17dc1b19cca47a241d4339&download=true"
       }
      ],
      "e": "Section 5"
@@ -166,7 +173,8 @@
       {
        "name": "General anatomy MCQ .docx",
        "type": "docx",
-       "path": "files/anatomy/bank/01-General_anatomy_MCQ_.docx"
+       "path": "files/anatomy/bank/01-General_anatomy_MCQ_.docx",
+       "url": "https://mojez.odoo.com/web/content/996?unique=fa425afcc37b77e29a6e4b1be1cbeb6e068916fe&download=true"
       }
      ],
      "e": "MCQ"
@@ -220,7 +228,8 @@
       {
        "name": "Lectures Cytology  Histology (A).pdf",
        "type": "pdf",
-       "path": "files/histology/book/01-Lectures_Cytology_Histology_(A).pdf"
+       "path": "files/histology/book/01-Lectures_Cytology_Histology_(A).pdf",
+       "url": "https://mojez.odoo.com/web/content/1277?unique=c6c3dc5985cded30fcb3f9a8709d92934debbbab&download=true"
       }
      ],
      "e": "Theory book"
@@ -231,7 +240,8 @@
       {
        "name": "Practical Cytology Histology A.pdf",
        "type": "pdf",
-       "path": "files/histology/book/02-Practical_Cytology_Histology_A.pdf"
+       "path": "files/histology/book/02-Practical_Cytology_Histology_A.pdf",
+       "url": "https://mojez.odoo.com/web/content/1278?unique=03f195f704b25f4db4959811da05f83e212d56a7&download=true"
       }
      ],
      "e": "Practical book"
@@ -244,12 +254,14 @@
       {
        "name": "1. Cytology (Text).pdf",
        "type": "pdf",
-       "path": "files/histology/lecture/01-1._Cytology_(Text).pdf"
+       "path": "files/histology/lecture/01-1._Cytology_(Text).pdf",
+       "url": "https://mojez.odoo.com/web/content/1058?unique=acf10365ab50a2e2f10c137f747670373288b282&download=true"
       },
       {
        "name": "1. Cytology PDF lecture.pdf",
        "type": "pdf",
-       "path": "files/histology/lecture/01-1._Cytology_PDF_lecture.pdf"
+       "path": "files/histology/lecture/01-1._Cytology_PDF_lecture.pdf",
+       "url": "https://mojez.odoo.com/web/content/1059?unique=94867fcbe7a5f6239b0ca270dbb3c20b0a3877d7&download=true"
       }
      ],
      "e": "Lecture 1"
@@ -260,7 +272,8 @@
       {
        "name": "2.  Epithelial tissue (Nat. Vet I).pdf",
        "type": "pdf",
-       "path": "files/histology/lecture/02-2._Epithelial_tissue_(Nat._Vet_I).pdf"
+       "path": "files/histology/lecture/02-2._Epithelial_tissue_(Nat._Vet_I).pdf",
+       "url": "https://mojez.odoo.com/web/content/1060?unique=8b78a056667c425e070c95949769587499fb7cc8&download=true"
       }
      ],
      "e": "Lecture 2"
@@ -273,7 +286,8 @@
       {
        "name": "Mordecai histology Section 1 -10   .pdf",
        "type": "pdf",
-       "path": "files/histology/section/01-Mordecai_histology_Section_1_-10_.pdf"
+       "path": "files/histology/section/01-Mordecai_histology_Section_1_-10_.pdf",
+       "url": "https://mojez.odoo.com/web/content/1061?unique=48687a859abaaa7a853b7c032f0f14e00a4f3315&download=true"
       }
      ],
      "e": "Section 1"
@@ -284,7 +298,8 @@
       {
        "name": "practical section of cytology.pdf",
        "type": "pdf",
-       "path": "files/histology/section/02-practical_section_of_cytology.pdf"
+       "path": "files/histology/section/02-practical_section_of_cytology.pdf",
+       "url": "https://mojez.odoo.com/web/content/1062?unique=2ed27090a443f8d518d98408b51c8f1373b9784e&download=true"
       }
      ],
      "e": "Section 2"
@@ -295,7 +310,8 @@
       {
        "name": "practical section of epithelium1.pdf",
        "type": "pdf",
-       "path": "files/histology/section/03-practical_section_of_epithelium1.pdf"
+       "path": "files/histology/section/03-practical_section_of_epithelium1.pdf",
+       "url": "https://mojez.odoo.com/web/content/1063?unique=70a44623850692180572c2e5d208c28da7b0cd51&download=true"
       }
      ],
      "e": "Section 3"
@@ -350,7 +366,8 @@
       {
        "name": "Biology lectures.pdf",
        "type": "pdf",
-       "path": "files/biology/book/01-Biology_lectures.pdf"
+       "path": "files/biology/book/01-Biology_lectures.pdf",
+       "url": "https://mojez.odoo.com/web/content/1275?unique=ad705884f53446dd4efb7b61b75adb144880a83c&download=true"
       }
      ],
      "e": "Theory book"
@@ -361,7 +378,8 @@
       {
        "name": "Practical Animal biology.pdf",
        "type": "pdf",
-       "path": "files/biology/book/02-Practical_Animal_biology.pdf"
+       "path": "files/biology/book/02-Practical_Animal_biology.pdf",
+       "url": "https://mojez.odoo.com/web/content/1276?unique=b208077e4c4daa52969dc251a6e69784dbc1eb2e&download=true"
       }
      ],
      "e": "Practical book"
@@ -374,12 +392,14 @@
       {
        "name": "lec1 introduction to animal biology.pdf",
        "type": "pdf",
-       "path": "files/biology/lecture/01-lec1_introduction_to_animal_biology.pdf"
+       "path": "files/biology/lecture/01-lec1_introduction_to_animal_biology.pdf",
+       "url": "https://mojez.odoo.com/web/content/1064?unique=3489a73f0672cdc23f1e5e33b359b7847e31be8c&download=true"
       },
       {
        "name": "lecture1.pdf",
        "type": "pdf",
-       "path": "files/biology/lecture/01-lecture1.pdf"
+       "path": "files/biology/lecture/01-lecture1.pdf",
+       "url": "https://mojez.odoo.com/web/content/1065?unique=814c1eb1f36d2304ba7c0a074a01e1d349cb623f&download=true"
       }
      ],
      "e": "Lecture 1"
@@ -390,7 +410,8 @@
       {
        "name": "Lec 2.pdf",
        "type": "pdf",
-       "path": "files/biology/lecture/02-Lec_2.pdf"
+       "path": "files/biology/lecture/02-Lec_2.pdf",
+       "url": "https://mojez.odoo.com/web/content/1066?unique=182d1f6d2351d42f85415267e5248b4afc7dff04&download=true"
       }
      ],
      "e": "Lecture 2"
@@ -401,7 +422,8 @@
       {
        "name": "Lec 3.pdf",
        "type": "pdf",
-       "path": "files/biology/lecture/03-Lec_3.pdf"
+       "path": "files/biology/lecture/03-Lec_3.pdf",
+       "url": "https://mojez.odoo.com/web/content/1067?unique=36300de3fcb994d586b885f28ec00cf20f8b3fee&download=true"
       }
      ],
      "e": "Lecture 3"
@@ -412,7 +434,8 @@
       {
        "name": "Lec 4.pdf",
        "type": "pdf",
-       "path": "files/biology/lecture/04-Lec_4.pdf"
+       "path": "files/biology/lecture/04-Lec_4.pdf",
+       "url": "https://mojez.odoo.com/web/content/1068?unique=b1cafdd30fbd69bca85944e89826a76e0ab5bd73&download=true"
       }
      ],
      "e": "Lecture 4"
@@ -425,7 +448,8 @@
       {
        "name": "Section 1.pdf",
        "type": "pdf",
-       "path": "files/biology/section/01-Section_1.pdf"
+       "path": "files/biology/section/01-Section_1.pdf",
+       "url": "https://mojez.odoo.com/web/content/1069?unique=f8b31fb25eb084aa2fdb6fa8fc6821616b553e39&download=true"
       }
      ],
      "e": "Section 1"
@@ -458,7 +482,8 @@
       {
        "name": "1 Qiestion Banck of Animal Biology.pdf",
        "type": "pdf",
-       "path": "files/biology/bank/01-1_Qiestion_Banck_of_Animal_Biology.pdf"
+       "path": "files/biology/bank/01-1_Qiestion_Banck_of_Animal_Biology.pdf",
+       "url": "https://mojez.odoo.com/web/content/1070?unique=0f4512332b52eb230533cad0b46175fd044bd390&download=true"
       }
      ],
      "e": "MCQ"
@@ -506,7 +531,8 @@
       {
        "name": "1.pdf",
        "type": "pdf",
-       "path": "files/biophysics/lecture/01-1.pdf"
+       "path": "files/biophysics/lecture/01-1.pdf",
+       "url": "https://mojez.odoo.com/web/content/1007?unique=913c45f48a89bd226d0d609be6f29d271b8519d4&download=true"
       }
      ],
      "e": "Lecture 1"
@@ -517,7 +543,8 @@
       {
        "name": "2.pdf",
        "type": "pdf",
-       "path": "files/biophysics/lecture/02-2.pdf"
+       "path": "files/biophysics/lecture/02-2.pdf",
+       "url": "https://mojez.odoo.com/web/content/1008?unique=16da5023bbd9041786004d0db2860d8933885348&download=true"
       }
      ],
      "e": "Lecture 2"
@@ -596,7 +623,8 @@
       {
        "name": "Lect 1 & 2.pdf",
        "type": "pdf",
-       "path": "files/general-chemistry/lecture/01-Lect_1_&_2.pdf"
+       "path": "files/general-chemistry/lecture/01-Lect_1_&_2.pdf",
+       "url": "https://mojez.odoo.com/web/content/1009?unique=ee9a448f496920f4c21e0d3c4c2ad4a8c230c9b4&download=true"
       }
      ],
      "e": "Lecture 1"
@@ -607,7 +635,8 @@
       {
        "name": "Lect 3.pdf",
        "type": "pdf",
-       "path": "files/general-chemistry/lecture/02-Lect_3.pdf"
+       "path": "files/general-chemistry/lecture/02-Lect_3.pdf",
+       "url": "https://mojez.odoo.com/web/content/1010?unique=fc040fe0a445aae0f4832f4d81ab286b19814030&download=true"
       }
      ],
      "e": "Lecture 2"
@@ -618,7 +647,8 @@
       {
        "name": "Lecture 4.pdf",
        "type": "pdf",
-       "path": "files/general-chemistry/lecture/03-Lecture_4.pdf"
+       "path": "files/general-chemistry/lecture/03-Lecture_4.pdf",
+       "url": "https://mojez.odoo.com/web/content/1011?unique=18d270d8392ecb364294b4aa30b96fb3f28fc237&download=true"
       }
      ],
      "e": "Lecture 3"
@@ -631,7 +661,8 @@
       {
        "name": "Mordecai bio chemistry Section Lab Safety  1-10 .pdf",
        "type": "pdf",
-       "path": "files/general-chemistry/section/01-Mordecai_bio_chemistry_Section_Lab_Safety_1-10_.pdf"
+       "path": "files/general-chemistry/section/01-Mordecai_bio_chemistry_Section_Lab_Safety_1-10_.pdf",
+       "url": "https://mojez.odoo.com/web/content/1012?unique=f957eadbb1eeb34e816f23deee22f188b4c13d97&download=true"
       }
      ],
      "e": "Section 1"
@@ -670,7 +701,8 @@
       {
        "name": "1 Parts of the medical term-1.pdf",
        "type": "pdf",
-       "path": "files/terminology/lecture/01-1_Parts_of_the_medical_term-1.pdf"
+       "path": "files/terminology/lecture/01-1_Parts_of_the_medical_term-1.pdf",
+       "url": "https://mojez.odoo.com/web/content/1004?unique=a2768a00cd62431b8f45aca09b0159d7f65304f5&download=true"
       }
      ],
      "e": "Lecture 1"
@@ -681,7 +713,8 @@
       {
        "name": "1 Parts of the medical term -2.pdf",
        "type": "pdf",
-       "path": "files/terminology/lecture/02-1_Parts_of_the_medical_term_-2.pdf"
+       "path": "files/terminology/lecture/02-1_Parts_of_the_medical_term_-2.pdf",
+       "url": "https://mojez.odoo.com/web/content/1005?unique=44c3e1cc9ba3556e1a2af72b631e33c416a6d1f4&download=true"
       }
      ],
      "e": "Lecture 2"
@@ -692,7 +725,8 @@
       {
        "name": "2 Positional terms.pdf",
        "type": "pdf",
-       "path": "files/terminology/lecture/03-2_Positional_terms.pdf"
+       "path": "files/terminology/lecture/03-2_Positional_terms.pdf",
+       "url": "https://mojez.odoo.com/web/content/1006?unique=8c5f998f8946191db8e994c59a7afa37e86cc9f5&download=true"
       }
      ],
      "e": "Lecture 3"
