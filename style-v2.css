@@ -501,3 +501,17 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .sm-t th,.sm-t td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
 .sm-t th{font-size:12px;border-top:0;color:var(--mut)}
 .sm-t .sm-ar{font-size:12.5px;font-weight:600}
+.qz-note{margin:14px 0;padding:12px 16px;font-size:13.5px;line-height:1.6}
+.qz{padding:6px 16px 14px;margin:14px 0}
+.qz-score{display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:800;padding:12px 0 10px}
+.qz-q{border-top:1px dashed var(--line);padding:12px 0}
+.qz-q h3{margin:0 0 8px;font-size:15px;line-height:1.6;display:flex;gap:8px;align-items:flex-start;text-align:left}
+.qz-opts{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.qz-o{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
+.qz-o:not(:disabled):hover{background:#EDE0BE}
+.qz-o:disabled{opacity:1;cursor:default}
+.qz-o.ok{background:#DCE8D2;border-color:#6E9A5F}
+.qz-o.bad{background:#F3D9D2;border-color:#C96F5C}
+.qz-ex{font-size:14px;line-height:1.7;border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
+.qz-ex p{margin:0 0 6px}
+.qz-src{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);margin-top:2px}

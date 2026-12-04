@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261204S';
+var VER='20261204T';
 var STR={
 en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name, whether you picked boy or girl, and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',video:'Video'},
 ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك واختيارك ولد أو بنت ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],video:'فيديو'}};
@@ -173,12 +173,27 @@ function mmtree(m){
  var r=m.tree;
  return '<div class="mm-map"><div class="mm-core"><span class="mm-ic">'+MMIC+'</span><span class="mm-core-t"><b dir="ltr">'+e(r.t)+'</b><b dir="rtl" lang="ar">'+e(r.a||'')+'</b></span></div><p class="mm-hint">'+t('mmHint')+'</p><div class="mm-tb"><button type="button" class="mm-all" data-o="1">'+t('mmOpen')+'</button><button type="button" class="mm-all" data-o="0">'+t('mmClose')+'</button></div><div class="mn-root">'+arr(r.c).map(function(x){return mnode(x,0)}).join('')+'</div></div>'}
 document.addEventListener('click',function(ev){
+ var qo=ev.target.closest&&ev.target.closest('.qz-o');
+ if(qo){
+  var qd=qo.closest('.qz-q');
+  if(qd&&!qd.classList.contains('done')){
+   qd.classList.add('done');
+   var qa=+qd.getAttribute('data-a'),oi=+qo.getAttribute('data-o');
+   [].forEach.call(qd.querySelectorAll('.qz-o'),function(x,i){x.disabled=true;if(i===qa)x.classList.add('ok')});
+   qo.classList.add(oi===qa?'sel':'bad');
+   if(oi===qa)qd.setAttribute('data-ok','1');
+   var qx=qd.querySelector('.qz-ex');if(qx)qx.hidden=false;
+   var sec=qd.closest('.qz');
+   var dn=sec.querySelectorAll('.qz-q.done').length,cr=sec.querySelectorAll('.qz-q[data-ok="1"]').length;
+   [].forEach.call(sec.querySelectorAll('[data-qc]'),function(x){x.textContent=cr});
+   [].forEach.call(sec.querySelectorAll('[data-qa]'),function(x){x.textContent=dn})}
+  return}
  var b=ev.target.closest&&ev.target.closest('.mn-b');
  if(b){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.parentNode.classList.toggle('open',o);return}
  var a=ev.target.closest&&ev.target.closest('.mm-all');
  if(a){var o2=a.getAttribute('data-o')==='1';[].forEach.call(a.closest('.mm-map').querySelectorAll('.mn-b'),function(x){x.setAttribute('aria-expanded',o2);x.parentNode.classList.toggle('open',o2)})}});
 function mmitem(m){
- if(m&&(m.tree||m.sections))return mmrow(m);
+ if(m&&(m.tree||m.sections||m.questions))return mmrow(m);
  var u=m.url||m.path||'',ty=(m.type||'').toLowerCase();
  var lab=ty==='pdf'?'PDF':(ty==='image'||ty==='png'||ty==='jpg'?'PNG':'LINK');
  return '<a class="mm" href="'+e(u)+'" target="_blank" rel="noopener"><span class="mm-ic">'+MMIC+'</span><span class="mm-tx"><b>'+e(m.title||t('mindmap'))+'</b><span class="mm-ty">'+lab+'</span></span>'+EXT+'</a>'}
@@ -188,13 +203,20 @@ function revrow(s,i){
  return '<a class="rowc blk" href="#/revision/'+e(s.id)+'"><span class="ric c-'+col(i)+'">'+sicn(s.id)+'</span><span class="rtt"><b>'+e(nm(s))+'</b>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'</span><span class="rmt">'+(n?n+' '+t(n===1?'revItem':'revItems'):t('mmEmpty'))+'</span><span class="rgo">'+t('openSubject')+ARR+'</span></a>'}
 function mmrow(m){
  var ti=(L==='en'&&m.title_en)?m.title_en:m.title;
- return '<a class="mm" href="#/revision/'+e(m.subject)+'/'+e(m.id)+'"><span class="mm-ic">'+MMIC+'</span><span class="mm-tx"><b>'+e(ti)+'</b><span class="mm-ty">'+(m.sections?(L==='ar'?'ملخص':'SUMMARY'):'MAP')+'</span></span>'+ARR+'</a>'}
+ return '<a class="mm" href="#/revision/'+e(m.subject)+'/'+e(m.id)+'"><span class="mm-ic">'+MMIC+'</span><span class="mm-tx"><b>'+e(ti)+'</b><span class="mm-ty">'+(m.questions?(L==='ar'?'اختبار':'QUIZ'):(m.sections?(L==='ar'?'ملخص':'SUMMARY'):'MAP'))+'</span></span>'+ARR+'</a>'}
 function revmap(sid,id){
- var s=sub(sid),m=s&&arr((C.revision||{}).mindmaps).concat(arr((C.revision||{}).summaries)).filter(function(x){return x.subject===sid&&x.id===id})[0];
+ var s=sub(sid),m=s&&arr((C.revision||{}).mindmaps).concat(arr((C.revision||{}).summaries),arr((C.revision||{}).quizzes)).filter(function(x){return x.subject===sid&&x.id===id})[0];
  if(!m)return ph('404',t('notFound'),'pink')+'<a class="btn" href="#/revision">'+t('revision')+ARR+'</a>';
  var i=C.subjects.indexOf(s),ti=(L==='en'&&m.title_en)?m.title_en:m.title;
  return '<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revBack')+'</a><a class="tag t-'+col(i)+'" href="#/revision/'+e(sid)+'">'+e(nm(s))+'</a></nav>'+
- '<header class="sh2 blk c-'+col(i)+'"><h1>'+e(ti)+'</h1>'+(m.credit?'<p class="mm-cr"><span dir="ltr">'+e(m.credit)+'</span><span class="ar2" dir="rtl">'+e(m.credit_ar||'')+'</span></p>':'')+'</header>'+(m.sections?sumview(m):mmtree(m))}
+ '<header class="sh2 blk c-'+col(i)+'"><h1>'+e(ti)+'</h1>'+(m.credit?'<p class="mm-cr"><span dir="ltr">'+e(m.credit)+'</span><span class="ar2" dir="rtl">'+e(m.credit_ar||'')+'</span></p>':'')+'</header>'+(m.questions?quizview(m):(m.sections?sumview(m):mmtree(m)))}
+function quizview(m){
+ var n=m.questions.length;
+ var h=m.note?'<p class="qz-note blk">'+sumbi(m.note)+'</p>':'';
+ h+='<section class="qz blk"><div class="qz-score"><span class="sm-en" dir="ltr">Score: <b data-qc>0</b> correct of <span data-qa>0</span> answered ('+n+' questions)</span><span class="sm-ar ar2" dir="rtl">النتيجة: <b data-qc>0</b> صح من <span data-qa>0</span> مُجاب ('+n+' سؤال)</span></div>';
+ h+=m.questions.map(function(q,qi){
+  return '<article class="qz-q" data-a="'+q.a+'"><h3 dir="ltr"><span class="tag">'+q.n+'</span><span>'+e(q.q)+'</span></h3><div class="qz-opts" dir="ltr">'+q.o.map(function(o,oi){return '<button type="button" class="qz-o" data-o="'+oi+'">'+e(o)+'</button>'}).join('')+'</div><div class="qz-ex" hidden><p class="sm-en" dir="ltr">'+e(q.ex)+'</p><p class="sm-ar ar2" dir="rtl">'+e(q.ea)+'</p><span class="qz-src" dir="ltr">Bank Q'+q.n+' · '+e(q.src)+'</span></div></article>'}).join('');
+ return h+'</section>'}
 function sumbi(p){return '<span class="sm-en" dir="ltr">'+e(p[0])+'</span><span class="sm-ar ar2" dir="rtl">'+e(p[1])+'</span>'}
 function smcell(c){return Array.isArray(c)?'<b class="sm-en" dir="ltr">'+e(c[0])+'</b><span class="sm-ar ar2" dir="rtl">'+e(c[1])+'</span>':'<span dir="ltr">'+e(c)+'</span>'}
 function sumview(m){

@@ -1574,6 +1574,873 @@
     "id": "lecture-1",
     "credit": "Under the supervision of Prof. Dr. Seham Said Haddad, Faculty of Veterinary Medicine, National University of Sadat City.",
     "credit_ar": "تحت إشراف الأستاذة الدكتورة سهام سعيد حداد، كلية الطب البيطري، جامعة مدينة السادات الأهلية."
+   },
+   {
+    "title": "المحاضرة الثانية",
+    "title_en": "Lecture 2",
+    "type": "map",
+    "subject": "anatomy",
+    "id": "lecture-2",
+    "tree": {
+     "t": "Anatomy: Lecture 2",
+     "a": "أناتومي: المحاضرة الثانية",
+     "c": [
+      {
+       "t": "Objectives",
+       "a": "الأهداف",
+       "c": [
+        {
+         "t": "1. Classification of the skeleton",
+         "a": "١. تصنيف الهيكل العظمي"
+        },
+        {
+         "t": "2. Classification of the bones",
+         "a": "٢. تصنيف العظام"
+        },
+        {
+         "t": "3. Structure of bone",
+         "a": "٣. تركيب العظم"
+        },
+        {
+         "t": "4. Blood supply of the bone",
+         "a": "٤. التغذية الدموية للعظم"
+        },
+        {
+         "t": "5. Nerves of the bone",
+         "a": "٥. أعصاب العظم"
+        },
+        {
+         "t": "6. Chemical composition and physical properties of bone",
+         "a": "٦. التركيب الكيميائي والخواص الفيزيائية للعظم"
+        },
+        {
+         "t": "7. Growth of bone",
+         "a": "٧. نمو العظم"
+        },
+        {
+         "t": "8. The function of the skeleton",
+         "a": "٨. وظيفة الهيكل العظمي"
+        },
+        {
+         "t": "9. Descriptive terms of the skeletal system",
+         "a": "٩. المصطلحات الوصفية للجهاز الهيكلي"
+        }
+       ]
+      },
+      {
+       "t": "Skeleton",
+       "a": "الهيكل العظمي",
+       "d": "A term applied to the framework of hard structures (bones and cartilages) which support and protect the soft tissues of animals.",
+       "da": "مصطلح يُطلق على الإطار من التراكيب الصلبة (العظام والغضاريف) الذي يدعم الأنسجة الرخوة للحيوانات ويحميها.",
+       "c": [
+        {
+         "t": "Origin of the term",
+         "a": "أصل الكلمة",
+         "d": "The term skeleton comes from a Greek word meaning \"dried up\".",
+         "da": "كلمة skeleton مشتقة من كلمة يونانية معناها \"الجاف\"."
+        },
+        {
+         "t": "NB",
+         "a": "ملحوظة",
+         "d": "All the bones and articulations of the body make up the passive part of the locomotor apparatus.",
+         "da": "كل عظام الجسم ومفاصله تكوّن الجزء السلبي من الجهاز الحركي."
+        }
+       ]
+      },
+      {
+       "t": "1. Classification of the Skeleton",
+       "a": "١. تصنيف الهيكل العظمي",
+       "c": [
+        {
+         "t": "A) According to situation of the bones",
+         "a": "أ) حسب موضع العظام",
+         "c": [
+          {
+           "t": "1. Exo-skeleton",
+           "a": "١. الهيكل الخارجي",
+           "d": "The skeleton is situated externally and is derived from ectoderm, e.g. shells of many invertebrates, scales of fishes, shields of turtles, and the feathers, hair and hoofs of the higher vertebrates.",
+           "da": "هيكل يقع خارج الجسم ويشتق من الإكتوديرم، مثل أصداف كثير من اللافقاريات، وحراشف الأسماك، ودروع السلاحف، وريش وشعر وحوافر الفقاريات العليا."
+          },
+          {
+           "t": "2. Endo-skeleton",
+           "a": "٢. الهيكل الداخلي",
+           "d": "The skeleton is embedded in the soft tissues.",
+           "da": "الهيكل مغروس داخل الأنسجة الرخوة."
+          }
+         ]
+        },
+        {
+         "t": "B) According to position of the bones",
+         "a": "ب) حسب مكان العظام",
+         "c": [
+          {
+           "t": "1. The axial skeleton",
+           "a": "١. الهيكل المحوري",
+           "d": "It comprises the skull, vertebral column, ribs and sternum.",
+           "da": "يشمل الجمجمة والعمود الفقري والأضلاع والقص."
+          },
+          {
+           "t": "2. The appendicular skeleton",
+           "a": "٢. الهيكل الطرفي",
+           "d": "It includes the bones of the thoracic and pelvic limbs.",
+           "da": "يشمل عظام الطرف الصدري والطرف الحوضي."
+          },
+          {
+           "t": "3. The splanchnic or visceral skeleton",
+           "a": "٣. الهيكل الحشوي",
+           "d": "It consists of certain bones developed in the substance of some soft organs, for examples:",
+           "da": "يتكون من عظام معينة تنمو داخل نسيج بعض الأعضاء الرخوة، مثل:",
+           "c": [
+            {
+             "t": "Os penis",
+             "a": "عظم القضيب",
+             "d": "Of the dog.",
+             "da": "في الكلب."
+            },
+            {
+             "t": "Os cordis",
+             "a": "عظم القلب",
+             "d": "In the heart of ruminants.",
+             "da": "في قلب المجترات."
+            },
+            {
+             "t": "Ossa diaphragmaticus",
+             "a": "عظام الحجاب الحاجز",
+             "d": "In the diaphragm of the camel.",
+             "da": "في الحجاب الحاجز للجمل."
+            },
+            {
+             "t": "Entoglossal bone",
+             "a": "العظم اللساني",
+             "d": "In the tongue of birds.",
+             "da": "في لسان الطيور."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "C) Phylogenic classification of the skeleton",
+         "a": "ج) التصنيف التطوري للهيكل العظمي",
+         "c": [
+          {
+           "t": "1. Membranous skeleton",
+           "a": "١. الهيكل الغشائي",
+           "d": "As in invertebrates which have a membrane or connective tissue (no hard skeleton).",
+           "da": "كما في اللافقاريات التي لها غشاء أو نسيج ضام (بلا هيكل صلب)."
+          },
+          {
+           "t": "2. Cartilaginous skeleton",
+           "a": "٢. الهيكل الغضروفي",
+           "d": "As in cartilaginous fishes.",
+           "da": "كما في الأسماك الغضروفية."
+          },
+          {
+           "t": "3. Bony skeleton",
+           "a": "٣. الهيكل العظمي",
+           "d": "As in the higher vertebrates which have a bony skeleton.",
+           "da": "كما في الفقاريات العليا التي لها هيكل عظمي."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "2. Classification of the Bones",
+       "a": "٢. تصنيف العظام",
+       "c": [
+        {
+         "t": "A) According to their situation",
+         "a": "أ) حسب موضعها",
+         "d": "Bones of the head, bones of the neck, bones of the trunk, bones of the limbs and bones of the tail.",
+         "da": "عظام الرأس، وعظام العنق، وعظام الجذع، وعظام الأطراف، وعظام الذيل."
+        },
+        {
+         "t": "B) According to the shape",
+         "a": "ب) حسب الشكل",
+         "c": [
+          {
+           "t": "1. Tubular bones",
+           "a": "١. العظام الأنبوبية",
+           "d": "Consist of compact and spongy substances forming a tube with cavity.",
+           "da": "تتكون من مادة كثيفة ومادة إسفنجية تشكل أنبوباً له تجويف.",
+           "c": [
+            {
+             "t": "Parts of a long bone",
+             "a": "أجزاء العظم الطويل",
+             "c": [
+              {
+               "t": "Epiphysis",
+               "a": "المشاش (الطرف)",
+               "d": "The two extremities of the long bone.",
+               "da": "طرفا العظم الطويل."
+              },
+              {
+               "t": "Diaphysis",
+               "a": "جسم العظم (العمود)",
+               "d": "The shaft (body or corpus).",
+               "da": "العمود (الجسم)."
+              },
+              {
+               "t": "Metaphysis",
+               "a": "منطقة الاتصال (الميتافيزيس)",
+               "d": "Connects the diaphysis to the epiphysis and contains the epiphyseal plate (physis or growth plate).",
+               "da": "تربط جسم العظم بالمشاش وتحتوي على صفيحة المشاش (الفيزيس أو صفيحة النمو)."
+              },
+              {
+               "t": "Epiphyseal plate",
+               "a": "صفيحة المشاش",
+               "d": "A hyaline cartilage in immature bone; it causes increase in length of the bone in one direction.",
+               "da": "غضروف زجاجي في العظم غير الناضج، وهو سبب زيادة طول العظم في اتجاه واحد."
+              }
+             ]
+            },
+            {
+             "t": "A. Long tubular bones",
+             "a": "أ. العظام الأنبوبية الطويلة",
+             "d": "Long, cylindrical, weight bearing, extend (grow) in one direction, have a shaft (body or corpus or diaphysis) and two extremities (epiphysis) and have a medullary cavity, e.g. femur, humerus.",
+             "da": "طويلة أسطوانية تحمل الوزن وتنمو في اتجاه واحد، ولها عمود (جسم أو diaphysis) وطرفان (epiphysis) وتجويف نخاعي، مثل الفخذ (femur) والعضد (humerus)."
+            },
+            {
+             "t": "B. Short tubular bones",
+             "a": "ب. العظام الأنبوبية القصيرة",
+             "d": "They are short (but still tubular) bones, e.g. the phalanges.",
+             "da": "عظام قصيرة لكنها ما زالت أنبوبية، مثل السلاميات (phalanges)."
+            },
+            {
+             "t": "C. Reduced long tubular bones",
+             "a": "ج. العظام الأنبوبية الطويلة المختزلة",
+             "d": "Incompletely developed long bones which extend in one direction but are devoid of a medullary cavity, e.g. small metacarpal and metatarsal bones, fibula and ulna of the horse.",
+             "da": "عظام طويلة غير مكتملة النمو تمتد في اتجاه واحد لكن بلا تجويف نخاعي، مثل عظام المشط الصغيرة (metacarpal وmetatarsal) والشظية (fibula) والزند (ulna) في الحصان."
+            }
+           ]
+          },
+          {
+           "t": "2. Short bones",
+           "a": "٢. العظام القصيرة",
+           "d": "Short, partially smooth surfaced, mainly found in joints, help in mobility, mainly spongy substance and a thin layer of cortical bone, e.g. carpal bones.",
+           "da": "قصيرة وأسطحها ملساء جزئياً وتوجد غالباً في المفاصل وتساعد في الحركة، وهي إسفنجية في الأساس مع طبقة رقيقة من العظم القشري، مثل عظام الرسغ (carpal bones)."
+          },
+          {
+           "t": "3. Flat bones",
+           "a": "٣. العظام المسطحة",
+           "d": "Plate like, extend in two dimensions and composed of two compact layers which enclose a small amount of spongy substance, e.g. the scapula, ilium and the bones of the skull.",
+           "da": "لوحية الشكل تمتد في بعدين وتتكون من طبقتين كثيفتين تحيطان بكمية صغيرة من المادة الإسفنجية، مثل لوح الكتف (scapula) والحرقفة (ilium) وعظام الجمجمة."
+          },
+          {
+           "t": "4. Irregular bones",
+           "a": "٤. العظام غير المنتظمة",
+           "d": "Small, irregular surface, mainly in the midline of the skeleton, have projections for muscular attachments, e.g. vertebrae.",
+           "da": "صغيرة وسطحها غير منتظم وتوجد أساساً في خط المنتصف للهيكل، ولها نتوءات لالتصاق العضلات، مثل الفقرات (vertebrae)."
+          },
+          {
+           "t": "5. Pneumatic bones",
+           "a": "٥. العظام الهوائية",
+           "d": "Bones containing air spaces (instead of spongy or marrow). These spaces are termed sinuses and are lined with mucous membrane, such as the frontal and maxillary bones of the skull and some bones of the flying birds.",
+           "da": "عظام تحتوي على فراغات هوائية (بدلاً من الإسفنجي أو النخاع). تسمى هذه الفراغات جيوباً وتبطنها غشاء مخاطي، مثل العظمين الجبهي والفكي العلوي في الجمجمة وبعض عظام الطيور الطائرة."
+          },
+          {
+           "t": "6. Sesamoid bones",
+           "a": "٦. العظام السمسمية",
+           "d": "Small bones, resemble sesame seeds, diminish friction between the tendon and bones and change the direction of tendons: the patella, the navicular bone (distal sesamoid bone) and the proximal sesamoid bones.",
+           "da": "عظام صغيرة تشبه حبوب السمسم، تقلل الاحتكاك بين الوتر والعظام وتغير اتجاه الأوتار: الرضفة (patella) والعظم الزورقي (العظم السمسمي القاصي) والعظام السمسمية الدانية."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "3. Structure of Bone",
+       "a": "٣. تركيب العظم",
+       "d": "The bone consists of an external shell of dense compact substance (cortex) within which is the loosely arranged spongy substance. In long bone the shaft is hollowed to form the medullary cavity.",
+       "da": "يتكون العظم من غلاف خارجي من مادة كثيفة (القشرة cortex) وبداخله المادة الإسفنجية المرتبة بتراخٍ. وفي العظم الطويل يكون العمود مجوفاً لتكوين التجويف النخاعي.",
+       "c": [
+        {
+         "t": "1. The compact substance",
+         "a": "١. المادة الكثيفة",
+         "d": "Cortical substance consists of groups of lamellae (either longitudinal or concentric). The concentric lamellae (osteons) enclose the Haversian canal which contains Haversian blood vessels.",
+         "da": "تتكون المادة القشرية من مجموعات من الصفائح (طولية أو متحدة المركز). الصفائح متحدة المركز (الأوستيونات) تحيط بقناة هافرس التي تحتوي على أوعية هافرس الدموية.",
+         "c": [
+          {
+           "t": "Variation in thickness",
+           "a": "التفاوت في السمك",
+           "d": "This tissue type differs greatly in thickness in various situations in conformity with the stress and strains to which the bone is subjected.",
+           "da": "يختلف سمك هذا النسيج كثيراً من موضع لآخر بحسب الإجهاد والشد اللذين يتعرض لهما العظم."
+          },
+          {
+           "t": "In long bones",
+           "a": "في العظام الطويلة",
+           "d": "It is thickest in or near the middle part or the shaft and thins out toward the extremities. On the latter the layer is very thin and is especially dense and smooth at the articular surface.",
+           "da": "يكون أسمك ما يمكن في منتصف العمود أو بالقرب منه ويقل نحو الطرفين. وعند الطرفين تكون الطبقة رقيقة جداً وكثيفة وملساء خصوصاً عند السطح المفصلي."
+          }
+         ]
+        },
+        {
+         "t": "2. The spongy substance (cancellous tissue)",
+         "a": "٢. المادة الإسفنجية (النسيج الشبكي)",
+         "d": "It consists of delicate bony plates and spicules which run in various directions and intercross forming a network of spongy appearance.",
+         "da": "تتكون من صفائح وأشواك عظمية دقيقة تسير في اتجاهات مختلفة وتتقاطع لتكوّن شبكة ذات مظهر إسفنجي.",
+         "c": [
+          {
+           "t": "Marrow",
+           "a": "النخاع",
+           "d": "The spaces between the plates are occupied by bone marrow.",
+           "da": "تمتلئ المسافات بين الصفائح بنخاع العظم."
+          },
+          {
+           "t": "Where it is found",
+           "a": "أين توجد",
+           "d": "The spongy substance forms the bulk of short bones and of the extremities of long bones. In the latter it is not confined to the ends but extends a variable distance along the shaft.",
+           "da": "تشكل المادة الإسفنجية معظم العظام القصيرة وأطراف العظام الطويلة. وفي الأخيرة لا تقتصر على الطرفين بل تمتد مسافة متفاوتة على طول العمود."
+          }
+         ]
+        },
+        {
+         "t": "Flat bones of the cranium",
+         "a": "عظام الجمجمة المسطحة",
+         "d": "The flat bones of the cranium of the skull are composed of an outer layer of ordinary compact bone substance (the lamina externa) and an inner layer of dense bone (lamina interna) and between these a variable amount of spongy bone termed diploe.",
+         "da": "تتكون العظام المسطحة لقحف الجمجمة من طبقة خارجية من مادة عظمية كثيفة عادية (الصفيحة الخارجية lamina externa) وطبقة داخلية من عظم كثيف (الصفيحة الداخلية lamina interna) وبينهما كمية متفاوتة من العظم الإسفنجي تسمى الدبلوي (diploe)."
+        },
+        {
+         "t": "3. The periosteum",
+         "a": "٣. السمحاق (الغلاف العظمي)",
+         "d": "A thin strong, pale and pink connective tissue membrane which invests the outer surface of the bone except where it is covered with articular cartilage. The periosteum is attached to the bone with connective tissue fibers (called Sharpey's fibers) penetrating the bone through special canaliculi.",
+         "da": "غشاء من نسيج ضام رقيق وقوي لونه شاحب ووردي يغطي السطح الخارجي للعظم إلا حيث يغطيه الغضروف المفصلي. يرتبط بالعظم بألياف من النسيج الضام (تسمى ألياف شاربي Sharpey's fibers) تخترق العظم عبر قنيّات خاصة.",
+         "c": [
+          {
+           "t": "Two layers",
+           "a": "طبقتان",
+           "d": "The periosteum consists of two layers, an outer fibrous layer and an inner bone-forming (osteogenitic) layer.",
+           "da": "يتكون السمحاق من طبقتين: طبقة ليفية خارجية وطبقة داخلية مكوّنة للعظم (osteogenitic)."
+          },
+          {
+           "t": "Nerves, vessels, nutrition",
+           "a": "الأعصاب والأوعية والتغذية",
+           "d": "It is rich in nerves and vessels and therefore responsible for the nutrition and the growth of the bone thickness.",
+           "da": "غني بالأعصاب والأوعية ولذلك فهو مسؤول عن تغذية العظم ونمو سمكه."
+          },
+          {
+           "t": "Growth in thickness",
+           "a": "النمو في السمك",
+           "d": "Growth of the bone thickness occurs due to the presence of osteoblasts, which are located in the inner periosteal layer and adhere to the bone.",
+           "da": "ينمو سمك العظم بوجود البانيات العظمية (osteoblasts) الموجودة في الطبقة الداخلية للسمحاق الملاصقة للعظم."
+          }
+         ]
+        },
+        {
+         "t": "4. The endosteum",
+         "a": "٤. البطانة العظمية (الإندوستيوم)",
+         "d": "It is a thin fibrous membrane which lines the medullary cavity and the larger Haversian canals.",
+         "da": "غشاء ليفي رقيق يبطن التجويف النخاعي وقنوات هافرس الكبيرة."
+        },
+        {
+         "t": "5. The bone marrow",
+         "a": "٥. نخاع العظم",
+         "d": "The marrow occupies the spaces of the spongy bone and the medullary cavity of the long bones. In adult there are two types of marrow; red and yellow.",
+         "da": "يشغل النخاع فراغات العظم الإسفنجي والتجويف النخاعي للعظام الطويلة. وفي البالغ يوجد نوعان من النخاع: الأحمر والأصفر.",
+         "c": [
+          {
+           "t": "Red bone marrow",
+           "a": "النخاع الأحمر",
+           "d": "Seen as a fine red mass of reticular tissues in which lie cells directly concerned with haemopoiesis and bone formation. It is penetrated by nerves and blood vessels supplying nutrients to the marrow and the inner layers of the bone. The blood vessels and blood elements give the marrow its red colour.",
+           "da": "يظهر ككتلة حمراء دقيقة من النسيج الشبكي تقع فيه خلايا مسؤولة مباشرة عن تكوين الدم (haemopoiesis) وتكوين العظم. تخترقه أعصاب وأوعية دموية تغذي النخاع والطبقات الداخلية للعظم. والأوعية الدموية وعناصر الدم هي التي تعطيه لونه الأحمر."
+          },
+          {
+           "t": "Yellow bone marrow",
+           "a": "النخاع الأصفر",
+           "d": "The colour of yellow bone marrow is due to the presence of fat cells.",
+           "da": "يرجع لون النخاع الأصفر إلى وجود الخلايا الدهنية."
+          },
+          {
+           "t": "Change with age",
+           "a": "التغير مع العمر",
+           "d": "During the development and growth of the organism the red bone marrow predominates (embryos and newborns have only the red marrow). With growth of the young subject the red marrow is gradually replaced by yellow marrow, which in adults fills the medullary cavities of the tubular bones entirely.",
+           "da": "أثناء نمو الكائن يغلب النخاع الأحمر (الأجنة والمواليد لديهم النخاع الأحمر فقط). ومع نمو الصغير يُستبدل النخاع الأحمر تدريجياً بالنخاع الأصفر الذي يملأ في البالغين التجاويف النخاعية للعظام الأنبوبية بالكامل."
+          }
+         ]
+        },
+        {
+         "t": "Bone cells",
+         "a": "خلايا العظم",
+         "d": "There are three types of cells that contribute to bone homeostasis.",
+         "da": "هناك ثلاثة أنواع من الخلايا تسهم في اتزان العظم.",
+         "c": [
+          {
+           "t": "Osteoblasts",
+           "a": "البانيات العظمية",
+           "d": "Bone-forming cells.",
+           "da": "خلايا بانية للعظم."
+          },
+          {
+           "t": "Osteoclasts",
+           "a": "الهادمات العظمية",
+           "d": "Resorb or break down the bone.",
+           "da": "تمتص العظم أو تهدمه."
+          },
+          {
+           "t": "Osteocytes",
+           "a": "الخلايا العظمية",
+           "d": "Mature bone cells.",
+           "da": "خلايا العظم الناضجة."
+          },
+          {
+           "t": "Equilibrium",
+           "a": "التوازن",
+           "d": "An equilibrium between osteoblasts and osteoclasts maintains the bone tissue.",
+           "da": "التوازن بين البانيات والهادمات العظمية يحافظ على النسيج العظمي."
+          }
+         ]
+        },
+        {
+         "t": "The osteon (Haversian system)",
+         "a": "الأوستيون (نظام هافرس)",
+         "d": "The morphofunctional unit of the bone is the osteon, or Haversian system.",
+         "da": "الوحدة التشريحية الوظيفية للعظم هي الأوستيون (osteon) أو نظام هافرس.",
+         "c": [
+          {
+           "t": "Structure",
+           "a": "التركيب",
+           "d": "The osteon consists of a system of bony lamellae arranged concentrically around a canal, which is called the Haversian canal, and this canal contains nerves and vessels.",
+           "da": "يتكون الأوستيون من نظام من الصفائح العظمية مرتبة بشكل متحد المركز حول قناة تسمى قناة هافرس، وتحتوي هذه القناة على أعصاب وأوعية."
+          },
+          {
+           "t": "Lamellae",
+           "a": "الصفائح",
+           "d": "The bone lamellae consist of osteocytes, their lacunae, and interconnecting canaliculi and matrix.",
+           "da": "تتكون الصفائح العظمية من خلايا عظمية (osteocytes) وفجواتها (lacunae) وقنيّات متصلة (canaliculi) ومادة بينية (matrix)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "4. Blood Supply of the Bone",
+       "a": "٤. التغذية الدموية للعظم",
+       "d": "There are many sets of blood vessels supplying the bone.",
+       "da": "توجد مجموعات كثيرة من الأوعية الدموية تغذي العظم.",
+       "c": [
+        {
+         "t": "1. The periosteal arteries",
+         "a": "١. الشرايين السمحاقية",
+         "d": "Ramify in the periosteum and give off small branches which enter minute openings on the Haversian canals of the compact substance. Other branches enter the extremities of the long bones and supply the spongy bone.",
+         "da": "تتفرع في السمحاق وتعطي فروعاً صغيرة تدخل فتحات دقيقة في قنوات هافرس بالمادة الكثيفة. وتدخل فروع أخرى أطراف العظام الطويلة وتغذي العظم الإسفنجي."
+        },
+        {
+         "t": "2. The nutrient or medullary artery",
+         "a": "٢. الشريان المغذي أو النخاعي",
+         "d": "(In case of long bones) enters at the so called nutrient foramen, passes in a canal through the compact substance and ramifies in the marrow. Its branches anastomose with the central branches of the periosteal set.",
+         "da": "(في العظام الطويلة) يدخل عند ما يسمى الثقب المغذي (nutrient foramen) ويمر في قناة عبر المادة الكثيفة ويتفرع في النخاع. وتتصل فروعه مع الفروع المركزية للمجموعة السمحاقية."
+        },
+        {
+         "t": "3. Epiphysial arteries",
+         "a": "٣. الشرايين المشاشية",
+         "d": "Enter the bone at the epiphysis.",
+         "da": "تدخل العظم عند المشاش (epiphysis)."
+        },
+        {
+         "t": "4. Metaphysial arteries",
+         "a": "٤. الشرايين الميتافيزية",
+         "d": "Enter the bone at the metaphysis.",
+         "da": "تدخل العظم عند منطقة الميتافيزيس (metaphysis)."
+        },
+        {
+         "t": "No lymphatic vessels",
+         "a": "لا أوعية لمفاوية",
+         "d": "No lymphatic vessels are present within the bone.",
+         "da": "لا توجد أوعية لمفاوية داخل العظم."
+        }
+       ]
+      },
+      {
+       "t": "5. Nerves of the Bone",
+       "a": "٥. أعصاب العظم",
+       "d": "Bones are innervated by special sensory nerve endings (Vater-Pacini corpuscles) in the periosteum.",
+       "da": "تتغذى العظام عصبياً بنهايات عصبية حسية خاصة (جسيمات فاتر باتشيني Vater-Pacini) في السمحاق."
+      },
+      {
+       "t": "6. Chemical Composition and Physical Properties of Bone",
+       "a": "٦. التركيب الكيميائي والخواص الفيزيائية للعظم",
+       "d": "Bone (as a tissue) is a mineralized connective tissue which is mainly composed of inorganic mineral salts and organic matter with a ratio of 1:2.",
+       "da": "العظم (كنسيج) نسيج ضام متمعدن يتكون أساساً من أملاح معدنية غير عضوية ومادة عضوية بنسبة 1:2 (كما هو مكتوب في الشريحة).",
+       "c": [
+        {
+         "t": "1. Organic matter",
+         "a": "١. المادة العضوية",
+         "d": "Includes bone cells, ossein, collagen fibers and matrix or intercellular substance. It gives the bone its toughness or elasticity.",
+         "da": "تشمل خلايا العظم والأوسيين (ossein) وألياف الكولاجين والمادة البينية. وهي تعطي العظم صلابته المطاطية أو مرونته."
+        },
+        {
+         "t": "2. Inorganic matter",
+         "a": "٢. المادة غير العضوية",
+         "d": "Mainly calcium phosphate (85%), calcium carbonate (10%), magnesium phosphate, sodium carbonate and sodium chloride. It gives hardness to the bone tissue.",
+         "da": "أساساً فوسفات الكالسيوم (85%) وكربونات الكالسيوم (10%) وفوسفات المغنيسيوم وكربونات الصوديوم وكلوريد الصوديوم. وهي تعطي النسيج العظمي صلابته."
+        },
+        {
+         "t": "Colour",
+         "a": "اللون",
+         "d": "The colour of the bone is yellowish white in fresh state and when boiled and bleached it becomes white.",
+         "da": "لون العظم أبيض مائل للصفرة وهو طازج، ويصير أبيض عند غليه وتبييضه."
+        },
+        {
+         "t": "Acid (decalcification)",
+         "a": "الحمض (إزالة الكلس)",
+         "d": "When bone is exposed to an acid solution (as HCL) the calcium phosphate salts dissolve (decalcification), while the organic material remains and preserves the shape of the bone, although it is soft and elastic.",
+         "da": "عند تعريض العظم لمحلول حمضي (مثل HCL) تذوب أملاح فوسفات الكالسيوم (إزالة الكلس decalcification) وتبقى المادة العضوية وتحفظ شكل العظم، لكنه يصير ليناً ومرناً."
+        },
+        {
+         "t": "Burning",
+         "a": "الحرق",
+         "d": "If bone is subjected to burning, the organic material burns away, while the inorganic material remains and also preserves the shape and hardness of the bone, although the bone is now fragile.",
+         "da": "عند حرق العظم تحترق المادة العضوية وتبقى المادة غير العضوية وتحفظ أيضاً شكل العظم وصلابته، لكنه يصير هشاً."
+        },
+        {
+         "t": "Young animals",
+         "a": "الحيوانات الصغيرة",
+         "d": "Bones of young animals contain a greater amount of ossein, are highly pliable, and so their fractures are rare.",
+         "da": "تحتوي عظام الحيوانات الصغيرة على كمية أكبر من الأوسيين فهي شديدة المرونة، ولذلك فكسورها نادرة."
+        },
+        {
+         "t": "Old animals",
+         "a": "الحيوانات المسنة",
+         "d": "In old aged animals the inorganic materials are more, so the bones become less elastic and more fragile and so their fractures are common.",
+         "da": "في الحيوانات المسنة تزيد المواد غير العضوية فتقل مرونة العظام وتصير أكثر هشاشة، ولذلك فكسورها شائعة."
+        }
+       ]
+      },
+      {
+       "t": "7. Growth of Bone",
+       "a": "٧. نمو العظم",
+       "c": [
+        {
+         "t": "Flat bones of the skull",
+         "a": "العظام المسطحة للجمجمة",
+         "d": "Increase in size by continued ossification at the margins of connective tissue.",
+         "da": "تزداد في الحجم بتعظّم مستمر عند حواف النسيج الضام."
+        },
+        {
+         "t": "Long bones",
+         "a": "العظام الطويلة",
+         "d": "The epiphysial (growth) plate cartilage remains between the epiphysis and diaphysis. Epiphyseal cartilage is replaced by bone after growth is complete.",
+         "da": "تبقى غضروف صفيحة المشاش (صفيحة النمو) بين المشاش وجسم العظم. ويُستبدل غضروف المشاش بالعظم بعد اكتمال النمو.",
+         "c": [
+          {
+           "t": "Physeal closure times",
+           "a": "أوقات انغلاق الصفيحة",
+           "d": "When ossification of the epiphyseal plate occurs; important tools in aging animals. Most of these closure times are radiographically defined.",
+           "da": "وقت حدوث تعظّم صفيحة المشاش؛ وهي أدوات مهمة لتقدير عمر الحيوانات. ومعظم أوقات الانغلاق تُحدد بالأشعة."
+          }
+         ]
+        },
+        {
+         "t": "Width of bone",
+         "a": "عرض العظم",
+         "d": "Increases by growth at the subperiosteal membrane.",
+         "da": "يزيد بالنمو عند الغشاء تحت السمحاقي."
+        }
+       ]
+      },
+      {
+       "t": "8. The Function of the Skeleton",
+       "a": "٨. وظيفة الهيكل العظمي",
+       "d": "The bone system performs different functions, which are of either mechanical or biological significance.",
+       "da": "يؤدي الجهاز العظمي وظائف مختلفة ذات أهمية ميكانيكية أو بيولوجية.",
+       "c": [
+        {
+         "t": "The mechanical functions",
+         "a": "الوظائف الميكانيكية",
+         "c": [
+          {
+           "t": "A. Protection",
+           "a": "أ. الحماية",
+           "d": "The protection is provided by:",
+           "da": "تتم الحماية بواسطة:",
+           "c": [
+            {
+             "t": "The vertebral canal",
+             "a": "القناة الفقرية",
+             "d": "Protects the spinal cord.",
+             "da": "تحمي الحبل الشوكي."
+            },
+            {
+             "t": "The bones of the cranium",
+             "a": "عظام القحف",
+             "d": "In the skull (brain cage), protect the brain.",
+             "da": "في الجمجمة (قفص المخ)، تحمي المخ."
+            },
+            {
+             "t": "The thoracic cage",
+             "a": "القفص الصدري",
+             "d": "Protects vitally important organs of the thoracic cavity (heart, lungs).",
+             "da": "يحمي أعضاء حيوية مهمة في التجويف الصدري (القلب والرئتين)."
+            },
+            {
+             "t": "The pelvis",
+             "a": "الحوض",
+             "d": "Protects the reproductive organs which are important for the continuance of the species.",
+             "da": "يحمي الأعضاء التناسلية المهمة لاستمرار النوع."
+            }
+           ]
+          },
+          {
+           "t": "B. Support (weight-bearing)",
+           "a": "ب. الدعم (حمل الوزن)",
+           "d": "Provided by attachment of the soft tissue and organs to the different parts of the skeleton.",
+           "da": "يتم بالتصاق الأنسجة الرخوة والأعضاء بأجزاء الهيكل العظمي المختلفة."
+          },
+          {
+           "t": "C. Levers",
+           "a": "ج. الروافع",
+           "d": "The bones have the structure of long and short levers connected by mobile articulations and set in motion by muscles which are regulated by the nervous system.",
+           "da": "للعظام تركيب الروافع الطويلة والقصيرة المتصلة بمفاصل متحركة وتتحرك بواسطة عضلات ينظمها الجهاز العصبي."
+          }
+         ]
+        },
+        {
+         "t": "The biological functions",
+         "a": "الوظائف البيولوجية",
+         "c": [
+          {
+           "t": "Mineral storage",
+           "a": "تخزين المعادن",
+           "d": "The skeleton is a reservoir of mineral salts, phosphorus, calcium, iron. This is important in understanding metabolic diseases (rickets, etc.) and in making diagnosis with x-rays.",
+           "da": "الهيكل العظمي مخزن للأملاح المعدنية والفوسفور والكالسيوم والحديد. وهذا مهم لفهم الأمراض الأيضية (مثل الكساح rickets وغيره) ولإجراء التشخيص بالأشعة."
+          },
+          {
+           "t": "Haemopoiesis",
+           "a": "تكوين الدم",
+           "d": "The skeleton also performs the function of haemopoiesis in the bone marrow (the slide text reads \"the function of in the bone marow\", with the word missing).",
+           "da": "يقوم الهيكل العظمي أيضاً بوظيفة تكوين الدم في نخاع العظم (نص الشريحة ناقص كلمة: \"the function of in the bone marow\")."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "9. Descriptive Terms of the Skeletal System",
+       "a": "٩. المصطلحات الوصفية للجهاز الهيكلي",
+       "c": [
+        {
+         "t": "I. Terms of bony elevation (projections)",
+         "a": "أولاً: مصطلحات النتوءات العظمية",
+         "c": [
+          {
+           "t": "A. Articular projections",
+           "a": "أ. النتوءات المفصلية",
+           "d": "Divided according to their shapes into:",
+           "da": "تنقسم حسب أشكالها إلى:",
+           "c": [
+            {
+             "t": "1. Head",
+             "a": "١. الرأس (Head)",
+             "d": "It is round, e.g. head of the femur and humerus.",
+             "da": "مستدير، مثل رأس الفخذ والعضد."
+            },
+            {
+             "t": "2. Condyle",
+             "a": "٢. اللقمة (Condyle)",
+             "d": "It is more or less spherical, e.g. condyles on the distal extremity of the femur.",
+             "da": "كروي إلى حد ما، مثل لقمتي الطرف القاصي للفخذ."
+            },
+            {
+             "t": "3. Trochlea",
+             "a": "٣. البكرة (Trochlea)",
+             "d": "It is pulley-like, e.g. trochlea of the femur on which the patella slides. (The slide spells it \"Trochela\".)",
+             "da": "تشبه البكرة، مثل بكرة الفخذ التي تنزلق عليها الرضفة (patella). (الشريحة تكتبها \"Trochela\")."
+            },
+            {
+             "t": "4. Capitulum",
+             "a": "٤. الرأسية (Capitulum)",
+             "d": "Looking like a small head.",
+             "da": "تشبه رأساً صغيراً."
+            }
+           ]
+          },
+          {
+           "t": "B. Non-articular projections",
+           "a": "ب. النتوءات غير المفصلية",
+           "c": [
+            {
+             "t": "1. Process",
+             "a": "١. النتوء (Process)",
+             "d": "An elongated projection, e.g. spinous process, transverse process of the vertebrae.",
+             "da": "بروز مستطيل، مثل النتوء الشوكي والنتوء المستعرض للفقرات."
+            },
+            {
+             "t": "2. Tuberosity",
+             "a": "٢. الحدبة (Tuberosity)",
+             "d": "It is relatively large (a bigger tubercle), e.g. lateral tuberosity on the proximal extremity of the humerus.",
+             "da": "كبيرة نسبياً (درنة أكبر)، مثل الحدبة الوحشية على الطرف الداني للعضد."
+            },
+            {
+             "t": "3. Tubercle",
+             "a": "٣. الدرنة (Tubercle)",
+             "d": "It is a small round elevation, e.g. psoas minor tubercle.",
+             "da": "ارتفاع صغير مستدير، مثل درنة العضلة القطنية الصغرى (psoas minor)."
+            },
+            {
+             "t": "4. Crest",
+             "a": "٤. العرف (Crest)",
+             "d": "An elongated thick ridge with well defined borders, e.g. crests of the tibia.",
+             "da": "حرف سميك مستطيل ذو حدود واضحة، مثل أعراف الظنبوب (tibia)."
+            },
+            {
+             "t": "5. Spine",
+             "a": "٥. الشوكة (Spine)",
+             "d": "A small projection looking like a thorn with a pointed tip, e.g. spine of the tibia, or with a thick tip as the spine of the scapula.",
+             "da": "بروز صغير يشبه الشوكة بطرف مدبب، مثل شوكة الظنبوب، أو بطرف سميك مثل شوكة لوح الكتف."
+            },
+            {
+             "t": "6. Neck",
+             "a": "٦. العنق (Neck)",
+             "d": "A constriction that follows the head, e.g. neck of the humerus.",
+             "da": "انقباض يلي الرأس، مثل عنق العضد."
+            },
+            {
+             "t": "7. Line",
+             "a": "٧. الخط (Line)",
+             "d": "A very low elevation demarcating an area, often caused by the pull of a muscle, e.g. popliteal line of the tibia.",
+             "da": "ارتفاع منخفض جداً يحدد منطقة، وينتج غالباً عن شد عضلة، مثل الخط المأبضي (popliteal line) للظنبوب."
+            },
+            {
+             "t": "8. Styloid",
+             "a": "٨. الناتئ الإبري (Styloid)",
+             "d": "A thick pin-like projection, e.g. styloid process of the ulna of some animals.",
+             "da": "بروز سميك يشبه الدبوس، مثل الناتئ الإبري لزند بعض الحيوانات."
+            },
+            {
+             "t": "9. Hamulus",
+             "a": "٩. الخطّاف (Hamulus)",
+             "d": "A curved process looking like a hook, e.g. hamulus of the pterygoid bone of the skull.",
+             "da": "نتوء منحنٍ يشبه الخطاف، مثل خطّاف العظم الجناحي (pterygoid) في الجمجمة."
+            },
+            {
+             "t": "10. Epicondyle",
+             "a": "١٠. فوق اللقمة (Epicondyle)",
+             "d": "A non-articular projection in connection with the condyle, e.g. epicondyles of the femur.",
+             "da": "نتوء غير مفصلي متصل باللقمة، مثل فوق لقمتي الفخذ."
+            },
+            {
+             "t": "11. Trochanter",
+             "a": "١١. المدور (Trochanter)",
+             "d": "It is a tuberosity related to running, usually with square cut margins.",
+             "da": "حدبة مرتبطة بالجري وحوافها عادة مربعة القطع."
+            },
+            {
+             "t": "12. Cornu (coronoid)",
+             "a": "١٢. القرن (Cornu / Coronoid)",
+             "d": "Looks like the tip of a deer horn, e.g. coronoid process of the mandible.",
+             "da": "يشبه طرف قرن الغزال، مثل النتوء الإكليلي (coronoid) للفك السفلي."
+            },
+            {
+             "t": "13. Ridge",
+             "a": "١٣. الحرف (Ridge)",
+             "d": "A linear elevation with a sharp border.",
+             "da": "ارتفاع خطي ذو حافة حادة."
+            },
+            {
+             "t": "14. Border",
+             "a": "١٤. الحافة (Border)",
+             "d": "Separates between two surfaces, e.g. borders of the tibia.",
+             "da": "تفصل بين سطحين، مثل حواف الظنبوب."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "II. Bony depressions",
+         "a": "ثانياً: التجاويف العظمية",
+         "c": [
+          {
+           "t": "A. Articular depressions",
+           "a": "أ. التجاويف المفصلية",
+           "c": [
+            {
+             "t": "1. Glenoid cavity",
+             "a": "١. التجويف الحقاني (Glenoid cavity)",
+             "d": "It is a shallow articular concavity as that of the scapula.",
+             "da": "تقعر مفصلي ضحل، مثل تقعر لوح الكتف."
+            },
+            {
+             "t": "2. Cotyloid",
+             "a": "٢. التجويف الحُقّي (Cotyloid)",
+             "d": "It is a deep articular concavity, e.g. acetabulum.",
+             "da": "تقعر مفصلي عميق، مثل الحُق (acetabulum)."
+            },
+            {
+             "t": "3. Notch",
+             "a": "٣. الحزّ (Notch)",
+             "d": "An articular indentation, e.g. semilunar notch of the ulna which articulates with the condyles of the humerus.",
+             "da": "انبعاج مفصلي، مثل الحز الهلالي (semilunar notch) للزند الذي يتمفصل مع لقمتي العضد."
+            }
+           ]
+          },
+          {
+           "t": "B. Non-articular depressions",
+           "a": "ب. التجاويف غير المفصلية",
+           "c": [
+            {
+             "t": "1. Fossa",
+             "a": "١. الحفرة (Fossa)",
+             "d": "It is a large non-articular depression, e.g. atlantal fossa and subscapular fossa. It may be shallow or deep.",
+             "da": "تجويف كبير غير مفصلي، مثل الحفرة الأطلسية والحفرة تحت الكتف (subscapular fossa). وقد تكون ضحلة أو عميقة."
+            },
+            {
+             "t": "2. Fovea",
+             "a": "٢. النقرة (Fovea)",
+             "d": "It is a small non-articular depression, e.g. fovea capitis on the femur head.",
+             "da": "تجويف صغير غير مفصلي، مثل نقرة رأس الفخذ (fovea capitis)."
+            },
+            {
+             "t": "3. Foramen",
+             "a": "٣. الثقب (Foramen)",
+             "d": "It is a perforation in bones and acts as a passage for the vessels, nerves, etc., e.g. foramen magnum in the skull.",
+             "da": "ثقب في العظام يعمل كممر للأوعية والأعصاب وغيرها، مثل الثقب العظيم (foramen magnum) في الجمجمة."
+            },
+            {
+             "t": "4. Fissure",
+             "a": "٤. الشق (Fissure)",
+             "d": "An elongated deficiency in the bone appearing like a cleft, e.g. palatine fissure of the skull.",
+             "da": "نقص مستطيل في العظم يظهر كالشق، مثل الشق الحنكي (palatine fissure) في الجمجمة."
+            },
+            {
+             "t": "5. Canal",
+             "a": "٥. القناة (Canal)",
+             "d": "A passage with two openings through one or more bones, e.g. vertebral canal and canals of the skull.",
+             "da": "ممر له فتحتان عبر عظم أو أكثر، مثل القناة الفقرية وقنوات الجمجمة."
+            },
+            {
+             "t": "6. Hiatus",
+             "a": "٦. الفرجة (Hiatus)",
+             "d": "A small narrow passage or gap, one opening of which is seen while the other opening is hidden.",
+             "da": "ممر أو فجوة صغيرة ضيقة، تُرى إحدى فتحتيها بينما الأخرى مخفية."
+            },
+            {
+             "t": "7. Meatus",
+             "a": "٧. المجرى (Meatus)",
+             "d": "A shallow elongated passage.",
+             "da": "ممر ضحل مستطيل."
+            },
+            {
+             "t": "8. Sulcus (groove)",
+             "a": "٨. الميزاب (Sulcus = groove)",
+             "d": "An elongated depression having edges or borders.",
+             "da": "انخفاض مستطيل له حواف أو حدود."
+            },
+            {
+             "t": "9. Sinus",
+             "a": "٩. الجيب (Sinus)",
+             "d": "It is an air cavity within a bone. It is lined with the mucous membrane and connected with the exterior.",
+             "da": "تجويف هوائي داخل العظم، تبطنه الغشاء المخاطي ويتصل بالخارج."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -2260,8 +3127,2834 @@
       }
      }
     ]
+   },
+   {
+    "subject": "anatomy",
+    "id": "lecture-2-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الثانية",
+    "title_en": "Lecture 2 summary",
+    "terms": [
+     [
+      "Osteology",
+      "علم العظام"
+     ],
+     [
+      "Skeleton",
+      "الهيكل العظمي (كلمة يونانية معناها \"الجاف\")"
+     ],
+     [
+      "Exo-skeleton / Endo-skeleton",
+      "هيكل خارجي / هيكل داخلي"
+     ],
+     [
+      "Axial / Appendicular / Splanchnic",
+      "محوري / طرفي / حشوي"
+     ],
+     [
+      "Epiphysis / Metaphysis / Diaphysis",
+      "المشاشة (رأس العظمة) / منطقة النمو / الجذع"
+     ],
+     [
+      "Epiphyseal (growth) plate",
+      "صفيحة النمو المشاشية"
+     ],
+     [
+      "Periosteum / Endosteum",
+      "السمحاق (الغلاف الخارجي) / الغشاء المبطن للنخاع"
+     ],
+     [
+      "Osteon (Haversian system)",
+      "الوحدة الوظيفية للعظم (النظام الهافرسي)"
+     ],
+     [
+      "Osteoblasts / Osteoclasts / Osteocytes",
+      "الخلايا البانية / الكاسرة / العظمية الناضجة"
+     ],
+     [
+      "Red / Yellow bone marrow",
+      "النخاع الأحمر / الأصفر"
+     ],
+     [
+      "Pneumatic bones",
+      "العظام الهوائية"
+     ],
+     [
+      "Sesamoid bones",
+      "العظام السمسمية"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "The skeleton",
+      "a": "الهيكل العظمي",
+      "pts": [
+       [
+        "A term applied to the framework of hard structures (bones and cartilages) which support and protect the soft tissues of animals.",
+        "الهيكل العظمي هو الإطار المكوّن من التراكيب الصلبة (العظام والغضاريف) اللي بتدعم الأنسجة الرخوة للحيوانات وتحميها."
+       ],
+       [
+        "The term skeleton comes from a Greek word meaning \"dried up\".",
+        "كلمة skeleton أصلها كلمة يونانية معناها \"الجاف\"."
+       ],
+       [
+        "NB: All the bones and articulations of the body make up the passive part of the locomotor apparatus.",
+        "ملحوظة: كل عظام الجسم ومفاصله بتكوّن الجزء السلبي (passive) من الجهاز الحركي (locomotor apparatus)."
+       ]
+      ]
+     },
+     {
+      "t": "1. Classification of the skeleton",
+      "a": "١. تصنيف الهيكل العظمي",
+      "pts": [
+       [
+        "A) According to situation of the bones: Exo-skeleton (external, derived from ectoderm) or Endo-skeleton (embedded in soft tissues).",
+        "أ) حسب موضع العظام: هيكل خارجي (Exo-skeleton) بيقع برّه الجسم وبيتشتق من الإكتوديرم، أو هيكل داخلي (Endo-skeleton) مغروس جوّه الأنسجة الرخوة."
+       ],
+       [
+        "B) According to position of the bones: Axial, Appendicular or Splanchnic (visceral) skeleton.",
+        "ب) حسب مكان العظام: هيكل محوري (Axial) أو طرفي (Appendicular) أو حشوي (Splanchnic / visceral)."
+       ],
+       [
+        "C) Phylogenic classification: Membranous, Cartilaginous or Bony skeleton.",
+        "ج) التصنيف النشوئي (Phylogenic): هيكل غشائي (Membranous) أو غضروفي (Cartilaginous) أو عظمي (Bony)."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Type",
+         "النوع"
+        ],
+        [
+         "Where / what",
+         "مكانه أو وصفه"
+        ],
+        [
+         "Examples",
+         "أمثلة"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Exo-skeleton",
+          "هيكل خارجي"
+         ],
+         [
+          "Situated externally, derived from ectoderm.",
+          "بيقع خارج الجسم وبيتشتق من الإكتوديرم (ectoderm)."
+         ],
+         [
+          "Shells of many invertebrates, scales of fishes, shields of turtles, feathers, hair and hoofs of higher vertebrates.",
+          "أصداف كتير من اللافقاريات، حراشف الأسماك، دروع السلاحف، وريش وشعر وحوافر الفقاريات العليا."
+         ]
+        ],
+        [
+         [
+          "Endo-skeleton",
+          "هيكل داخلي"
+         ],
+         [
+          "Embedded in the soft tissues.",
+          "مغروس جوّه الأنسجة الرخوة."
+         ],
+         [
+          "The skeleton of higher animals.",
+          "هيكل الحيوانات العليا."
+         ]
+        ],
+        [
+         [
+          "Axial skeleton",
+          "هيكل محوري"
+         ],
+         [
+          "The bones of the midline of the body.",
+          "عظام الخط الناصف للجسم."
+         ],
+         [
+          "Skull, vertebral column, ribs and sternum.",
+          "الجمجمة والعمود الفقري والضلوع وعظمة القص (sternum)."
+         ]
+        ],
+        [
+         [
+          "Appendicular skeleton",
+          "هيكل طرفي"
+         ],
+         [
+          "The bones of the limbs.",
+          "عظام الأطراف."
+         ],
+         [
+          "Bones of the thoracic and pelvic limbs.",
+          "عظام الطرفين الصدري (الأمامي) والحوضي (الخلفي)."
+         ]
+        ],
+        [
+         [
+          "Splanchnic (visceral) skeleton",
+          "هيكل حشوي"
+         ],
+         [
+          "Certain bones developed in the substance of some soft organs.",
+          "عظام معينة بتتكوّن جوّه نسيج بعض الأعضاء الرخوة."
+         ],
+         [
+          "Os penis of the dog, Os cordis in the heart of ruminants, Ossa diaphragmaticus in the diaphragm of the camel, Entoglossal bone in the tongue of birds.",
+          "عظمة القضيب في الكلب (Os penis)، وعظمة القلب (Os cordis) في المجترات، وعظمة الحجاب الحاجز (Ossa diaphragmaticus) في الجمل، والعظمة اللسانية (Entoglossal) في لسان الطيور."
+         ]
+        ],
+        [
+         [
+          "Membranous skeleton",
+          "هيكل غشائي"
+         ],
+         [
+          "Phylogenic: a membrane or connective tissue, no hard skeleton.",
+          "نشوئياً: غشاء أو نسيج ضام من غير هيكل صلب."
+         ],
+         [
+          "Invertebrates.",
+          "اللافقاريات."
+         ]
+        ],
+        [
+         [
+          "Cartilaginous skeleton",
+          "هيكل غضروفي"
+         ],
+         [
+          "Phylogenic: made of cartilage.",
+          "نشوئياً: مكوّن من غضاريف."
+         ],
+         [
+          "Cartilaginous fishes.",
+          "الأسماك الغضروفية."
+         ]
+        ],
+        [
+         [
+          "Bony skeleton",
+          "هيكل عظمي"
+         ],
+         [
+          "Phylogenic: a hard bony skeleton.",
+          "نشوئياً: هيكل عظمي صلب."
+         ],
+         [
+          "Higher vertebrates.",
+          "الفقاريات العليا."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "2. Classification of the bones",
+      "a": "٢. تصنيف العظام",
+      "pts": [
+       [
+        "A) According to their situation: bones of the head, neck, trunk, limbs and tail.",
+        "أ) حسب مكانها: عظام الرأس والرقبة والجذع (trunk) والأطراف والذيل."
+       ],
+       [
+        "B) According to shape: tubular bones (long, short, reduced long), short, flat, irregular, pneumatic and sesamoid bones.",
+        "ب) حسب الشكل: عظام أنبوبية (طويلة وقصيرة وطويلة مختزلة)، وقصيرة، ومسطحة، وغير منتظمة، وهوائية، وسمسمية."
+       ],
+       [
+        "A long bone has a shaft (body / diaphysis) and two extremities (epiphyses). The diaphysis is connected to the epiphysis by the metaphysis, which contains the epiphyseal plate (physis or growth plate).",
+        "العظمة الطويلة ليها جذع (diaphysis) وطرفين (epiphyses)، والجذع بيتصل بالمشاشة عن طريق منطقة النمو (metaphysis) اللي فيها صفيحة النمو (epiphyseal plate)."
+       ],
+       [
+        "The epiphyseal plate is a hyaline cartilage in immature bone and causes increase in length of the bone in one direction.",
+        "صفيحة النمو غضروف هياليني (hyaline cartilage) في العظم غير المكتمل، وهي المسؤولة عن زيادة طول العظمة في اتجاه واحد."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Type",
+         "النوع"
+        ],
+        [
+         "Features",
+         "الصفات"
+        ],
+        [
+         "Examples",
+         "أمثلة"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Long tubular",
+          "أنبوبية طويلة"
+         ],
+         [
+          "Long, cylindrical, weight bearing; grow in one direction; shaft and two extremities; have a medullary cavity.",
+          "طويلة وأسطوانية وشيلّة للوزن، بتنمو في اتجاه واحد، ليها جذع وطرفين وتجويف نخاعي (medullary cavity)."
+         ],
+         [
+          "Femur, humerus.",
+          "عظمة الفخذ (femur) وعظمة العضد (humerus)."
+         ]
+        ],
+        [
+         [
+          "Short tubular",
+          "أنبوبية قصيرة"
+         ],
+         [
+          "Short but still tubular.",
+          "قصيرة لكن لسه أنبوبية الشكل."
+         ],
+         [
+          "Phalanges.",
+          "السُلاميات (phalanges)."
+         ]
+        ],
+        [
+         [
+          "Reduced long tubular",
+          "أنبوبية طويلة مختزلة"
+         ],
+         [
+          "Incompletely developed long bones, extended in one direction but without a medullary cavity.",
+          "عظام طويلة غير مكتملة النمو، ممتدة في اتجاه واحد لكن من غير تجويف نخاعي."
+         ],
+         [
+          "Small metacarpal and metatarsal bones, fibula and ulna of the horse.",
+          "العظام المشطية والقدمية الصغيرة (small metacarpal/metatarsal)، والشظية (fibula) والزند (ulna) في الحصان."
+         ]
+        ],
+        [
+         [
+          "Short bones",
+          "عظام قصيرة"
+         ],
+         [
+          "Short, partially smooth surfaced, mainly in joints, help in mobility; mainly spongy substance with a thin layer of cortical bone.",
+          "قصيرة وسطحها ناعم جزئياً، موجودة غالباً في المفاصل وبتساعد على الحركة؛ معظمها نسيج إسفنجي مع طبقة رفيعة من العظم القشري."
+         ],
+         [
+          "Carpal bones.",
+          "عظام الرسغ (carpal bones)."
+         ]
+        ],
+        [
+         [
+          "Flat bones",
+          "عظام مسطحة"
+         ],
+         [
+          "Plate like, extend in two dimensions; two compact layers enclosing a small amount of spongy substance.",
+          "زي الصفيحة، بتمتد في بُعدين؛ طبقتين مكتّزين بينهم شوية نسيج إسفنجي."
+         ],
+         [
+          "Scapula, ilium, bones of the skull.",
+          "لوح الكتف (scapula)، والحرقفة (ilium)، وعظام الجمجمة."
+         ]
+        ],
+        [
+         [
+          "Irregular bones",
+          "عظام غير منتظمة"
+         ],
+         [
+          "Small, irregular surface, mainly in the midline of the skeleton; projections for muscular attachments.",
+          "صغيرة وسطحها غير منتظم، موجودة غالباً في الخط الناصف للهيكل؛ عليها بروزات لتعلق العضلات."
+         ],
+         [
+          "Vertebrae.",
+          "الفقرات."
+         ]
+        ],
+        [
+         [
+          "Pneumatic bones",
+          "عظام هوائية"
+         ],
+         [
+          "Contain air spaces (instead of spongy or marrow) termed sinuses, lined with mucous membrane.",
+          "فيها فراغات هوائية (بدل النسيج الإسفنجي أو النخاع) اسمها الجيوب (sinuses)، مبطنة بغشاء مخاطي."
+         ],
+         [
+          "Frontal and maxillary bones of the skull, some bones of flying birds.",
+          "العظام الجبهية والفكية العلوية في الجمجمة، وبعض عظام الطيور الطائرة."
+         ]
+        ],
+        [
+         [
+          "Sesamoid bones",
+          "عظام سمسمية"
+         ],
+         [
+          "Small, resemble sesame seeds; diminish friction between tendon and bone and change the direction of tendons.",
+          "صغيرة شبه حبة السمسم؛ بتقلل الاحتكاك بين الوتر والعظمة وبتغيّر اتجاه الأوتار."
+         ],
+         [
+          "Patella, navicular bone (distal sesamoid), proximal sesamoid bones.",
+          "الرضفة (patella)، والعظمة الزورقية (navicular)، والعظام السمسمية الدانية."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "3. Structure of bone",
+      "a": "٣. تركيب العظم",
+      "pts": [
+       [
+        "Bone has an external shell of dense compact substance (cortex) within which is the loosely arranged spongy substance. In a long bone the shaft is hollowed to form the medullary cavity.",
+        "العظمة ليها غلاف خارجي من النسيج المكتّز الكثيف (compact / cortex) وجوّاه النسيج الإسفنجي (spongy). وفي العظمة الطويلة الجذع بيكون مجوّف مكوّناً التجويف النخاعي (medullary cavity)."
+       ],
+       [
+        "The compact substance consists of groups of lamellae (longitudinal or concentric). The concentric lamellae (osteons) enclose the Haversian canal, which contains Haversian blood vessels.",
+        "النسيج المكتّز بيتكوّن من مجموعات صفائح (lamellae) طولية أو متحدة المركز. الصفائح متحدة المركز (osteons) بتحيط بالقناة الهافرسية (Haversian canal) اللي فيها الأوعية الدموية الهافرسية."
+       ],
+       [
+        "The thickness of the compact substance varies with the stress and strain beared by the bone: thickest in or near the middle of the shaft, thinning toward the extremities, very thin and especially dense and smooth at the articular surface.",
+        "سماكة النسيج المكتّز بتختلف حسب الضغط والشد اللي بيتعرض لهم العظم: أسمك ما تكون عند أو قرب منتصف الجذع، وبتقل ناحية الأطراف، وبتبقى رفيعة جداً وأكثر كثافة ونعومة عند السطح المفصلي."
+       ],
+       [
+        "The spongy substance (cancellous tissue): delicate bony plates and spicules running in various directions and intercrossing, forming a network of spongy appearance. The spaces between the plates are occupied by bone marrow. It forms the bulk of short bones and the extremities of long bones, and extends a variable distance along the shaft.",
+        "النسيج الإسفنجي (cancellous): صفائح وشظايا عظمية رقيقة بتجري في اتجاهات مختلفة وبتتقاطع مكوّنة شبكة إسفنجية الشكل، والفراغات بين الصفائح بيملاها نخاع العظم. بيكوّن معظم العظام القصيرة وأطراف العظام الطويلة، وبيمتد مسافة متغيرة على طول الجذع."
+       ],
+       [
+        "In a flat bone of the cranium: an outer layer of ordinary compact bone (lamina externa) and an inner layer of dense bone (lamina interna), with a variable amount of spongy bone between them termed diploe.",
+        "في العظام المسطحة للجمجمة: طبقة خارجية من العظم المكتّز العادي (lamina externa) وطبقة داخلية من العظم الكثيف (lamina interna)، وبينهم كمية متغيرة من العظم الإسفنجي اسمها الديبلويه (diploe)."
+       ],
+       [
+        "The periosteum is a thin, strong, pale pink connective tissue membrane investing the outer surface of the bone except where covered with articular cartilage. It is attached to the bone by connective tissue fibers (Sharpey's fibers) penetrating the bone through special canaliculi.",
+        "السمحاق (periosteum) غشاء من نسيج ضام رفيع وقوي لونه وردي شاحب، بيغلّف السطح الخارجي للعظمة كله ما عدا الأماكن المغطاة بالغضروف المفصلي. بيتصل بالعظمة بألياف نسيج ضام (ألياف شاربي Sharpey's fibers) بينفذ جوّه العظم عبر قنوات خاصة."
+       ],
+       [
+        "The periosteum has two layers: an outer fibrous layer and an inner bone-forming (osteogenic) layer. It is rich in nerves and vessels, so it is responsible for nutrition and growth of bone thickness; growth in thickness is due to osteoblasts in the inner periosteal layer.",
+        "السمحاق ليه طبقتين: طبقة خارجية ليفية وطبقة داخلية بانية للعظم (osteogenic). غني بالأعصاب والأوعية، عشان كده مسؤول عن تغذية العظم ونموه في السماكة؛ والنمو في السماكة بيحصل بسبب الخلايا البانية (osteoblasts) الموجودة في الطبقة الداخلية للسمحاق."
+       ],
+       [
+        "The endosteum is a thin fibrous membrane lining the medullary cavity and the larger Haversian canals.",
+        "الإندوستيوم (endosteum) غشاء ليفي رفيع بيبطن التجويف النخاعي والقنوات الهافرسية الكبيرة."
+       ],
+       [
+        "The bone marrow occupies the spaces of the spongy bone and the medullary cavity of long bones. In the adult there are two types: red and yellow.",
+        "نخاع العظم بيملا فراغات العظم الإسفنجي والتجويف النخاعي للعظام الطويلة. وفي الحيوان البالغ نوعين: أحمر وأصفر."
+       ],
+       [
+        "Red bone marrow: a fine red mass of reticular tissue containing the cells directly concerned with haemopoiesis and bone formation, penetrated by nerves and blood vessels. Its red colour comes from blood vessels and blood elements; the yellow colour of yellow marrow is due to fat cells.",
+        "النخاع الأحمر: كتلة حمراء رقيقة من نسيج شبكي (reticular) فيها الخلايا المسؤولة مباشرة عن تكوين الدم (haemopoiesis) وتكوين العظم، ومخترَق بالأعصاب والأوعية الدموية. لونه الأحمر من الأوعية وعناصر الدم، أما لون النخاع الأصفر فسببه الخلايا الدهنية."
+       ],
+       [
+        "During development and growth red marrow predominates (embryos and newborns have only red marrow); with growth it is gradually replaced by yellow marrow, which in adults fills the medullary cavities of tubular bones entirely.",
+        "أثناء النمو النخاع الأحمر هو الغالب (الأجنّة وحديثي الولادة عندهم نخاع أحمر بس)، ومع النمو بيتبدل تدريجياً بالنخاع الأصفر اللي بيملا تجاويف العظام الأنبوبية كلها في البالغين."
+       ],
+       [
+        "The morphofunctional unit of bone is the osteon (Haversian system): a system of bony lamellae arranged concentrically around a Haversian canal containing nerves and vessels. Bone lamellae consist of osteocytes, their lacunae, interconnecting canaliculi and matrix.",
+        "الوحدة المورفولوجية الوظيفية للعظم هي الأوستيون (osteon / النظام الهافرسي): صفائح عظمية مترتبة بشكل متحد المركز حوالين قناة هافرسية فيها أعصاب وأوعية دموية. والصفائح العظمية بتتكوّن من الخلايا العظمية (osteocytes) وفراغاتها (lacunae) والقنوات الرابطة (canaliculi) والمادة الأساسية (matrix)."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Cell type",
+         "نوع الخلية"
+        ],
+        [
+         "Role",
+         "وظيفتها"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Osteoblasts",
+          "الخلايا البانية للعظم"
+         ],
+         [
+          "Bone-forming cells.",
+          "خلايا بتبني العظم."
+         ]
+        ],
+        [
+         [
+          "Osteoclasts",
+          "الخلايا الكاسرة للعظم"
+         ],
+         [
+          "Resorb or break down the bone.",
+          "خلايا بتهدم العظم وبتكسره."
+         ]
+        ],
+        [
+         [
+          "Osteocytes",
+          "الخلايا العظمية الناضجة"
+         ],
+         [
+          "Mature bone cells. An equilibrium between osteoblasts and osteoclasts maintains the bone tissue.",
+          "خلايا عظمية ناضجة. والاتزان بين الخلايا البانية والكاسرة هو اللي بيحافظ على نسيج العظم."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "4. Blood supply of the bone",
+      "a": "٤. التغذية الدموية للعظم",
+      "pts": [
+       [
+        "1. The periosteal arteries ramify in the periosteum and give small branches entering the minute openings of the Haversian canals of the compact substance; other branches enter the extremities of long bones and supply the spongy bone.",
+        "١. الشرايين السمحاقية (periosteal arteries) بتتفرع في السمحاق وبتدي فروع صغيرة بتدخل الفتحات الدقيقة للقنوات الهافرسية في النسيج المكتّز، وفروع تانية بتدخل أطراف العظام الطويلة بتغذي العظم الإسفنجي."
+       ],
+       [
+        "2. The nutrient or medullary artery (in long bones) enters at the nutrient foramen, passes in a canal through the compact substance and ramifies in the marrow; its branches anastomose with the central branches of the periosteal set.",
+        "٢. الشريان المغذي أو النخاعي (nutrient / medullary artery) في العظام الطويلة بيدخل من الثقبة المغذية (nutrient foramen) وبيعدي في قناة عبر النسيج المكتّز ويتفرع في النخاع، وفروعه بتتصل (anastomose) مع الفروع المركزية للشرايين السمحاقية."
+       ],
+       [
+        "3. Epiphysial arteries enter the bone at the epiphysis. 4. Metaphysial arteries enter at the metaphysis.",
+        "٣. الشرايين المشاشية (epiphysial) بتدخل العظمة عند المشاشة. ٤. الشرايين الميتافيزية (metaphysial) بتدخل عند منطقة النمو."
+       ],
+       [
+        "No lymphatic vessels are present within the bone.",
+        "ملحوظة: مفيش أوعية ليمفاوية جوّه العظم."
+       ]
+      ]
+     },
+     {
+      "t": "5. Nerves of the bone",
+      "a": "٥. أعصاب العظم",
+      "pts": [
+       [
+        "The bone is innervated by special sensory nerve endings (Vater-Pacini corpuscles) present in the periosteum.",
+        "العظم بيتعصب بنهايات عصبية حسية خاصة اسمها أجسام فاتر-باشيني (Vater-Pacini corpuscles) موجودة في السمحاق."
+       ]
+      ]
+     },
+     {
+      "t": "6. Chemical composition and physical properties",
+      "a": "٦. التركيب الكيميائي والخواص الفيزيائية للعظم",
+      "pts": [
+       [
+        "Bone (as a tissue) is a mineralized connective tissue, mainly composed of inorganic mineral salts and organic matter (the slide gives the ratio as 1:2, as written).",
+        "العظم (كنسيج) هو نسيج ضام متمعدن (mineralized connective tissue)، بيتكوّن أساساً من أملاح معدنية غير عضوية ومادة عضوية (الشريحة مكتوب فيها النسبة ١:٢ زي ما هي)."
+       ],
+       [
+        "Organic matter: bone cells, ossein, collagen fibers and the matrix (intercellular substance). It gives the bone toughness and elasticity.",
+        "المادة العضوية: خلايا العظم والأوسين (ossein) وألياف الكولاجين والمادة الأساسية بين الخلايا (matrix). هي اللي بتدي العظم المتانة والمرونة (toughness & elasticity)."
+       ],
+       [
+        "Inorganic matter: mainly calcium phosphate (85%), calcium carbonate (10%), magnesium phosphate, sodium carbonate and sodium chloride. It gives the bone hardness.",
+        "المادة غير العضوية: أساساً فوسفات الكالسيوم (٨٥٪) وكربونات الكالسيوم (١٠٪) وفوسفات الماغنسيوم وكربونات وكلوريد الصوديوم. هي اللي بتدي العظم الصلابة (hardness)."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "State",
+         "الحالة"
+        ],
+        [
+         "What happens",
+         "اللي بيحصل"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Fresh / boiled and bleached",
+          "طازج / مغلي ومُبيّض"
+         ],
+         [
+          "The colour of bone is yellowish white in the fresh state, and becomes white when boiled and bleached.",
+          "لون العظم أبيض مصفر وهو طازج، وبيتحول لأبيض لما يتغلي ويتبيّض."
+         ]
+        ],
+        [
+         [
+          "Exposed to acid (HCl)",
+          "معرض لحمض (HCl)"
+         ],
+         [
+          "The calcium phosphate salts dissolve (decalcification), while the organic material remains and preserves the shape of the bone, although soft and elastic.",
+          "أملاح فوسفات الكالسيوم بتذوب (إزالة التكلس decalcification)، والمادة العضوية بتفضل محافظة على شكل العظمة لكنها بتبقى طرية ومرنة."
+         ]
+        ],
+        [
+         [
+          "Burned",
+          "محروق"
+         ],
+         [
+          "The organic material burns away; the inorganic remains and preserves the shape and hardness, although the bone is now fragile.",
+          "المادة العضوية بتحترق، وغير العضوية بتفضل محافظة على الشكل والصلابة، لكن العظمة بتبقى هشة (fragile)."
+         ]
+        ],
+        [
+         [
+          "Young animals",
+          "الحيوانات الصغيرة"
+         ],
+         [
+          "Bones contain a greater amount of ossein and are highly pliable, so fractures are rare.",
+          "العظام فيها نسبة أوسين أكبر ومرنة جداً (pliable)، عشان كده الكسور نادرة."
+         ]
+        ],
+        [
+         [
+          "Old aged animals",
+          "الحيوانات الكبيرة في السن"
+         ],
+         [
+          "The inorganic materials are more, so bones become less elastic, more fragile, and fractures are common.",
+          "المواد غير العضوية أكتر، فالعظام بتقل مرونتها وبتبقى أكثر هشاشة، والكسور شائعة."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "7. Growth of bone",
+      "a": "٧. نمو العظم",
+      "pts": [
+       [
+        "The flat bones of the skull increase in size by continued ossification at the margins of the connective tissue.",
+        "العظام المسطحة للجمجمة بتكبر عن طريق استمرار التعظم (ossification) عند حواف النسيج الضام."
+       ],
+       [
+        "In a long bone, the epiphysial (growth) plate cartilage remains between the epiphysis and the diaphysis, and is replaced by bone after growth is complete.",
+        "في العظمة الطويلة، غضروف صفيحة النمو (epiphysial plate) بيفضل بين المشاشة والجذع، وبيتبدل بعظم بعد ما النمو يكتمل."
+       ],
+       [
+        "Physeal closure times (when ossification of the epiphyseal plate occurs) are important tools in aging animals; most closure times are radiographically defined.",
+        "مواعيد غلق صفيحة النمو (physeal closure) أدوات مهمة لتحديد عمر الحيوانات، ومعظمها بيتحدد بالأشعة السينية (radiographically)."
+       ],
+       [
+        "The width of the bone increases by growth at the subperiosteal membrane.",
+        "عرض العظمة بيزيد بالنمو عند الغشاء تحت السمحاق (subperiosteal membrane)."
+       ]
+      ]
+     },
+     {
+      "t": "8. The function of the skeleton",
+      "a": "٨. وظيفة الهيكل العظمي",
+      "pts": [
+       [
+        "The bone system performs functions of mechanical or biological significance.",
+        "الجهاز العظمي بيقوم بوظايف ميكانيكية ووظايف بيولوجية."
+       ],
+       [
+        "Mechanical - Protection: the vertebral canal protects the spinal cord; the bones of the cranium (brain cage) protect the brain; the thoracic cage protects the vital organs of the thoracic cavity (heart, lungs); the pelvis protects the reproductive organs.",
+        "ميكانيكية - الحماية: القناة الفقرية بتحمي الحبل الشوكي، وعظام الجمجمة (قفص المخ) بتحمي المخ، والقفص الصدري بيحمي الأعضاء الحيوية في الصدر (القلب والرئتين)، والحوض بيحمي الأعضاء التناسلية."
+       ],
+       [
+        "Mechanical - Support (weight bearing): provided by the attachment of soft tissues and organs to different parts of the skeleton.",
+        "ميكانيكية - الدعم وشيل الوزن: عن طريق تعلق الأنسجة الرخوة والأعضاء بأجزاء الهيكل المختلفة."
+       ],
+       [
+        "Mechanical - Levers: bones have the structure of long and short levers connected by mobile articulations and set in motion by muscles regulated by the nervous system.",
+        "ميكانيكية - الروافع: العظام بتشتغل كروافع طويلة وقصيرة مربوطة بمفاصل متحركة وبتحركها العضلات اللي بينظمها الجهاز العصبي."
+       ],
+       [
+        "Biological - Mineral storage: the skeleton is a reservoir of mineral salts (phosphorus, calcium, iron); important in understanding metabolic diseases (rickets etc.) and in diagnosis with x-rays.",
+        "بيولوجية - تخزين المعادن: الهيكل مخزن للأملاح المعدنية (الفوسفور والكالسيوم والحديد)، وده مهم في فهم أمراض الأيض (زي الكساح rickets) وفي التشخيص بالأشعة السينية."
+       ],
+       [
+        "Biological - Haemopoiesis: the skeleton performs the function of blood formation in the bone marrow (the slide sentence is missing a word, kept with its meaning).",
+        "بيولوجية - تكوين الدم (haemopoiesis): الهيكل بيقوم بوظيفة تكوين الدم في نخاع العظم (جملة الشريحة ناقصها كلمة، اتكتبت بمعناها)."
+       ]
+      ]
+     },
+     {
+      "t": "9. Descriptive terms - I. Bony elevations (projections)",
+      "a": "٩. المصطلحات الوصفية - أولاً: البروزات العظمية",
+      "pts": [
+       [
+        "Articular projections are divided by shape into head, condyle, trochlea and capitulum.",
+        "البروزات المفصلية (articular) بتتقسم حسب الشكل لرأس (head) ولقمة (condyle) وبكرة (trochlea - مكتوبة \"Trochela\" في الشريحة غلط) ورأس صغير (capitulum)."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Term",
+         "المصطلح"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "مثال"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Head",
+          "رأس"
+         ],
+         [
+          "A rounded articular projection.",
+          "بروز مفصلي مستدير."
+         ],
+         [
+          "Head of the femur and humerus.",
+          "رأس عظمة الفخذ وعظمة العضد."
+         ]
+        ],
+        [
+         [
+          "Condyle",
+          "لقمة"
+         ],
+         [
+          "More or less spherical.",
+          "شبه كروي تقريباً."
+         ],
+         [
+          "Condyles on the distal extremity of the femur.",
+          "لقمتا الطرف البعيد لعظمة الفخذ."
+         ]
+        ],
+        [
+         [
+          "Trochlea",
+          "بكرة"
+         ],
+         [
+          "Pulley-like.",
+          "شبه البكرة."
+         ],
+         [
+          "Trochlea of the femur, on which the patella slides.",
+          "بكرة عظمة الفخذ اللي بتنزلق عليها الرضفة."
+         ]
+        ],
+        [
+         [
+          "Capitulum",
+          "رأس صغير"
+         ],
+         [
+          "Looking like a small head.",
+          "شكلها زي رأس صغير."
+         ],
+         ""
+        ],
+        [
+         [
+          "Process",
+          "ناتئ"
+         ],
+         [
+          "An elongated projection.",
+          "بروز ممدود."
+         ],
+         [
+          "Spinous and transverse processes of vertebrae.",
+          "النتوءات الشوكية والمستعرضة للفقرات."
+         ]
+        ],
+        [
+         [
+          "Tuberosity",
+          "حدبة كبيرة"
+         ],
+         [
+          "A relatively large projection (bigger tubercle).",
+          "بروز كبير نسبياً (أكبر من الحديبة tubercle)."
+         ],
+         [
+          "Lateral tuberosity on the proximal extremity of the humerus.",
+          "الحدبة الجانبية على الطرف القريب لعظمة العضد."
+         ]
+        ],
+        [
+         [
+          "Tubercle",
+          "حديبة"
+         ],
+         [
+          "A small round elevation.",
+          "ارتفاع صغير مستدير."
+         ],
+         [
+          "Psoas minor tubercle.",
+          "حديبة العضلة القطنية الصغرى (psoas minor)."
+         ]
+        ],
+        [
+         [
+          "Crest",
+          "حرف"
+         ],
+         [
+          "An elongated thick ridge with well defined borders.",
+          "حرف ممدود سميك حدوده واضحة."
+         ],
+         [
+          "Crest of the tibia.",
+          "حرف عظمة الظنبوب (tibia)."
+         ]
+        ],
+        [
+         [
+          "Spine",
+          "شوكة"
+         ],
+         [
+          "A small thorn-like projection with a pointed or thick tip.",
+          "بروز صغير شبه الشوكة بطرف مدبب أو سميك."
+         ],
+         [
+          "Spine of the tibia (pointed); spine of the scapula (thick).",
+          "شوكة الظنبوب (مدببة) وشوكة لوح الكتف (سميكة)."
+         ]
+        ],
+        [
+         [
+          "Neck",
+          "عنق"
+         ],
+         [
+          "A constriction following the head.",
+          "تضيّق بيجي بعد الرأس."
+         ],
+         [
+          "Neck of the humerus.",
+          "عنق عظمة العضد."
+         ]
+        ],
+        [
+         [
+          "Line",
+          "خط"
+         ],
+         [
+          "A very low elevation demarcating an area, often caused by the pull of a muscle.",
+          "ارتفاع واطي جداً بيحدد منطقة، غالباً بسبب شد عضلة."
+         ],
+         [
+          "Popliteal line of the tibia.",
+          "الخط المأبضي (popliteal) لعظمة الظنبوب."
+         ]
+        ],
+        [
+         [
+          "Styloid",
+          "إبري"
+         ],
+         [
+          "A thick pin-like projection.",
+          "بروز سميك شبه الإبرة."
+         ],
+         [
+          "Styloid process of the ulna of some animals.",
+          "الناتئ الإبري للزند في بعض الحيوانات."
+         ]
+        ],
+        [
+         [
+          "Hamulus",
+          "خطاف"
+         ],
+         [
+          "A curved hook-like process.",
+          "ناتئ منحني شبه الخطاف."
+         ],
+         [
+          "Hamulus of the pterygoid bone of the skull.",
+          "خطاف العظمة الجناحية (pterygoid) في الجمجمة."
+         ]
+        ],
+        [
+         [
+          "Epicondyle",
+          "فوق اللقمة"
+         ],
+         [
+          "A non-articular projection in connection with the condyle.",
+          "بروز غير مفصلي متصل باللقمة."
+         ],
+         [
+          "Epicondyles of the femur.",
+          "فوق لقمتي عظمة الفخذ."
+         ]
+        ],
+        [
+         [
+          "Trochanter",
+          "مدور"
+         ],
+         [
+          "A tuberosity related to running, usually with square-cut margins.",
+          "حدبة مرتبطة بالجري، حوافها غالباً مربعة القطع."
+         ],
+         [
+          "Trochanters of the femur.",
+          "مدورات عظمة الفخذ."
+         ]
+        ],
+        [
+         [
+          "Cornu (coronoid)",
+          "قرني"
+         ],
+         [
+          "Like the tip of a deer horn.",
+          "شبه طرف قرن الغزال."
+         ],
+         [
+          "Coronoid process of the mandible.",
+          "الناتئ الإكليلي (coronoid) للفك السفلي."
+         ]
+        ],
+        [
+         [
+          "Ridge",
+          "حرف حاد"
+         ],
+         [
+          "A linear elevation with a sharp border.",
+          "ارتفاع خطي حافته حادة."
+         ],
+         ""
+        ],
+        [
+         [
+          "Border",
+          "حد"
+         ],
+         [
+          "Separates between two surfaces.",
+          "بيفصل بين سطحين."
+         ],
+         [
+          "Borders of the tibia.",
+          "حدود عظمة الظنبوب."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "9. Descriptive terms - II. Bony depressions",
+      "a": "٩. المصطلحات الوصفية - ثانياً: التجاويف العظمية",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Term",
+         "المصطلح"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "مثال"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Glenoid cavity",
+          "حفرة حقانية"
+         ],
+         [
+          "A shallow articular concavity.",
+          "تجويف مفصلي ضحل."
+         ],
+         [
+          "Glenoid cavity of the scapula.",
+          "الحفرة الحقانية للوح الكتف."
+         ]
+        ],
+        [
+         [
+          "Cotyloid",
+          "كأسي"
+         ],
+         [
+          "A deep articular concavity.",
+          "تجويف مفصلي عميق."
+         ],
+         [
+          "Acetabulum.",
+          "الحق (acetabulum)."
+         ]
+        ],
+        [
+         [
+          "Notch",
+          "ثلمة"
+         ],
+         [
+          "An articular indentation.",
+          "انبعاج مفصلي."
+         ],
+         [
+          "Semilunar notch of the ulna, articulating with the condyles of the humerus.",
+          "الثقبة نصف القمرية للزند، بتتفصل مع لقمتي العضد."
+         ]
+        ],
+        [
+         [
+          "Fossa",
+          "حفرة"
+         ],
+         [
+          "A large non-articular depression; may be shallow or deep.",
+          "تجويف كبير غير مفصلي، ممكن يكون ضحل أو عميق."
+         ],
+         [
+          "Atlantal fossa and subscapular fossa.",
+          "حفرة الفهقة (atlantal) وحفرة تحت لوح الكتف (subscapular)."
+         ]
+        ],
+        [
+         [
+          "Fovea",
+          "نقرة"
+         ],
+         [
+          "A small non-articular depression.",
+          "تجويف صغير غير مفصلي."
+         ],
+         [
+          "Fovea capitis on the head of the femur.",
+          "نقرة الرأس (fovea capitis) على رأس عظمة الفخذ."
+         ]
+        ],
+        [
+         [
+          "Foramen",
+          "ثقبة"
+         ],
+         [
+          "A perforation in bone; a passage for vessels, nerves etc.",
+          "ثقب في العظمة بيعدي فيه أوعية وأعصاب وغيرها."
+         ],
+         [
+          "Foramen magnum in the skull.",
+          "الثقبة العظمى (foramen magnum) في الجمجمة."
+         ]
+        ],
+        [
+         [
+          "Fissure",
+          "شق"
+         ],
+         [
+          "An elongated deficiency in the bone, like a cleft.",
+          "نقص ممدود في العظمة شبه الشق."
+         ],
+         [
+          "Palatine fissure of the skull.",
+          "الشق الحنكي (palatine) في الجمجمة."
+         ]
+        ],
+        [
+         [
+          "Canal",
+          "قناة"
+         ],
+         [
+          "A passage with two openings through one or more bones.",
+          "ممر ليه فتحتين عبر عظمة أو أكتر."
+         ],
+         [
+          "Vertebral canal and canals of the skull.",
+          "القناة الفقرية وقنوات الجمجمة."
+         ]
+        ],
+        [
+         [
+          "Hiatus",
+          "فتحة صغيرة"
+         ],
+         [
+          "A small narrow passage or gap; one opening seen, the other hidden.",
+          "ممر أو فجوة ضيقة صغيرة، فتحتها ظاهرة والتانية مخفية."
+         ],
+         ""
+        ],
+        [
+         [
+          "Meatus",
+          "صماخ"
+         ],
+         [
+          "A shallow elongated passage.",
+          "ممر ممدود ضحل."
+         ],
+         ""
+        ],
+        [
+         [
+          "Sulcus (groove)",
+          "أخدود"
+         ],
+         [
+          "An elongated depression having edges or borders.",
+          "تجويف ممدود ليه حواف."
+         ],
+         ""
+        ],
+        [
+         [
+          "Sinus",
+          "جيب"
+         ],
+         [
+          "An air cavity within a bone, lined with mucous membrane and connected with the exterior.",
+          "تجويف هوائي جوّه العظمة، مبطن بغشاء مخاطي ومتصل بالخارج."
+         ],
+         ""
+        ]
+       ]
+      }
+     }
+    ]
    }
   ],
-  "quizzes": []
+  "quizzes": [
+   {
+    "subject": "anatomy",
+    "id": "lecture-1-quiz",
+    "type": "quiz",
+    "title": "اختبار المحاضرة الأولى",
+    "title_en": "Lecture 1 quiz",
+    "note": [
+     "Questions are from the faculty question bank (the bank number is shown on each question). Answers and explanations are from the MCQ Solutions key.",
+     "الأسئلة من بنك أسئلة الكلية (رقم السؤال في البنك مكتوب على كل سؤال)، والإجابات والشرح من مفتاح حلول الـ MCQ."
+    ],
+    "questions": [
+     {
+      "n": 1,
+      "q": "When describing parts of the trunk, ……………. means toward the back (dorsum).",
+      "o": [
+       "Dorsal",
+       "Ventral",
+       "Cranial",
+       "Caudal"
+      ],
+      "a": 0,
+      "ex": "Dorsal means directed toward the back.",
+      "ea": "\"ظهري\" (Dorsal) يعني الاتجاه نحو الظهر.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 2,
+      "q": "When describing parts of the trunk, ……………. means toward the belly or abdomen (venter).",
+      "o": [
+       "Dorsal",
+       "Ventral",
+       "Cranial",
+       "Caudal"
+      ],
+      "a": 1,
+      "ex": "Ventral means directed toward the belly.",
+      "ea": "\"بطني\" (Ventral) يعني الاتجاه نحو البطن.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 3,
+      "q": "When describing parts of the trunk, ……………. means toward the head (cranium).",
+      "o": [
+       "Dorsal",
+       "Ventral",
+       "Cranial",
+       "Caudal"
+      ],
+      "a": 2,
+      "ex": "Cranial means directed toward the head.",
+      "ea": "\"قحفي\" (Cranial) يعني الاتجاه نحو الرأس.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 4,
+      "q": "When describing parts of the trunk, ……………. means toward the tail.",
+      "o": [
+       "Dorsal",
+       "Ventral",
+       "Cranial",
+       "Caudal"
+      ],
+      "a": 3,
+      "ex": "Caudal means directed toward the tail.",
+      "ea": "\"ذيلي\" (Caudal) يعني الاتجاه نحو الذيل.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 5,
+      "q": "When describing parts of the head, ……………. means toward the rostrum (nose).",
+      "o": [
+       "rostral",
+       "caudal",
+       "oral",
+       "aboral"
+      ],
+      "a": 0,
+      "ex": "Rostral means toward the nose.",
+      "ea": "\"خطمي\" (Rostral) يعني الاتجاه نحو الأنف في الرأس.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 6,
+      "q": "When describing parts of the head, ……………. means toward the tail (cauda).",
+      "o": [
+       "rostral",
+       "caudal",
+       "oral",
+       "aboral"
+      ],
+      "a": 1,
+      "ex": "Caudal means directed toward the tail.",
+      "ea": "\"ذيلي\" (Caudal) في الرأس يعني للخلف.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 7,
+      "q": "When describing parts of the head, ……………. equal to rostral but near the mouth.",
+      "o": [
+       "rostral",
+       "caudal",
+       "oral",
+       "aboral"
+      ],
+      "a": 2,
+      "ex": "Oral means near the mouth opening.",
+      "ea": "\"فموي\" (Oral) تعادل rostral بالقرب من الفم.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 8,
+      "q": "When describing parts of the head, ……………. equal to caudal but near the mouth.",
+      "o": [
+       "rostral",
+       "caudal",
+       "oral",
+       "aboral"
+      ],
+      "a": 3,
+      "ex": "Aboral means away from the mouth.",
+      "ea": "\"بعيد الفم\" (Aboral) تعادل caudal بعيداً عن الفم.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 9,
+      "q": "When describing parts of the limbs, ……………. means toward the trunk (the part of the limb nears the body).",
+      "o": [
+       "proximal",
+       "distal",
+       "medial",
+       "lateral"
+      ],
+      "a": 0,
+      "ex": "Proximal means toward the trunk.",
+      "ea": "\"قريب\" (Proximal) يعني الأقرب للجذع.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 10,
+      "q": "When describing parts of the limbs, ……………. means further far from the trunk.",
+      "o": [
+       "proximal",
+       "distal",
+       "medial",
+       "lateral"
+      ],
+      "a": 1,
+      "ex": "Distal means further far from the trunk.",
+      "ea": "\"بعيد\" (Distal) يعني الأبعد عن الجذع.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 11,
+      "q": "When describing parts of the limbs, ……………. means near to the median plane (to the inside).",
+      "o": [
+       "proximal",
+       "distal",
+       "medial",
+       "lateral"
+      ],
+      "a": 2,
+      "ex": "Medial means toward the median plane.",
+      "ea": "\"إنسي\" (Medial) يعني باتجاه خط المنتصف للداخل.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 12,
+      "q": "When describing parts of the limbs, ……………. means away from the median plane (to the outside).",
+      "o": [
+       "proximal",
+       "distal",
+       "medial",
+       "lateral"
+      ],
+      "a": 3,
+      "ex": "Lateral means away from the median plane.",
+      "ea": "\"وحشي\" (Lateral) يعني بعيداً عن المنتصف للخارج.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 13,
+      "q": "When describing parts of the limbs, …………. (instead of cranial) and Palmer or volar (instead of caudal) are used for the manus (i.e. carpus, metacarpus and phalanges).",
+      "o": [
+       "Dorsal",
+       "Ventral",
+       "Cranial",
+       "Caudal"
+      ],
+      "a": 0,
+      "ex": "Dorsal is used instead of cranial for manus.",
+      "ea": "يُستخدم Dorsal للسطح الأمامي للطرف الأمامي.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 14,
+      "q": "When describing parts of the limbs, dorsal (instead of cranial) and …………. (instead of caudal) are used for the manus (i.e. carpus, metacarpus and phalanges).",
+      "o": [
+       "palmar",
+       "planter",
+       "volar",
+       "a & c"
+      ],
+      "a": 3,
+      "ex": "Palmar or Volar is used for manus caudal surface.",
+      "ea": "يُستخدم Palmar أو Volar للسطح الخلفي للطرف الأمامي.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 15,
+      "q": "When describing parts of the limbs, …………. (instead of cranial) and plantar (instead of caudal) are used for the pes (i.e. tarsus, metatarsus and phalanges.",
+      "o": [
+       "Dorsal",
+       "Ventral",
+       "Cranial",
+       "Caudal"
+      ],
+      "a": 0,
+      "ex": "Dorsal is used for pes cranial surface.",
+      "ea": "يُستخدم Dorsal للسطح الأمامي للطرف الخلفي.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 16,
+      "q": "When describing parts of the limbs, dorsal (instead of cranial) and …………. (instead of caudal) are used for the pes (i.e. tarsus, metatarsus and phalanges.",
+      "o": [
+       "palmar",
+       "planter",
+       "volar",
+       "a & c"
+      ],
+      "a": 1,
+      "ex": "Plantar is used for pes caudal surface.",
+      "ea": "يُستخدم Plantar للسطح الخلفي السفلي للطرف الخلفي.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 17,
+      "q": "The ………. plane divides the trunk into equal right and left halves.",
+      "o": [
+       "median",
+       "paramedian",
+       "transverse",
+       "dorsal"
+      ],
+      "a": 0,
+      "ex": "Median plane divides trunk into equal halves.",
+      "ea": "المستوى المنصف يقسم الجسم لنصفين متساويين يمين ويسار.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 18,
+      "q": "The ………. plane is parallel to the median plane.",
+      "o": [
+       "median",
+       "paramedian",
+       "transverse",
+       "dorsal"
+      ],
+      "a": 1,
+      "ex": "Paramedian plane is parallel to median plane.",
+      "ea": "المستوى السهمي/المجاور يوازي المستوى المنصف.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 19,
+      "q": "The ………. plane is at right angles to the long axis of the trunk and divides the trunk into cranial and caudal segments.",
+      "o": [
+       "median",
+       "paramedian",
+       "transverse",
+       "dorsal"
+      ],
+      "a": 2,
+      "ex": "Transverse plane divides trunk into cranial & caudal.",
+      "ea": "المستوى المستعرض يقسم الجذع لقحفي وذيلي.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 20,
+      "q": "The ………. plane is at right angles to the median and transverse plane of the trunk and divides the trunk into dorsal and ventral segments.",
+      "o": [
+       "median",
+       "paramedian",
+       "transverse",
+       "dorsal"
+      ],
+      "a": 3,
+      "ex": "Dorsal plane divides trunk into dorsal & ventral parts.",
+      "ea": "المستوى الظهري يقسم الجذع لظهري وبطني.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 21,
+      "q": "The ………. plane is at right angles to the long axis of the limb and divides the limb into proximal and distal segment",
+      "o": [
+       "median",
+       "paramedian",
+       "transverse",
+       "dorsal"
+      ],
+      "a": 2,
+      "ex": "Transverse plane of limb divides it into proximal & distal.",
+      "ea": "المستعرض في الأطراف يقسمها لقريب وبعيد.",
+      "src": "Lecture 1"
+     },
+     {
+      "n": 22,
+      "q": "The ………. plane is perpendicular to the paramedian and transverse planes and divides the limb into cranial (dorsal) and caudal (palmer/plantar) segment.",
+      "o": [
+       "median",
+       "paramedian",
+       "transverse",
+       "dorsal"
+      ],
+      "a": 3,
+      "ex": "Dorsal plane of limb divides into cranial & caudal.",
+      "ea": "المستوى الظهري في الأطراف يقسمها لقحفي وذيلي.",
+      "src": "Lecture 1"
+     }
+    ]
+   },
+   {
+    "subject": "anatomy",
+    "id": "lecture-2-quiz",
+    "type": "quiz",
+    "title": "اختبار المحاضرة الثانية",
+    "title_en": "Lecture 2 quiz",
+    "note": [
+     "Questions are from the faculty question bank (the bank number is shown on each question). Answers and explanations are from the MCQ Solutions key.",
+     "الأسئلة من بنك أسئلة الكلية (رقم السؤال في البنك مكتوب على كل سؤال)، والإجابات والشرح من مفتاح حلول الـ MCQ."
+    ],
+    "questions": [
+     {
+      "n": 23,
+      "q": "The axial skeleton comprises.……….",
+      "o": [
+       "skull",
+       "vertebral column",
+       "ribs & sternum",
+       "all of them"
+      ],
+      "a": 3,
+      "ex": "Axial skeleton includes skull, vertebrae, ribs, sternum.",
+      "ea": "يشمل الجمجمة، العمود الفقري، الأضلاع، والقص.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 24,
+      "q": "The appendicular skeleton includes the bones of …………….",
+      "o": [
+       "Thoracic limb",
+       "Cranium",
+       "Pelvic limb",
+       "a & c"
+      ],
+      "a": 3,
+      "ex": "Appendicular skeleton comprises fore & hind limbs.",
+      "ea": "يشمل عظام الأطراف الصدرية والحوضية.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 25,
+      "q": "The …………… skeleton consists of certain bones developed in the substance of some viscera of soft organs.",
+      "o": [
+       "axial",
+       "appendicular",
+       "splanchnic",
+       "exo"
+      ],
+      "a": 2,
+      "ex": "Splanchnic skeleton develops in visceral organs (e.g. Os cordis).",
+      "ea": "الهيكل الحشوي يتكون داخل الأحشاء الرخوة مثل Os cordis.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 26,
+      "q": "The humerus is considered……………. bone.",
+      "o": [
+       "long tubular",
+       "short tubular",
+       "flat",
+       "short"
+      ],
+      "a": 0,
+      "ex": "Humerus is a long tubular bone.",
+      "ea": "العضد عظم أنبوبي طويل.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 27,
+      "q": "The femur is considered……………. bone.",
+      "o": [
+       "long tubular",
+       "short tubular",
+       "flat",
+       "short"
+      ],
+      "a": 0,
+      "ex": "Femur is a long tubular bone.",
+      "ea": "الفخذ عظم أنبوبي طويل.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 28,
+      "q": "The phalanges is considered……………. bones.",
+      "o": [
+       "long tubular",
+       "short tubular",
+       "flat",
+       "short"
+      ],
+      "a": 1,
+      "ex": "Phalanges are short tubular bones.",
+      "ea": "السلاميات عظام أنبوبية قصيرة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 29,
+      "q": "Fibula of the horse is considered…………. bone.",
+      "o": [
+       "long tubular",
+       "reduced long tubular",
+       "flat",
+       "short"
+      ],
+      "a": 1,
+      "ex": "Fibula of horse is a reduced long bone.",
+      "ea": "شظية الحصان عظم أنبوبي مختزل يخلو من التجويف النخاعي.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 30,
+      "q": "Ulna of the horse is considered…………. bone.",
+      "o": [
+       "long tubular",
+       "reduced long tubular",
+       "flat",
+       "short"
+      ],
+      "a": 1,
+      "ex": "Ulna of horse is a reduced long bone.",
+      "ea": "زند الحصان عظم أنبوبي مختزل.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 31,
+      "q": "Small metacarpal bones of the horse is considered…………. bones.",
+      "o": [
+       "long tubular",
+       "reduced long tubular",
+       "flat",
+       "short"
+      ],
+      "a": 1,
+      "ex": "Small metacarpals/metatarsals of horse are reduced long bones.",
+      "ea": "أمشاط الحصان الصغيرة عظام أنبوبية مختزلة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 32,
+      "q": "Small metatarsal bones of the horse is considered…………. bones.",
+      "o": [
+       "long tubular",
+       "reduced long tubular",
+       "flat",
+       "short"
+      ],
+      "a": 1,
+      "ex": "Small metacarpals/metatarsals of horse are reduced long bones.",
+      "ea": "أمشاط الحصان الصغيرة عظام أنبوبية مختزلة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 33,
+      "q": "Carpal bones is considered…………. bones.",
+      "o": [
+       "long tubular",
+       "reduced long tubular",
+       "flat",
+       "short"
+      ],
+      "a": 3,
+      "ex": "Carpal bones are short bones.",
+      "ea": "عظام الرسغ عظام قصيرة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 34,
+      "q": "Scapula is considered…………. bone.",
+      "o": [
+       "long tubular",
+       "reduced long tubular",
+       "flat",
+       "short"
+      ],
+      "a": 2,
+      "ex": "Scapula, ilium, skull are flat bones.",
+      "ea": "عظام اللوح والحرقفة والجمجمة عظام مسطحة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 35,
+      "q": "Ilium is considered…………. bone",
+      "o": [
+       "long tubular",
+       "reduced long tubular",
+       "flat",
+       "short"
+      ],
+      "a": 2,
+      "ex": "Scapula, ilium, skull are flat bones.",
+      "ea": "عظام اللوح والحرقفة والجمجمة عظام مسطحة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 36,
+      "q": "The bones of the skull is considered ………. bone.",
+      "o": [
+       "long tubular",
+       "short",
+       "reduced",
+       "flat"
+      ],
+      "a": 3,
+      "ex": "Scapula, ilium, skull are flat bones.",
+      "ea": "عظام اللوح والحرقفة والجمجمة عظام مسطحة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 37,
+      "q": "Vertebrae are considered ………. bones.",
+      "o": [
+       "irregular",
+       "short",
+       "reduced",
+       "flat"
+      ],
+      "a": 0,
+      "ex": "Vertebrae are irregular bones.",
+      "ea": "الفقرات عظام غير منتظمة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 38,
+      "q": "The navicular bone is considered …………. bone.",
+      "o": [
+       "irregular",
+       "short",
+       "reduced",
+       "sesamoid"
+      ],
+      "a": 3,
+      "ex": "Navicular bone is a sesamoid bone.",
+      "ea": "العظم الزورقي عظم سمسمي.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 39,
+      "q": "Os cordis in ox is considered ………. bone.",
+      "o": [
+       "irregular",
+       "short",
+       "reduced",
+       "visceral"
+      ],
+      "a": 3,
+      "ex": "Os cordis and diaphragmatic bones are splanchnic bones.",
+      "ea": "عظام القلب والحجاب الحاجز عظام حشوية.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 40,
+      "q": "Ossa diaphragmaticus in camel is considered ………. bone.",
+      "o": [
+       "splanchnic",
+       "short",
+       "reduced",
+       "short"
+      ],
+      "a": 0,
+      "ex": "Os cordis and diaphragmatic bones are splanchnic bones.",
+      "ea": "عظام القلب والحجاب الحاجز عظام حشوية.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 100,
+      "q": "…………. Is an example of long bone.",
+      "o": [
+       "scapula",
+       "femur",
+       "tendons",
+       "patella"
+      ],
+      "a": 1,
+      "ex": "Femur is an example of long tubular bone.",
+      "ea": "عظم الفخذ مثال للعظام الأنبوبية الطويلة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 101,
+      "q": "…………. Is an example of flat bone.",
+      "o": [
+       "scapula",
+       "femur",
+       "tendons",
+       "patella"
+      ],
+      "a": 0,
+      "ex": "Scapula is an example of flat bone.",
+      "ea": "عظم اللوح عظم مسطح.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 102,
+      "q": "…………. Is an example of irregular bone.",
+      "o": [
+       "scapula",
+       "femur",
+       "vertebra",
+       "patella"
+      ],
+      "a": 2,
+      "ex": "Vertebra is an example of irregular bone.",
+      "ea": "الفقرة عظم غير منتظم.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 104,
+      "q": "…………. Is an example of pneumatic bone.",
+      "o": [
+       "scapula",
+       "femur",
+       "bones of skull",
+       "patella"
+      ],
+      "a": 2,
+      "ex": "Pneumatic bones & sinuses are in skull.",
+      "ea": "العظام الهوائية والجيوب الأنفية توجد في عظام الجمجمة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 105,
+      "q": "Paranasal sinuses found in ……….",
+      "o": [
+       "Skull",
+       "limbs",
+       "abdomen",
+       "thorax"
+      ],
+      "a": 0,
+      "ex": "Pneumatic bones & sinuses are in skull.",
+      "ea": "العظام الهوائية والجيوب الأنفية توجد في عظام الجمجمة.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 106,
+      "q": "Marrow cavity found in ……….",
+      "o": [
+       "scapula",
+       "femur",
+       "tendons",
+       "patella"
+      ],
+      "a": 1,
+      "ex": "Marrow cavity in long bones; Spongy bone in all.",
+      "ea": "التجويف النخاعي بالعظام الطويلة كالفخذ، والعظم الإسفنجي بكافة العظام.",
+      "src": "Lecture 2"
+     },
+     {
+      "n": 107,
+      "q": "Spongy bone found in …..",
+      "o": [
+       "scapula",
+       "femur",
+       "all bones",
+       "patella"
+      ],
+      "a": 2,
+      "ex": "Marrow cavity in long bones; Spongy bone in all.",
+      "ea": "التجويف النخاعي بالعظام الطويلة كالفخذ، والعظم الإسفنجي بكافة العظام.",
+      "src": "Lecture 2"
+     }
+    ]
+   },
+   {
+    "subject": "anatomy",
+    "id": "lecture-3-quiz",
+    "type": "quiz",
+    "title": "اختبار المحاضرة الثالثة",
+    "title_en": "Lecture 3 quiz",
+    "note": [
+     "Questions are from the faculty question bank (the bank number is shown on each question). Answers and explanations are from the MCQ Solutions key.",
+     "الأسئلة من بنك أسئلة الكلية (رقم السؤال في البنك مكتوب على كل سؤال)، والإجابات والشرح من مفتاح حلول الـ MCQ."
+    ],
+    "questions": [
+     {
+      "n": 41,
+      "q": "Syndesmology is the description of",
+      "o": [
+       "bone",
+       "joints",
+       "muscles",
+       "tendon"
+      ],
+      "a": 1,
+      "ex": "Syndesmology is the study of joints.",
+      "ea": "علم المفاصل هو دراسة المفاصل.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 42,
+      "q": "………… is the part where two or more cartilaginous or bony parts meet together.",
+      "o": [
+       "A joint",
+       "a muscle",
+       "a bone",
+       "a tendon"
+      ],
+      "a": 0,
+      "ex": "Definition of an anatomical joint.",
+      "ea": "تعريف المفصل التشريحي.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 43,
+      "q": "Synsarcosis is the term applied to the type of connection between ……… and the head, neck and trunk.",
+      "o": [
+       "shoulder girdle",
+       "pelvic girdle",
+       "arm region",
+       "leg region"
+      ],
+      "a": 0,
+      "ex": "Synsarcosis is muscular attachment of shoulder girdle to trunk.",
+      "ea": "ربط حزام الكتف بالجذع بعضلات.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 44,
+      "q": "Most of these joints are immovable or slightly movable",
+      "o": [
+       "fibrous",
+       "cartilaginous",
+       "synovial",
+       "none of them"
+      ],
+      "a": 0,
+      "ex": "Fibrous joints are synarthroses and are divided into sutures, syndesmosis, gomphosis.",
+      "ea": "المفاصل الليفية غير متحركة وتقسم إلى sutures, syndesmosis, gomphosis.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 45,
+      "q": "Fibrous joints are",
+      "o": [
+       "amphiarthrosis",
+       "synarthrosis",
+       "symphysis",
+       "diarthrosis"
+      ],
+      "a": 1,
+      "ex": "Fibrous joints are synarthroses and are divided into sutures, syndesmosis, gomphosis.",
+      "ea": "المفاصل الليفية غير متحركة وتقسم إلى sutures, syndesmosis, gomphosis.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 46,
+      "q": "………… are classified to sutures, syndesmosis and gomphosis.",
+      "o": [
+       "amphiarthrosis",
+       "synarthrosis",
+       "symphysis",
+       "diarthrosis"
+      ],
+      "a": 1,
+      "ex": "Fibrous joints are synarthroses and are divided into sutures, syndesmosis, gomphosis.",
+      "ea": "المفاصل الليفية غير متحركة وتقسم إلى sutures, syndesmosis, gomphosis.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 47,
+      "q": "Serrated sutures are found in",
+      "o": [
+       "frontal bone",
+       "internasal sutures",
+       "parietal bone",
+       "interfrontal sutures"
+      ],
+      "a": 3,
+      "ex": "Types of sutures in skull.",
+      "ea": "أنواع الدروز حسب شكل الحواف المتقابلة.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 48,
+      "q": "Squamous sutures are found in",
+      "o": [
+       "interfrontal sutures",
+       "frontal bone",
+       "internasal sutures",
+       "parietal bone"
+      ],
+      "a": 3,
+      "ex": "Types of sutures in skull.",
+      "ea": "أنواع الدروز حسب شكل الحواف المتقابلة.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 49,
+      "q": "Plane suture is found in",
+      "o": [
+       "frontal bone",
+       "internasal bone",
+       "parietal bone",
+       "interfrontal sutures"
+      ],
+      "a": 1,
+      "ex": "Types of sutures in skull.",
+      "ea": "أنواع الدروز حسب شكل الحواف المتقابلة.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 50,
+      "q": "Foliate suture is found in",
+      "o": [
+       "frontal bone",
+       "internasal sutures",
+       "parietal bone",
+       "interfrontal sutures"
+      ],
+      "a": 0,
+      "ex": "Types of sutures in skull.",
+      "ea": "أنواع الدروز حسب شكل الحواف المتقابلة.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 51,
+      "q": "………… are type of fibrous joint in which the intervening fibrous connective tissue forms interosseous membrane.",
+      "o": [
+       "sutures",
+       "syndesmosis",
+       "gomphosis",
+       "diarthrosis"
+      ],
+      "a": 1,
+      "ex": "Joint classifications.",
+      "ea": "الغشاء البيني (Syndesmosis)، غرس الأسنان (Gomphosis)، والمفاصل الغضروفية (Synchondrosis).",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 52,
+      "q": "………… are seen in the connection of teeth to alveoli of the jaws.",
+      "o": [
+       "sutures",
+       "syndesmosis",
+       "gomphosis",
+       "diarthrosis"
+      ],
+      "a": 2,
+      "ex": "Joint classifications.",
+      "ea": "الغشاء البيني (Syndesmosis)، غرس الأسنان (Gomphosis)، والمفاصل الغضروفية (Synchondrosis).",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 53,
+      "q": "………… are cartilaginous joints.",
+      "o": [
+       "synarthrosis",
+       "syndesmosis",
+       "amphiarthrosis",
+       "synchondrosis"
+      ],
+      "a": 3,
+      "ex": "Joint classifications.",
+      "ea": "الغشاء البيني (Syndesmosis)، غرس الأسنان (Gomphosis)، والمفاصل الغضروفية (Synchondrosis).",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 54,
+      "q": "Pelvic symphysis, mandibular symphysis and intervertebral disc are type of ……… joints.",
+      "o": [
+       "hyaline",
+       "fibrocartilaginous",
+       "synovial",
+       "diarthrotic"
+      ],
+      "a": 1,
+      "ex": "Symphysis joints never ossify with age.",
+      "ea": "مفاصل غضروفية ثانوية لا تتعظم مع تقدم العمر.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 55,
+      "q": "They are freely movable joints and have joint cavity ……… joints.",
+      "o": [
+       "synovial",
+       "hyaline",
+       "fibrocartilaginous",
+       "fibrous"
+      ],
+      "a": 0,
+      "ex": "Synovial joint components.",
+      "ea": "المفاصل الزلالية حرة الحركة، الغضروف يمتص الصدمات، والغشاء يفرز السائل الزلالي للمغاضروف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 56,
+      "q": "The ……… diminish the effect of concussion and reduce friction between articulated bones.",
+      "o": [
+       "articular surface",
+       "articular cartilage",
+       "articular membrane",
+       "articular fluid"
+      ],
+      "a": 1,
+      "ex": "Synovial joint components.",
+      "ea": "المفاصل الزلالية حرة الحركة، الغضروف يمتص الصدمات، والغشاء يفرز السائل الزلالي للمغاضروف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 57,
+      "q": "The ……… is a cuff which surrounds the joint.",
+      "o": [
+       "articular surface",
+       "articular cartilage",
+       "articular membrane",
+       "articular capsule"
+      ],
+      "a": 3,
+      "ex": "Synovial joint components.",
+      "ea": "المفاصل الزلالية حرة الحركة، الغضروف يمتص الصدمات، والغشاء يفرز السائل الزلالي للمغاضروف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 58,
+      "q": "The ……… is formed of fibrous layer and inner synovial layer.",
+      "o": [
+       "articular surface",
+       "articular cartilage",
+       "articular membrane",
+       "articular capsule"
+      ],
+      "a": 3,
+      "ex": "Synovial joint components.",
+      "ea": "المفاصل الزلالية حرة الحركة، الغضروف يمتص الصدمات، والغشاء يفرز السائل الزلالي للمغاضروف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 59,
+      "q": "The ……… secrets the synovial fluid.",
+      "o": [
+       "articular surface",
+       "synovial membrane",
+       "articular membrane",
+       "synovial fluid"
+      ],
+      "a": 1,
+      "ex": "Synovial joint components.",
+      "ea": "المفاصل الزلالية حرة الحركة، الغضروف يمتص الصدمات، والغشاء يفرز السائل الزلالي للمغاضروف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 60,
+      "q": "The ……… is a transparent, viscid fluid, and has the consistency of egg white.",
+      "o": [
+       "articular surface",
+       "articular cartilage",
+       "synovial membrane",
+       "synovial fluid"
+      ],
+      "a": 3,
+      "ex": "Synovial joint components.",
+      "ea": "المفاصل الزلالية حرة الحركة، الغضروف يمتص الصدمات، والغشاء يفرز السائل الزلالي للمغاضروف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 61,
+      "q": "The function of ……… is nourishment the articular cartilage and menisci.",
+      "o": [
+       "articular surface",
+       "articular cartilage",
+       "synovial membrane",
+       "synovial fluid"
+      ],
+      "a": 3,
+      "ex": "Synovial joint components.",
+      "ea": "المفاصل الزلالية حرة الحركة، الغضروف يمتص الصدمات، والغشاء يفرز السائل الزلالي للمغاضروف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 62,
+      "q": "Sliding without changing orientation is called",
+      "o": [
+       "angular",
+       "rotation",
+       "gliding",
+       "circumduction"
+      ],
+      "a": 2,
+      "ex": "Gliding and angular joint movements.",
+      "ea": "الانزلاق والحركة الزاوية في المفاصل.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 63,
+      "q": "Joint between adjacent carpal bones is ……… joint.",
+      "o": [
+       "angular",
+       "rotation",
+       "gliding",
+       "circumduction"
+      ],
+      "a": 2,
+      "ex": "Gliding and angular joint movements.",
+      "ea": "الانزلاق والحركة الزاوية في المفاصل.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 64,
+      "q": "Swinging about an axis is ……… movement.",
+      "o": [
+       "angular",
+       "rotation",
+       "sliding",
+       "circumduction"
+      ],
+      "a": 0,
+      "ex": "Gliding and angular joint movements.",
+      "ea": "الانزلاق والحركة الزاوية في المفاصل.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 65,
+      "q": "………… occurs when the angle between two bones is decreased.",
+      "o": [
+       "circumduction",
+       "abduction",
+       "extension",
+       "flexion"
+      ],
+      "a": 3,
+      "ex": "Movement definitions.",
+      "ea": "الثني يقلل الزاوية، البسط يزيدها، التبعيد بعيداً، والتقريب نحو المنتصف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 66,
+      "q": "………… occurs when the angle between two bones is increased.",
+      "o": [
+       "circumduction",
+       "abduction",
+       "extension",
+       "flexion"
+      ],
+      "a": 2,
+      "ex": "Movement definitions.",
+      "ea": "الثني يقلل الزاوية، البسط يزيدها، التبعيد بعيداً، والتقريب نحو المنتصف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 67,
+      "q": "………… is the movement of an extremity away from the median plan.",
+      "o": [
+       "circumduction",
+       "abduction",
+       "extension",
+       "flexion"
+      ],
+      "a": 1,
+      "ex": "Movement definitions.",
+      "ea": "الثني يقلل الزاوية، البسط يزيدها، التبعيد بعيداً، والتقريب نحو المنتصف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 68,
+      "q": "………… is the movement of the extremity towards the median plane.",
+      "o": [
+       "circumduction",
+       "abduction",
+       "adduction",
+       "flexion"
+      ],
+      "a": 2,
+      "ex": "Movement definitions.",
+      "ea": "الثني يقلل الزاوية، البسط يزيدها، التبعيد بعيداً، والتقريب نحو المنتصف.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 69,
+      "q": "………… are classified to ball and socket and cotyloid joints.",
+      "o": [
+       "Enarthroidal",
+       "pivot",
+       "hing",
+       "sledge"
+      ],
+      "a": 0,
+      "ex": "Shoulder is ball & socket, Hip is cotyloid.",
+      "ea": "الكتف مفصل كروي حر والورك مفصل كروي عميق.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 70,
+      "q": "The head is larger than the glenoid cavity in",
+      "o": [
+       "cotyloid",
+       "ball and socket",
+       "sledge",
+       "pivot"
+      ],
+      "a": 1,
+      "ex": "Shoulder is ball & socket, Hip is cotyloid.",
+      "ea": "الكتف مفصل كروي حر والورك مفصل كروي عميق.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 71,
+      "q": "Shoulder joint is considered as",
+      "o": [
+       "cotyloid",
+       "ball and socket",
+       "sledge",
+       "pivot"
+      ],
+      "a": 1,
+      "ex": "Shoulder is ball & socket, Hip is cotyloid.",
+      "ea": "الكتف مفصل كروي حر والورك مفصل كروي عميق.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 72,
+      "q": "Hip joint is considered as",
+      "o": [
+       "cotyloid",
+       "ball and socket",
+       "sledge",
+       "pivot"
+      ],
+      "a": 0,
+      "ex": "Shoulder is ball & socket, Hip is cotyloid.",
+      "ea": "الكتف مفصل كروي حر والورك مفصل كروي عميق.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 73,
+      "q": "Fetlock joint is considered as",
+      "o": [
+       "cotyloid",
+       "ball and socket",
+       "hinge",
+       "pivot"
+      ],
+      "a": 2,
+      "ex": "Synovial joint types by structure.",
+      "ea": "تصنيف المفاصل الزلالية بالأمثلة.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 74,
+      "q": "Femoropatellar joint is considered as",
+      "o": [
+       "cotyloid",
+       "ball and socket",
+       "sledge",
+       "pivot"
+      ],
+      "a": 3,
+      "ex": "Synovial joint types by structure.",
+      "ea": "تصنيف المفاصل الزلالية بالأمثلة.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 75,
+      "q": "Stifle joint is considered as",
+      "o": [
+       "cotyloid",
+       "condyloid",
+       "hinge",
+       "pivot"
+      ],
+      "a": 1,
+      "ex": "Synovial joint types by structure.",
+      "ea": "تصنيف المفاصل الزلالية بالأمثلة.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 76,
+      "q": "Pastern and coffin joints are",
+      "o": [
+       "cotyloid",
+       "condyloid",
+       "hinge",
+       "saddle"
+      ],
+      "a": 3,
+      "ex": "Synovial joint types by structure.",
+      "ea": "تصنيف المفاصل الزلالية بالأمثلة.",
+      "src": "Lecture 3"
+     },
+     {
+      "n": 77,
+      "q": "Elbow joint is considered as",
+      "o": [
+       "cotyloid",
+       "ball and socket",
+       "hinge",
+       "pivot"
+      ],
+      "a": 2,
+      "ex": "Synovial joint types by structure.",
+      "ea": "تصنيف المفاصل الزلالية بالأمثلة.",
+      "src": "Lecture 3"
+     }
+    ]
+   },
+   {
+    "subject": "anatomy",
+    "id": "lecture-4-quiz",
+    "type": "quiz",
+    "title": "اختبار المحاضرة الرابعة",
+    "title_en": "Lecture 4 quiz",
+    "note": [
+     "Questions are from the faculty question bank (the bank number is shown on each question). Answers and explanations are from the MCQ Solutions key.",
+     "الأسئلة من بنك أسئلة الكلية (رقم السؤال في البنك مكتوب على كل سؤال)، والإجابات والشرح من مفتاح حلول الـ MCQ."
+    ],
+    "questions": [
+     {
+      "n": 78,
+      "q": "the ……… is converging of muscle fibers toward one side of tendon.",
+      "o": [
+       "unipennate",
+       "bipennate",
+       "dipennate",
+       "multipennate"
+      ],
+      "a": 0,
+      "ex": "Unipennate, bipennate, and multipennate fiber patterns.",
+      "ea": "الألياف المائلة أحادية، ثنائية، أو متعددة الريش.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 79,
+      "q": "the ……… in which muscle fibers are attached on both sides of the tendon.",
+      "o": [
+       "unipennate",
+       "bipennate",
+       "dipennate",
+       "multipennate"
+      ],
+      "a": 1,
+      "ex": "Unipennate, bipennate, and multipennate fiber patterns.",
+      "ea": "الألياف المائلة أحادية، ثنائية، أو متعددة الريش.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 80,
+      "q": "the ……… in which a series of bipennate muscles are lying one alongside one another.",
+      "o": [
+       "unipennate",
+       "bipennate",
+       "dipennate",
+       "multipennate"
+      ],
+      "a": 3,
+      "ex": "Unipennate, bipennate, and multipennate fiber patterns.",
+      "ea": "الألياف المائلة أحادية، ثنائية، أو متعددة الريش.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 81,
+      "q": "the attachment of the muscle which is less mobile and more proximal is",
+      "o": [
+       "origin",
+       "insertion",
+       "unipennate",
+       "bipennate"
+      ],
+      "a": 0,
+      "ex": "Origin vs Insertion definitions.",
+      "ea": "المنشأ الأقرب والأقل حركة والمدغم الأبعد والأكثر حركة.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 82,
+      "q": "the attachment of the muscle which is more mobile and more distal is",
+      "o": [
+       "origin",
+       "insertion",
+       "unipennate",
+       "bipennate"
+      ],
+      "a": 1,
+      "ex": "Origin vs Insertion definitions.",
+      "ea": "المنشأ الأقرب والأقل حركة والمدغم الأبعد والأكثر حركة.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 83,
+      "q": "………… is a rounded, cord, band like collagenous tissue present at the end of the muscle attached with the bone.",
+      "o": [
+       "tendons",
+       "aponeurosis",
+       "raphe",
+       "origin"
+      ],
+      "a": 0,
+      "ex": "Tendon, aponeurosis, and raphe definitions.",
+      "ea": "الأوتار حبلية، السفاق صفيحة مسطحة، والرفاء تداخل وترية.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 84,
+      "q": "………… is a thin flat sheet of fibrous tissue which represents the attachment of flattened muscles.",
+      "o": [
+       "tendons",
+       "aponeurosis",
+       "raphe",
+       "origin"
+      ],
+      "a": 1,
+      "ex": "Tendon, aponeurosis, and raphe definitions.",
+      "ea": "الأوتار حبلية، السفاق صفيحة مسطحة، والرفاء تداخل وترية.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 85,
+      "q": "………… it is an interdigitation of the short tendinous ends of fibers muscle sheets.",
+      "o": [
+       "tendons",
+       "aponeurosis",
+       "raphe",
+       "origin"
+      ],
+      "a": 2,
+      "ex": "Tendon, aponeurosis, and raphe definitions.",
+      "ea": "الأوتار حبلية، السفاق صفيحة مسطحة، والرفاء تداخل وترية.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 86,
+      "q": "A ……… muscle which decrease the angle between the articulating skeletal segments.",
+      "o": [
+       "flexor",
+       "extensor",
+       "adductor",
+       "abductor"
+      ],
+      "a": 0,
+      "ex": "Flexor, extensor, adductor, abductor definitions.",
+      "ea": "العضلات القابضة، الباسطة، المقربة والمبعدة.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 87,
+      "q": "A ……… muscle which increase the angle between the articulating skeletal muscles.",
+      "o": [
+       "flexor",
+       "extensor",
+       "adductor",
+       "abductor"
+      ],
+      "a": 1,
+      "ex": "Flexor, extensor, adductor, abductor definitions.",
+      "ea": "العضلات القابضة، الباسطة، المقربة والمبعدة.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 88,
+      "q": "A ……… muscles which pulls a limb towards the median plane.",
+      "o": [
+       "flexor",
+       "extensor",
+       "adductor",
+       "abductor"
+      ],
+      "a": 2,
+      "ex": "Flexor, extensor, adductor, abductor definitions.",
+      "ea": "العضلات القابضة، الباسطة، المقربة والمبعدة.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 89,
+      "q": "A ……… muscle which moves the limb away from the median line.",
+      "o": [
+       "flexor",
+       "extensor",
+       "adductor",
+       "abductor"
+      ],
+      "a": 3,
+      "ex": "Flexor, extensor, adductor, abductor definitions.",
+      "ea": "العضلات القابضة، الباسطة، المقربة والمبعدة.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 90,
+      "q": "………… muscle is the muscle which surrounds a natural opening.",
+      "o": [
+       "sphincter",
+       "cutaneous",
+       "articular",
+       "abductor"
+      ],
+      "a": 0,
+      "ex": "Specialized muscle roles.",
+      "ea": "العاصرة تحيط بالفتحات، الجلدية باللفافة السطحية، والمفصلية تشد محفظة المفصل.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 91,
+      "q": "A ……… muscle is the muscle which is developed in the superficial fascia underneath the skin.",
+      "o": [
+       "sphincter",
+       "cutaneous",
+       "articular",
+       "abductor"
+      ],
+      "a": 1,
+      "ex": "Specialized muscle roles.",
+      "ea": "العاصرة تحيط بالفتحات، الجلدية باللفافة السطحية، والمفصلية تشد محفظة المفصل.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 92,
+      "q": "An ……… muscle is a muscle which is attached to the joint capsule.",
+      "o": [
+       "sphincter",
+       "cutaneous",
+       "articular",
+       "abductor"
+      ],
+      "a": 2,
+      "ex": "Specialized muscle roles.",
+      "ea": "العاصرة تحيط بالفتحات، الجلدية باللفافة السطحية، والمفصلية تشد محفظة المفصل.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 93,
+      "q": "………… is a loose connective tissue immediately deep to the skin.",
+      "o": [
+       "superficial fascia",
+       "deep fascia",
+       "annular ligaments",
+       "bursa"
+      ],
+      "a": 0,
+      "ex": "Fascia and retinaculae structures.",
+      "ea": "اللفافة السطحية تحت الجلد، العميقة تحيط بالعضلات، والقيد يثبت الأوتار.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 94,
+      "q": "………… is a tough sheet of irregular dense connective tissue that often ensheathes the skeletal muscles.",
+      "o": [
+       "superficial fascia",
+       "deep fascia",
+       "annular ligaments",
+       "bursa"
+      ],
+      "a": 1,
+      "ex": "Fascia and retinaculae structures.",
+      "ea": "اللفافة السطحية تحت الجلد، العميقة تحيط بالعضلات، والقيد يثبت الأوتار.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 95,
+      "q": "………… is a fibrous structure for holding tendons and their sheaths in place.",
+      "o": [
+       "superficial fascia",
+       "deep fascia",
+       "annular ligaments",
+       "bursa"
+      ],
+      "a": 2,
+      "ex": "Fascia and retinaculae structures.",
+      "ea": "اللفافة السطحية تحت الجلد، العميقة تحيط بالعضلات، والقيد يثبت الأوتار.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 96,
+      "q": "………… is a synovial sac located between two structures which tend to rub against each other.",
+      "o": [
+       "superficial fascia",
+       "deep fascia",
+       "annular ligaments",
+       "bursa"
+      ],
+      "a": 3,
+      "ex": "Bursae types and locations.",
+      "ea": "الأكياس الزلالية تقلل الاحتكاك وتوجد تحت الجلد، الأوتار، أو الأربطة.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 97,
+      "q": "………… is the bursa located between skin and underlying bone.",
+      "o": [
+       "subcutaneous bursa",
+       "subtendinous bursa",
+       "subligamentous bursa",
+       "superficial bursa"
+      ],
+      "a": 0,
+      "ex": "Bursae types and locations.",
+      "ea": "الأكياس الزلالية تقلل الاحتكاك وتوجد تحت الجلد، الأوتار، أو الأربطة.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 98,
+      "q": "………… is the bursa located between muscle tendon and bone.",
+      "o": [
+       "subcutaneous bursa",
+       "subtendinous bursa",
+       "subligamentous bursa",
+       "superficial bursa"
+      ],
+      "a": 1,
+      "ex": "Bursae types and locations.",
+      "ea": "الأكياس الزلالية تقلل الاحتكاك وتوجد تحت الجلد، الأوتار، أو الأربطة.",
+      "src": "Lecture 4"
+     },
+     {
+      "n": 99,
+      "q": "………… is the bursa located between ligament and bone.",
+      "o": [
+       "subcutaneous bursa",
+       "subtendinous bursa",
+       "subligamentous bursa",
+       "superficial bursa"
+      ],
+      "a": 2,
+      "ex": "Bursae types and locations.",
+      "ea": "الأكياس الزلالية تقلل الاحتكاك وتوجد تحت الجلد، الأوتار، أو الأربطة.",
+      "src": "Lecture 4"
+     }
+    ]
+   },
+   {
+    "subject": "anatomy",
+    "id": "general-quiz",
+    "type": "quiz",
+    "title": "اختبار مراجعة عامة",
+    "title_en": "General revision quiz",
+    "note": [
+     "Questions are from the faculty question bank (the bank number is shown on each question). Answers and explanations are from the MCQ Solutions key.",
+     "الأسئلة من بنك أسئلة الكلية (رقم السؤال في البنك مكتوب على كل سؤال)، والإجابات والشرح من مفتاح حلول الـ MCQ."
+    ],
+    "questions": [
+     {
+      "n": 103,
+      "q": "…………. Is a part of small intestine.",
+      "o": [
+       "ileum",
+       "esophagus",
+       "tendons",
+       "appendix"
+      ],
+      "a": 0,
+      "ex": "Ileum is part of the small intestine.",
+      "ea": "اللفائفي هو جزء من الأمعاء الدقيقة.",
+      "src": "General"
+     },
+     {
+      "n": 108,
+      "q": "What connects muscle to bone?",
+      "o": [
+       "ligaments",
+       "cartilage",
+       "tendons",
+       "facia"
+      ],
+      "a": 2,
+      "ex": "Basic connective & skeletal anatomy.",
+      "ea": "الأوتار تربط العضلات بالعظام، والقصبة والشظية بالساق، والفخذ أطول عظم.",
+      "src": "General"
+     },
+     {
+      "n": 109,
+      "q": "Tibia and fibula found in ……",
+      "o": [
+       "Skull",
+       "lower limbs",
+       "upper limbs",
+       "thorax"
+      ],
+      "a": 1,
+      "ex": "Basic connective & skeletal anatomy.",
+      "ea": "الأوتار تربط العضلات بالعظام، والقصبة والشظية بالساق، والفخذ أطول عظم.",
+      "src": "General"
+     },
+     {
+      "n": 110,
+      "q": "The longest bone in the body is the ...",
+      "o": [
+       "spine",
+       "femur",
+       "humerus",
+       "tibia"
+      ],
+      "a": 1,
+      "ex": "Basic connective & skeletal anatomy.",
+      "ea": "الأوتار تربط العضلات بالعظام، والقصبة والشظية بالساق، والفخذ أطول عظم.",
+      "src": "General"
+     },
+     {
+      "n": 111,
+      "q": "The largest organ in the human body is the ...",
+      "o": [
+       "skin",
+       "liver",
+       "large intestine",
+       "muscle"
+      ],
+      "a": 0,
+      "ex": "Skin is the largest organ; myology (muscles), arthrology (joints), calcium in bones, osteology (bones).",
+      "ea": "الجلد أكبر عضو، علم العضلات Myology، علم المفاصل Arthrology، الكالسيوم بالعظام، وعلم العظام Osteology.",
+      "src": "General"
+     },
+     {
+      "n": 112,
+      "q": "The study of muscles is called ...",
+      "o": [
+       "myology",
+       "osteology",
+       "anatomy",
+       "histology"
+      ],
+      "a": 0,
+      "ex": "Skin is the largest organ; myology (muscles), arthrology (joints), calcium in bones, osteology (bones).",
+      "ea": "الجلد أكبر عضو، علم العضلات Myology، علم المفاصل Arthrology، الكالسيوم بالعظام، وعلم العظام Osteology.",
+      "src": "General"
+     },
+     {
+      "n": 113,
+      "q": "The study of joints is called ...",
+      "o": [
+       "myology",
+       "osteology",
+       "arthrology",
+       "histology"
+      ],
+      "a": 2,
+      "ex": "Skin is the largest organ; myology (muscles), arthrology (joints), calcium in bones, osteology (bones).",
+      "ea": "الجلد أكبر عضو، علم العضلات Myology، علم المفاصل Arthrology، الكالسيوم بالعظام، وعلم العظام Osteology.",
+      "src": "General"
+     },
+     {
+      "n": 114,
+      "q": "Calcium is a major component of …",
+      "o": [
+       "ligaments",
+       "bones",
+       "muscles",
+       "liver"
+      ],
+      "a": 1,
+      "ex": "Skin is the largest organ; myology (muscles), arthrology (joints), calcium in bones, osteology (bones).",
+      "ea": "الجلد أكبر عضو، علم العضلات Myology، علم المفاصل Arthrology، الكالسيوم بالعظام، وعلم العظام Osteology.",
+      "src": "General"
+     },
+     {
+      "n": 115,
+      "q": "The study of bones is called …",
+      "o": [
+       "myology",
+       "osteology",
+       "anatomy",
+       "None of the above"
+      ],
+      "a": 1,
+      "ex": "Skin is the largest organ; myology (muscles), arthrology (joints), calcium in bones, osteology (bones).",
+      "ea": "الجلد أكبر عضو، علم العضلات Myology، علم المفاصل Arthrology، الكالسيوم بالعظام، وعلم العظام Osteology.",
+      "src": "General"
+     },
+     {
+      "n": 116,
+      "q": "A band of fibrous connective tissue connecting one bone to another is called a …",
+      "o": [
+       "tendon",
+       "muscle",
+       "ligament",
+       "joint"
+      ],
+      "a": 2,
+      "ex": "Ligament connects bone to bone; cartilage covers bones; synovial joints are highly moveable; metatarsals are in the foot.",
+      "ea": "الرباط يربط العظم بالعظم، الغضروف يغطي العظام، المفاصل الزلالية حرة الحركة، والأمشاط بالقدم.",
+      "src": "General"
+     },
+     {
+      "n": 117,
+      "q": "Cartilage is …",
+      "o": [
+       "a protective covering on the surface of bones",
+       "the fibrous tissue that connects bone to bone",
+       "the source of red blood cells",
+       "bony structure"
+      ],
+      "a": 0,
+      "ex": "Ligament connects bone to bone; cartilage covers bones; synovial joints are highly moveable; metatarsals are in the foot.",
+      "ea": "الرباط يربط العظم بالعظم، الغضروف يغطي العظام، المفاصل الزلالية حرة الحركة، والأمشاط بالقدم.",
+      "src": "General"
+     },
+     {
+      "n": 118,
+      "q": "Which joints are highly moveable?",
+      "o": [
+       "fibrous",
+       "cartilaginous",
+       "synovial",
+       "bony joint"
+      ],
+      "a": 2,
+      "ex": "Ligament connects bone to bone; cartilage covers bones; synovial joints are highly moveable; metatarsals are in the foot.",
+      "ea": "الرباط يربط العظم بالعظم، الغضروف يغطي العظام، المفاصل الزلالية حرة الحركة، والأمشاط بالقدم.",
+      "src": "General"
+     },
+     {
+      "n": 119,
+      "q": "The metatarsal bones are in which part of the human body?",
+      "o": [
+       "pelvis",
+       "foot",
+       "hands",
+       "head"
+      ],
+      "a": 1,
+      "ex": "Ligament connects bone to bone; cartilage covers bones; synovial joints are highly moveable; metatarsals are in the foot.",
+      "ea": "الرباط يربط العظم بالعظم، الغضروف يغطي العظام، المفاصل الزلالية حرة الحركة، والأمشاط بالقدم.",
+      "src": "General"
+     }
+    ]
+   }
+  ]
  }
 }
