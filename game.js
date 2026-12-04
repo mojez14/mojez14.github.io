@@ -69,9 +69,11 @@ function hud(){
  var a=document.getElementById('ffSc'),b=document.getElementById('ffLv'),c=document.getElementById('ffLf');
  if(a)a.textContent=st.score;if(b)b.textContent=st.level;if(c)c.textContent=st.lives}
 function spawn(anywhere){
- var maxLvl=Math.min(4,st.level-1);
- var k=Math.floor(rnd(0,maxLvl+2.4));if(k>4)k=4;
- var sp=SP[k],len=sp.len*rnd(.92,1.1);
+ var k;
+ if(Math.random()<.22){k=Math.min(4,2+Math.min(2,st.level))}       // a predator, clearly bigger than you
+ else{k=Math.floor(rnd(0,2.6))}                                    // small ones you can eat
+ var sp=SP[k],len=sp.len*rnd(.94,1.08);
+ if(k>=2)len=Math.max(len,pl?pl.len*1.55:sp.len);
  var edge=Math.random()<.5;
  var x=edge?(Math.random()<.5?-40:W+40):rnd(0,W),y=edge?rnd(40,H-40):(Math.random()<.5?-40:H+40);
  if(anywhere){x=rnd(30,W-30);y=rnd(70,H-40)}
@@ -120,12 +122,20 @@ function toast(big,small){var m=document.getElementById('ffMid');
 
 function drawFish(f,alpha){
  cx.save();cx.translate(f.x,f.y);cx.rotate(f.a);cx.globalAlpha=alpha==null?1:alpha;
- var L=f.len,w=L*.2;
+ var L=f.len,w=L*.19;
  cx.fillStyle='rgba(6,50,72,.16)';cx.beginPath();cx.ellipse(3,5,L*.42,w*.95,0,0,6.28);cx.fill();
- cx.fillStyle=f.c;cx.beginPath();cx.ellipse(0,0,L*.42,w,0,0,6.28);cx.fill();
- cx.fillStyle=f.d;cx.beginPath();cx.ellipse(L*.1,0,L*.16,w*.5,0,0,6.28);cx.fill();
- cx.beginPath();cx.moveTo(-L*.38,0);cx.lineTo(-L*.38-L*.2,-w*.75);cx.lineTo(-L*.38-L*.16,0);cx.lineTo(-L*.38-L*.2,w*.75);cx.closePath();cx.fillStyle=f.c;cx.fill();
- cx.fillStyle='#10202a';cx.beginPath();cx.arc(L*.28,-w*.35,Math.max(1,L*.03),0,6.28);cx.fill();
+ var g=cx.createLinearGradient(0,-w,0,w);g.addColorStop(0,f.c);g.addColorStop(.55,f.c);g.addColorStop(1,'rgba(255,255,255,.85)');
+ cx.fillStyle=g;cx.beginPath();cx.ellipse(0,0,L*.42,w,0,0,6.28);cx.fill();
+ cx.fillStyle=f.d;cx.globalAlpha=(alpha==null?1:alpha)*.55;cx.beginPath();cx.ellipse(L*.02,-w*.25,L*.3,w*.34,0,0,6.28);cx.fill();cx.globalAlpha=(alpha==null?1:alpha);
+ // tail: two lobes
+ cx.fillStyle=f.c;cx.beginPath();
+ cx.moveTo(-L*.36,0);cx.quadraticCurveTo(-L*.56,-w*.9,-L*.66,-w*1.15);cx.quadraticCurveTo(-L*.5,-w*.2,-L*.44,0);
+ cx.quadraticCurveTo(-L*.5,w*.2,-L*.66,w*1.15);cx.quadraticCurveTo(-L*.56,w*.9,-L*.36,0);cx.closePath();cx.fill();
+ // pectoral fin
+ cx.globalAlpha=(alpha==null?1:alpha)*.75;cx.fillStyle='#ffffff';cx.beginPath();cx.ellipse(L*.05,w*.9,L*.12,w*.3,-.5,0,6.28);cx.fill();cx.globalAlpha=(alpha==null?1:alpha);
+ // eye
+ cx.fillStyle='#fff';cx.beginPath();cx.arc(L*.28,-w*.32,Math.max(1.4,L*.045),0,6.28);cx.fill();
+ cx.fillStyle='#10202a';cx.beginPath();cx.arc(L*.29,-w*.32,Math.max(.8,L*.024),0,6.28);cx.fill();
  cx.restore()}
 
 function draw(){
