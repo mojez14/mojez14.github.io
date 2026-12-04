@@ -30,7 +30,7 @@ function show(id,on){var e=$(id);if(e)e.hidden=!on}
 function applyCfg(){
  var priv=rtype==='private',admin=priv&&isMain;
  var t=$('rmType');
- if(t)t.textContent=priv?(admin?T('غرفة خاصة · انت المدير','Private · you are the admin'):T('غرفة خاصة','Private room')):T('غرفة عامة','Public room');
+ if(t)t.textContent=priv?(admin?T('غرفة خاصة · انت المدير','Private · you are the admin'):T('غرفة خاصة','Private room')):'';
  show('rmSw',admin);
  show('rmReq',cfgOn('reqs'));
  show('rmChat',cfgOn('chat'));
@@ -511,8 +511,7 @@ function build(){
  ov=document.createElement('div');ov.id='rmOv';ov.hidden=true;
  ov.innerHTML='<div id="rmScrim"></div><div id="rmSheet"><div id="rmHead"><b>'+T('الغرفة','Room')+'</b><button type="button" id="rmX" aria-label="'+T('اقفل','Close')+'">&times;</button></div><div id="rmBody">'+
  '<div id="rmIdle"><p class="rm-p">'+T('موبايلين على نفس المؤقت والأغنية. كله اختياري.','Two phones on one timer and song. Fully optional.')+'</p>'+
- '<div class="rm-sw" style="display:flex;gap:6px"><button type="button" id="rmNewPub" class="rm-b">🌐 '+T('غرفة عامة','Public room')+'</button><button type="button" id="rmNewPriv" class="rm-b alt">🔒 '+T('غرفة خاصة','Private room')+'</button></div>'+
- '<p class="rm-hint">'+T('العامة: كلكم تعملوا أي حاجة. الخاصة: اللي يعملها هو المدير وهو اللي يحدد اللي موجود.','Public: everyone can do everything. Private: the creator is the admin and decides what exists.')+'</p>'+
+ '<button type="button" id="rmNew" class="rm-b">'+T('اعمل غرفة','Create a room')+'</button>'+
  '<div class="rm-join"><input id="rmIn" maxlength="4" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
  '<div id="rmType" class="rm-hint"></div><div id="rmSw" hidden><div class="rm-sw" id="rmSwRow"></div></div><div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
@@ -527,7 +526,7 @@ function build(){
  $('rmMic').onclick=micTap;$('rmRec').onclick=recTap;
  $('rmImg').onclick=function(){var i=$('rmImgIn');if(i)i.click()};
  $('rmImgIn').addEventListener('change',function(){var i=this;if(i.files&&i.files[0])sendImg(i.files[0]);i.value=''});$('rmMicOff').onclick=function(){stopMic();vtxt('')};
- $('rmNewPub').onclick=function(){host('public')};$('rmNewPriv').onclick=function(){host('private')};$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
+ $('rmNew').onclick=function(){host('public')};$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
  $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
  $('rmIn').addEventListener('keydown',function(e){if(e.key==='Enter')join()});
