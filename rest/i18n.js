@@ -1,6 +1,6 @@
 /* rest page EN/AR toggle */
 (function(){
-var DICT={'المس الميّة وسيب السمك يجيلك':'Touch the water and the koi will come','تلقائي':'Auto','سباحة حرة':'Free swim','دايرة':'Circle','قلب':'Heart','وردة':'Flower'};
+var DICT={'المس الميّة وسيب السمك يجيلك':'Touch the water and the koi will come','تلقائي':'Auto','سباحة حرة':'Free swim','دايرة':'Circle','قلب':'Heart','وردة':'Flower','أغاني':'Songs'};
 var ATTRS=['placeholder','aria-label','title','alt'];
 function lang(){try{return localStorage.getItem('briefy-lang')||'ar'}catch(e){return 'ar'}}
 function tr(t){return DICT[t]||null}
