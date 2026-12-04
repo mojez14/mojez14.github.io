@@ -435,3 +435,14 @@ html,body{overflow-x:clip}
 
 /* Arabic header: wordmark flush to the right edge, dot to its left */
 html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
+
+/* mind maps: same quiet cards as the files, one line each */
+.mm-sec .mm-empty{margin:10px 0 0;padding:18px 20px;border:1px dashed var(--line);border-radius:18px;background:transparent;color:var(--mut);font-weight:700;font-size:14px;line-height:1.6;text-align:center}
+.mm-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mm{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;background:#F6EDD5;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink);font-weight:800;transition:background .12s}
+.mm:hover,.mm:focus-visible{background:#CFCDB0;outline:none}
+.mm-ic{flex:none;width:26px;height:26px;color:var(--ink);opacity:.85}
+.mm-ic svg{width:26px;height:26px;display:block}
+.mm-tx{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.mm-tx b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-ty{flex:none;background:var(--dark);color:#F2E5C3;font-family:var(--mono);font-size:11px;padding:1px 8px;line-height:20px;border-radius:999px}
