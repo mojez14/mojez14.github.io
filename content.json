@@ -14582,7 +14582,7 @@
      ],
      [
       "Rhinoplasty",
-      "تجميل الأنف"
+      "عملية تجميل الأنف"
      ],
      [
       "Hemorrhage",
@@ -14594,7 +14594,7 @@
      ],
      [
       "Osteomalacia",
-      "لين العظام"
+      "تلين العظام"
      ],
      [
       "Hepatomegaly",
@@ -14817,12 +14817,12 @@
          "-tomy",
          [
           "cutting into / incision",
-          "فتح أو شق جراحي"
+          "فتح جراحي"
          ],
          "Laparotomy",
          [
           "an incision into the abdomen",
-          "فتح البطن جراحياً"
+          "فتح البطن"
          ]
         ],
         [
@@ -14841,12 +14841,12 @@
          "-stomy",
          [
           "surgically created opening",
-          "فتحة جراحية منشأة"
+          "إنشاء فتحة جراحية"
          ],
          "Colostomy",
          [
           "surgically created opening between the colon and body surface",
-          "فتحة جراحية بين القولون وسطح الجسم"
+          "إنشاء فتحة جراحية بين القولون وسطح الجسم"
          ]
         ],
         [
@@ -14858,19 +14858,19 @@
          "Gastropexy",
          [
           "surgically stabilizing the stomach to the abdominal wall",
-          "تثبيت المعدة في جدار البطن"
+          "تثبيت الأمعاء في جدار البطن"
          ]
         ],
         [
          "-plasty",
          [
           "surgical repair",
-          "إصلاح أو تجميل جراحي"
+          "تجميل جراحي"
          ],
          "Rhinoplasty",
          [
           "surgical repair of the nose",
-          "تجميل الأنف"
+          "عملية تجميل الأنف"
          ]
         ]
        ]
@@ -15027,12 +15027,12 @@
          "-rrhagia or -rrhage",
          [
           "bursting forth",
-          "تدفق أو خروج شديد"
+          "تدفّق أو خروج شديد"
          ],
          "Hemorrhage",
          [
           "bursting forth of blood from the vessels",
-          "نزيف من الأوعية الدموية"
+          "نزيف"
          ]
         ],
         [
@@ -15051,7 +15051,7 @@
          "-rrhea",
          [
           "flow, discharge",
-          "تدفق أو سيلان"
+          "تدفّق أو سيلان"
          ],
          "Diarrhea",
          [
@@ -15119,7 +15119,7 @@
          "Osteomalacia",
          [
           "abnormal softening of bone",
-          "لين العظام"
+          "تلين العظام"
          ]
         ],
         [
@@ -15155,7 +15155,7 @@
          "Enteropathy",
          [
           "a disease of the small intestine",
-          "مرض الأمعاء الدقيقة"
+          "مرض الأمعاء"
          ]
         ],
         [
