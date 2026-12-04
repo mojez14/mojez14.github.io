@@ -3950,6 +3950,211 @@
       }
      ]
     }
+   },
+   {
+    "title": "المحاضرة الأولى",
+    "title_en": "Lecture 1",
+    "type": "map",
+    "subject": "biology",
+    "id": "lecture-1",
+    "tree": {
+     "t": "Biology: Lecture 1 (Introduction to animal biology)",
+     "a": "بيولوجي: المحاضرة الأولى (مقدمة في بيولوجيا الحيوان)",
+     "c": [
+      {
+       "t": "Introduction",
+       "a": "مقدمة",
+       "c": [
+        {
+         "t": "Life and biology",
+         "a": "الحياة وعلم الأحياء",
+         "d": "Life is a unique, complex organization of molecules, expressing through chemical reactions which lead to growth, development, responsiveness, adaptation and reproduction. Biology is the science of studying living things.",
+         "da": "الحياة تنظيم فريد ومعقد من الجزيئات، بيتعبّر عن نفسه بتفاعلات كيميائية بتقود للنمو والتطور والاستجابة والتكيف والتكاثر. البيولوجي هو علم دراسة الكائنات الحية."
+        },
+        {
+         "t": "The living organism",
+         "a": "الكائن الحي",
+         "d": "A living organism is a self-replicating, evolving and self-regulating interactive system capable of responding to external stimuli.",
+         "da": "الكائن الحي نظام تفاعلي بيكرر نفسه (self-replicating) وبتطور وبينظم نفسه ذاتياً، قادر على الاستجابة للمنبهات الخارجية."
+        }
+       ]
+      },
+      {
+       "t": "Properties of living organisms",
+       "a": "خصائص الكائنات الحية",
+       "c": [
+        {
+         "t": "1. Growth",
+         "a": "١. النمو",
+         "d": "The increase in number and mass of cells by cell division. In plants growth continues throughout the lifespan; in animals it is only up to a certain age, but cell division still occurs to replace lost cells.",
+         "da": "زيادة عدد الخلايا وكتلتها بالانقسام الخلوي. في النباتات النمو بيستمر طول العمر؛ في الحيوانات لسن معين بس، لكن الانقسام الخلوي بيحصل لتعويض الخلايا المفقودة."
+        },
+        {
+         "t": "2. Reproduction",
+         "a": "٢. التكاثر",
+         "d": "The production of progeny having features similar to those of parents; organisms reproduce asexually and sexually. In unicellular organisms growth and reproduction are the same (by cell division). Many organisms do not reproduce (mules, worker bees, infertile human couples), so reproduction is not a perfect defining property of living organisms.",
+         "da": "إنتاج نسل ليه صفات مشابهة للأبوين؛ الكائنات بتتكاثر لاجنسياً وجنسياً. في وحيدة الخلية النمو والتكاثر حاجة واحدة (بالانقسام الخلوي). كائنات كتير مبتتكاثرش (البغال ونحل الشغالات والأزواج غير القادرين على الإنجاب)، عشان كده التكاثر مش خاصية تعريفية مثالية للكائنات الحية."
+        },
+        {
+         "t": "3. Metabolism",
+         "a": "٣. الأيض",
+         "d": "The sum total of all biochemical reactions taking place inside a living system; a defining feature of living organisms. Metabolic reactions can be demonstrated outside the body in cell-free systems: isolated in vitro reactions are not living things but living reactions.",
+         "da": "مجموع كل التفاعلات البيوكيميائية اللي بتحصل جوه النظام الحي؛ خاصية تعريفية للكائنات الحية. التفاعلات الأيضية ممكن تتعمل بره الجسم في أنظمة خالية من الخلايا: التفاعلات المنفصلة في المعمل (in vitro) مش كائنات حية لكنها تفاعلات حية."
+        },
+        {
+         "t": "4. Cellular organization",
+         "a": "٤. التنظيم الخلوي",
+         "d": "Organisms are made up of one or more cells; a defining feature of living organisms.",
+         "da": "الكائنات مكوّنة من خلية واحدة أو أكتر؛ خاصية تعريفية للكائنات الحية."
+        },
+        {
+         "t": "5. Consciousness",
+         "a": "٥. الوعي",
+         "d": "The ability of organisms to sense their environment and respond to environmental stimuli (light, water, temperature, other organisms, chemicals, pollutants). All organisms are aware of their surroundings, so it is a defining property of living organisms. Humans are the only organism with self-consciousness.",
+         "da": "قدرة الكائن على الإحساس ببيئته والاستجابة للمنبهات (ضوء ومية وحرارة وكائنات تانية وكيماويات وملوثات). كل الكائنات واعية بمحيطها، فهي خاصية تعريفية. الإنسان هو الكائن الوحيد اللي عنده وعي ذاتي (self-consciousness)."
+        }
+       ]
+      },
+      {
+       "t": "Diversity in the living world",
+       "a": "التنوع في العالم الحي",
+       "c": [
+        {
+         "t": "Biodiversity",
+         "a": "التنوع البيولوجي",
+         "d": "The number and types of organisms present on earth; the number of species described is 1.7-1.8 million.",
+         "da": "عدد وأنواع الكائنات الموجودة على الأرض؛ عدد الأنواع الموصوفة 1.7-1.8 مليون."
+        },
+        {
+         "t": "Taxonomy",
+         "a": "علم التصنيف (taxonomy)",
+         "d": "The study of identification, classification and nomenclature of organisms.",
+         "da": "دراسة التعريف والتصنيف والتسمية للكائنات."
+        },
+        {
+         "t": "Systematics",
+         "a": "السيستماتكس (systematics)",
+         "d": "From the Latin \"systema\" (systematic arrangement); deals with evolutionary relationships among organisms. The book Systema Naturae (1735) was written by Linnaeus.",
+         "da": "من اللاتينية systema (الترتيب المنهجي)؛ بيتعامل مع العلاقات التطورية بين الكائنات. كتاب Systema Naturae (1735) من تأليف لينيوس (Linnaeus)."
+        }
+       ]
+      },
+      {
+       "t": "Basic processes of taxonomy",
+       "a": "العمليات الأساسية للتصنيف",
+       "c": [
+        {
+         "t": "Characterization",
+         "a": "التوصيف (characterization)",
+         "d": "Understanding the characters of organisms: external and internal structure, structure of cells, development processes, ecological information etc.",
+         "da": "فهم صفات الكائنات: التركيب الخارجي والداخلي وتركيب الخلايا وعمليات النمو والمعلومات البيئية وغيرها."
+        },
+        {
+         "t": "Identification",
+         "a": "التعريف (identification)",
+         "d": "The correct description of the organism so that naming is possible.",
+         "da": "الوصف الصحيح للكائن بحيث تكون التسمية ممكنة."
+        },
+        {
+         "t": "Classification",
+         "a": "التصنيف (classification)",
+         "d": "The grouping of organisms into convenient categories (taxa) based on characters.",
+         "da": "تجميع الكائنات في فئات مناسبة (taxa) على أساس الصفات."
+        },
+        {
+         "t": "Nomenclature",
+         "a": "التسمية (nomenclature)",
+         "d": "The standardization of names so an organism is known by the same name all over the world. The two-component system is binomial nomenclature, proposed by Linnaeus. Botanical names follow the ICBN; zoological names follow the ICZN.",
+         "da": "توحيد الأسماء بحيث يكون الكائن معروفاً بنفس الاسم في العالم كله. نظام المكونين هو التسمية الثنائية (binomial nomenclature)، اقترحه لينيوس. الأسماء النباتية بتتبع قواعد ICBN والحيوانية بتتبع ICZN."
+        }
+       ]
+      },
+      {
+       "t": "Universal rules of binomial nomenclature",
+       "a": "القواعد العامة للتسمية الثنائية",
+       "c": [
+        {
+         "t": "Latin and italics",
+         "a": "لاتينية ومائلة",
+         "d": "Scientific names are in Latin (or Latinised) and written in italics; when handwritten they are underlined separately.",
+         "da": "الأسماء العلمية لاتينية (أو مُلاتّنة) وبتتكتب بخط مائل؛ ولو بخط اليد بتتحط تحتها خطوط منفصلة."
+        },
+        {
+         "t": "Genus + species",
+         "a": "جنس + نوع",
+         "d": "The first word is the genus name (generic name) and the second is the species name (specific epithet), e.g. Homo sapiens. The genus name starts with a capital letter and the species name with a small letter.",
+         "da": "الكلمة الأولى اسم الجنس والتانية اسم النوع (specific epithet)، مثل Homo sapiens. اسم الجنس بيبدأ بحرف كبير واسم النوع بحرف صغير."
+        },
+        {
+         "t": "Author's name",
+         "a": "اسم العالم",
+         "d": "The author's name (abbreviated) appears at the end, e.g. Mangifera indica Linn. means Linnaeus first described this species. Slide examples: Gallus domestics (sic, chicken) and Apis indica (bee).",
+         "da": "اسم العالم (مختصراً) بييجي في الآخر، مثل Mangifera indica Linn. يعني لينيوس أول من وصف النوع ده. أمثلة الشريحة: Gallus domestics (زي ما هي مكتوبة، الفرخة) وApis indica (النحلة)."
+        }
+       ]
+      },
+      {
+       "t": "Taxonomic categories (hierarchy)",
+       "a": "الفئات التصنيفية (الهرم)",
+       "c": [
+        {
+         "t": "The concept",
+         "a": "الفكرة",
+         "d": "Classification involves a hierarchy of steps, each a taxonomic category (rank); together they form the taxonomic hierarchy. A group of organisms occupying a category is a taxon (pl. taxa), e.g. Class Mammalia. Each category is a unit of classification.",
+         "da": "التصنيف فيه هرم من الخطوات، كل خطوة فئة تصنيفية (rank)؛ وكلهم مع بعض بيكوّنوا الهرم التصنيفي. مجموعة الكائنات في فئة معينة اسمها taxon (جمعها taxa)، مثل طائفة الثدييات (Class Mammalia). كل فئة وحدة تصنيف."
+        },
+        {
+         "t": "Ascending order",
+         "a": "الترتيب التصاعدي",
+         "d": "Species (lowest category) → genus → family → order → class → phylum → kingdom (highest category). Related species are grouped in a genus, related genera in a family, families in an order, orders in a class, classes in a phylum, phyla in a kingdom; phyla can be arranged by degree of complexity into subkingdoms or branches.",
+         "da": "النوع (أدنى فئة) ثم الجنس ثم الفصيلة ثم الرتبة ثم الطائفة ثم الشعبة ثم المملكة (أعلى فئة). الأنواع المتقاربة بتتجمع في جنس، والأجناس في فصيلة، والفصائل في رتبة، والرتب في طائفة، والطوائف في شعبة، والشعب في مملكة؛ والشعب ممكن تترتب حسب درجة التعقيد في ممالك فرعية (subkingdoms) أو فروع."
+        },
+        {
+         "t": "Definitions of the ranks",
+         "a": "تعريفات الفئات",
+         "d": "Species: a group of closely related organisms capable of interbreeding to produce fertile offspring. Genus: aggregates of closely related species. Family: a group of related genera. Order: the assemblage of related families. Class: the assemblage of related orders. Phylum: the assemblage of related classes. Kingdom: the assemblage of related phyla.",
+         "da": "النوع: مجموعة كائنات متقاربة قادرة على التزاوج لإنتاج نسل خصيب. الجنس: تجمعات الأنواع المتقاربة. الفصيلة: مجموعة أجناس مترابطة. الرتبة: تجمّع الفصائل المترابطة. الطائفة: تجمّع الرتب المترابطة. الشعبة: تجمّع الطوائف المترابطة. المملكة: تجمّع الشعب المترابطة."
+        },
+        {
+         "t": "Example chain (from the slide)",
+         "a": "سلسلة مثال (من الشريحة)",
+         "d": "Kingdom Animalia → Phylum Chordata → Class Mammalia → Order Carnivora → Family Felidae → Genus Panthera → Species tigris.",
+         "da": "مملكة الحيوان (Animalia) ثم شعبة الحبليات (Chordata) ثم طائفة الثدييات (Mammalia) ثم رتبة آكلات اللحوم (Carnivora) ثم فصيلة السنوريات (Felidae) ثم جنس النمور (Panthera) ثم نوع النمر (tigris)."
+        }
+       ]
+      },
+      {
+       "t": "Classification of the animal kingdom",
+       "a": "تصنيف المملكة الحيوانية",
+       "c": [
+        {
+         "t": "1. Subkingdom Protozoa",
+         "a": "١. مملكة فرعية: الأوليات (protozoa)",
+         "d": "Includes a single phylum, Protozoa (Protista): unicellular (acellular) eukaryotic motile animals; a single protoplasmic mass performs all life activities; they replicate by binary fission.",
+         "da": "بتشمل شعبة واحدة، الأوليات (Protista): حيوانات وحيدة الخلية حقيقية النواة متحركة؛ كتلة بروتوبلازمية واحدة بتقوم بكل أنشطة الحياة؛ بتتكاثر بالانشطار الثنائي (binary fission)."
+        },
+        {
+         "t": "2. Subkingdom Parazoa",
+         "a": "٢. مملكة فرعية: بارازوا (parazoa)",
+         "d": "Includes a single phylum, Porifera: simple multicellular animals known as sponges; the body is formed of many cells which are not much differentiated and do not form proper tissues.",
+         "da": "بتشمل شعبة واحدة، المساميات (Porifera): حيوانات بسيطة متعددة الخلايا معروفة بالإسفنج؛ الجسم من خلايا كتير مش متمايزة كفاية ومبتكوّنش أنسجة حقيقية."
+        },
+        {
+         "t": "3. Subkingdom Metazoa",
+         "a": "٣. مملكة فرعية: ميتازوا (metazoa)",
+         "d": "Includes the rest of the animal phyla: the body is composed of many cells well differentiated into distinct types forming definite tissues, with gradations from simple structural organization to complicated organ systems.",
+         "da": "بتشمل باقي شعب الحيوان: الجسم من خلايا كتير متمايزة كويس لأنواع مختلفة بتكوّن أنسجة محددة، مع تدرج من التنظيم التركيبي البسيط لأجهزة عضوية معقدة."
+        },
+        {
+         "t": "Modern basis of classification",
+         "a": "أساس التصنيف الحديث",
+         "d": "Nowadays classification is based not only on morphological and anatomical characteristics but also on biochemical, genetical, embryological and physiological features.",
+         "da": "حالياً التصنيف مش بس مبني على الصفات المورفولوجية والتشريحية لكن كمان على البيوكيميائية والجينية والجنينية والفسيولوجية."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -8015,6 +8220,372 @@
          [
           "Parenchymal organs: thymus gland and spleen.",
           "الأعضاء البرنشيمية: غدة الزعترية والطحال."
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "subject": "biology",
+    "id": "lecture-1-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الأولى",
+    "title_en": "Lecture 1 summary",
+    "terms": [
+     [
+      "Biology / Zoology",
+      "علم الأحياء / علم الحيوان"
+     ],
+     [
+      "Biodiversity",
+      "التنوع البيولوجي"
+     ],
+     [
+      "Taxonomy / Systematics",
+      "علم التصنيف / السيستماتكس"
+     ],
+     [
+      "Characterization / Identification",
+      "التوصيف / التعريف"
+     ],
+     [
+      "Classification / Nomenclature",
+      "التصنيف / التسمية"
+     ],
+     [
+      "Binomial nomenclature",
+      "التسمية الثنائية"
+     ],
+     [
+      "Taxon (pl. taxa)",
+      "التاكسون (جمعها تاكسا)"
+     ],
+     [
+      "Species / Genus / Family",
+      "النوع / الجنس / الفصيلة"
+     ],
+     [
+      "Order / Class / Phylum / Kingdom",
+      "الرتبة / الطائفة / الشعبة / المملكة"
+     ],
+     [
+      "Protozoa / Parazoa / Metazoa",
+      "الأوليات / البارازوا / الميتازوا"
+     ],
+     [
+      "Binary fission",
+      "الانشطار الثنائي"
+     ],
+     [
+      "Specific epithet",
+      "الاسم النوعي (specific epithet)"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Introduction",
+      "a": "مقدمة",
+      "pts": [
+       [
+        "Life is a unique, complex organization of molecules expressing through chemical reactions leading to growth, development, responsiveness, adaptation and reproduction. Biology is the science of studying living things.",
+        "الحياة تنظيم فريد معقد من الجزيئات بيتعبّر بتفاعلات كيميائية بتقود للنمو والتطور والاستجابة والتكيف والتكاثر. البيولوجي علم دراسة الكائنات الحية."
+       ],
+       [
+        "A living organism is a self-replicating, evolving and self-regulating interactive system capable of responding to external stimuli.",
+        "الكائن الحي نظام تفاعلي بيكرر نفسه وبتطور وبينظم نفسه، قادر على الاستجابة للمنبهات الخارجية."
+       ]
+      ]
+     },
+     {
+      "t": "Properties of living organisms",
+      "a": "خصائص الكائنات الحية",
+      "pts": [
+       [
+        "1) Growth: increase in number and mass of cells by cell division; continuous in plants, up to a certain age in animals (cell division still replaces lost cells).",
+        "١) النمو: زيادة عدد الخلايا وكتلتها بالانقسام الخلوي؛ مستمر في النباتات، ولسن معين في الحيوانات (مع استمرار الانقسام لتعويض الخلايا المفقودة)."
+       ],
+       [
+        "2) Reproduction: production of progeny with features similar to the parents, asexually or sexually; in unicellular organisms growth and reproduction are the same. Not a perfect defining property, since many organisms do not reproduce (mules, worker bees, infertile couples).",
+        "٢) التكاثر: إنتاج نسل بصفات مشابهة للأبوين، لا جنسياً أو جنسياً؛ في وحيدة الخلية النمو والتكاثر حاجة واحدة. مش خاصية تعريفية مثالية لأن كائنات كتير مبتتكاثرش (البغال ونحل الشغالات والأزواج غير القادرين)."
+       ],
+       [
+        "3) Metabolism: the sum total of all biochemical reactions in a living system; a defining feature. Reactions can run outside the body in cell-free systems (in vitro reactions are living reactions, not living things).",
+        "٣) الأيض: مجموع كل التفاعلات البيوكيميائية في النظام الحي؛ خاصية تعريفية. التفاعلات ممكن تشتغل بره الجسم في أنظمة خالية من الخلايا (تفاعلات in vitro تفاعلات حية مش كائنات حية)."
+       ],
+       [
+        "4) Cellular organization: organisms are made of one or more cells; a defining feature.",
+        "٤) التنظيم الخلوي: الكائنات من خلية أو أكتر؛ خاصية تعريفية."
+       ],
+       [
+        "5) Consciousness: the ability to sense the environment and respond to stimuli (light, water, temperature, other organisms, chemicals, pollutants); all organisms are aware of their surroundings, so it is a defining property. Humans are the only organism with self-consciousness.",
+        "٥) الوعي: القدرة على الإحساس بالبيئة والاستجابة للمنبهات (ضوء ومية وحرارة وكائنات وكيماويات وملوثات)؛ كل الكائنات واعية بمحيطها فهي خاصية تعريفية. الإنسان الوحيد اللي عنده وعي ذاتي."
+       ]
+      ]
+     },
+     {
+      "t": "Diversity, taxonomy and systematics",
+      "a": "التنوع والتصنيف والسيستماتكس",
+      "pts": [
+       [
+        "Biodiversity is the number and types of organisms on earth; described species are 1.7-1.8 million.",
+        "التنوع البيولوجي هو عدد وأنواع الكائنات على الأرض؛ الأنواع الموصوفة 1.7-1.8 مليون."
+       ],
+       [
+        "Taxonomy is the study of identification, classification and nomenclature of organisms. Systematics (Latin systema, systematic arrangement) deals with evolutionary relationships among organisms. Linnaeus wrote the book Systema Naturae (1735).",
+        "التصنيف (taxonomy) دراسة التعريف والتصنيف والتسمية. السيستماتكس (من اللاتينية systema) بيتعامل مع العلاقات التطورية بين الكائنات. لينيوس كتب كتاب Systema Naturae سنة 1735."
+       ],
+       [
+        "Zoology is the branch of biology concerned with the structure, function, behavior, evolution and classification of animals; more than one million animal species are known.",
+        "علم الحيوان (zoology) فرع البيولوجي المهتم بتركيب ووظيفة وسلوك وتطور وتصنيف الحيوانات؛ معروف أكتر من مليون نوع حيواني."
+       ]
+      ]
+     },
+     {
+      "t": "Basic processes of taxonomy",
+      "a": "العمليات الأساسية للتصنيف",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Process",
+         "العملية"
+        ],
+        [
+         "What it means",
+         "معناها"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Characterization",
+          "التوصيف"
+         ],
+         [
+          "Understanding the characters of organisms: external and internal structure, cell structure, development, ecological information.",
+          "فهم صفات الكائنات: التركيب الخارجي والداخلي وتركيب الخلية والنمو والمعلومات البيئية."
+         ]
+        ],
+        [
+         [
+          "Identification",
+          "التعريف"
+         ],
+         [
+          "The correct description of the organism so naming is possible.",
+          "الوصف الصحيح للكائن بحيث تكون التسمية ممكنة."
+         ]
+        ],
+        [
+         [
+          "Classification",
+          "التصنيف"
+         ],
+         [
+          "Grouping organisms into convenient categories (taxa) based on characters.",
+          "تجميع الكائنات في فئات (taxa) على أساس الصفات."
+         ]
+        ],
+        [
+         [
+          "Nomenclature",
+          "التسمية"
+         ],
+         [
+          "Standardization of names so an organism is known by the same name worldwide; binomial nomenclature (Linnaeus); plants follow ICBN, animals ICZN.",
+          "توحيد الأسماء عالمياً؛ التسمية الثنائية (لينيوس)؛ النباتات ICBN والحيوانات ICZN."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Universal rules of binomial nomenclature",
+      "a": "قواعد التسمية الثنائية",
+      "pts": [
+       [
+        "Scientific names are in Latin (or Latinised) and written in italics; underlined separately when handwritten.",
+        "الأسماء العلمية لاتينية (أو مُلاتّنة) وبتتكتب مائلة؛ وبخط اليد بتتحط تحتها خطوط منفصلة."
+       ],
+       [
+        "The first word is the genus name (capital initial) and the second is the species name, the specific epithet (small initial), e.g. Homo sapiens.",
+        "الكلمة الأولى اسم الجنس (بحرف كبير) والتانية اسم النوع (specific epithet، بحرف صغير)، مثل Homo sapiens."
+       ],
+       [
+        "The author's name appears abbreviated at the end, e.g. Mangifera indica Linn. (first described by Linnaeus). Slide examples: Gallus domestics (sic) for the chicken, Apis indica for the bee.",
+        "اسم العالم بييجي مختصراً في الآخر، مثل Mangifera indica Linn. (أول وصف كان للينيوس). أمثلة الشريحة: Gallus domestics (زي ما هي مكتوبة) للفرخة وApis indica للنحلة."
+       ]
+      ]
+     },
+     {
+      "t": "Taxonomic categories",
+      "a": "الفئات التصنيفية",
+      "pts": [
+       [
+        "Each step of the classification hierarchy is a taxonomic category (rank); a group of organisms in a category is a taxon (pl. taxa), e.g. Class Mammalia.",
+        "كل خطوة في هرم التصنيف فئة تصنيفية (rank)؛ مجموعة الكائنات في الفئة اسمها taxon (جمعها taxa)، مثل Class Mammalia."
+       ],
+       [
+        "Ascending order: species (lowest) - genus - family - order - class - phylum - kingdom (highest). Example from the slide: Animalia - Chordata - Mammalia - Carnivora - Felidae - Panthera - tigris.",
+        "الترتيب التصاعدي: نوع (أدنى) - جنس - فصيلة - رتبة - طائفة - شعبة - مملكة (أعلى). مثال الشريحة: Animalia - Chordata - Mammalia - Carnivora - Felidae - Panthera - tigris."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Rank",
+         "الفئة"
+        ],
+        [
+         "Definition",
+         "التعريف"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Species",
+          "النوع"
+         ],
+         [
+          "Closely related organisms capable of interbreeding to produce fertile offspring (lowest category).",
+          "كائنات متقاربة قادرة على التزاوج لإنتاج نسل خصيب (أدنى فئة)."
+         ]
+        ],
+        [
+         [
+          "Genus",
+          "الجنس"
+         ],
+         [
+          "Aggregates of closely related species.",
+          "تجمعات الأنواع المتقاربة."
+         ]
+        ],
+        [
+         [
+          "Family",
+          "الفصيلة"
+         ],
+         [
+          "A group of related genera.",
+          "مجموعة أجناس مترابطة."
+         ]
+        ],
+        [
+         [
+          "Order",
+          "الرتبة"
+         ],
+         [
+          "The assemblage of related families.",
+          "تجمّع الفصائل المترابطة."
+         ]
+        ],
+        [
+         [
+          "Class",
+          "الطائفة"
+         ],
+         [
+          "The assemblage of related orders.",
+          "تجمّع الرتب المترابطة."
+         ]
+        ],
+        [
+         [
+          "Phylum",
+          "الشعبة"
+         ],
+         [
+          "The assemblage of related classes.",
+          "تجمّع الطوائف المترابطة."
+         ]
+        ],
+        [
+         [
+          "Kingdom",
+          "المملكة"
+         ],
+         [
+          "The assemblage of related phyla (highest category).",
+          "تجمّع الشعب المترابطة (أعلى فئة)."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Classification of the animal kingdom",
+      "a": "تصنيف المملكة الحيوانية",
+      "pts": [
+       [
+        "The animal kingdom is classified into three subkingdoms: Protozoa, Parazoa and Metazoa.",
+        "المملكة الحيوانية بتتصنف لتلات ممالك فرعية: أوليات وبارازوا وميتازوا."
+       ],
+       [
+        "Nowadays classification is based not only on morphological and anatomical characteristics but also on biochemical, genetical, embryological and physiological features.",
+        "حالياً التصنيف مش بس مورفولوجي وتشريحي لكن كمان بيوكيميائي وجيني وجنيني وفسيولوجي."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Subkingdom",
+         "المملكة الفرعية"
+        ],
+        [
+         "Phylum / members",
+         "الشعبة والأعضاء"
+        ],
+        [
+         "Key features",
+         "الصفات الأساسية"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Protozoa",
+          "الأوليات"
+         ],
+         [
+          "Single phylum Protozoa (Protista).",
+          "شعبة واحدة: الأوليات (Protista)."
+         ],
+         [
+          "Unicellular (acellular) eukaryotic motile animals; a single protoplasmic mass performs all life activities; replicate by binary fission.",
+          "حيوانات وحيدة الخلية حقيقية النواة متحركة؛ كتلة بروتوبلازمية واحدة لكل أنشطة الحياة؛ تتكاثر بالانشطار الثنائي."
+         ]
+        ],
+        [
+         [
+          "Parazoa",
+          "البارازوا"
+         ],
+         [
+          "Single phylum Porifera (sponges).",
+          "شعبة واحدة: المساميات (الإسفنج)."
+         ],
+         [
+          "Simple multicellular animals; cells not much differentiated, no proper tissues.",
+          "حيوانات بسيطة متعددة الخلايا؛ خلايا مش متمايزة كفاية، بلا أنسجة حقيقية."
+         ]
+        ],
+        [
+         [
+          "Metazoa",
+          "الميتازوا"
+         ],
+         [
+          "The rest of the animal phyla.",
+          "باقي شعب الحيوان."
+         ],
+         [
+          "Many well-differentiated cells forming definite tissues; gradation from simple organization to complicated organ systems.",
+          "خلايا كتير متمايزة كويس بتكوّن أنسجة محددة؛ تدرج من تنظيم بسيط لأجهزة معقدة."
          ]
         ]
        ]
