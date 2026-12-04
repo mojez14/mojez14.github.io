@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261204l';
+var VER='20261204m';
 var STR={
 en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',video:'Video'},
 ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],video:'فيديو'}};
@@ -26,7 +26,7 @@ function col(i){return COL[i%COL.length]}
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function z(n){n=Number(n);return n<10?'0'+n:String(n)}
 function sub(id){return C.subjects.filter(function(s){return s.id===id})[0]}
-function countFiles(s){var n=0;['books','lectures','sections','banks'].forEach(function(k){s[k].forEach(function(i){n+=i.files.length})});return n}
+function countFiles(s){var n=0;['books','lectures','sections','banks'].forEach(function(k){(s[k]||[]).forEach(function(i){n+=(i.files||[]).length})});return n}
 function stat(){var f=0;C.subjects.forEach(function(s){f+=countFiles(s)});return {s:C.subjects.length,f:f}}
 var ARR='<svg class="ar" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg>';
 var EXT='<svg class="ar" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg>';
@@ -136,18 +136,18 @@ function subject(id){
  var h='<nav class="crumbs"><a class="tag t-white" href="#/subjects">'+t('subjects')+'</a><span class="tag t-'+col(i)+'">'+z(i+1)+'</span></nav>'+
  '<header class="sh2 blk c-'+col(i)+'"><h1>'+e(nm(s))+'</h1>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'<div class="docs">'+chips(s)+'</div><div class="meta"><span class="tag t-white">'+n+' '+t('files')+'</span></div></header>';
  ['books','lectures','sections','banks'].forEach(function(k){
-  if(!s[k].length)return;
+  if(!s[k]||!s[k].length)return;
   h+='<section class="sec"><div class="sh"><h2 class="hbox c-white">'+t(k)+'</h2><span class="tag">'+z(s[k].length)+'</span></div>'+s[k].map(item).join('')+'</section>'});
  return h}
 function doctors(){
  var cards=C.subjects.map(function(s,i){
   var h='<article class="dc blk"><div class="dc-h c-'+col(i)+'"><a href="#/s/'+e(s.id)+'">'+e(nm(s))+'</a>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'</div><div class="dc-b"><span class="tag">'+t('profTAs')+'</span><div class="docs">'+chips(s)+'</div>';
-  if(s.youtube.length)h+='<span class="tag t-pink">'+t('yt')+'</span><ul class="yt">'+s.youtube.map(function(y){return '<li><a href="'+e(y.url)+'" target="_blank" rel="noopener"><span>'+e(L==='ar'?y.name:(y.name_en||y.name))+'</span><span class="tag t-white">('+e(L==='ar'?y.kind:(y.kind_en||y.kind))+')</span>'+EXT+'</a></li>'}).join('')+'</ul>';
+  if((s.youtube||[]).length)h+='<span class="tag t-pink">'+t('yt')+'</span><ul class="yt">'+(s.youtube||[]).map(function(y){return '<li><a href="'+e(y.url)+'" target="_blank" rel="noopener"><span>'+e(L==='ar'?y.name:(y.name_en||y.name))+'</span><span class="tag t-white">('+e(L==='ar'?y.kind:(y.kind_en||y.kind))+')</span>'+EXT+'</a></li>'}).join('')+'</ul>';
   return h+'</div></article>'}).join('');
  return ph('GUIDE',dp('title'),'pink',e(dp('heading')))+'<div class="dgrid">'+cards+'</div><p class="note blk c-yellow">'+e(dp('note'))+'</p>'}
 function contact(){
- var c=C.contact;
- return ph('CONTACT',t('contactTitle'),'purple')+'<section class="cbox blk"><p>'+e(sv('cta')||t('contactCta'))+'</p><a class="btn big-btn" href="mailto:'+e(c.email)+'"><span class="mono" dir="ltr">'+e(c.email)+'</span>'+ARR+'</a></section>'}
+ var c=C.contact||{},em=c.email||'';
+ return ph('CONTACT',t('contactTitle'),'purple')+'<section class="cbox blk"><p>'+e(sv('cta')||t('contactCta'))+'</p>'+(em?'<a class="btn big-btn" href="mailto:'+e(em)+'"><span class="mono" dir="ltr">'+e(em)+'</span>'+ARR+'</a>':'')+'</section>'}
 
 var IC={
 b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg>',
@@ -173,7 +173,31 @@ function route(){
  var act=r==='s'?'subjects':r;
  [].forEach.call(document.querySelectorAll('[data-r]'),function(a){a.classList.toggle('on',a.getAttribute('data-r')===act)});
  var s0=sub(h[1]);
- document.title=(r==='s'&&s0?nm(s0)+' | ':'')+C.site.name}
-fetch('content.json?v='+VER).then(function(r){return r.json()}).then(function(j){C=j;shell();
+ document.title=(r==='s'&&s0?nm(s0)+' | ':'')+((C.site&&C.site.name)||'Briefy')}
+/* keep the site working whatever the panel saves: every field is filled with a safe value first */
+function str(v){return v==null?'':String(v)}
+function arr(v){return Array.isArray(v)?v:[]}
+function obj(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}
+var KINDS=['books','lectures','sections','banks'];
+function nfile(f){f=obj(f);f.name=str(f.name);f.type=str(f.type)||'file';f.url=str(f.url);f.path=str(f.path);return f}
+function nvid(v){v=obj(v);if(!v.url&&!v.id)return null;v.title=str(v.title);v.channel=str(v.channel);v.url=str(v.url);v.id=str(v.id);v.channel_url=str(v.channel_url);return v}
+function nitem(i){i=obj(i);i.title=str(i.title);i.e=str(i.e);i.files=arr(i.files).map(nfile).filter(function(f){return f.url||f.path});
+ var v=nvid(i.video);if(v)i.video=v;else delete i.video;return i}
+function nsub(s){s=obj(s);s.id=str(s.id);s.name=str(s.name);s.english=str(s.english);
+ s.doctors=arr(s.doctors).map(function(d){d=obj(d);d.name=str(d.name);d.title=str(d.title);d.ne=str(d.ne);d.te=str(d.te);return d});
+ s.youtube=arr(s.youtube).map(function(y){y=obj(y);y.name=str(y.name);y.name_en=str(y.name_en);y.kind=str(y.kind);y.kind_en=str(y.kind_en);y.url=str(y.url);return y}).filter(function(y){return y.url});
+ KINDS.forEach(function(k){s[k]=arr(s[k]).map(nitem).filter(function(it){return it.title||it.e||it.files.length||it.video})});return s}
+function N(j){j=obj(j);
+ j.site=obj(j.site);['name','tagline','tagline_en','hero','hero_f','hero_en','about','about_en','disclaimer','disclaimer_en','subjectsIntro','subjectsIntro_en'].forEach(function(k){j.site[k]=str(j.site[k])});
+ if(!j.site.name)j.site.name='Briefy';
+ j.doctorsPage=obj(j.doctorsPage);['title','title_en','heading','heading_f','heading_en','note','note_en'].forEach(function(k){j.doctorsPage[k]=str(j.doctorsPage[k])});
+ j.contact=obj(j.contact);j.contact.email=str(j.contact.email);
+ j.subjects=arr(j.subjects).map(nsub);
+ var pr=obj(j.practical);pr.title=str(pr.title);pr.columns=arr(pr.columns).map(str);
+ pr.rows=arr(pr.rows).map(function(r){r=obj(r);r.date=str(r.date);r.courses=arr(r.courses).map(str);r.time=str(r.time);r.place=str(r.place);return r});j.practical=pr;
+ j.events=arr(j.events).map(function(x){x=obj(x);x.date=str(x.date);x.title=str(x.title);x.title_en=str(x.title_en);x.time=str(x.time);x.place=str(x.place);x.place_en=str(x.place_en);x.kind=KINDL[x.kind]?x.kind:'important';return x}).filter(function(x){return x.date&&x.title});
+ j.notes=arr(j.notes).map(function(n){n=obj(n);n.date=str(n.date);n.text=str(n.text);n.text_en=str(n.text_en);n.pin=!!n.pin;return n}).filter(function(n){return n.text||n.text_en});
+ return j}
+fetch('content.json?v='+VER).then(function(r){return r.json()}).then(function(j){C=N(j);shell();
  window.addEventListener('hashchange',route);route();if(!visitorName())askName()}).catch(function(){app.innerHTML='<p class="loading">'+t('loadErr')+'</p>'});
 })();
