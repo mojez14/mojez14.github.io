@@ -64,7 +64,7 @@ canvas#pond{position:fixed;inset:0;width:100%;height:100%;touch-action:none;disp
 #songs .np b{flex:1;min-width:0;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #songs .ctl{border:1px solid rgba(255,255,255,.5);width:42px;height:42px;border-radius:50%;background:#F2E5C3;color:#184E4E;font:900 1rem Cairo,sans-serif}
 #seek{width:100%;accent-color:#F2E5C3;direction:ltr}
-#plist{max-height:min(30vh,220px);overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+#plist{max-height:min(26vh,190px);overflow-y:auto;display:flex;flex-direction:column;gap:4px}
 #plist .prow{display:flex;gap:6px;align-items:stretch}
 #plist .pbtn{flex:1;min-width:0}
 #plist .pbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
