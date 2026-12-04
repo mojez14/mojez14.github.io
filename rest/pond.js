@@ -127,8 +127,9 @@ function step(k,dt,t){var tx,ty,want=cur,base=14,live=AU.on?1:0;
  else if(k.lone){k.tt-=dt;if(k.tt<=0){var gx=0,gy=0,c=0;fish.forEach(function(o){if(!o.lone){gx+=o.x;gy+=o.y;c++}});gx/=c||1;gy/=c||1;var bx=0,by=0,bd=-1;for(var z=0;z<6;z++){var cx2=rnd(30,W-30),cy2=rnd(90,H-120),dd2=Math.hypot(cx2-gx,cy2-gy);if(dd2>bd){bd=dd2;bx=cx2;by=cy2}}k.tx=bx;k.ty=by;k.tt=rnd(7,13)}tx=k.tx;ty=k.ty;base=15}
  else{k.sl+=dt*(.09+k.sr*.04);var wob=Math.sin(t*.00035+k.ph)*.06;
   tx=S.x+Math.cos(k.sl+wob)*S.Rx*k.sr;ty=S.y+Math.sin(k.sl+wob)*S.Ry*k.sr;
-  var dd3=Math.hypot(tx-k.x,ty-k.y),near=Math.min(1,dd3/Math.max(24,k.len*2.2));
-  base=13+17*near}
+  var dd3=Math.hypot(tx-k.x,ty-k.y),near=Math.min(1,dd3/Math.max(24,k.len*2.2)),al=(1-near)*.9;
+  tx=tx*(1-al)+(k.x+Math.cos(S.a)*140)*al;ty=ty*(1-al)+(k.y+Math.sin(S.a)*140)*al;
+  base=12+16*near}
  var warm=.3+.7*Math.min(1,Math.max(0,(t-warmAt)/7000));
  var spdT=base*(k.sf||1)*warm*(1+AU.level*.9*live);
  k.spd+=(spdT-k.spd)*Math.min(1,dt*.85);
