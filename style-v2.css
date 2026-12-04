@@ -575,3 +575,10 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .tm-win-b p{margin:0;font-weight:800;font-size:15px;line-height:1.7}
 .tm-nice{font-size:11px;border:2px solid var(--ink);background:#6E9A5F;color:#fff;border-radius:8px;padding:10px 26px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
 .tm-nice span{font-family:var(--mono);font-size:9px;opacity:.85}
+
+/* timer: game */
+.tm-game{font-family:inherit;font-weight:800;font-size:13px;border:2px solid var(--ink);background:var(--pl);color:var(--ink);border-radius:8px;padding:10px 14px;cursor:pointer}
+#tm-offer{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8000;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px;box-shadow:0 14px 30px rgba(6,40,60,.35);font:700 .86rem Cairo,sans-serif}
+#tm-offer span{flex:1}
+.tm-offer-go{border:0;border-radius:10px;background:#F2E5C3;color:#184E4E;font:900 .82rem Cairo,sans-serif;padding:8px 14px}
+.tm-offer-x{border:0;background:transparent;color:var(--bg);font-size:1.2rem;line-height:1;padding:0 4px}
