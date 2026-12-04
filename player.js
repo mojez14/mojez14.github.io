@@ -258,7 +258,7 @@ function playRemoteClip(id){var t=null;rxTracks.forEach(function(x){if(x.id===id
  if(!cur||cur.id!==id)play(t);else if(au&&au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}return true}
 
 /* ---- youtube without an iframe: resolve the audio stream and play it in the audio element ---- */
-var YTS=['https://api.piped.private.coffee','https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de','https://pipedapi.drgns.space','https://pipedapi.orangenet.cc','https://pipedapi.leptons.xyz'];
+var YTS=['https://mojez-yt.mojez14.workers.dev','https://api.piped.private.coffee','https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de','https://pipedapi.drgns.space','https://pipedapi.orangenet.cc','https://pipedapi.leptons.xyz'];
 var YAUD=YTS,YAUR={};
 var ytCur=null,ytRes=[],ytBusy=false;
 function ytPos(){try{return (cur&&cur.kind==='yt'&&au)?au.currentTime:0}catch(e){return 0}}
