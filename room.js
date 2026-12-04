@@ -148,6 +148,12 @@ function build(){
  joinUI()}
 
 build();
+(function restore(){
+ var sv=load();if(!sv||!sv.code)return;
+ setTimeout(function(){
+  if(sv.main){code=sv.code;isMain=true;ensureLib(function(e){if(e)return;startPeer(peerId(code,true),function(r){if(r!=='ok')return;peer.on('connection',wireConn);joined=true;joinUI();status(T('رجعنا للغرفة '+code,'Back in room '+code),'ok')})})}
+  else{var inp=el('roomCode');if(inp)inp.value=sv.code;join()}
+ },900)})();
 if(window.PondTimer)PondTimer.onchange(pushState);
 if(window.PondSongs)PondSongs.onchange(pushState);
 setInterval(pushState,4000);
