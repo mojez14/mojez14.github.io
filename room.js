@@ -139,6 +139,7 @@ function onData(c,m){
  if(m.t==='st'){if(m.from!==me)applyState(m);if(!isMain)setLink('ok');return}
  if(m.t==='req'){if(isMain&&m.from!==me){reqs.push(m);renderReqs(reqs);pub(stateMsg(),true)}return}
  if(m.t==='reqs'){renderReqs(m.list||[]);return}
+ if(m.t==='song'){if(m.from!==me&&SP&&SP.remote)SP.remote(m.act);if(isMain)pub(stateMsg(),true);return}
  if(m.t==='chat'){if(m.x&&m.from!==me)chatLine(m.w==='main'?'main':'guest',String(m.x).slice(0,400));return}}
 
 function busWatch(){
@@ -369,6 +370,8 @@ function init(o){
  if(SP&&SP.init)SP.init();
  if(TM&&TM.onchange)TM.onchange(pushState);
  if(SP&&SP.onchange)SP.onchange(pushState);
+ /* any phone can drive the player; the action goes to the whole room */
+ if(SP&&SP.onact)SP.onact(function(a){if(joined)broadcast({t:'song',act:a})});
  if(!init.t){init.t=setInterval(pushState,4000);wdT=setInterval(watchdog,3000);setInterval(function(){if(joined&&mqUp)hello()},5000);
   document.addEventListener('visibilitychange',function(){if(!SP)return;if(document.visibilityState==='hidden'){init.wp=!!SP.now().playing}else if(init.wp&&joined&&!SP.now().playing&&SP.resume){setTimeout(function(){SP.resume()},300)}});
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){wake();if(joined)keepAwake()}});

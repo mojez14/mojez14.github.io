@@ -32,7 +32,7 @@ function delFile(id){return db().then(function(d){return new Promise(function(re
 function ensure(){
  if(au)return au;
  au=new Audio();au.preload='auto';au.playsInline=true;au.setAttribute('playsinline','');au.volume=vol();
- au.addEventListener('ended',function(){next()});
+ au.addEventListener('ended',function(){next();act('next')});
  au.addEventListener('play',function(){note('');paint();ping()});
  au.addEventListener('pause',function(){paint();ping()});
  au.addEventListener('playing',function(){note('');paint()});
@@ -59,6 +59,23 @@ function play(t){
   .catch(function(){if(my!==seq)return;t.bad=true;note(T('تعذّر فتح الملف من الجهاز، ضيفه تاني','Could not open the file, add it again'));render()});return}
  freeUrl();startUrl(t,t.file)}
 function next(){var l=all();if(!l.length)return;var i=l.indexOf(cur),n=l.length;for(var k=1;k<=n;k++){var t=l[(i+k+n)%n];if(!t.bad){play(t);return}}}
+function prev(){var l=all();if(!l.length)return;var i=l.indexOf(cur),n=l.length;for(var k=1;k<=n;k++){var t=l[(i-k+n)%n];if(!t.bad){play(t);return}}}
+/* every device can drive the player: a tap here is published to the room */
+var actCb=null,remote=false;
+function act(a){if(remote)return;if(actCb)try{actCb(a)}catch(e){}}
+function doAct(x){
+ var a=typeof x==='string'?x:(x&&x.a)||'';
+ if(a==='track'){var f=x.file,t=null;built.forEach(function(y){if(y.file===f)t=y});if(!t)return;
+  if(!cur||cur.file!==f)play(t);
+  else if(au&&au.paused){var pp=au.play();if(pp&&pp.catch)pp.catch(function(){})}return}
+ if(a==='next'){next();return}
+ if(a==='prev'){prev();return}
+ if(a==='pause'){if(au&&!au.paused)au.pause();return}
+ if(a==='play'){ensure();if(!cur){var l=all();if(l.length)play(l[0]);return}
+  if(au.paused){if(!au.getAttribute('src')||cur.bad){cur.bad=false;play(cur);return}
+   var p=au.play();if(p&&p.catch)p.catch(function(e){failPlay(cur,e)})}return}}
+function tap(a){doAct(a);act(a)}
+function remoteAct(a){remote=true;try{doAct(a)}finally{remote=false}}
 function toggle(){ensure();if(!cur){var l=all();if(l.length)play(l[0]);return}if(au.paused){if(!au.getAttribute('src')||cur.bad){cur.bad=false;play(cur);return}var p=au.play();if(p&&p.catch)p.catch(function(e){failPlay(cur,e)})}else au.pause()}
 
 /* ---- ui ---- */
@@ -79,8 +96,10 @@ function style(){
  '#spTtl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}'+
  '#spTtl b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
  '#spTtl span{font-size:.72rem;opacity:.66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
- '#spVol{display:flex;align-items:center;gap:8px;padding:0 14px 8px;font-size:.72rem;opacity:.8}'+
- '#spVol input{flex:1;accent-color:#173B36;direction:ltr}'+
+ '#spCtl{display:flex;align-items:center;justify-content:center;gap:10px;padding:2px 14px 10px}'+
+ '#spCtl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(23,59,54,.22);background:#F6EDD5;color:#173B36;font:900 1rem Cairo,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}'+
+ '#spCtl #spPp{width:54px;height:54px;background:#173B36;color:#F2E5C3;border-color:#173B36;font-size:1.05rem}'+
+ '#spCtl button:active{transform:scale(.96)}'+
  '#spErr{margin:0 14px 6px;padding:8px 10px;border-radius:10px;background:#F6E0D6;color:#7a3a2a;font:700 .76rem Cairo,sans-serif}#spErr[hidden]{display:none}'+
  '#spList{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 10px 6px;display:flex;flex-direction:column;gap:4px;min-height:0}'+
  '#spList .sp-sec{font-size:.7rem;font-weight:800;opacity:.55;padding:8px 6px 2px}'+
@@ -97,17 +116,16 @@ function build(){
  if(ov)return;style();
  ov=document.createElement('div');ov.id='spOv';ov.hidden=true;
  ov.innerHTML='<div id="spScrim"></div><div id="spSheet"><div id="spHead"><b>'+T('الأغاني','Songs')+'</b><button type="button" id="spX" aria-label="'+T('اقفل','Close')+'">&times;</button></div>'+
- '<div id="spNow"><button type="button" id="spPp" aria-label="'+T('تشغيل','Play')+'">&#9654;</button><button type="button" id="spNx" aria-label="'+T('التالية','Next')+'">&#9197;</button><span id="spTtl"><b></b><span></span></span></div>'+
- '<label id="spVol"><span>'+T('الصوت','Vol')+'</span><input id="spVr" type="range" min="0" max="100" step="1"></label>'+
+ '<div id="spNow"><span id="spTtl"><b></b><span></span></span></div>'+
+ '<div id="spCtl"><button type="button" id="spPv" aria-label="'+T('اللي فاتت','Previous')+'">&#9198;</button><button type="button" id="spPp" aria-label="'+T('تشغيل','Play')+'">&#9654;</button><button type="button" id="spNx" aria-label="'+T('اللي بعدها','Next')+'">&#9197;</button></div>'+
  '<div id="spErr" hidden></div><div id="spList"></div><button type="button" id="spAdd">+ '+T('من جهازك','From your device')+'</button></div>';
  document.body.appendChild(ov);
- els={ttl:ov.querySelector('#spTtl b'),art:ov.querySelector('#spTtl span'),pp:ov.querySelector('#spPp'),list:ov.querySelector('#spList'),vr:ov.querySelector('#spVr')};
+ els={ttl:ov.querySelector('#spTtl b'),art:ov.querySelector('#spTtl span'),pp:ov.querySelector('#spPp'),list:ov.querySelector('#spList')};
  ov.querySelector('#spScrim').addEventListener('click',close);
  ov.querySelector('#spX').addEventListener('click',close);
- ov.querySelector('#spPp').addEventListener('click',toggle);
- ov.querySelector('#spNx').addEventListener('click',next);
- els.vr.value=Math.round(vol()*100);
- els.vr.addEventListener('input',function(){var v=Math.max(0,Math.min(100,+els.vr.value))/100;saveVol(v);if(au)au.volume=v});
+ ov.querySelector('#spPp').addEventListener('click',function(){var on=!!(au&&!au.paused&&cur);tap(on?'pause':'play')});
+ ov.querySelector('#spNx').addEventListener('click',function(){tap('next')});
+ ov.querySelector('#spPv').addEventListener('click',function(){tap('prev')});
  var inp=document.createElement('input');inp.type='file';inp.accept='audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac,.webm,.mp4,.caf';inp.multiple=true;inp.hidden=true;
  ov.appendChild(inp);
  ov.querySelector('#spAdd').addEventListener('click',function(){inp.click()});
@@ -124,7 +142,7 @@ function render(){
   var b=document.createElement('button');b.type='button';b.className='sp-b'+(t===cur?' cur':'');
   var s=document.createElement('span');s.textContent=t.title;b.appendChild(s);
   if(t.artist){var a=document.createElement('small');a.textContent=t.artist;b.appendChild(a)}
-  b.addEventListener('click',function(){play(t)});w.appendChild(b);
+  b.addEventListener('click',function(){play(t);if(t.kind==='b'&&t.file)act({a:'track',file:t.file})});w.appendChild(b);
   if(t.kind==='u'){var x=document.createElement('button');x.type='button';x.className='sp-rm';x.setAttribute('aria-label',T('حذف','Remove'));x.innerHTML='&times;';x.addEventListener('click',function(){remove(t)});w.appendChild(x)}
   l.appendChild(w)}
  if(mine.length){sec(T('من جهازك','From your device'));mine.forEach(row)}
@@ -178,5 +196,5 @@ function playFile(file,pos,playing){var t=null;built.forEach(function(x){if(x.fi
  if(!cur||cur.file!==file){play(t)}else{ensure();if(au.paused&&playing!==false){var p=au.play();if(p&&p.catch)p.catch(function(){})}}
  setTimeout(function(){try{if(pos&&au&&isFinite(pos))au.currentTime=pos}catch(e){}},300);
  if(playing===false&&au)au.pause();return true}
-window.SongsPlayer={resume:function(){if(au&&cur&&au.paused&&au.getAttribute('src')){var p=au.play();if(p&&p.catch)p.catch(function(){})}},init:load,unlock:unlock,list:listB,playFile:playFile,onchange:function(f){chg=f},open:open,close:close,isOpen:isOpen,now:function(){return{file:cur&&cur.kind==='b'&&cur.file||'',title:cur&&cur.title||'',pos:au?au.currentTime:0,playing:!!(au&&!au.paused&&cur)}},pause:function(){if(au)au.pause()},isMounted:function(){return !!ov}};
+window.SongsPlayer={onact:function(f){actCb=f},remote:remoteAct,resume:function(){if(au&&cur&&au.paused&&au.getAttribute('src')){var p=au.play();if(p&&p.catch)p.catch(function(){})}},init:load,unlock:unlock,list:listB,playFile:playFile,onchange:function(f){chg=f},open:open,close:close,isOpen:isOpen,now:function(){return{file:cur&&cur.kind==='b'&&cur.file||'',title:cur&&cur.title||'',pos:au?au.currentTime:0,playing:!!(au&&!au.paused&&cur)}},pause:function(){if(au)au.pause()},isMounted:function(){return !!ov}};
 })();
