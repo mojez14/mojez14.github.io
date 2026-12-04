@@ -26,13 +26,15 @@ function pillMic(){var b=$('tm-room');if(!b)return;var m=$('tm-room-m');
  m.className='tm-room-m'+(mic==='muted'?' muted':'')+(peerSpk?' spk':'')}
 function dot(){pillMic();var b=$('tm-room');if(b){b.classList.toggle('on',!!joined&&link==='ok');b.classList.toggle('re',!!joined&&link==='re')}var n=$('tm-room-n');if(n){n.hidden=!(isMain&&reqs.length)}}
 
+var HOSTS=[null,{host:'peerjs.92k.de',port:443,secure:true,path:'/'}],hostIx=0;
+function nextHost(){hostIx=(hostIx+1)%HOSTS.length}
 function ensureLib(cb){
  if(window.Peer)return cb();
  var s=document.createElement('script');s.src='vendor/peerjs.min.js?v='+(window.__VER||'1');s.onload=function(){cb()};s.onerror=function(){cb('lib')};document.head.appendChild(s)}
 
 function startPeer(id,cb){
  var done=false,watch;
- try{peer=new Peer(id,{debug:0})}catch(e){cb('fail');return}
+ try{var o={debug:0};if(HOSTS[hostIx]){o.host=HOSTS[hostIx].host;o.port=HOSTS[hostIx].port;o.secure=HOSTS[hostIx].secure;o.path=HOSTS[hostIx].path}peer=new Peer(id,o)}catch(e){cb('fail');return}
  peer.on('open',function(){if(done)return;done=true;clearTimeout(watch);cb('ok')});
  peer.on('error',function(e){
   var t=e&&e.type||'';
@@ -196,8 +198,9 @@ function connectGuest(silent,n){
     try{if(peer)peer.destroy()}catch(e){}peer=null;
     if(silent){scheduleRejoin();return}
     /* the phone that made the room may still be opening it: look again before saying the code is wrong */
-    if(n<3){msg(T('بدوّر على الغرفة…','Looking for the room…'));setTimeout(function(){connectGuest(false,n+1)},1400);return}
-    busy=false;msg(T('مفيش غرفة بالكود ده. اتأكد من الكود وخلي اللي عمل الغرفة فاتح الصفحة.','No room with that code. Check the code, and keep the phone that made the room on the page.'),1)}
+    /* keep looking for about a minute: the other phone may be away from the browser and will come back */
+    if(n<11){msg(T('بدوّر على الغرفة… سيبها مفتوحة','Looking for the room… keep this open'));setTimeout(function(){connectGuest(false,n+1)},5200);return}
+    busy=false;msg(T('الغرفة مش موجودة دلوقتي. خلي اللي عملها فاتح الصفحة، أو ابعتله يفتح اللينك.','The room is not there right now. Keep the phone that made it on the page, or ask for the room link.'),1)}
    c0.on('open',function(){if(failed)return;opened=true;busy=false;joined=true;tries=0;lastT='';lastS='';lastRx=Date.now();save();msg('');wireConn(c0);view();setLink('re');status(T('بوصل الاتصال…','Connecting…'),'');micResume();
     /* the channel can open before the other side is listening: keep saying hi until something comes back */
     var t0=Date.now(),tries2=0;
@@ -322,7 +325,7 @@ function build(){
  '<button type="button" id="rmNew" class="rm-b">'+T('اعمل غرفة','Create a room')+'</button>'+
  '<div class="rm-join"><input id="rmIn" maxlength="4" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
- '<div id="rmStat" class="rm-stat"></div><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
+ '<div id="rmStat" class="rm-stat"></div><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
  '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
  '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
  '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div></div>'+
@@ -336,6 +339,10 @@ function build(){
  $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
  $('rmIn').addEventListener('keydown',function(e){if(e.key==='Enter')join()});
+ $('rmLink').onclick=function(){var b=this,url=location.origin+location.pathname+'?v='+(window.__VER||'')+'#/timer?r='+String(code||'');
+  function done(){b.textContent=T('اتنسخ اللينك','Link copied');setTimeout(function(){b.textContent=T('لينك الغرفة','Room link')},1600)}
+  function fb(){try{var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){msg(url,0)}}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,fb);else fb()}catch(e){fb()}};
  $('rmCopy').onclick=function(){var b=this,txt=String(code||'').replace(/[^A-Z0-9]/g,'');
   function done(){b.textContent=T('اتنسخ','Copied');setTimeout(function(){b.textContent=T('نسخ','Copy')},1400)}
   function fb(){try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){msg(T('انسخ الكود من فوق بإيدك','Copy the code above by hand'),1)}}
@@ -367,7 +374,10 @@ function init(o){
   window.addEventListener('online',function(){if(joined){status(T('النت رجع','Back online'),'');wake()}});
   window.addEventListener('offline',function(){if(joined){setLink('re');status(T('مفيش نت','No connection'),'bad')}})}}
 
+function linkCode(){var m=/(?:[?&]r=)([A-Za-z0-9]{4})/.exec(location.hash||'');return m?m[1].toUpperCase():''}
 function restore(){
+ var lc=linkCode();
+ if(lc&&!joined&&!busy){code=lc;isMain=false;joined=false;gone=false;build();ov._lang=L;ov.hidden=false;busy=true;msg(T('بجرب أدخل…','Connecting…'));view();connectGuest(false,0);return}
  var sv=loadSaved();if(!sv||!sv.code||joined||busy)return;
  code=sv.code;gone=false;
  if(sv.main){isMain=true;busy=true;ensureLib(function(e){if(e){busy=false;return}startPeer(peerId(code,true),function(r){busy=false;if(r!=='ok'){try{peer.destroy()}catch(x){}isMain=false;return}peer.on('connection',wireConn);joined=true;view();setLink('ok');status(T('رجعنا للغرفة ','Back in room ')+code,'ok')})})}
