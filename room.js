@@ -134,10 +134,11 @@ function notifyUI(){
  b.hidden=!ok||Notification.permission!=='default';
  if(!b.hidden)b.textContent=T('فعّل الإشعارات عشان تعرف لو حد دخل أو الاتصال قطع','Turn on notifications so you know when someone joins or the link drops')}
 
+function devTag(d){var x=String(d||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();return x.slice(-3)||'?'}
 function chatLine(w,tx,clip,img,d){
  var l=$('rmChatList');if(!l)return;
  var d=document.createElement('div');d.className='rm-cl'+(w===(isMain?'main':'guest')?' me':'');
- var b=document.createElement('b');b.textContent=w==='main'?T('الأساسي','Main'):(d?T('جهاز ','Device ')+String(d).slice(-2).toUpperCase():T('التاني','Second'));
+ var b=document.createElement('b');b.textContent=w==='main'?T('الأساسي','Main'):(d?T('جهاز ','Device ')+devTag(d):T('التاني','Second'));
  d.appendChild(b);d.appendChild(document.createTextNode(tx));
  if(img){var im=document.createElement('img');im.src=img;im.className='rm-img';im.alt=T('صورة','Photo');im.loading='lazy';
   im.onclick=function(){try{var a=document.createElement('a');a.href=img;a.target='_blank';a.rel='noopener';a.click()}catch(e){}};d.appendChild(im)}
