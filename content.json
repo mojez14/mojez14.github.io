@@ -13762,162 +13762,108 @@
        ],
        "r": [
         [
-         [
-          "mono-",
-          "mono-"
-         ],
+         "mono-",
          [
           "One, single",
           "واحد، مفرد"
          ],
-         [
-          "monocyte",
-          "monocyte"
-         ],
+         "monocyte",
          [
           "one type of white blood cell",
           "نوع من كرات الدم البيضاء"
          ]
         ],
         [
-         [
-          "uni-",
-          "uni-"
-         ],
+         "uni-",
          [
           "one",
           "واحد"
          ],
-         [
-          "unilateral",
-          "unilateral"
-         ],
+         "unilateral",
          [
           "one side",
           "جهة واحدة"
          ]
         ],
         [
-         [
-          "bi-",
-          "bi-"
-         ],
+         "bi-",
          [
           "two",
           "اتنين"
          ],
-         [
-          "bilateral",
-          "bilateral"
-         ],
+         "bilateral",
          [
           "two sides",
           "جهتين"
          ]
         ],
         [
-         [
-          "tri-",
-          "tri-"
-         ],
+         "tri-",
          [
           "three",
           "تلاتة"
          ],
-         [
-          "tricuspid",
-          "tricuspid"
-         ],
+         "tricuspid",
          [
           "having three cusps (valve)",
           "له تلات شرفات (صمام)"
          ]
         ],
         [
-         [
-          "quadri-",
-          "quadri-"
-         ],
+         "quadri-",
          [
           "four",
           "أربعة"
          ],
-         [
-          "quadriplegia",
-          "quadriplegia"
-         ],
+         "quadriplegia",
          [
           "paralysis of all four limbs",
           "شلل الأطراف الأربعة"
          ]
         ],
         [
-         [
-          "multi-",
-          "multi-"
-         ],
+         "multi-",
          [
           "Many, multiple",
           "كتير، متعدد"
          ],
-         [
-          "Multinucleated",
-          "Multinucleated"
-         ],
+         "Multinucleated",
          [
           "A cell with multiple nuclei",
           "خلية بعدة نواة"
          ]
         ],
         [
-         [
-          "Poly-",
-          "Poly-"
-         ],
+         "Poly-",
          [
           "many or excessive",
           "كتير أو بزيادة"
          ],
-         [
-          "Polyuria",
-          "Polyuria"
-         ],
+         "Polyuria",
          [
           "Excessive amount or frequency of urination",
           "كمية أو تكرار تبول زيادة"
          ]
         ],
         [
-         [
-          "Oligo-",
-          "Oligo-"
-         ],
+         "Oligo-",
          [
           "Scant or little",
           "قليل"
          ],
-         [
-          "Oliguria",
-          "Oliguria"
-         ],
+         "Oliguria",
          [
           "Scant amount or frequency of urination",
           "كمية أو تكرار تبول قليل"
          ]
         ],
         [
-         [
-          "Pan-",
-          "Pan-"
-         ],
+         "Pan-",
          [
           "All",
           "الكل"
          ],
-         [
-          "Panleukopenia",
-          "Panleukopenia"
-         ],
+         "Panleukopenia",
          [
           "deficiency of all types of white blood cells",
           "نقص في كل أنواع كرات الدم البيضاء"
@@ -13951,198 +13897,132 @@
        ],
        "r": [
         [
-         [
-          "Ab-",
-          "Ab-"
-         ],
+         "Ab-",
          [
           "away from",
           "بعيد عن"
          ],
-         [
-          "Abduction",
-          "Abduction"
-         ],
+         "Abduction",
          [
           "to take away from the midline",
           "البعد عن خط الوسط"
          ]
         ],
         [
-         [
-          "Ad-",
-          "Ad-"
-         ],
+         "Ad-",
          [
           "toward",
           "نحو"
          ],
-         [
-          "Adduction",
-          "Adduction"
-         ],
+         "Adduction",
          [
           "move toward the midline",
           "الحركة نحو خط الوسط"
          ]
         ],
         [
-         [
-          "circum-",
-          "circum-"
-         ],
+         "circum-",
          [
           "around",
           "حوالين"
          ],
-         [
-          "Circumduction",
-          "Circumduction"
-         ],
+         "Circumduction",
          [
           "movement around",
           "حركة دائرية حوالين"
          ]
         ],
         [
-         [
-          "Inter-",
-          "Inter-"
-         ],
+         "Inter-",
          [
           "between",
           "بين"
          ],
-         [
-          "Intercostal",
-          "Intercostal"
-         ],
+         "Intercostal",
          [
           "Between the ribs",
           "بين الضلوع"
          ]
         ],
         [
-         [
-          "Intra-",
-          "Intra-"
-         ],
+         "Intra-",
          [
           "within",
           "جوه"
          ],
-         [
-          "Intramuscular",
-          "Intramuscular"
-         ],
+         "Intramuscular",
          [
           "Within the muscle",
           "داخل العضلة"
          ]
         ],
         [
-         [
-          "Endo-",
-          "Endo-"
-         ],
+         "Endo-",
          [
           "within or inside",
           "داخل"
          ],
-         [
-          "Endocrine / Endoparasite",
-          "Endocrine / Endoparasite"
-         ],
+         "Endocrine / Endoparasite",
          [
           "to secrete internally / an organism that lives within the body of the host",
           "إفراز داخلي / كائن بيعيش جوه جسم العائل"
          ]
         ],
         [
-         [
-          "Ex- or exo-",
-          "Ex- or exo-"
-         ],
+         "Ex- or exo-",
          [
           "without, out of, outside, or away from",
           "خارج"
          ],
-         [
-          "Exocrine",
-          "Exocrine"
-         ],
+         "Exocrine",
          [
           "to secrete externally (via a duct)",
           "إفراز خارجي (عن طريق قناة)"
          ]
         ],
         [
-         [
-          "Ecto-",
-          "Ecto-"
-         ],
+         "Ecto-",
          [
           "outside",
           "على السطح الخارجي"
          ],
-         [
-          "Ectoparasite",
-          "Ectoparasite"
-         ],
+         "Ectoparasite",
          [
           "an organism that lives on the outer surface of the host",
           "كائن بيعيش على السطح الخارجي للعائل"
          ]
         ],
         [
-         [
-          "extra-",
-          "extra-"
-         ],
+         "extra-",
          [
           "outside",
           "خارج"
          ],
-         [
-          "Extrathoracic",
-          "Extrathoracic"
-         ],
+         "Extrathoracic",
          [
           "Outside the thoracic (chest) cavity",
           "خارج التجويف الصدري"
          ]
         ],
         [
-         [
-          "infra-",
-          "infra-"
-         ],
+         "infra-",
          [
           "below or beneath",
           "تحت"
          ],
-         [
-          "Infraspinatus",
-          "Infraspinatus"
-         ],
+         "Infraspinatus",
          [
           "Located below the spine of the scapula",
           "تحت شوكة لوح الكتف"
          ]
         ],
         [
-         [
-          "meta-",
-          "meta-"
-         ],
+         "meta-",
          [
           "beyond",
           "بعد، ورا"
          ],
-         [
-          "Metacarpus",
-          "Metacarpus"
-         ],
+         "Metacarpus",
          [
           "The part of the limb beyond the carpus",
           "جزء الطرف اللي بعد الرسغ"
@@ -14181,144 +14061,96 @@
        ],
        "r": [
         [
-         [
-          "per-",
-          "per-"
-         ],
+         "per-",
          [
           "Through, throughout",
           "خلال"
          ],
-         [
-          "Peroral (Peros)",
-          "Peroral (Peros)"
-         ],
+         "Peroral (Peros)",
          [
           "through the mouth",
           "عن طريق الفم"
          ]
         ],
         [
-         [
-          "peri-",
-          "peri-"
-         ],
+         "peri-",
          [
           "surrounding",
           "محيط"
          ],
-         [
-          "pericardium",
-          "pericardium"
-         ],
+         "pericardium",
          [
           "membrane surrounding the heart",
           "الغشاء المحيط بالقلب"
          ]
         ],
         [
-         [
-          "sub-",
-          "sub-"
-         ],
+         "sub-",
          [
           "under, below",
           "تحت"
          ],
-         [
-          "subcutaneous",
-          "subcutaneous"
-         ],
+         "subcutaneous",
          [
           "under the skin",
           "تحت الجلد"
          ]
         ],
         [
-         [
-          "super-",
-          "super-"
-         ],
+         "super-",
          [
           "above, increased, or more than normal",
           "فوق أو أكتر من الطبيعي"
          ],
-         [
-          "Superficial",
-          "Superficial"
-         ],
+         "Superficial",
          [
           "Near the surface",
           "قريب من السطح"
          ]
         ],
         [
-         [
-          "supra-",
-          "supra-"
-         ],
+         "supra-",
          [
           "above, increased, or more than normal",
           "فوق أو أكتر من الطبيعي"
          ],
-         [
-          "Suprascapular",
-          "Suprascapular"
-         ],
+         "Suprascapular",
          [
           "means above the shoulder blade",
           "فوق لوح الكتف"
          ]
         ],
         [
-         [
-          "Ultra-",
-          "Ultra-"
-         ],
+         "Ultra-",
          [
           "above, increased, or more than normal",
           "فوق أو أكتر من الطبيعي"
          ],
-         [
-          "Ultrasound",
-          "Ultrasound"
-         ],
+         "Ultrasound",
          [
           "Sound waves beyond human hearing range",
           "موجات صوتية فوق مدى سمع الإنسان"
          ]
         ],
         [
-         [
-          "epi-",
-          "epi-"
-         ],
+         "epi-",
          [
           "upon, above",
           "على، فوق"
          ],
-         [
-          "epidermis",
-          "epidermis"
-         ],
+         "epidermis",
          [
           "outer layer of skin",
           "الطبقة الخارجية للجلد"
          ]
         ],
         [
-         [
-          "trans-",
-          "trans-"
-         ],
+         "trans-",
          [
           "across, through",
           "عبر"
          ],
-         [
-          "transdermal",
-          "transdermal"
-         ],
+         "transdermal",
          [
           "through the skin",
           "عبر الجلد"
@@ -14352,90 +14184,60 @@
        ],
        "r": [
         [
-         [
-          "ante-",
-          "ante-"
-         ],
+         "ante-",
          [
           "before",
           "قبل"
          ],
-         [
-          "antepartum",
-          "antepartum"
-         ],
+         "antepartum",
          [
           "before birth",
           "قبل الولادة"
          ]
         ],
         [
-         [
-          "pre-",
-          "pre-"
-         ],
+         "pre-",
          [
           "before",
           "قبل"
          ],
-         [
-          "prenatal",
-          "prenatal"
-         ],
+         "prenatal",
          [
           "before birth",
           "قبل الولادة"
          ]
         ],
         [
-         [
-          "post-",
-          "post-"
-         ],
+         "post-",
          [
           "after",
           "بعد"
          ],
-         [
-          "postoperative",
-          "postoperative"
-         ],
+         "postoperative",
          [
           "after surgery",
           "بعد العملية"
          ]
         ],
         [
-         [
-          "brady-",
-          "brady-"
-         ],
+         "brady-",
          [
           "slow",
           "بطيء"
          ],
-         [
-          "bradycardia",
-          "bradycardia"
-         ],
+         "bradycardia",
          [
           "slow heart rate",
           "بطء ضربات القلب"
          ]
         ],
         [
-         [
-          "tachy-",
-          "tachy-"
-         ],
+         "tachy-",
          [
           "fast",
           "سريع"
          ],
-         [
-          "tachypnea",
-          "tachypnea"
-         ],
+         "tachypnea",
          [
           "rapid breathing",
           "تنفس سريع"
@@ -14469,108 +14271,72 @@
        ],
        "r": [
         [
-         [
-          "A-",
-          "A-"
-         ],
+         "A-",
          [
           "without or no",
           "بدون"
          ],
-         [
-          "Atraumatic",
-          "Atraumatic"
-         ],
+         "Atraumatic",
          [
           "without injury",
           "بدون إصابة"
          ]
         ],
         [
-         [
-          "An-",
-          "An-"
-         ],
+         "An-",
          [
           "without or no",
           "بدون"
          ],
-         [
-          "Anuria / Anemia",
-          "Anuria / Anemia"
-         ],
+         "Anuria / Anemia",
          [
           "absence of urine / low red blood cells",
           "غياب البول / نقص كرات الدم الحمراء"
          ]
         ],
         [
-         [
-          "in-",
-          "in-"
-         ],
+         "in-",
          [
           "not",
           "ليس"
          ],
-         [
-          "Infertile",
-          "Infertile"
-         ],
+         "Infertile",
          [
           "not fertile",
           "غير مخصب"
          ]
         ],
         [
-         [
-          "im-",
-          "im-"
-         ],
+         "im-",
          [
           "not",
           "غير"
          ],
-         [
-          "Immature",
-          "Immature"
-         ],
+         "Immature",
          [
           "Not fully developed (young animals)",
           "غير مكتمل النمو (حيوانات صغيرة)"
          ]
         ],
         [
-         [
-          "non-",
-          "non-"
-         ],
+         "non-",
          [
           "not",
           "غير"
          ],
-         [
-          "noninfectious",
-          "noninfectious"
-         ],
+         "noninfectious",
          [
           "not infectious",
           "غير معدي"
          ]
         ],
         [
-         [
-          "Anti-",
-          "Anti-"
-         ],
+         "Anti-",
          [
           "against",
           "ضد"
          ],
-         [
-          "Antiemetics",
-          "Antiemetics"
-         ],
+         "Antiemetics",
          [
           "work against or prevent vomiting",
           "بتمنع القيء"
@@ -14604,90 +14370,60 @@
        ],
        "r": [
         [
-         [
-          "eu-",
-          "eu-"
-         ],
+         "eu-",
          [
           "Good, well",
           "جيد"
          ],
-         [
-          "euthanasia",
-          "euthanasia"
-         ],
+         "euthanasia",
          [
           "good or peaceful death",
           "موت هادئ رحيم"
          ]
         ],
         [
-         [
-          "Dys-",
-          "Dys-"
-         ],
+         "Dys-",
          [
           "difficult, painful, or bad",
           "صعب أو مؤلم أو سيء"
          ],
-         [
-          "Dysphagia",
-          "Dysphagia"
-         ],
+         "Dysphagia",
          [
           "difficulty eating or swallowing",
           "صعوبة في الأكل أو البلع"
          ]
         ],
         [
-         [
-          "mal-",
-          "mal-"
-         ],
+         "mal-",
          [
           "bad, poor",
           "سيء"
          ],
-         [
-          "malnutrition",
-          "malnutrition"
-         ],
+         "malnutrition",
          [
           "poor nutrition",
           "سوء تغذية"
          ]
         ],
         [
-         [
-          "Hyper-",
-          "Hyper-"
-         ],
+         "Hyper-",
          [
           "elevated, higher, or more than normal",
           "مرتفع أو أكتر من الطبيعي"
          ],
-         [
-          "Hyperglycemia",
-          "Hyperglycemia"
-         ],
+         "Hyperglycemia",
          [
           "Elevated amounts of blood glucose",
           "ارتفاع جلوكوز الدم"
          ]
         ],
         [
-         [
-          "Hypo-",
-          "Hypo-"
-         ],
+         "Hypo-",
          [
           "depressed, lower, or less than normal",
           "منخفض أو أقل من الطبيعي"
          ],
-         [
-          "Hypoglycemia",
-          "Hypoglycemia"
-         ],
+         "Hypoglycemia",
          [
           "Depressed amounts of blood glucose",
           "انخفاض جلوكوز الدم"
