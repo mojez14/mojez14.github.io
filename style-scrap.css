@@ -1,0 +1,367 @@
+/* ==========================================================================
+   Stage 1 redesign: scrapbook / collage look, HOME page only. Round 2.
+   Scoped to body[data-route=home]; every other route keeps style-v2.css.
+   Round-2 changes from his feedback:
+   - colours sampled from the reference pixels (yellow E9BD48, pink EB598F,
+     green 31AF76, blue 365CC2, mint CCE3D8, ink 1A1715, paper F4F4F2,
+     frame 888888), not softened versions
+   - display = Lalezar (heavier/tighter poster Arabic), script = Marhey 700
+     (rounded marker handwriting; Aref Ruqaa 700 was too thin and spidery)
+   - everything smaller: type, boxes, pills; more paper showing
+   - animations minimal; fewer tapes/stickers; near-flat static tilts
+   - hero rebuilt toward the reference: one display box, one short line,
+     one black button, generous empty paper
+   ========================================================================== */
+
+/* --- fonts: heavy display + handwritten, both with real Arabic glyphs --- */
+@font-face{font-family:Lalezar;src:url(assets/lalezar-ar.woff2) format("woff2");font-weight:400;font-display:swap;
+ unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200D}
+@font-face{font-family:Lalezar;src:url(assets/lalezar-lat.woff2) format("woff2");font-weight:400;font-display:swap;
+ unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Marhey;src:url(assets/marhey-ar.woff2) format("woff2");font-weight:700;font-display:swap;
+ unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200D}
+@font-face{font-family:Marhey;src:url(assets/marhey-lat.woff2) format("woff2");font-weight:700;font-display:swap;
+ unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+
+body[data-route=home]{
+ --s-ink:#1A1715;
+ --s-paper:#F4F4F2;
+ --s-white:#FCFCFA;
+ --s-frame:#888888;
+ --s-y:#E9BD48; --s-p:#EB598F; --s-g:#31AF76; --s-b:#365CC2; --s-mint:#CCE3D8;
+ --s-disp:Lalezar,Cairo,sans-serif;
+ --s-script:Marhey,Cairo,sans-serif;
+ --s-border:2px solid var(--s-ink);
+ --s-shadow:3px 3px 0 var(--s-ink);
+ --s-tape:rgba(252,252,248,.62);
+ /* grey graph-paper frame around the sheet */
+ background-color:var(--s-frame);
+ background-image:
+  linear-gradient(rgba(244,244,242,.16) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(244,244,242,.16) 1px,transparent 1px);
+ background-size:26px 26px;
+ color:var(--s-ink);
+}
+
+/* --- the ruled sheet the whole page sits on --- */
+body[data-route=home] main{
+ background-color:var(--s-paper);
+ background-image:repeating-linear-gradient(to bottom,transparent 0 26px,rgba(26,23,21,.07) 26px 27px);
+ border:2px solid var(--s-ink);
+ border-radius:4px;
+ box-shadow:6px 6px 0 rgba(26,23,21,.28);
+ margin-top:20px;
+ padding:30px 18px 60px;
+ position:relative;
+}
+/* torn paper bottom edge of the sheet */
+body[data-route=home] main::after{
+ content:"";position:absolute;left:-2px;right:-2px;bottom:-11px;height:11px;
+ background:
+  linear-gradient(-45deg,var(--s-paper) 6px,transparent 0) 0 0/16px 16px repeat-x,
+  linear-gradient(45deg,var(--s-paper) 6px,transparent 0) 8px 0/16px 16px repeat-x;
+}
+
+/* minimal motion on home: no entrance rise, tiny hover shifts only */
+body[data-route=home] .blk,body[data-route=home] .tile,body[data-route=home] .rowc{animation:none}
+body[data-route=home] .btn,body[data-route=home] .rowc,body[data-route=home] .cal-n button,body[data-route=home] .cd{transition:box-shadow .12s ease,background .12s ease}
+
+/* --- header: paper strip, small wordmark box --- */
+body[data-route=home] .hd{
+ background:var(--s-paper);color:var(--s-ink);
+ border-bottom:2px solid var(--s-ink);
+}
+body[data-route=home] .hd-brand{color:var(--s-ink)}
+body[data-route=home] .hd-brand .wm{
+ font-family:var(--s-disp);font-weight:400;letter-spacing:0;
+ font-size:21px;line-height:1;
+ background:var(--s-white);
+ border:var(--s-border);border-radius:3px;
+ box-shadow:2px 2px 0 var(--s-ink);
+ padding:3px 10px 5px;
+}
+body[data-route=home] .hd-brand .logo{display:none}
+body[data-route=home] .hd-nav a{color:var(--s-ink);border-radius:999px;font-weight:700}
+body[data-route=home] .hd-nav a:hover{background:rgba(26,23,21,.07)}
+body[data-route=home] .hd-nav a.on{
+ background:var(--s-y);color:var(--s-ink);
+ border:2px solid var(--s-ink);box-shadow:2px 2px 0 var(--s-ink);
+}
+body[data-route=home] .hd-cta{
+ background:var(--s-ink);color:var(--s-paper);
+ border:2px solid var(--s-ink);border-radius:999px;
+ box-shadow:2px 2px 0 rgba(26,23,21,.35);
+}
+body[data-route=home] .hd-cta:hover{background:#35302b;color:var(--s-paper)}
+body[data-route=home] .lsw{
+ border:2px solid var(--s-ink);border-radius:999px;overflow:hidden;
+ box-shadow:2px 2px 0 var(--s-ink);background:var(--s-white);
+}
+
+/* --- generic cards on home: thin borders, small hard shadows --- */
+body[data-route=home] .blk{
+ background:var(--s-white);
+ border:var(--s-border);border-radius:12px;
+ box-shadow:var(--s-shadow);
+}
+
+/* --- hero: one display box, one short line, one black button, empty paper --- */
+body[data-route=home] .toprow{display:block}
+body[data-route=home] .greet{
+ background:transparent;border:0;box-shadow:none;
+ flex-direction:column;align-items:center;text-align:center;
+ padding:34px 8px 8px;gap:0;
+}
+body[data-route=home] .greet-t{align-items:center;gap:14px}
+body[data-route=home] .greet h1{
+ position:relative;
+ font-family:var(--s-disp);font-weight:400;letter-spacing:0;
+ font-size:clamp(26px,4.6vw,36px);line-height:1.25;
+ background:var(--s-white);
+ border:2px solid var(--s-ink);border-radius:3px;
+ box-shadow:3px 3px 0 var(--s-ink);
+ padding:4px 16px 7px;margin:12px 0 0;
+}
+/* the single tape strip of the page */
+body[data-route=home] .greet h1::before{
+ content:"";position:absolute;width:64px;height:17px;top:-10px;left:50%;
+ transform:translateX(-50%) rotate(-2deg);
+ background:var(--s-tape);
+ border-inline:1px dashed rgba(26,23,21,.3);
+ box-shadow:0 1px 1px rgba(26,23,21,.12);
+}
+body[data-route=home] .gline{
+ font-family:var(--s-script);font-weight:700;
+ font-size:16.5px;line-height:1.8;color:var(--s-ink);
+}
+/* hero CTA removed on his call: the subjects sit right below it */
+body[data-route=home] .greet .btns{display:none}
+body[data-route=home] .gedit{
+ font-family:var(--s-script);font-size:12.5px;font-weight:700;color:rgba(26,23,21,.65);
+ text-decoration-style:wavy;
+}
+body[data-route=home] .greet .fig{
+ align-self:center;
+ width:180px;height:auto;margin-top:20px;
+ background:var(--s-white);
+ border:var(--s-border);border-radius:4px;
+ box-shadow:var(--s-shadow);
+ padding:14px 14px 26px;
+ transform:rotate(2deg);
+}
+body[data-route=home] .btn{
+ background:var(--s-ink);color:var(--s-paper);
+ border:var(--s-border);border-radius:999px;
+ box-shadow:var(--s-shadow);
+ font-weight:800;font-size:15px;min-height:42px;padding:6px 20px;
+}
+body[data-route=home] .btn:hover,body[data-route=home] .btn:focus-visible{
+ background:#35302b;color:var(--s-paper);
+ box-shadow:4px 4px 0 var(--s-ink);
+}
+body[data-route=home] .btn:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--s-ink)}
+
+/* --- search: slim pill on the sheet --- */
+body[data-route=home] .tops{margin-top:30px}
+body[data-route=home] .search{
+ border-radius:999px;background:var(--s-white);
+ box-shadow:var(--s-shadow);
+}
+body[data-route=home] .search input{color:var(--s-ink);min-height:44px;font-size:15px}
+body[data-route=home] .search input::placeholder{color:rgba(26,23,21,.5)}
+body[data-route=home] .search svg{color:var(--s-ink);width:16px;height:16px}
+body[data-route=home] .sline{
+ font-family:var(--s-script);font-size:14.5px;font-weight:700;color:var(--s-ink);
+}
+body[data-route=home] .sline .mono{font-family:"Space Mono",monospace;font-size:13px}
+
+/* --- torn zigzag divider between hero and the board --- */
+body[data-route=home] .home-grid{position:relative;margin-top:36px}
+body[data-route=home] .home-grid::before{
+ content:"";display:block;height:9px;grid-column:1/-1;margin-bottom:20px;
+ background:
+  linear-gradient(135deg,transparent 45%,var(--s-ink) 45%,var(--s-ink) 55%,transparent 55%) 0 0/14px 9px repeat-x,
+  linear-gradient(45deg,transparent 45%,var(--s-ink) 45%,var(--s-ink) 55%,transparent 55%) 7px 0/14px 9px repeat-x;
+ opacity:.55;
+}
+
+/* --- section headers: small display stickers --- */
+body[data-route=home] .sec{margin-top:52px}
+body[data-route=home] .sec.first{margin-top:0}
+body[data-route=home] .sh{margin-bottom:16px}
+body[data-route=home] .sh h2.hbox{
+ font-family:var(--s-disp);font-weight:400;letter-spacing:0;
+ font-size:22px;line-height:1.3;
+ background:var(--s-y);color:var(--s-ink);
+ border:var(--s-border);border-radius:4px;
+ box-shadow:2px 2px 0 var(--s-ink);
+ padding:2px 12px 4px;
+}
+body[data-route=home] .sh .tag{background:var(--s-mint)}
+
+/* --- sticker pills (tags) --- */
+body[data-route=home] .tag{
+ font-family:Cairo,sans-serif;font-weight:800;font-size:11.5px;letter-spacing:0;
+ background:var(--s-mint);color:var(--s-ink);
+ border:2px solid var(--s-ink);border-radius:999px;
+ box-shadow:2px 2px 0 var(--s-ink);
+ padding:2px 10px;
+}
+body[data-route=home] .tag.t-white{background:var(--s-white)}
+body[data-route=home] .tag.t-pink{background:var(--s-p)}
+
+/* --- subject rows: small sticker icon + slim bordered card --- */
+body[data-route=home] .rows{display:flex;flex-direction:column;gap:12px}
+body[data-route=home] .rowc{
+ background:var(--s-white);
+ border:var(--s-border);border-radius:10px;
+ box-shadow:var(--s-shadow);
+ padding:10px 14px;
+}
+body[data-route=home] .rowc:hover{box-shadow:4px 4px 0 var(--s-ink)}
+body[data-route=home] .rowc:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--s-ink)}
+body[data-route=home] .ric{
+ width:38px;height:38px;
+ border:2px solid var(--s-ink);border-radius:8px;
+ box-shadow:2px 2px 0 var(--s-ink);
+}
+body[data-route=home] .ric svg{width:19px;height:19px}
+body[data-route=home] .c-t1{background:var(--s-y)}
+body[data-route=home] .c-t2{background:var(--s-p)}
+body[data-route=home] .c-t3{background:var(--s-g)}
+body[data-route=home] .c-t4{background:var(--s-b)}
+body[data-route=home] .c-t4 svg{color:var(--s-paper)}
+body[data-route=home] .c-t5{background:var(--s-mint)}
+body[data-route=home] .c-t6{background:var(--s-y)}
+body[data-route=home] .c-t7{background:var(--s-p)}
+body[data-route=home] .rtt b{color:var(--s-ink);font-size:15.5px}
+body[data-route=home] .rtt .en{font-size:12.5px}
+body[data-route=home] .rmt{color:rgba(26,23,21,.55);font-size:12px}
+body[data-route=home] .rgo{
+ background:var(--s-ink);color:var(--s-paper);
+ border:2px solid var(--s-ink);border-radius:999px;
+ box-shadow:2px 2px 0 rgba(26,23,21,.35);
+ font-size:12px;padding:5px 12px;
+}
+
+/* --- about: taped polaroid / rights: black card with blue tab --- */
+body[data-route=home] .two{margin-top:52px;gap:20px}
+body[data-route=home] .note-wrap{
+ background:transparent;border:0;box-shadow:none;padding:4px 2px;
+}
+body[data-route=home] .note-wrap>.tag{margin:0 0 8px 4px;align-self:flex-start;background:var(--s-white)}
+body[data-route=home] .polaroid{
+ position:relative;
+ background:var(--s-white);
+ border:var(--s-border);border-radius:3px;
+ box-shadow:4px 4px 0 rgba(26,23,21,.85);
+ padding:20px 18px 16px;
+}
+body[data-route=home] .polaroid::after{
+ content:"";position:absolute;width:72px;height:18px;top:-10px;left:50%;
+ transform:translateX(-50%) rotate(2deg);
+ background:var(--s-tape);
+ border-inline:1px dashed rgba(26,23,21,.3);
+}
+body[data-route=home] .polaroid h2{
+ font-family:var(--s-disp);font-weight:400;letter-spacing:0;font-size:20px;line-height:1.35;color:var(--s-ink);
+}
+body[data-route=home] .polaroid p{color:var(--s-ink);font-size:14.5px;line-height:1.95}
+body[data-route=home] .sig{
+ font-family:var(--s-script)!important;font-weight:700;font-size:16px!important;color:var(--s-ink);
+}
+body[data-route=home] .rights{
+ background:var(--s-ink);color:var(--s-paper);
+ border:var(--s-border);border-radius:12px;
+ box-shadow:var(--s-shadow);
+ position:relative;padding:24px 18px 20px;
+}
+body[data-route=home] .rights>.tag{
+ position:absolute;top:-13px;inset-inline-start:14px;
+ background:var(--s-b);color:var(--s-paper);
+}
+body[data-route=home] .rights .rbox{background:transparent;border:0;box-shadow:none;padding:0}
+body[data-route=home] .rights .rbox h2{
+ font-family:var(--s-disp);font-weight:400;letter-spacing:0;font-size:19px;color:var(--s-paper);
+}
+body[data-route=home] .rights .rbox p{color:rgba(244,244,242,.92);font-size:13.5px;line-height:1.95}
+
+/* --- CTA: black card with yellow tab + yellow button --- */
+body[data-route=home] .cta{
+ background:var(--s-ink);color:var(--s-paper);
+ border:var(--s-border);border-radius:12px;
+ box-shadow:var(--s-shadow);
+ position:relative;margin-top:52px;padding:28px 20px;
+}
+body[data-route=home] .cta::before{
+ content:"★ CONTACT";position:absolute;top:-13px;inset-inline-start:16px;
+ background:var(--s-y);color:var(--s-ink);
+ border:2px solid var(--s-ink);border-radius:999px;
+ box-shadow:2px 2px 0 var(--s-ink);
+ font-family:Cairo,sans-serif;font-weight:800;font-size:11.5px;
+ padding:2px 10px;
+}
+html[dir=rtl] body[data-route=home] .cta::before{content:"★ تواصل"}
+body[data-route=home] .cta h2{
+ font-family:var(--s-disp);font-weight:400;letter-spacing:0;line-height:1.5;
+ font-size:clamp(18px,3vw,24px);
+}
+body[data-route=home] .cta .btn{
+ background:var(--s-y);color:var(--s-ink);
+ border:var(--s-border);
+}
+body[data-route=home] .cta .btn:hover{background:var(--s-mint);color:var(--s-ink)}
+
+/* --- calendar card --- */
+body[data-route=home] .cal{
+ background:var(--s-white);
+ border:var(--s-border);border-radius:12px;
+ box-shadow:var(--s-shadow);
+ padding:16px 16px 14px;
+}
+body[data-route=home] .cal-h b{
+ font-family:var(--s-disp);font-weight:400;letter-spacing:0;font-size:18px;
+}
+body[data-route=home] .cal-n button{
+ width:26px;height:26px;
+ background:var(--s-white);border:2px solid var(--s-ink);border-radius:6px;
+ box-shadow:2px 2px 0 var(--s-ink);color:var(--s-ink);
+}
+body[data-route=home] .cal-n button:hover{background:var(--s-y)}
+body[data-route=home] .cwd span{color:rgba(26,23,21,.5)}
+body[data-route=home] .cd{color:var(--s-ink);font-size:11.5px}
+body[data-route=home] .cd:hover{background:rgba(26,23,21,.07)}
+body[data-route=home] .cd.td{
+ background:var(--s-ink);color:var(--s-paper);border-radius:50%;
+}
+body[data-route=home] .cd.sel{background:var(--s-mint)}
+body[data-route=home] .cd.has::after{background:var(--s-p)}
+body[data-route=home] .cd.has.k-deadline::after{background:var(--s-b)}
+body[data-route=home] .cd.has.k-exam::after{background:var(--s-p)}
+
+/* --- pinned notes: plain sticky notes, no extra tape --- */
+body[data-route=home] .nbx{
+ background:var(--s-y);
+ border:var(--s-border);border-radius:3px;
+ box-shadow:var(--s-shadow);
+}
+body[data-route=home] .nbx:nth-child(even){background:var(--s-mint)}
+body[data-route=home] .nbx .tag{box-shadow:2px 2px 0 var(--s-ink);background:var(--s-white)}
+body[data-route=home] .nbx p{font-size:13.5px}
+
+/* --- desktop rail: full border, small wordmark box --- */
+@media(min-width:961px){
+ body[data-route=home] .hd{border:2px solid var(--s-ink);box-shadow:4px 4px 0 rgba(26,23,21,.28)}
+ body[data-route=home] .hd-brand::before{content:none}
+ body[data-route=home] .hd-brand .wm{display:block;font-size:20px}
+ body[data-route=home] .hd-nav a.on{box-shadow:2px 2px 0 var(--s-ink)}
+ body[data-route=home] .greet{padding-top:48px}
+ body[data-route=home] .greet .fig{width:230px}
+}
+
+/* --- mobile tightening --- */
+@media(max-width:700px){
+ body[data-route=home] main{padding:22px 12px 52px;margin-top:14px}
+ body[data-route=home] .greet{padding:26px 4px 4px}
+ body[data-route=home] .hd-brand .wm{font-size:18px}
+}
