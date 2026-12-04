@@ -3609,6 +3609,347 @@
       }
      ]
     }
+   },
+   {
+    "title": "المحاضرة التانية",
+    "title_en": "Lecture 2",
+    "type": "map",
+    "subject": "histology",
+    "id": "lecture-2",
+    "tree": {
+     "t": "Histology: Lecture 2 (Epithelial tissue)",
+     "a": "هيستولوجي: المحاضرة التانية (النسيج الظهاري)",
+     "c": [
+      {
+       "t": "Basic tissues",
+       "a": "الأنسجة الأساسية",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "Aggregates of cells organized to perform one or more specific functions.",
+         "da": "تجمعات من الخلايا منظمة لأداء وظيفة محددة أو أكتر."
+        },
+        {
+         "t": "The four basic types",
+         "a": "الأنواع الأربعة الأساسية",
+         "d": "1. Epithelial tissue. 2. Connective tissue. 3. Muscular tissue. 4. Nervous tissue.",
+         "da": "١. النسيج الظهاري (epithelial). ٢. النسيج الضام (connective). ٣. النسيج العضلي (muscular). ٤. النسيج العصبي (nervous)."
+        }
+       ]
+      },
+      {
+       "t": "Epithelial tissue: definition and features",
+       "a": "النسيج الظهاري: التعريف والصفات",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "An avascular tissue made of cells that cover exterior surfaces and line both internal closed cavities and body tubes. The epithelium also forms the secretory portion of glands and ducts.",
+         "da": "نسيج خالٍ من الأوعية الدموية (avascular) مكوّن من خلايا بتغطي الأسطح الخارجية وبتبطن التجاويف الداخلية المغلقة وأنابيب الجسم. والظهارة كمان بتكوّن الجزء الإفرازي للغدد وقنواتها."
+        },
+        {
+         "t": "1. Avascular",
+         "a": "١. خالٍ من الأوعية",
+         "d": "Nourished by diffusion, but rich in sensory nerve endings.",
+         "da": "بييتغذى بالانتشار (diffusion)، لكنه غني بالنهايات العصبية الحسية."
+        },
+        {
+         "t": "2. Polarity",
+         "a": "٢. الاستقطاب",
+         "d": "Epithelial cells have apical, basal and lateral borders.",
+         "da": "للخلايا الظهارية حدود قمية (apical) وقاعدية (basal) وجانبية (lateral)."
+        },
+        {
+         "t": "3. Cellularity",
+         "a": "٣. الخلوية",
+         "d": "Closely packed cells with less intercellular matrix.",
+         "da": "خلايا متلاصقة بإحكام مع مادة بين خلوية قليلة."
+        },
+        {
+         "t": "4. Regeneration",
+         "a": "٤. التجدد",
+         "d": "They have a high capacity for regeneration.",
+         "da": "عندها قدرة عالية على التجدد."
+        },
+        {
+         "t": "5. Origin",
+         "a": "٥. المنشأ",
+         "d": "Derived from ectoderm, mesoderm and endoderm.",
+         "da": "مشتق من الأديم الظاهر (ectoderm) والأديم المتوسط (mesoderm) والأديم الباطن (endoderm)."
+        },
+        {
+         "t": "6. Basement membrane",
+         "a": "٦. الغشاء القاعدي",
+         "d": "All cells rest on the basal membrane.",
+         "da": "كل الخلايا بتستند على الغشاء القاعدي (basement membrane)."
+        }
+       ]
+      },
+      {
+       "t": "Functions of epithelial tissue",
+       "a": "وظايف النسيج الظهاري",
+       "c": [
+        {
+         "t": "1. Protection",
+         "a": "١. الحماية",
+         "d": "Skin and immune cells.",
+         "da": "الجلد والخلايا المناعية."
+        },
+        {
+         "t": "2. Sensation",
+         "a": "٢. الإحساس",
+         "d": "Neuroepithelial cells in the tongue, ear, eye and nasal cavity.",
+         "da": "الخلايا العصبية الظهارية في اللسان والأذن والعين والتجويف الأنفي."
+        },
+        {
+         "t": "3. Secretion",
+         "a": "٣. الإفراز",
+         "d": "Glands formed by epithelial tissue.",
+         "da": "الغدد المتكونة من النسيج الظهاري."
+        },
+        {
+         "t": "4. Absorption",
+         "a": "٤. الامتصاص",
+         "d": "Intestinal cells.",
+         "da": "خلايا الأمعاء."
+        },
+        {
+         "t": "5. Excretion",
+         "a": "٥. الإخراج",
+         "d": "Kidney and sweat glands.",
+         "da": "الكلى والغدد العرقية."
+        },
+        {
+         "t": "6. Diffusion",
+         "a": "٦. الانتشار",
+         "d": "Diffusion of gases, liquids and nutrients.",
+         "da": "انتشار الغازات والسوائل والمواد الغذائية."
+        },
+        {
+         "t": "7. Cleaning",
+         "a": "٧. التنضيف",
+         "d": "Ciliated epithelium assists in removing dust particles in the air passages.",
+         "da": "الظهارة المهدبة بتساعد في إزالة جزيئات الأتربة من الممرات الهوائية."
+        },
+        {
+         "t": "8. Reduces friction",
+         "a": "٨. تقليل الاحتكاك",
+         "d": "The smooth epithelial surface in the CVS and body cavities reduces friction between the blood and the vessel walls, as well as in organs.",
+         "da": "السطح الظهاري الأملس في جهاز الدورة الدموية وتجاويف الجسم بيقلل الاحتكاك بين الدم وحيطان الأوعية، وكمان بين الأعضاء."
+        }
+       ]
+      },
+      {
+       "t": "Classification of epithelial tissue",
+       "a": "تصنيف النسيج الظهاري",
+       "c": [
+        {
+         "t": "I. Covering and lining epithelium",
+         "a": "١. الظهارة الغطائية والمبطنة",
+         "d": "Classified by the number of cell layers and the shape of their cells into simple and stratified.",
+         "da": "بتتصنف حسب عدد طبقات الخلايا وشكلها إلى بسيطة (simple) وطبقية (stratified)."
+        },
+        {
+         "t": "II. Glandular epithelium",
+         "a": "٢. الظهارة الغدية",
+         "d": "Forms the glands.",
+         "da": "بتكوّن الغدد."
+        },
+        {
+         "t": "III. Specialized epithelium",
+         "a": "٣. الظهارة المتخصصة",
+         "d": "Neuroepithelial, myoepithelial and epithelial reticular cells.",
+         "da": "الخلايا العصبية الظهارية والعضلية الظهارية والشبكية الظهارية."
+        }
+       ]
+      },
+      {
+       "t": "I. Simple epithelium (one layer)",
+       "a": "أ. الظهارة البسيطة (طبقة واحدة)",
+       "d": "Cellular sheets formed of one layer of cells. Functions: exchange of gases, nutrients and fluids; secretion, absorption and excretion; cleaning and ion transportation.",
+       "da": "صفائح خلوية من طبقة واحدة. الوظايف: تبادل الغازات والمواد الغذائية والسوائل؛ الإفراز والامتصاص والإخراج؛ التنضيف ونقل الأيونات.",
+       "c": [
+        {
+         "t": "1. Simple squamous",
+         "a": "١. حرشفية بسيطة",
+         "d": "Occurrence: kidney (Bowman’s capsule), lung (alveoli), mesothelium (lining of the body cavity, peritoneum etc.), endothelium (lining of the blood vessels).",
+         "da": "الأماكن: الكلى (محفظة بومان)، الرئة (الحويصلات الهوائية)، الميزوثيليوم (بطانة تجاويف الجسم زي البريتون)، الإندوثيليوم (بطانة الأوعية الدموية)."
+        },
+        {
+         "t": "2. Simple cuboidal",
+         "a": "٢. مكعبة بسيطة",
+         "d": "Occurrence: kidney (lining the kidney tubules), glands (lining the ducts of salivary glands), thyroid gland (lining the thyroid follicles), ovary (covering the ovarian surface).",
+         "da": "الأماكن: الكلى (بطانة النبيبات الكلوية)، الغدد (بطانة قنوات الغدد اللعابية)، الغدة الدرقية (بطانة الجريبات الدرقية)، المبيض (تغطية سطح المبيض)."
+        },
+        {
+         "t": "3. Simple columnar",
+         "a": "٣. عمودية بسيطة",
+         "d": "Occurrence: absorptive type (lining the intestine and gall bladder), secretory type (lining the stomach and cervix uteri), ciliated type (lining the oviducts and bronchioles).",
+         "da": "الأماكن: النوع الامتصاصي (بطانة الأمعاء والمرارة)، النوع الإفرازي (بطانة المعدة وعنق الرحم)، النوع المهدب (بطانة قنوات البيض والقصيبات الهوائية)."
+        },
+        {
+         "t": "4. Pseudostratified ciliated columnar",
+         "a": "٤. عمودية مهدبة مطبقة كاذبة",
+         "d": "Occurrence: respiratory system (lining the larynx, trachea, bronchus), epididymis (with long microvilli - stereocilia).",
+         "da": "الأماكن: الجهاز التنفسي (بطانة الحنجرة والقصبة والشعب الهوائية)، البربخ (بزوائد دقيقة طويلة - stereocilia)."
+        }
+       ]
+      },
+      {
+       "t": "II. Stratified epithelium (two or more layers)",
+       "a": "ب. الظهارة الطبقية (طبقتان أو أكتر)",
+       "d": "They regenerate from the basal layer and are named according to the shape of cells at the apical layer. Description: many layers of cells, polyhedral in shape; deeper layers appear cuboidal or columnar; the thickest epithelial tissue, adapted for protection. Function: protects underlying tissues in areas subject to abrasion.",
+       "da": "بتتجدد من الطبقة القاعدية وبتتسمى حسب شكل خلايا الطبقة القمية. الوصف: طبقات كتير من الخلايا متعددة الأوجه؛ الطبقات الأعمق بتظهر مكعبة أو عمودية؛ أكثر نسيج ظهاري سماكة، متكيف للحماية. الوظيفة: حماية الأنسجة اللي تحتها في الأماكن المعرضة للاحتكاك.",
+       "c": [
+        {
+         "t": "1. Stratified squamous",
+         "a": "١. حرشفية طبقية",
+         "c": [
+          {
+           "t": "i. Non-keratinized",
+           "a": "١. غير متقرنة",
+           "d": "Occurrence: mucous membranes - lining the oral cavity, esophagus and vagina.",
+           "da": "الأماكن: الأغشية المخاطية - بطانة التجويف الفموي والمريء والمهبل."
+          },
+          {
+           "t": "ii. Keratinized",
+           "a": "٢. متقرنة",
+           "d": "Occurrence: the epidermis of the skin and the hard palate (written \"heard palate\" on the slide).",
+           "da": "الأماكن: بشرة الجلد والحنك الصلب (مكتوبة \"heard palate\" في الشريحة)."
+          }
+         ]
+        },
+        {
+         "t": "2. Stratified cuboidal",
+         "a": "٢. مكعبة طبقية",
+         "d": "Occurrence: in the excretory ducts of salivary and sweat glands.",
+         "da": "الأماكن: في القنوات الإخراجية للغدد اللعابية والعرقية."
+        },
+        {
+         "t": "3. Stratified columnar",
+         "a": "٣. عمودية طبقية",
+         "d": "Occurrence: in the large ducts of salivary glands, the male urethra and the upper respiratory tract.",
+         "da": "الأماكن: في القنوات الكبيرة للغدد اللعابية والإحليل الذكري والجهاز التنفسي العلوي."
+        },
+        {
+         "t": "4. Transitional",
+         "a": "٤. انتقالية",
+         "d": "Occurrence: urinary system - lining the ureter, bladder and urethra. The urothelium is 8-10 cell layers thick in the empty bladder and 3-4 layers in the full bladder.",
+         "da": "الأماكن: الجهاز البولي - بطانة الحالب والمثانة والإحليل. الظهارة البولية (urothelium) سماكتها 8-10 طبقات في المثانة الفاضية و3-4 طبقات في المليانة."
+        }
+       ]
+      },
+      {
+       "t": "II. Glandular epithelium",
+       "a": "ج. الظهارة الغدية",
+       "c": [
+        {
+         "t": "Gland: definition",
+         "a": "الغدة: التعريف",
+         "d": "A single cell or a mass of epithelial cells adapted for secretion; derived from epithelial cells that sank below the surface during development.",
+         "da": "خلية واحدة أو كتلة من الخلايا الظهارية متكيفة للإفراز؛ منشأها خلايا ظهارية نزلت تحت السطح أثناء النمو."
+        },
+        {
+         "t": "1. Exocrine glands",
+         "a": "١. الغدد خارجية الإفراز",
+         "d": "They secrete their products into ducts that empty at the surface of the covering and lining epithelium or directly onto a free surface.",
+         "da": "بتفرز منتجاتها في قنوات بتصب على سطح الظهارة الغطائية والمبطنة أو مباشرة على سطح حر."
+        },
+        {
+         "t": "2. Endocrine glands (ductless)",
+         "a": "٢. الغدد صماء (بلا قنوات)",
+         "d": "Secrete hormones into the bloodstream.",
+         "da": "بتفرز الهرمونات في مجرى الدم."
+        },
+        {
+         "t": "Unicellular gland: the goblet cell",
+         "a": "الغدة وحيدة الخلية: الخلية الكأسية",
+         "d": "Occurrence: respiratory system (nasal mucosa, larynx, trachea, bronchus) and digestive system (intestinal mucosa).",
+         "da": "الأماكن: الجهاز التنفسي (الغشاء المخاطي الأنفي والحنجرة والقصبة والشعب) والجهاز الهضمي (الغشاء المخاطي المعوي)."
+        },
+        {
+         "t": "Multicellular glands",
+         "a": "الغدد متعددة الخلايا",
+         "d": "A cluster of cells, as the pancreas and salivary glands. Subclassified by their ducts and the shape of the secretory units: the duct system may be branched (compound gland) or unbranched (simple gland); the secretory component may be tubular or acinar (alveolar).",
+         "da": "عنقود من الخلايا زي البنكرياس والغدد اللعابية. بتتصنف حسب قنواتها وشكل وحداتها الإفرازية: القنوات ممكن تكون متفرعة (غدة مركبة compound) أو غير متفرعة (غدة بسيطة simple)؛ والجزء الإفرازي ممكن يكون أنبوبي (tubular) أو عنبي (acinar/alveolar)."
+        },
+        {
+         "t": "By the nature of secretion",
+         "a": "حسب طبيعة الإفراز",
+         "c": [
+          {
+           "t": "1. Serous glands",
+           "a": "١. غدد مصلية",
+           "d": "Occurrence: the acinar cells of the pancreas and parotid salivary glands. Secretion: clear watery fluid rich in proteins.",
+           "da": "الأماكن: الخلايا العنبية للبنكرياس والغدة اللعابية النكفية. الإفراز: سائل مائي صافٍ غني بالبروتينات."
+          },
+          {
+           "t": "2. Mucous glands",
+           "a": "٢. غدد مخاطية",
+           "d": "Occurrence: minor and major salivary glands. Secretion: mucus, a viscous elastic protective lubricant rich in mucopolysaccharides.",
+           "da": "الأماكن: الغدد اللعابية الصغرى والكبرى. الإفراز: مخاط، مادة لزجة مرنة واقية ملطفة غنية بالميوسكاريدات المتعددة (mucopolysaccharides)."
+          },
+          {
+           "t": "3. Seromucoid (mixed) glands",
+           "a": "٣. غدد مصلية مخاطية (مختلطة)",
+           "d": "Occurrence: sublingual and submandibular salivary glands. The secretion is mixed.",
+           "da": "الأماكن: الغدتان اللعابيتان تحت اللسان وتحت الفك السفلي. الإفراز مختلط."
+          }
+         ]
+        },
+        {
+         "t": "By the mode of secretion",
+         "a": "حسب طريقة الإفراز",
+         "c": [
+          {
+           "t": "1. Merocrine (eccrine)",
+           "a": "١. إفراز ميروكريني (merocrine)",
+           "d": "Occurrence: most of the glands (pancreas, salivary glands, etc.).",
+           "da": "الأماكن: معظم الغدد (البنكرياس واللعابية وغيرها)."
+          },
+          {
+           "t": "2. Apocrine",
+           "a": "٢. أبوكريني (apocrine)",
+           "d": "Occurrence: the mammary glands and some sweat glands.",
+           "da": "الأماكن: الغدد الثديية وبعض الغدد العرقية."
+          },
+          {
+           "t": "3. Holocrine",
+           "a": "٣. هولوكريني (holocrine)",
+           "d": "Occurrence: the sebaceous glands.",
+           "da": "الأماكن: الغدد الدهنية (sebaceous)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "III. Specialized epithelia",
+       "a": "د. الظهارات المتخصصة",
+       "c": [
+        {
+         "t": "1. Neuroepithelial cells",
+         "a": "١. الخلايا العصبية الظهارية",
+         "d": "Occurrence: in the taste buds of the tongue and the olfactory mucosa.",
+         "da": "الأماكن: في براعم التذوق في اللسان والغشاء المخاطي الشمي."
+        },
+        {
+         "t": "2. Myoepithelial cells",
+         "a": "٢. الخلايا العضلية الظهارية",
+         "d": "Occurrence: located around the secretory or duct cells in the salivary and mammary glands.",
+         "da": "الأماكن: موجودة حوالين الخلايا الإفرازية أو خلايا القنوات في الغدد اللعابية والثديية."
+        },
+        {
+         "t": "3. Epithelial reticular cells",
+         "a": "٣. الخلايا الشبكية الظهارية",
+         "d": "Occurrence: located in the parenchymal organs such as the thymus gland and the spleen.",
+         "da": "الأماكن: موجودة في الأعضاء البرنشيمية زي غدة الزعترية (thymus) والطحال."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -7255,6 +7596,429 @@
         "٤. العصارة النووية (karyolymph): محلول غروي الكروماتين معلق فيه (نيوكليوبروتين وإنزيمات وفوسفور وبوتاسيوم وكالسيوم ومية)؛ بتساعد حركة الـ RNA ناحية المسام النووية."
        ]
       ]
+     }
+    ]
+   },
+   {
+    "subject": "histology",
+    "id": "lecture-2-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة التانية",
+    "title_en": "Lecture 2 summary",
+    "terms": [
+     [
+      "Epithelial tissue",
+      "النسيج الظهاري"
+     ],
+     [
+      "Avascular",
+      "خالٍ من الأوعية الدموية"
+     ],
+     [
+      "Apical / Basal / Lateral",
+      "قمي / قاعدي / جانبي"
+     ],
+     [
+      "Basement membrane",
+      "الغشاء القاعدي"
+     ],
+     [
+      "Simple / Stratified",
+      "بسيطة / طبقية"
+     ],
+     [
+      "Squamous / Cuboidal / Columnar",
+      "حرشفية / مكعبة / عمودية"
+     ],
+     [
+      "Pseudostratified",
+      "مطبقة كاذبة"
+     ],
+     [
+      "Keratinized / Non-keratinized",
+      "متقرنة / غير متقرنة"
+     ],
+     [
+      "Transitional / Urothelium",
+      "انتقالية / الظهارة البولية"
+     ],
+     [
+      "Exocrine / Endocrine",
+      "خارجية الإفراز / صماء"
+     ],
+     [
+      "Goblet cell",
+      "الخلية الكأسية"
+     ],
+     [
+      "Merocrine / Apocrine / Holocrine",
+      "ميروكريني / أبوكريني / هولوكريني"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Basic tissues and the epithelial tissue",
+      "a": "الأنسجة الأساسية والنسيج الظهاري",
+      "pts": [
+       [
+        "Basic tissues are aggregates of cells organized to perform one or more specific functions. The four basic types: epithelial, connective, muscular and nervous tissue.",
+        "الأنسجة الأساسية تجمعات من الخلايا منظمة لأداء وظيفة أو أكتر. الأنواع الأربعة: الظهاري والضام والعضلي والعصبي."
+       ],
+       [
+        "Epithelial tissue is an avascular tissue made of cells that cover exterior surfaces and line internal closed cavities and body tubes; it also forms the secretory portion of glands and ducts.",
+        "النسيج الظهاري نسيج خالٍ من الأوعية مكوّن من خلايا بتغطي الأسطح الخارجية وبتبطن التجاويف الداخلية المغلقة وأنابيب الجسم؛ وكمان بيكوّن الجزء الإفرازي للغدد وقنواتها."
+       ],
+       [
+        "Characteristic features: 1) avascular, nourished by diffusion but rich in sensory nerve endings; 2) polarity (apical, basal and lateral borders); 3) cellularity (closely packed cells with little intercellular matrix); 4) high capacity for regeneration; 5) derived from ectoderm, mesoderm and endoderm; 6) all cells rest on a basement membrane.",
+        "الصفات المميزة: ١) خالٍ من الأوعية بييتغذى بالانتشار لكنه غني بالنهايات العصبية الحسية؛ ٢) استقطاب (حدود قمية وقاعدية وجانبية)؛ ٣) خلوية (خلايا متلاصقة بمادة بين خلوية قليلة)؛ ٤) قدرة عالية على التجدد؛ ٥) مشتق من الأديم الظاهر والمتوسط والباطن؛ ٦) كل الخلايا بتستند على غشاء قاعدي."
+       ]
+      ]
+     },
+     {
+      "t": "Functions of epithelial tissue",
+      "a": "وظايف النسيج الظهاري",
+      "pts": [
+       [
+        "1) Protection (skin and immune cells). 2) Sensation (neuroepithelial cells in tongue, ear, eye and nasal cavity). 3) Secretion (glands). 4) Absorption (intestinal cells).",
+        "١) الحماية (الجلد والخلايا المناعية). ٢) الإحساس (الخلايا العصبية الظهارية في اللسان والأذن والعين والأنف). ٣) الإفراز (الغدد). ٤) الامتصاص (خلايا الأمعاء)."
+       ],
+       [
+        "5) Excretion (kidney and sweat glands). 6) Diffusion of gases, liquids and nutrients. 7) Cleaning (ciliated epithelium removes dust particles in the air passages). 8) Reduces friction (the smooth epithelial surface in the CVS and body cavities).",
+        "٥) الإخراج (الكلى والغدد العرقية). ٦) انتشار الغازات والسوائل والمواد الغذائية. ٧) التنضيف (الظهارة المهدبة بتشيل الأتربة من الممرات الهوائية). ٨) تقليل الاحتكاك (السطح الظهاري الأملس في جهاز الدورة الدموية وتجاويف الجسم)."
+       ]
+      ]
+     },
+     {
+      "t": "Classification overview",
+      "a": "نظرة عامة على التصنيف",
+      "pts": [
+       [
+        "By function, epithelia are classified into three types: I. covering and lining epithelium, II. glandular epithelium, III. specialized epithelium.",
+        "حسب الوظيفة الظهارات بتتصنف لتلات أنواع: ١. غطائية ومبطنة، ٢. غدية، ٣. متخصصة."
+       ],
+       [
+        "Covering and lining epithelia are classified by the number of cell layers and the cell shape: simple (one layer: squamous, cuboidal, columnar, pseudostratified columnar) and stratified (more than one layer: squamous keratinized and non-keratinized, cuboidal, columnar, transitional).",
+        "الغطائية والمبطنة بتتصنف حسب عدد الطبقات وشكل الخلايا: بسيطة (طبقة واحدة: حرشفية ومكعبة وعمودية وعمودية مطبقة كاذبة) وطبقية (أكتر من طبقة: حرشفية متقرنة وغير متقرنة، مكعبة، عمودية، انتقالية)."
+       ]
+      ]
+     },
+     {
+      "t": "Simple epithelium (one layer)",
+      "a": "الظهارة البسيطة (طبقة واحدة)",
+      "pts": [
+       [
+        "Cellular sheets formed of one layer of cells. Functions: exchange of gases, nutrients and fluids; secretion, absorption and excretion; cleaning and ion transportation.",
+        "صفائح خلوية من طبقة واحدة. الوظايف: تبادل الغازات والمواد الغذائية والسوائل؛ الإفراز والامتصاص والإخراج؛ التنضيف ونقل الأيونات."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Type",
+         "النوع"
+        ],
+        [
+         "Where it is found",
+         "أماكن وجوده"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Simple squamous",
+          "حرشفية بسيطة"
+         ],
+         [
+          "Kidney (Bowman's capsule); lung (alveoli); mesothelium (lining body cavities, peritoneum etc.); endothelium (lining blood vessels).",
+          "الكلى (محفظة بومان)؛ الرئة (الحويصلات)؛ الميزوثيليوم (بطانة تجاويف الجسم زي البريتون)؛ الإندوثيليوم (بطانة الأوعية الدموية)."
+         ]
+        ],
+        [
+         [
+          "Simple cuboidal",
+          "مكعبة بسيطة"
+         ],
+         [
+          "Kidney (tubules); ducts of salivary glands; thyroid follicles; covering the ovarian surface.",
+          "الكلى (النبيبات)؛ قنوات الغدد اللعابية؛ جريبات الغدة الدرقية؛ تغطية سطح المبيض."
+         ]
+        ],
+        [
+         [
+          "Simple columnar",
+          "عمودية بسيطة"
+         ],
+         [
+          "Absorptive type: intestine and gall bladder. Secretory type: stomach and cervix uteri. Ciliated type: oviducts and bronchioles.",
+          "الامتصاصي: الأمعاء والمرارة. الإفرازي: المعدة وعنق الرحم. المهدب: قنوات البيض والقصيبات."
+         ]
+        ],
+        [
+         [
+          "Pseudostratified ciliated columnar",
+          "عمودية مهدبة مطبقة كاذبة"
+         ],
+         [
+          "Respiratory system (larynx, trachea, bronchus); epididymis (with stereocilia).",
+          "الجهاز التنفسي (الحنجرة والقصبة والشعب)؛ البربخ (بـ stereocilia)."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Stratified epithelium (two or more layers)",
+      "a": "الظهارة الطبقية (طبقتان أو أكتر)",
+      "pts": [
+       [
+        "They regenerate from the basal layer and are named by the shape of the apical cells. Many polyhedral cell layers, the deeper ones cuboidal or columnar; the thickest epithelial tissue, adapted for protection. Function: protects underlying tissues in areas subject to abrasion.",
+        "بتتجدد من الطبقة القاعدية وبتتسمى بشكل خلايا القمة. طبقات كتير من خلايا متعددة الأوجه، والأعمق مكعبة أو عمودية؛ أكثر نسيج ظهاري سماكة، متكيف للحماية. الوظيفة: حماية الأنسجة اللي تحتها في مناطق الاحتكاك."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Type",
+         "النوع"
+        ],
+        [
+         "Where it is found",
+         "أماكن وجوده"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Stratified squamous, non-keratinized",
+          "حرشفية طبقية غير متقرنة"
+         ],
+         [
+          "Mucous membranes: oral cavity, esophagus, vagina.",
+          "الأغشية المخاطية: التجويف الفموي والمريء والمهبل."
+         ]
+        ],
+        [
+         [
+          "Stratified squamous, keratinized",
+          "حرشفية طبقية متقرنة"
+         ],
+         [
+          "Epidermis of the skin; hard palate (the slide spells it “heard palate”).",
+          "بشرة الجلد؛ الحنك الصلب (الشريحة كاتباها heard palate)."
+         ]
+        ],
+        [
+         [
+          "Stratified cuboidal",
+          "مكعبة طبقية"
+         ],
+         [
+          "Excretory ducts of salivary and sweat glands.",
+          "القنوات الإخراجية للغدد اللعابية والعرقية."
+         ]
+        ],
+        [
+         [
+          "Stratified columnar",
+          "عمودية طبقية"
+         ],
+         [
+          "Large ducts of salivary glands, male urethra, upper respiratory tract.",
+          "القنوات الكبيرة للغدد اللعابية والإحليل الذكري والجهاز التنفسي العلوي."
+         ]
+        ],
+        [
+         [
+          "Transitional",
+          "انتقالية"
+         ],
+         [
+          "Urinary system: ureter, bladder and urethra. Urothelium 8-10 layers thick when the bladder is empty, 3-4 when full.",
+          "الجهاز البولي: الحالب والمثانة والإحليل. الظهارة البولية 8-10 طبقات في المثانة الفاضية و3-4 في المليانة."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Glandular epithelium",
+      "a": "الظهارة الغدية",
+      "pts": [
+       [
+        "A gland is a single cell or a mass of epithelial cells adapted for secretion, derived from epithelial cells that sank below the surface during development.",
+        "الغدة خلية واحدة أو كتلة من الخلايا الظهارية متكيفة للإفراز، منشأها خلايا ظهارية نزلت تحت السطح أثناء النمو."
+       ],
+       [
+        "1) Exocrine glands secrete their products into ducts emptying at the surface of the covering and lining epithelium or directly onto a free surface. 2) Endocrine glands (ductless) secrete hormones into the bloodstream.",
+        "١) الغدد خارجية الإفراز بتفرز منتجاتها في قنوات بتصب على سطح الظهارة الغطائية أو مباشرة على سطح حر. ٢) الغدد الصماء (بلا قنوات) بتفرز الهرمونات في الدم."
+       ],
+       [
+        "Unicellular gland - the goblet cell: in the respiratory system (nasal mucosa, larynx, trachea, bronchus) and the digestive system (intestinal mucosa).",
+        "الغدة وحيدة الخلية - الخلية الكأسية: في الجهاز التنفسي (الأنف والحنجرة والقصبة والشعب) والجهاز الهضمي (الغشاء المخاطي المعوي)."
+       ],
+       [
+        "Multicellular glands (clusters of cells, e.g. pancreas and salivary glands) are subclassified by ducts and secretory-unit shape: ducts branched (compound) or unbranched (simple); the secretory component tubular or acinar (alveolar).",
+        "الغدد متعددة الخلايا (عناقيد خلايا زي البنكرياس واللعابية) بتتصنف حسب القنوات وشكل الوحدة الإفرازية: القنوات متفرعة (مركبة) أو غير متفرعة (بسيطة)؛ والجزء الإفرازي أنبوبي أو عنبي (alveolar)."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Nature of secretion",
+         "طبيعة الإفراز"
+        ],
+        [
+         "Where",
+         "أماكنها"
+        ],
+        [
+         "Secretion",
+         "الإفراز"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Serous glands",
+          "غدد مصلية"
+         ],
+         [
+          "Acinar cells of the pancreas and parotid salivary glands.",
+          "الخلايا العنبية للبنكرياس والغدة النكفية."
+         ],
+         [
+          "Clear watery fluid rich in proteins.",
+          "سائل مائي صافٍ غني بالبروتينات."
+         ]
+        ],
+        [
+         [
+          "Mucous glands",
+          "غدد مخاطية"
+         ],
+         [
+          "Minor and major salivary glands.",
+          "الغدد اللعابية الصغرى والكبرى."
+         ],
+         [
+          "Mucus: viscous, elastic, protective lubricant rich in mucopolysaccharides.",
+          "مخاط: مادة لزجة مرنة واقية ملطفة غنية بالميوسكاريدات المتعددة."
+         ]
+        ],
+        [
+         [
+          "Seromucoid (mixed) glands",
+          "غدد مصلية مخاطية (مختلطة)"
+         ],
+         [
+          "Sublingual and submandibular salivary glands.",
+          "الغدتان تحت اللسان وتحت الفك السفلي."
+         ],
+         [
+          "Mixed secretion.",
+          "إفراز مختلط."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Mode of secretion and specialized epithelia",
+      "a": "طريقة الإفراز والظهارات المتخصصة",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Mode of secretion",
+         "طريقة الإفراز"
+        ],
+        [
+         "Where",
+         "أماكنها"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Merocrine (eccrine)",
+          "ميروكريني (eccrine)"
+         ],
+         [
+          "Most of the glands (pancreas, salivary glands, etc.).",
+          "معظم الغدد (البنكرياس واللعابية وغيرها)."
+         ]
+        ],
+        [
+         [
+          "Apocrine",
+          "أبوكريني"
+         ],
+         [
+          "Mammary glands and some sweat glands.",
+          "الغدد الثديية وبعض الغدد العرقية."
+         ]
+        ],
+        [
+         [
+          "Holocrine",
+          "هولوكريني"
+         ],
+         [
+          "Sebaceous glands.",
+          "الغدد الدهنية."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Specialized epithelia",
+      "a": "الظهارات المتخصصة",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Type",
+         "النوع"
+        ],
+        [
+         "Where",
+         "أماكنها"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Neuroepithelial cells",
+          "الخلايا العصبية الظهارية"
+         ],
+         [
+          "Taste buds of the tongue; olfactory mucosa.",
+          "براعم التذوق في اللسان؛ الغشاء المخاطي الشمي."
+         ]
+        ],
+        [
+         [
+          "Myoepithelial cells",
+          "الخلايا العضلية الظهارية"
+         ],
+         [
+          "Around the secretory or duct cells in salivary and mammary glands.",
+          "حوالين الخلايا الإفرازية أو خلايا القنوات في الغدد اللعابية والثديية."
+         ]
+        ],
+        [
+         [
+          "Epithelial reticular cells",
+          "الخلايا الشبكية الظهارية"
+         ],
+         [
+          "Parenchymal organs: thymus gland and spleen.",
+          "الأعضاء البرنشيمية: غدة الزعترية والطحال."
+         ]
+        ]
+       ]
+      }
      }
     ]
    }
