@@ -65,8 +65,24 @@ body.pond-on #tm-dock{display:block;margin-top:8px;padding-top:8px;border-top:2p
 body.pond-on #tm-dock #panel{width:100%;max-width:none;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 body.pond-on #tm-dock #panel.wide{width:100%;padding:0}
 body.pond-on #tm-dock .chip{background:rgba(24,78,78,.12);border-color:rgba(24,78,78,.3);color:var(--ink);text-shadow:none;box-shadow:none}
-body.pond-on #tm-dock #songs{background:rgba(24,78,78,.08);color:var(--ink)}
-body.pond-on #tm-dock #songs .np b{color:var(--ink)}
+body.pond-on #tm-dock #songs{display:none;flex-direction:column;gap:8px;width:100%;background:rgba(24,78,78,.08);border-radius:16px;padding:10px 12px;color:var(--ink)}
+body.pond-on #tm-dock #songs.open{display:flex}
+body.pond-on #tm-dock #songs .np{display:flex;align-items:center;gap:10px}
+body.pond-on #tm-dock #songs .np b{flex:1;min-width:0;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+body.pond-on #tm-dock #songs .ctl{border:1px solid rgba(24,78,78,.35);width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font:900 1rem Cairo,sans-serif}
+body.pond-on #tm-dock #seek{width:100%;accent-color:#184E4E;direction:ltr}
+body.pond-on #tm-dock #plist{max-height:min(34vh,240px);overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+body.pond-on #tm-dock #plist .prow{display:flex;gap:6px;align-items:stretch}
+body.pond-on #tm-dock #plist .pbtn{flex:1;min-width:0}
+body.pond-on #tm-dock #plist .pbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.pond-on #tm-dock #plist .rm{flex:0 0 40px;justify-content:center;font-size:1.15rem;padding:0}
+body.pond-on #tm-dock #plist .sec{font-size:.72rem;opacity:.7;margin:6px 4px 2px}
+body.pond-on #tm-dock #plist .empty{opacity:.5;padding:2px 8px;font-size:.78rem}
+body.pond-on #tm-dock .addrow{display:flex}
+body.pond-on #tm-dock #plist button{border:0;border-radius:12px;min-height:40px;padding:6px 12px;background:rgba(24,78,78,.1);color:var(--ink);text-align:start;font:500 .85rem Cairo,sans-serif;display:flex;gap:8px;align-items:center}
+body.pond-on #tm-dock #plist button.cur{background:var(--ink);color:var(--bg)}
+body.pond-on #tm-dock #plist small{opacity:.7;font-size:.72rem;margin-inline-start:auto;direction:ltr}
+body.pond-on #tm-dock .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 body.pond-on #tm-dock #plist button{background:rgba(24,78,78,.1);color:var(--ink)}
 body.pond-on #tm-dock #plist button.cur{background:var(--ink);color:var(--bg)}
 body.pond-on #tm-dock .addbtn{border-color:rgba(24,78,78,.35);color:var(--ink);background:rgba(255,255,255,.4)}
