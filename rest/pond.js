@@ -126,11 +126,16 @@ function step(k,dt,t){var tx,ty,want=cur,base=14,live=AU.on?1:0;
  else if(want!=='free'&&k.form){var R=Math.min(W*.42,(H-130)*.4)*(1+AU.bass*.18),n=FN,idx=k.fi,Rk=R;
   var sh=shape(want,idx,n,t,Rk,W/2,(H-40)/2+30);tx=sh[0];ty=sh[1];var dd=Math.hypot(tx-k.x,ty-k.y);base=Math.min(78,R*.16+dd*.4)}
  else if(k.lone){k.tt-=dt;if(k.tt<=0){var gx=0,gy=0,c=0;fish.forEach(function(o){if(!o.lone){gx+=o.x;gy+=o.y;c++}});gx/=c||1;gy/=c||1;var bx=0,by=0,bd=-1;for(var z=0;z<6;z++){var cx2=rnd(30,W-30),cy2=rnd(90,H-120),dd2=Math.hypot(cx2-gx,cy2-gy);if(dd2>bd){bd=dd2;bx=cx2;by=cy2}}k.tx=bx;k.ty=by;k.tt=rnd(7,13)}tx=k.tx;ty=k.ty;base=15}
- else{k.sl+=dt*(.09+k.sr*.04);var wob=Math.sin(t*.00035+k.ph)*.06;
-  tx=S.x+Math.cos(k.sl+wob)*S.Rx*k.sr;ty=S.y+Math.sin(k.sl+wob)*S.Ry*k.sr;
-  var dd3=Math.hypot(tx-k.x,ty-k.y),near=Math.min(1,dd3/Math.max(24,k.len*2.2)),al=(1-near)*.9;
-  tx=tx*(1-al)+(k.x+Math.cos(S.a)*140)*al;ty=ty*(1-al)+(k.y+Math.sin(S.a)*140)*al;
-  base=12+16*near}
+ else{var ax=Math.cos(S.a),ay=Math.sin(S.a);
+  var dxc=S.x-k.x,dyc=S.y-k.y,ex0=dxc/(S.Rx||1),ey0=dyc/(S.Ry||1),nd=Math.hypot(ex0,ey0)||.001;
+  var ring=k.sr*.82,pull=Math.max(-.7,Math.min(1.35,(nd-ring)*1.7));
+  ax+=ex0/nd*pull;ay+=ey0/nd*pull;
+  for(var j2=0;j2<fish.length;j2+=1){var o2=fish[j2];if(o2===k)continue;var rx2=k.x-o2.x,ry2=k.y-o2.y;if(rx2>170||rx2<-170||ry2>170||ry2<-170)continue;var d2=Math.hypot(rx2,ry2)||1;
+   if(d2<(k.len+o2.len)*.66){ax+=rx2/d2*1.7;ay+=ry2/d2*1.7}
+   else if(d2<150){ax+=Math.cos(o2.a)*.35;ay+=Math.sin(o2.a)*.35}}
+  ax+=Math.cos(k.ph*.6)*.22;ay+=Math.sin(k.ph*.85)*.22;
+  var tb=Math.atan2(ay,ax);tx=k.x+Math.cos(tb)*160;ty=k.y+Math.sin(tb)*160;
+  base=nd>.95?20:nd<.5?12:15}
  var warm=.3+.7*Math.min(1,Math.max(0,(t-warmAt)/7000));
  var spdT=base*(k.sf||1)*warm*(1+AU.level*.9*live);
  k.spd+=(spdT-k.spd)*Math.min(1,dt*.85);
@@ -140,7 +145,6 @@ function step(k,dt,t){var tx,ty,want=cur,base=14,live=AU.on?1:0;
  k.av+=(avT-k.av)*Math.min(1,dt*1.5);k.a+=k.av*dt;
  k.bank+=(k.av-k.bank)*Math.min(1,dt*1.8);
  k.lean=Math.max(-1,Math.min(1,k.bank*k.len*.42));
- for(var j=0;j<fish.length;j+=1){var o=fish[j];if(o===k)continue;var dx=k.x-o.x,dy=k.y-o.y;if(dx>40||dx<-40||dy>40||dy<-40)continue;var d=Math.hypot(dx,dy),sep=(k.len+o.len)*.42;if(d<sep&&d>0){k.x+=dx/d*(sep-d)*.55*dt*8;k.y+=dy/d*(sep-d)*.55*dt*8}}
  k.x+=Math.cos(k.a)*k.spd*dt;k.y+=Math.sin(k.a)*k.spd*dt;
  if(k.x<-60)k.x=W+50;if(k.x>W+60)k.x=-50;if(k.y<-60)k.y=H+50;if(k.y>H+60)k.y=-50;
  k.ph+=dt*(2+k.spd*.055+AU.level*7*live+Math.abs(k.av)*k.len*.012);
