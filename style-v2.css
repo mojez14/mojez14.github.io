@@ -446,3 +446,24 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .mm-tx{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
 .mm-tx b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mm-ty{flex:none;background:var(--dark);color:#F2E5C3;font-family:var(--mono);font-size:11px;padding:1px 8px;line-height:20px;border-radius:999px}
+
+/* interactive mind map */
+.mm-map{margin-top:10px;background:#F6EDD5;border:1px solid var(--line);border-radius:18px;padding:14px 12px}
+.mm-mh{display:flex;align-items:center;gap:10px;padding:2px 4px 6px}
+.mm-mh b{flex:1;font-size:16px;font-weight:800;color:var(--ink)}
+.mm-hint{margin:0 4px 10px;color:var(--mut);font-weight:700;font-size:13px}
+.mm-tb{display:flex;gap:8px;margin:0 0 12px}
+.mm-all{font:inherit;font-size:13px;font-weight:800;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.mm-all:active{background:#CFCDB0}
+.mn{margin:6px 0}
+.mn-b{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;font:inherit;font-weight:800;font-size:15px;line-height:1.45;text-align:start;color:var(--ink);background:#F2E5C3;border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.mn-b:active,.mn-b:focus-visible{background:#CFCDB0;outline:none}
+.mn-c{flex:none;width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.mn.open>.mn-b .mn-c{transform:rotate(225deg) translate(-2px,-2px)}
+.mn.open>.mn-b{background:var(--dark);color:#F2E5C3;border-color:var(--dark)}
+.mn.open>.mn-b .mn-c{border-color:#F2E5C3}
+.mn-k{display:none;margin-inline-start:14px;padding-inline-start:12px;border-inline-start:2px solid #C2C4A9;margin-top:6px}
+.mn.open>.mn-k{display:block}
+.mn-d{margin:2px 0 8px;font-size:14px;font-weight:600;line-height:1.7;color:var(--ink);text-align:start}
+.mn-leaf{padding:8px 14px;font-weight:800;font-size:14px;background:transparent;border:1px solid var(--line);border-radius:14px}
+.mn-t{min-width:0;overflow-wrap:anywhere}

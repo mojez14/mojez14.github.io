@@ -927,7 +927,407 @@
   ],
   "notes": [],
   "revision": {
-    "mindmaps": [],
+    "mindmaps": [
+      {
+        "title": "أناتومي: المحاضرة الأولى",
+        "title_en": "Anatomy: Lecture 1",
+        "type": "map",
+        "tree": {
+          "t": "Anatomy: Lecture 1",
+          "c": [
+            {
+              "t": "General Introduction",
+              "c": [
+                {
+                  "t": "Anatomy",
+                  "d": "The study of the form and structure of the organism."
+                },
+                {
+                  "t": "The word anatomy",
+                  "d": "Means to cut apart."
+                },
+                {
+                  "t": "How it is studied",
+                  "d": "On preserved carcass and living animals, both macro and microscopically."
+                }
+              ]
+            },
+            {
+              "t": "Domestic Animal Species",
+              "c": [
+                {
+                  "t": "Herbivores آكلات الأعشاب",
+                  "c": [
+                    {
+                      "t": "Equidae",
+                      "d": "Horse, donkey, mule"
+                    },
+                    {
+                      "t": "Ruminatia",
+                      "c": [
+                        {
+                          "t": "Large",
+                          "d": "ox"
+                        },
+                        {
+                          "t": "Small",
+                          "d": "sheep and goat"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "Tylopoda",
+                      "d": "Camels, Llama etc."
+                    }
+                  ]
+                },
+                {
+                  "t": "Carnivores آكلات اللحوم",
+                  "c": [
+                    {
+                      "t": "Canines",
+                      "d": "dogs"
+                    },
+                    {
+                      "t": "Felines",
+                      "d": "cats"
+                    }
+                  ]
+                },
+                {
+                  "t": "Omnivores آكلات الأعشاب واللحوم",
+                  "c": [
+                    {
+                      "t": "Swines",
+                      "d": "pigs"
+                    },
+                    {
+                      "t": "Human",
+                      "d": "الإنسان"
+                    }
+                  ]
+                },
+                {
+                  "t": "Existing camel species",
+                  "d": "Camelus dromedarius & Camelus bactrianus"
+                },
+                {
+                  "t": "Existing Lama species",
+                  "d": "lama, guanaco, alpaca, vicuna"
+                }
+              ]
+            },
+            {
+              "t": "Two Main Types",
+              "c": [
+                {
+                  "t": "I- Macroscopic (or gross) anatomy",
+                  "d": "Describes simple dissection using scalpels, forceps and scissors, either by the naked eye or with hand lenses or low power magnification systems."
+                },
+                {
+                  "t": "II- Microscopical anatomy",
+                  "d": "The study of the minute structure of cells (Cytology) and the tissues (Histology) with the aid of different types of microscope."
+                }
+              ]
+            },
+            {
+              "t": "How to Study Gross Anatomy",
+              "c": [
+                {
+                  "t": "A- Topographical anatomy",
+                  "d": "The anatomy of a particular region of the body, dealing with its different structures and their relative interrelation."
+                },
+                {
+                  "t": "B- Systematic anatomy",
+                  "d": "The body is regarded as consisting of systems which are similar in origin and are associated in the performance of functions.",
+                  "c": [
+                    {
+                      "t": "1- Osteology",
+                      "d": "The description of the skeleton (bones & cartilages)."
+                    },
+                    {
+                      "t": "2- Syndesmology (Arthrology)",
+                      "d": "The description of the joints."
+                    },
+                    {
+                      "t": "3- Myology",
+                      "d": "The description of the muscles and the accessory structures."
+                    },
+                    {
+                      "t": "4- Splanchnology",
+                      "d": "The description of the viscera, which includes: digestive, respiratory, urogenital and endocrine system."
+                    },
+                    {
+                      "t": "5- Angelology",
+                      "d": "The description of the organ of circulation (heart, arteries, veins, lymphatics and spleen)."
+                    },
+                    {
+                      "t": "6- Neuroanatomy",
+                      "d": "Description of the nervous system."
+                    },
+                    {
+                      "t": "7- Esthesiology (sense organs)",
+                      "d": "Description of the eye and ear."
+                    },
+                    {
+                      "t": "8- Common integument",
+                      "d": "The study of the skin and its structures."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "Other Fields of Anatomical Study",
+              "c": [
+                {
+                  "t": "1- Applied (or clinical) anatomy",
+                  "d": "Application of all anatomical facts on living subject to be able to examine different organs."
+                },
+                {
+                  "t": "2- Surgical anatomy",
+                  "d": "A subdivision of clinical anatomy which deals with surgical procedures based on anatomical facts such as planning of incisions, approach to deep structures, punctures etc."
+                },
+                {
+                  "t": "3- Surface anatomy",
+                  "d": "Deals with projections (land marks) of internal structures on the surface for the purpose of clinical examination."
+                },
+                {
+                  "t": "4- Comparative anatomy",
+                  "d": "Comparison of the structure of animal and forms the basis for their classification (structural evolution)."
+                },
+                {
+                  "t": "5- Special anatomy",
+                  "d": "Description of the structure of a single type or species e.g. birds anatomy and fish anatomy."
+                },
+                {
+                  "t": "6- Instrumental anatomy",
+                  "d": "The use of helpful instruments to visualize deeply seated living structures in action, or hollowed organs prior to any treatment.",
+                  "c": [
+                    {
+                      "t": "a) Endoscope",
+                      "d": "Using special optical instruments such as gastro scope, bronchoscope, laparoscope, cystoscope etc."
+                    },
+                    {
+                      "t": "b) Radiography",
+                      "d": "By x-ray for recording anatomical structures in the region. Can be done simply (plan radiography) or by the use of contrast media (salt or heavy metals) either by injection or swallowing."
+                    },
+                    {
+                      "t": "c) Computerized Aid Tomography (CAT)",
+                      "d": "Scanning which shows the interior of transverse section of living part."
+                    },
+                    {
+                      "t": "d) Ultrasonography (Sonar)",
+                      "d": "The study of different anatomical facts and relations especially in moving organs like the heart or the fetus during pregnancy."
+                    },
+                    {
+                      "t": "e) Nuclear Magnetic resonance (NMR)",
+                      "d": "Records the resonance of the protons against the nuclei of the cells when they are exposed to a strong magnetic field. The latest method of recording not only anatomical information, but even the physiological and biochemical changes occurring in the tissue before they become evident pathologically. Gives minute details more than those recorded by x-rays or CAT scanning."
+                    }
+                  ]
+                },
+                {
+                  "t": "7- Developmental anatomy (embryology)",
+                  "d": "The study of the developmental changes which occur from the time of fertilization of ovum till birth."
+                }
+              ]
+            },
+            {
+              "t": "Anatomical Directions",
+              "d": "Directional terms come in opposing pairs (like East/West & North/South) and describe relative position.",
+              "c": [
+                {
+                  "t": "Dorsal X Ventral",
+                  "c": [
+                    {
+                      "t": "Dorsal",
+                      "d": "Directed toward the back [head, neck, trunk & tail]; also applied to manus & pes."
+                    },
+                    {
+                      "t": "Ventral",
+                      "d": "Directed toward the belly [head, neck, trunk & tail]."
+                    }
+                  ]
+                },
+                {
+                  "t": "Cranial X Caudal",
+                  "c": [
+                    {
+                      "t": "Cranial",
+                      "d": "Directed toward the cranium (brain case) [neck, trunk, tail, limbs]."
+                    },
+                    {
+                      "t": "Caudal",
+                      "d": "Directed toward the tail (& beyond) [head, neck, trunk, tail, limbs]."
+                    }
+                  ]
+                },
+                {
+                  "t": "Rostral X Caudal",
+                  "c": [
+                    {
+                      "t": "Rostral",
+                      "d": "Directed toward the nose (beak) [head]."
+                    }
+                  ]
+                },
+                {
+                  "t": "Medial X Lateral",
+                  "c": [
+                    {
+                      "t": "Medial",
+                      "d": "Directed toward the midline (median plane) [head, neck, trunk, tail, & limbs]."
+                    },
+                    {
+                      "t": "Lateral",
+                      "d": "Directed away from the midline, toward the side [head, neck, trunk, tail, & limbs]."
+                    }
+                  ]
+                },
+                {
+                  "t": "Proximal X Distal",
+                  "c": [
+                    {
+                      "t": "Proximal",
+                      "d": "Directed toward the torso (trunk) [limbs, useful for the tail]."
+                    },
+                    {
+                      "t": "Distal",
+                      "d": "Directed away from the torso (trunk) [limbs, useful for the tail]."
+                    }
+                  ]
+                },
+                {
+                  "t": "Adaxial X Abaxial",
+                  "c": [
+                    {
+                      "t": "Axial",
+                      "d": "Towards the central line of body or any body part"
+                    },
+                    {
+                      "t": "Abaxial",
+                      "d": "Away from the central line of body or any body part"
+                    }
+                  ]
+                },
+                {
+                  "t": "Manus & pes",
+                  "c": [
+                    {
+                      "t": "Dorsal",
+                      "d": "Directed toward the anti-ground (upper) surface of the manus or pes."
+                    },
+                    {
+                      "t": "Palmar",
+                      "d": "Directed toward the ground surface of the manus."
+                    },
+                    {
+                      "t": "Plantar",
+                      "d": "Directed toward the ground surface of the pes."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "Other Commonly Used Terms",
+              "c": [
+                {
+                  "t": "Inferior (infra)",
+                  "d": "Below"
+                },
+                {
+                  "t": "Superficial",
+                  "d": "Close to surface"
+                },
+                {
+                  "t": "Deep (profundus)",
+                  "d": "Beneath surface"
+                },
+                {
+                  "t": "Peripheral (Peri)",
+                  "d": "The part nearest to the surface"
+                },
+                {
+                  "t": "Parietal",
+                  "d": "The body wall or the wall of the cavity"
+                },
+                {
+                  "t": "Visceral",
+                  "d": "The viscera or organ in the cavity"
+                },
+                {
+                  "t": "Somatic",
+                  "d": "The part of the body other than viscera"
+                },
+                {
+                  "t": "Axial",
+                  "d": "Towards the central line of body or any body part"
+                },
+                {
+                  "t": "Abaxial",
+                  "d": "Away from the central line of body or any body part"
+                },
+                {
+                  "t": "Dexter",
+                  "d": "Means right"
+                },
+                {
+                  "t": "Sinister",
+                  "d": "Means left"
+                },
+                {
+                  "t": "Intra",
+                  "d": "Inside"
+                },
+                {
+                  "t": "Inter",
+                  "d": "Between"
+                },
+                {
+                  "t": "Sub",
+                  "d": "Under"
+                }
+              ]
+            },
+            {
+              "t": "Common Animal Terms",
+              "d": "Animal: male / female / young / family",
+              "c": [
+                {
+                  "t": "Dog",
+                  "d": "dog / bitch / puppy / Carnivores, Canine"
+                },
+                {
+                  "t": "Cat",
+                  "d": "tom / queen / kitten / Carnivores, Canine"
+                },
+                {
+                  "t": "Pig",
+                  "d": "boar / sow / pig / Omnivores, Swine"
+                },
+                {
+                  "t": "Horse",
+                  "d": "stallion / mare / foal / Herbivores, Equine"
+                },
+                {
+                  "t": "Cattle",
+                  "d": "ox (bull) / cow / calf / Herbivores, Large ruminant"
+                },
+                {
+                  "t": "Sheep",
+                  "d": "ram / ewe / lamb / Herbivores, Small ruminant"
+                },
+                {
+                  "t": "Goat",
+                  "d": "buck / doe / kid / Herbivores, Small ruminant"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
     "summaries": [],
     "quizzes": []
   }
