@@ -118,6 +118,8 @@ function style(){
 '#spSr{display:flex;gap:6px;padding:10px 14px 0}'+
 '#spSr input{flex:1;min-width:0;min-height:40px;border:1px solid rgba(23,59,54,.24);border-radius:11px;padding:0 10px;background:#F6EDD5;color:inherit;font:700 .84rem Cairo,sans-serif}'+
 '#spSr button{min-height:40px;padding:0 14px;border:0;border-radius:11px;background:#173B36;color:#F2E5C3;font:800 .82rem Cairo,sans-serif}'+
+ '#spYtWrap{position:fixed!important;left:0!important;bottom:0!important;width:2px!important;height:2px!important;overflow:hidden!important;opacity:.01!important;pointer-events:none!important;z-index:0!important;contain:strict}'+
+ '#spYtWrap iframe{position:absolute!important;left:0!important;top:0!important;width:2px!important;height:2px!important;border:0!important}'+
  '#spTap{display:block;width:calc(100% - 28px);margin:2px 14px 6px;min-height:44px;border:0;border-radius:12px;background:#2f6b3a;color:#fff;font:800 .82rem Cairo,sans-serif;padding:6px 10px}#spTap[hidden]{display:none}'+
  '#spPp,#spNx{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid rgba(23,59,54,.2);background:#173B36;color:#F2E5C3;font:900 .95rem Cairo,sans-serif}'+
  '#spNx{background:#F6EDD5;color:#173B36}'+
@@ -260,19 +262,30 @@ var YTS=['https://api.piped.private.coffee','https://pipedapi.kavin.rocks','http
 var ytP=null,ytCur=null,ytRes=[],ytBusy=false;
 function ytPos(){try{return ytP&&ytP.getCurrentTime?ytP.getCurrentTime():0}catch(e){return 0}}
 function ytOn(){try{return !!(ytP&&ytP.getPlayerState&&ytP.getPlayerState()===1)}catch(e){return false}}
-function ytHost(){var h=document.getElementById('spYtBox');if(h)return h;h=document.createElement('div');h.id='spYtBox';
- h.style.cssText='position:absolute;left:-9999px;top:0;width:2px;height:2px;overflow:hidden';document.body.appendChild(h);return h}
+function ytHost(){
+ var w=document.getElementById('spYtWrap');
+ if(!w){w=document.createElement('div');w.id='spYtWrap';
+  w.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:0;contain:strict';
+  var d=document.createElement('div');d.id='spYtBox';d.style.cssText='width:2px;height:2px';w.appendChild(d);document.body.appendChild(w)}
+ var b=document.getElementById('spYtBox');
+ if(!b){b=document.createElement('div');b.id='spYtBox';b.style.cssText='width:2px;height:2px';w.appendChild(b)}
+ return b}
+function ytPin(){try{var w=document.getElementById('spYtWrap');if(!w)return;
+ var f=w.querySelector('iframe');if(f)f.style.cssText='position:absolute;left:0;top:0;width:2px;height:2px;border:0';
+ w.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:0;contain:strict'}catch(e){}}
 function ytApi(cb){if(window.YT&&window.YT.Player)return cb();
  if(!document.getElementById('ytApi')){window.onYouTubeIframeAPIReady=function(){cb()};var s=document.createElement('script');s.id='ytApi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);return}
  var n=0,t=setInterval(function(){if(window.YT&&window.YT.Player){clearInterval(t);cb()}else if(++n>40)clearInterval(t)},250)}
 function ytMake(cb){if(ytP)return cb&&cb();ytApi(function(){if(ytP)return cb&&cb();
  ytP=new YT.Player(ytHost(),{height:'2',width:'2',playerVars:{autoplay:1,controls:0,disablekb:1,playsinline:1,rel:0,modestbranding:1,origin:location.origin},
-  events:{onReady:function(){cb&&cb()},onStateChange:function(){paint()},onError:function(){ytBad()}}})})}
+  events:{onReady:function(){ytPin();cb&&cb()},onStateChange:function(e){ytPin();paint();
+    if(e&&e.data===1){setName(ytCur&&ytCur.title,'يوتيوب · شغالة على التليفونين')}},onError:function(){ytBad()}}});
+ setTimeout(ytPin,400)})}
 function ytBad(){note(T('الفيديو ده مش بيشتغل جوه الموقع، جرّب واحد تاني','That video will not play inside the site, try another one'));ytRes=ytRes.filter(function(r){return r.id!==(ytCur&&ytCur.id)});render()}
 function ytApply(m){
  if(!m||!m.id)return;ytCur={id:m.id,title:m.title||T('أغنية من يوتيوب','YouTube song')};
  if(au){try{au.pause()}catch(e){}}
- setName(ytCur.title,'يوتيوب · شغال على التليفونين');render();paint();var tb=document.getElementById('spTap');if(tb)tb.hidden=true;
+ setName(ytCur.title,'يوتيوب · بيجهز الأغنية…');render();paint();var tb=document.getElementById('spTap');if(tb)tb.hidden=true;
  ytMake(function(){
   var skip=(m.at&&Math.abs(Date.now()-m.at)<3000&&m.playing)?(Date.now()-m.at)/1000:0;
   var pos=Math.max(0,(m.pos||0)+skip),vid='';
