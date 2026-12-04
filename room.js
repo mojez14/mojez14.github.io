@@ -184,7 +184,7 @@ function onFx(m){
  if(m.k==='b'&&m.kind==='clip'&&!cfgOn('rec'))return;
  if(m.k==='b'&&m.size>10485760){if(!isMain)msg(T('الملف كبير، أقصى حجم ١٠ ميجا','That file is too big, the limit is 10 MB'),1);return}
  var c=clips[m.id]||(clips[m.id]={parts:[],got:0});
- if(m.k==='b'){c.title=m.title;c.size=m.size;c.chunks=m.chunks;c.mime=m.mime;c.kind=m.kind;c.got=0;c.parts=[];c.lastAt=Date.now();c.done=0;
+ if(m.k==='b'){c.title=m.title;c.size=m.size;c.chunks=m.chunks;c.mime=m.mime;c.kind=m.kind;c.got=0;c.parts=[];c.lastAt=Date.now();c.t0=Date.now();c.done=0;c.warned=0;
   if(c.wd)clearInterval(c.wd);
   var mid=m.id;
   c.wd=setInterval(function(){var cc=clips[mid];if(!cc||cc.done){clearInterval(cc&&cc.wd);return}
@@ -214,6 +214,13 @@ function onFx(m){
    chatLine(m.from===me?'main':'guest',T('صورة','Photo'),null,URL.createObjectURL(blob),m.from)}return}
   if(SP&&SP.addRemote)SP.addRemote({id:m.id,title:c.title,blob:blob});
   msg(T('وصلت الأغنية','The song arrived'));setTimeout(function(){msg('')},2500);return}}
+setInterval(function(){
+ var now=Date.now();
+ Object.keys(clips).forEach(function(k){var c=clips[k];
+  if(!c||c.done||!c.chunks||(c.got||0)>=(c.chunks||0))return;
+  var last=c.lastAt||c.t0||0;
+  if(now-last>12000&&!c.warned){c.warned=1;
+   msg(T('الملف مش بيوصل كامل. جرّب ملف أصغر أو أغنية من الموقع.','The file is not arriving in full. Try a smaller file, or a song from the site.'),1)}})},5000);
 function playClip(id){var c=clips[id];if(!c||!c.blob)return;try{var a=new Audio(URL.createObjectURL(c.blob));a.play()}catch(e){}}
 function tryClip(id,n){n=n||0;if(!SP||!SP.playRemoteClip)return;if(SP.playRemoteClip(id))return;if(n<60)setTimeout(function(){tryClip(id,n+1)},500)}
 
