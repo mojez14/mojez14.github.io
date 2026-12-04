@@ -117,6 +117,6 @@ function frame(t){var dt=Math.min(.05,(t-last)/1000);last=t;
  requestAnimationFrame(frame)}
 document.getElementById('forms').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.getAttribute('data-m');mode=m;if(m!=='auto')cur=m;else{si=0;cur='free';modeAt=performance.now()}
  [].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)})});
-window.__pond={fish:fish,mode:function(){return cur}};
+window.__pond={AU:AU,fish:fish,mode:function(){return cur}};
 requestAnimationFrame(frame);
 })();
