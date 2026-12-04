@@ -4529,7 +4529,7 @@
        "t": "Unique features: support",
        "a": "الميزات الفريدة: الدعامة",
        "d": "The body is supported by spicules and spongin fibres. Spicules come in various shapes (A to J on the slide); K is spongin fibres.",
-       "da": "الجسم مدعوم بالأشواك (spicules) وألياف السبونجين (spongin). الأشواك بأشكال مختلفة (A إلى J في الشريحة)، و K هي ألياف السبونجين."
+       "da": "الجسم مدعوم بالأشواك (spicules) وألياف السبونجين (spongin). الأشواك بأشكال مختلفة (A إلى J في الشريحة)، K هي ألياف السبونجين."
       },
       {
        "t": "Structure parts shown in the diagram",
@@ -4646,7 +4646,7 @@
            "t": "Coelomata",
            "a": "ذات تجويف (Coelomata)",
            "d": "With a true body cavity. Phylum Annelida, Arthropoda, Mollusca, Echinodermata and Chordata.",
-           "da": "فيها تجويف جسم حقيقي. شعب Annelida و Arthropoda و Mollusca و Echinodermata و Chordata."
+           "da": "فيها تجويف جسم حقيقي. شعب Annelida، Arthropoda، Mollusca، Echinodermata، Chordata."
           }
          ]
         }
@@ -4726,7 +4726,7 @@
          "t": "Polyp",
          "a": "البوليب (Polyp)",
          "d": "Tubular, attached, asexual form with an upwardly directed mouth and tentacles. E.g. Hydra, Adamsia.",
-         "da": "شكل أنبوبي ثابت لاجنسي، الفم والمجسات متجهين لفوق. زي Hydra و Adamsia."
+         "da": "شكل أنبوبي ثابت لاجنسي، الفم والمجسات متجهين لفوق. زي Hydra، Adamsia."
         },
         {
          "t": "Medusa",
@@ -4794,7 +4794,7 @@
        "t": "Corals",
        "a": "المرجان",
        "d": "Corals have a skeleton made up of CaCO3. Examples shown: mushroom coral, brain coral, Madrepora, Tubipora.",
-       "da": "المرجان له هيكل من كربونات الكالسيوم CaCO3. أمثلة في الشريحة: mushroom coral و brain coral و Madrepora و Tubipora."
+       "da": "المرجان له هيكل من كربونات الكالسيوم CaCO3. أمثلة في الشريحة: mushroom coral، brain coral، Madrepora، Tubipora."
       },
       {
        "t": "Examples",
@@ -9764,7 +9764,7 @@
       "pts": [
        [
         "Sycon (Scypha), Spongilla (freshwater sponge) and Euspongia (bath sponge).",
-        "Sycon (Scypha)، و Spongilla (إسفنجة المية العذبة)، و Euspongia (إسفنجة الاستحمام)."
+        "Sycon (Scypha)، Spongilla (إسفنجة المية العذبة)، Euspongia (إسفنجة الاستحمام)."
        ]
       ]
      },
@@ -9971,7 +9971,7 @@
       "pts": [
        [
         "Diploblastica: body of 2 layers (outer ectoderm, inner endoderm); no coelom (acoelomate). Phyla: Coelenterata (Cnidaria) and Ctenophora.",
-        "ثنائية الطبقات: جسم من طبقتين (إكتوديرم خارجي وإندوديرم داخلي)؛ بلا coelom. الشعب: Coelenterata (Cnidaria) و Ctenophora."
+        "ثنائية الطبقات: جسم من طبقتين (إكتوديرم خارجي وإندوديرم داخلي)؛ بلا coelom. الشعب: Coelenterata (Cnidaria)، Ctenophora."
        ],
        [
         "Triploblastica: body of 3 layers (ectoderm, mesoderm, endoderm).",
@@ -9979,11 +9979,11 @@
        ],
        [
         "Acoelomata (no body cavity): Platyhelminthes and Aschelminthes (known as pseudocoelomate).",
-        "عديمة التجويف: Platyhelminthes و Aschelminthes (معروفة بـ pseudocoelomate)."
+        "عديمة التجويف: Platyhelminthes، Aschelminthes (معروفة بـ pseudocoelomate)."
        ],
        [
         "Coelomata (true body cavity): Annelida, Arthropoda, Mollusca, Echinodermata, Chordata.",
-        "ذات تجويف حقيقي: Annelida و Arthropoda و Mollusca و Echinodermata و Chordata."
+        "ذات تجويف حقيقي: Annelida، Arthropoda، Mollusca، Echinodermata، Chordata."
        ]
       ]
      },
@@ -10131,11 +10131,11 @@
       "pts": [
        [
         "Corals have a skeleton made up of CaCO3. Slide examples: mushroom coral, brain coral, Madrepora, Tubipora.",
-        "المرجان له هيكل من CaCO3. أمثلة الشريحة: mushroom coral و brain coral و Madrepora و Tubipora."
+        "المرجان له هيكل من CaCO3. أمثلة الشريحة: mushroom coral، brain coral، Madrepora، Tubipora."
        ],
        [
         "Examples of the phylum: Hydra, Obelia, Aurelia.",
-        "أمثلة الشعبة: Hydra و Obelia و Aurelia."
+        "أمثلة الشعبة: Hydra، Obelia، Aurelia."
        ]
       ]
      },
