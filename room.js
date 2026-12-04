@@ -111,11 +111,13 @@ function notifyUI(){
  b.hidden=!ok||Notification.permission!=='default';
  if(!b.hidden)b.textContent=T('فعّل الإشعارات عشان تعرف لو حد دخل أو الاتصال قطع','Turn on notifications so you know when someone joins or the link drops')}
 
-function chatLine(w,tx,clip){
+function chatLine(w,tx,clip,img){
  var l=$('rmChatList');if(!l)return;
  var d=document.createElement('div');d.className='rm-cl'+(w===(isMain?'main':'guest')?' me':'');
  var b=document.createElement('b');b.textContent=w==='main'?T('الأساسي','Main'):T('التاني','Second');
  d.appendChild(b);d.appendChild(document.createTextNode(tx));
+ if(img){var im=document.createElement('img');im.src=img;im.className='rm-img';im.alt=T('صورة','Photo');im.loading='lazy';
+  im.onclick=function(){try{var a=document.createElement('a');a.href=img;a.target='_blank';a.rel='noopener';a.click()}catch(e){}};d.appendChild(im)}
  if(clip){var pb=document.createElement('button');pb.type='button';pb.className='rm-play';pb.textContent='▶';
   pb.setAttribute('aria-label',T('اسمع','Play'));pb.onclick=function(){playClip(clip)};d.appendChild(pb)}
  l.appendChild(d);l.scrollTop=l.scrollHeight;
@@ -152,9 +154,9 @@ function onFx(m){
  if(m.k==='b'&&m.size>10485760){if(!isMain)msg(T('الملف كبير، أقصى حجم ١٠ ميجا','That file is too big, the limit is 10 MB'),1);return}
  var c=clips[m.id]||(clips[m.id]={parts:[],got:0});
  if(m.k==='b'){c.title=m.title;c.size=m.size;c.chunks=m.chunks;c.mime=m.mime;c.kind=m.kind;c.got=0;c.parts=[];
-  if(m.kind!=='clip')msg(T('بستقبل الأغنية… 0%','Receiving… 0%'));return}
+  if(m.kind!=='clip'&&m.kind!=='img')msg(T('بستقبل الأغنية… 0%','Receiving… 0%'));return}
  if(m.k==='c'){if(c.parts[m.i]==null){c.parts[m.i]=unb64(m.d||'');c.got++}
-  if(c.kind!=='clip'&&c.chunks)msg(T('بستقبل الأغنية… ','Receiving… ')+Math.round(c.got/c.chunks*100)+'%');return}
+  if(c.kind!=='clip'&&c.kind!=='img'&&c.chunks)msg(T('بستقبل الأغنية… ','Receiving… ')+Math.round(c.got/c.chunks*100)+'%');return}
  if(m.k==='r'){var s2=sentBlobs[m.id];if(!s2||s2.round>3)return;s2.round++;
   var have={};(m.have||[]).forEach(function(i2){have[i2]=1});var j=0;
   (function again(){if(j>=s2.n)return;if(have[j]){j++;return again()}
@@ -170,6 +172,8 @@ function onFx(m){
    msg(T('الأغنية مش بتكمل، جرّب تبعتها تاني','The song is not completing, try sending it again'),1);return}
   var blob=new Blob(c.parts,{type:c.mime||'audio/mpeg'});c.blob=blob;c.parts=[];
   if(c.kind==='clip'){msg('');if(!chatSeen[m.id]){chatSeen[m.id]=1;chatLine(m.from===me?'main':'guest',T('رسالة صوتية','Voice message'),m.id)}return}
+  if(c.kind==='img'){msg('');if(!chatSeen[m.id]){chatSeen[m.id]=1;clips[m.id]={blob:blob};
+   chatLine(m.from===me?'main':'guest',T('صورة','Photo'),null,URL.createObjectURL(blob))}return}
   if(SP&&SP.addRemote)SP.addRemote({id:m.id,title:c.title,blob:blob});
   msg(T('وصلت الأغنية','The song arrived'));setTimeout(function(){msg('')},2500);return}}
 function playClip(id){var c=clips[id];if(!c||!c.blob)return;try{var a=new Audio(URL.createObjectURL(c.blob));a.play()}catch(e){}}
@@ -177,6 +181,29 @@ function tryClip(id,n){n=n||0;if(!SP||!SP.playRemoteClip)return;if(SP.playRemote
 
 /* ---- record a voice clip ---- */
 var rec=null,recChunks=[],recT=null;
+function sendImg(file){
+ if(!joined||!file)return;
+ msg(T('بجهز الصورة…','Preparing the photo…'));
+ var fr=new FileReader();
+ fr.onload=function(){
+  var im=new Image();
+  im.onload=function(){
+   var w=im.width,h=im.height,mx=900,sc=Math.min(1,mx/Math.max(w,h));
+   var cv=document.createElement('canvas');cv.width=Math.round(w*sc);cv.height=Math.round(h*sc);
+   cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+   var data;try{data=cv.toDataURL('image/jpeg',.72)}catch(e){data=String(fr.result)}
+   var bin=atob(data.slice(data.indexOf(',')+1)),arr=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+   var b=new Blob([arr],{type:'image/jpeg'});
+   if(b.size>600*1024){msg(T('الصورة كبيرة، جرّب صورة أصغر','That photo is too big, try a smaller one'),1);return}
+   sendBlob(b,T('صورة','Photo'),'img',function(id){
+    clips[id]={blob:b};if(!chatSeen[id]){chatSeen[id]=1;chatLine(isMain?'main':'guest',T('صورة','Photo'),null,URL.createObjectURL(b))}
+    setTimeout(function(){broadcast({t:'chat',x:T('صورة','Photo'),clip:id})},300)})};
+  im.onerror=function(){msg(T('مش عارف أفتح الصورة دي','Could not open that photo'),1)};
+  im.src=String(fr.result)};
+ fr.onerror=function(){msg(T('مش عارف أقرا الملف ده','Could not read that file'),1)};
+ fr.readAsDataURL(file)}
+
 function recLabel(){var b=$('rmRec');if(b)b.textContent=rec?T('⏹ وقف التسجيل','Stop recording'):T('🎤 سجل رسالة','Record a message')}
 function recTap(){
  if(rec){try{rec.stop()}catch(e){}return}
@@ -386,6 +413,7 @@ function style(){
  '#rmChat{display:flex;flex-direction:column;gap:6px}'+
  '#rmChatList{display:flex;flex-direction:column;gap:5px;max-height:146px;overflow-y:auto;-webkit-overflow-scrolling:touch}'+
  '#rmChatList:empty{display:none}'+
+ '.rm-img{display:block;max-width:190px;max-height:190px;border-radius:10px;margin-top:4px;object-fit:cover}'+
  '.rm-play{margin-inline-start:8px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(23,59,54,.25);background:#F6EDD5;color:#173B36;font:900 .7rem Cairo,sans-serif;padding:0}'+
  '.rm-cl{align-self:flex-start;max-width:84%;background:#F6EDD5;border:1px solid rgba(23,59,54,.12);border-radius:11px;padding:6px 10px;font:700 .8rem Cairo,sans-serif;line-height:1.45;word-break:break-word}'+
  '.rm-cl b{display:block;font:800 .62rem Cairo,sans-serif;opacity:.6;margin-bottom:1px}'+
@@ -406,14 +434,16 @@ function build(){
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
  '<div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
  '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
- '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmRec" class="rm-b alt">🎤 '+T('سجل رسالة','Record a message')+'</button><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
+ '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmRec" class="rm-b alt">🎤 '+T('سجل رسالة','Record a message')+'</button><button type="button" id="rmImg" class="rm-b alt">🖼 '+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
  '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div></div>'+
   '<button type="button" id="rmNotif" class="rm-mo" hidden></button>'+
  '<button type="button" id="rmLeave" class="rm-b alt">'+T('خروج من الغرفة','Leave the room')+'</button></div>'+
  '<p id="rmMsg" class="rm-msg" hidden></p></div></div>';
  document.body.appendChild(ov);
  $('rmScrim').onclick=close;$('rmX').onclick=close;
- $('rmMic').onclick=micTap;$('rmRec').onclick=recTap;$('rmMicOff').onclick=function(){stopMic();vtxt('')};
+ $('rmMic').onclick=micTap;$('rmRec').onclick=recTap;
+ $('rmImg').onclick=function(){var i=$('rmImgIn');if(i)i.click()};
+ $('rmImgIn').addEventListener('change',function(){var i=this;if(i.files&&i.files[0])sendImg(i.files[0]);i.value=''});$('rmMicOff').onclick=function(){stopMic();vtxt('')};
  $('rmNew').onclick=host;$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
  $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
@@ -449,7 +479,9 @@ function init(o){
  /* any phone can drive the player; the action goes to the whole room */
  if(SP&&SP.onact)SP.onact(function(a){if(joined)broadcast({t:'song',act:a})});
  /* a file from this phone goes to the other phone in chunks, then the room plays it */
- if(SP&&SP.onshare)SP.onshare(function(t,b){if(!joined||!b||t._sent)return;t._sent=1;
+ if(SP&&SP.onshare)SP.onshare(function(t,b){if(!joined||!b||t._sent)return;
+  if(b.size>10485760){msg(T('الأغنية دي أكبر من ١٠ ميجا، مش هتتبعت. جرّب أغنية أصغر أو دور عليها في يوتيوب.','That song is over 10 MB and will not be sent. Try a smaller file, or find it on YouTube.'),1);return}
+  t._sent=1;
   sendBlob(b,t.title,'track',function(id){t.rx=id;setTimeout(function(){broadcast({t:'song',act:{a:'clip',id:id}})},400)})});
  if(!init.t){init.t=setInterval(pushState,4000);wdT=setInterval(watchdog,3000);setInterval(function(){if(joined&&mqUp)hello()},5000);
   document.addEventListener('visibilitychange',function(){if(!SP)return;if(document.visibilityState==='hidden'){init.wp=!!SP.now().playing}else if(init.wp&&joined&&!SP.now().playing&&SP.resume){setTimeout(function(){SP.resume()},300)}});
