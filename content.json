@@ -3146,6 +3146,469 @@
       }
      ]
     }
+   },
+   {
+    "title": "المحاضرة الأولى",
+    "title_en": "Lecture 1",
+    "type": "map",
+    "subject": "histology",
+    "id": "lecture-1",
+    "tree": {
+     "t": "Histology: Lecture 1 (Cytology)",
+     "a": "هيستولوجي: المحاضرة الأولى (علم الخلية)",
+     "c": [
+      {
+       "t": "Introduction: the cell",
+       "a": "مقدمة: الخلية",
+       "c": [
+        {
+         "t": "Cytology vs histology",
+         "a": "علم الخلية مقابل علم الأنسجة",
+         "d": "Cytology is the study of individual cells of the body, while histology is the study of the microscopic structure of the tissues. The cell is the smallest structural and functional unit of body tissues.",
+         "da": "علم الخلية (cytology) بيدرس خلايا الجسم منفردة، أما علم الأنسجة (histology) فبيدرس التركيب المجهري للأنسجة. والخلية هي أصغر وحدة بنائية ووظيفية في أنسجة الجسم."
+        },
+        {
+         "t": "Protoplasm: nucleus + cytoplasm",
+         "a": "البروتوبلازم: نواة + سيتوبلازم",
+         "d": "The cell consists of a mass of protoplasm divided into nucleus and cytoplasm. The cytoplasm is the part of protoplasm around the nucleus, designed to perform synthetic and metabolic activities.",
+         "da": "الخلية عبارة عن كتلة بروتوبلازم بتنقسم لنواة وسيتوبلازم. السيتوبلازم هو جزء البروتوبلازم حوالين النواة، وظيفته الأنشطة التخليقية والأيضية."
+        },
+        {
+         "t": "Functions of cells",
+         "a": "وظايف الخلايا",
+         "d": "Secretions, excretions, respiration, absorption, conduction, contraction, sensation and digestion.",
+         "da": "الإفراز والإخراج والتنفس والامتصاص والتوصيل والانقباض والإحساس والهضم."
+        },
+        {
+         "t": "Size and shape",
+         "a": "الحجم والشكل",
+         "d": "Some cells are very small (as in the cerebellum), others very large (muscle and ovarian cells). Shapes vary: spherical, rounded, oval, flat, cuboidal or any other shape.",
+         "da": "في خلايا صغيرة جداً (زي خلايا المخيخ) وتانية كبيرة جداً (زي الخلايا العضلية والمبيضية). الأشكال متنوعة: كروية أو مستديرة أو بيضاوية أو مفلطحة أو مكعبة أو أي شكل تاني."
+        },
+        {
+         "t": "Prokaryotic vs eukaryotic",
+         "a": "بدائية النواة مقابل حقيقية النواة",
+         "d": "Prokaryotic cells have no nuclear envelope separating the DNA from the other cellular constituents (e.g. bacteria). Eukaryotic cells have a nucleus surrounded by a nuclear envelope (e.g. mammalian cells).",
+         "da": "الخلايا بدائية النواة (prokaryotic) مفيهاش غلاف نووي يفصل الـ DNA عن باقي مكونات الخلية (زي البكتيريا). حقيقية النواة (eukaryotic) نواتها محاطة بغلاف نووي (زي خلايا الثدييات)."
+        }
+       ]
+      },
+      {
+       "t": "Cytoplasm components",
+       "a": "مكونات السيتوبلازم",
+       "c": [
+        {
+         "t": "1. Cytoplasmic matrix (cytosol)",
+         "a": "١. المصفوفة السيتوبلازمية (cytosol)",
+         "d": "A colloidal gel-like solution of proteins, lipids, carbohydrates, small ions and water.",
+         "da": "محلول غروي شبه هلامي من بروتينات ودهون وكربوهيدرات وأيونات صغيرة ومية."
+        },
+        {
+         "t": "2. Cytoplasmic organelles",
+         "a": "٢. العضيات السيتوبلازمية",
+         "d": "Small permanent living structures that perform specific functions. Two types: membranous and non-membranous.",
+         "da": "تراكيب صغيرة دائمة حية بتعمل وظايف محددة. نوعان: غشائية وغير غشائية."
+        },
+        {
+         "t": "3. Cytoskeleton",
+         "a": "٣. الهيكل الخلوي (cytoskeleton)",
+         "d": "A supportive network within the cytoplasm: microtubules, microfilaments and intermediate filaments.",
+         "da": "شبكة دعم جوه السيتوبلازم: أنيبيبات دقيقة (microtubules) وخيوط دقيقة (microfilaments) وخيوط وسيطة (intermediate filaments)."
+        },
+        {
+         "t": "4. Cell inclusions",
+         "a": "٤. المدرجات الخلوية (inclusions)",
+         "d": "Temporary components of certain cells: stored food (glycogen and fat) or pigments (melanin).",
+         "da": "مكونات مؤقتة في خلايا معينة: أكل مخزن (جليكوجين ودهون) أو أصباغ (زي الميلانين)."
+        }
+       ]
+      },
+      {
+       "t": "Organelles: the two types",
+       "a": "العضيات: النوعان",
+       "c": [
+        {
+         "t": "I. Membranous organelles",
+         "a": "١. العضيات الغشائية",
+         "d": "Possess a bounding membrane of their own: the cell membrane, mitochondria, rough and smooth endoplasmic reticulum, Golgi apparatus, lysosomes and peroxisomes.",
+         "da": "ليها غشاء خاص بيها: الغشاء الخلوي والميتوكوندريا والشبكة الإندوبلازمية الخشنة والملساء وجهاز جولجي والليزوسومات والبيروكسيسومات."
+        },
+        {
+         "t": "II. Non-membranous organelles",
+         "a": "٢. العضيات غير الغشائية",
+         "d": "Not covered by a membrane: ribosomes, microtubules, microfilaments and centrioles.",
+         "da": "من غير غشاء: الريبوسومات والأنيبيبات الدقيقة والخيوط الدقيقة والجسيمات المركزية (centrioles)."
+        }
+       ]
+      },
+      {
+       "t": "1. Cell membrane (plasmalemma)",
+       "a": "١. الغشاء الخلوي (plasmalemma)",
+       "c": [
+        {
+         "t": "LM and EM appearance",
+         "a": "المظهر بالمجهر الضوئي والإلكتروني",
+         "d": "With LM it cannot be demonstrated because it is very thin (8-10 nm); the visible cell boundary is due to condensation of cytoplasm on its inner aspect, condensation of stain (silver or PAS) on the carbohydrate-rich coat, and obliquity of the sections. With EM it is trilaminar: outer and inner electron-dense layers separated by an intermediate electron-lucent layer.",
+         "da": "بالمجهر الضوئي مش بيظهر لأنه رفيع جداً (8-10 نانومتر)؛ حدود الخلية المرئية سببها تكاثف السيتوبلازم على ناحيته الداخلية وتكاثف الصبغة (فضة أو PAS) على الغلاف الغني بالكربوهيدرات وميل القطاعات. بالمجهر الإلكتروني ثلاثي الطبقات (trilaminar): طبقة خارجية وداخلية كثيفة إلكترونياً بينهم طبقة وسطى شفافة إلكترونياً."
+        },
+        {
+         "t": "Molecular structure",
+         "a": "التركيب الجزيئي",
+         "c": [
+          {
+           "t": "Lipids 30%",
+           "a": "الدهون 30%",
+           "d": "A phospholipid bilayer in two rows plus cholesterol. Each phospholipid has a hydrophilic polar head directed towards the membrane surfaces and hydrophobic non-polar tails directed inward. Cholesterol is mainly on the inner cytoplasmic aspect.",
+           "da": "طبقة ثنائية من الفوسفوليبيدات في صفين زائد كوليسترول. كل فوسفوليبيد ليه رأس قطبية محبة للمية (hydrophilic) ناحية سطحي الغشاء وذيول لا قطبية كارهة للمية (hydrophobic) ناحية الداخل. الكوليسترول أساساً على الناحية السيتوبلازمية الداخلية."
+          },
+          {
+           "t": "Proteins 60%",
+           "a": "البروتينات 60%",
+           "d": "Globules moving freely within the lipid layer. Extrinsic (peripheral) proteins float on both surfaces outside the lipid molecules; intrinsic (integral) proteins are firmly attached to the bilayer, some spanning its whole thickness as transmembrane channels for water-soluble ions and molecules.",
+           "da": "كريات بتتحرك بحرية جوه طبقة الدهون. البروتينات الخارجية (extrinsic) بتطفو على السطحين بره جزيئات الدهون؛ الجوهرية (intrinsic) مثبتة بقوة في الطبقة الثنائية، وبعضها بيخترق السماكة كلها مكوّن قنوات عابرة للغشاء للأيونات والجزيئات الذوابة في المية."
+          },
+          {
+           "t": "Carbohydrates 10%",
+           "a": "الكربوهيدرات 10%",
+           "d": "Bound to the outer surface, linked to proteins (glycoprotein) or lipids (glycolipid), projecting from the outer surface as the cell coat or glycocalyx.",
+           "da": "مرتبطة بالسطح الخارجي، متصلة بالبروتينات (glycoprotein) أو الدهون (glycolipid)، وبتبرز من السطح الخارجي مكوّنة الغلاف الخلوي أو الجليكوكاليكس (glycocalyx)."
+          },
+          {
+           "t": "Fluid mosaic model",
+           "a": "نموذج الفسيفساء السائلة",
+           "d": "The phospholipid bilayer forms a fluid layer within which the protein molecules move relatively freely.",
+           "da": "الطبقة الثنائية الفوسفوليبيدية بتكوّن طبقة سائلة بتتحرك جواها جزيئات البروتين بحرية نسبية."
+          }
+         ]
+        },
+        {
+         "t": "Functions: transport",
+         "a": "الوظايف: النقل",
+         "c": [
+          {
+           "t": "1. Passive transport (diffusion)",
+           "a": "١. النقل السلبي (الانتشار)",
+           "d": "Dissolved gases, ions, water and oxygen pass in; carbon dioxide and metabolic wastes leave.",
+           "da": "الغازات الذائبة والأيونات والمية والأكسجين بتدخل؛ وثاني أكسيد الكربون والفضلات الأيضية بتخرج."
+          },
+          {
+           "t": "2. Facilitated diffusion",
+           "a": "٢. الانتشار الميسر",
+           "d": "Large water-soluble molecules (glucose, amino acids) need a carrier to bind and pass through the plasmalemma.",
+           "da": "الجزيئات الكبيرة الذوابة في المية (جلوكوز، أحماض أمينية) محتاجة ناقل (carrier) يرتبط بيها ويعدي بيها الغشاء."
+          },
+          {
+           "t": "3. Active transport",
+           "a": "٣. النقل النشط",
+           "d": "Requires energy as ATP (e.g. sodium-potassium pump).",
+           "da": "بيحتاج طاقة في صورة ATP (مثل مضخة الصوديوم-بوتاسيوم)."
+          },
+          {
+           "t": "4. Selective transport",
+           "a": "٤. النقل الانتقائي",
+           "d": "Cell receptors on the outer surface pick up specific molecules (e.g. hormones) into the cytoplasm.",
+           "da": "مستقبلات على السطح الخارجي بتالتقط جزيئات معينة (زي الهرمونات) جوه السيتوبلازم."
+          },
+          {
+           "t": "5. Endocytosis and exocytosis",
+           "a": "٥. الإدخال والإخراج الخلوي",
+           "d": "Endocytosis: entrance of substances, either pinocytosis (minute droplets of fluid) or phagocytosis (solid particles). Exocytosis: substances pass out, either by secretion or excretion.",
+           "da": "الإدخال (endocytosis): دخول مواد، إما شرب خلوي (pinocytosis، قطرات سائل دقيقة) أو بلعمة (phagocytosis، جسيمات صلبة). الإخراج (exocytosis): خروج المواد، إما بالإفراز أو الإخراج."
+          }
+         ]
+        },
+        {
+         "t": "Specialized functions",
+         "a": "وظايف متخصصة",
+         "d": "Shares in forming microvilli, cilia, flagella and cell junctions; transmission of nerve impulses in muscle and nerve cells; myelin sheath formation (Schwann cells around peripheral nerves).",
+         "da": "بيشارك في تكوين الزوائد الدقيقة (microvilli) والأهداب والأسواط والوصلات الخلوية؛ ونقل السيالات العصبية في الخلايا العضلية والعصبية؛ وتكوين غمد الميالين (خلايا شوان حوالين الأعصاب الطرفية)."
+        },
+        {
+         "t": "Glycocalyx functions",
+         "a": "وظايف الجليكوكاليكس",
+         "d": "1) Adhesion of adjacent cells. 2) Site for binding of hormones. 3) Recognition of cell types. 4) Formation of cell immunity and cell allergy. 5) Contributes to formation of the basement membrane.",
+         "da": "١) التصاق الخلايا المتجاورة. ٢) موضع ارتباط الهرمونات. ٣) التعرف على أنواع الخلايا. ٤) تكوين المناعة الخلوية والحساسية الخلوية. ٥) بيساهم في تكوين الغشاء القاعدي (basement membrane)."
+        }
+       ]
+      },
+      {
+       "t": "2. Mitochondria",
+       "a": "٢. الميتوكوندريا",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "Membranous organelles present in all nucleated cells, concerned primarily with cell respiration and energy production.",
+         "da": "عضيات غشائية موجودة في كل الخلايا ذات النواة، شغلتها الأساسية التنفس الخلوي وإنتاج الطاقة."
+        },
+        {
+         "t": "With LM",
+         "a": "بالمجهر الضوئي",
+         "d": "Rods, granules or thread-like; stain black with iron hematoxylin and green with Janus green. The number varies with energy requirements: about 1000 in an active liver cell, about 25 in a small lymphocyte. Motile organelles, localizing at sites of high-energy requirements such as the basal regions of ion-transporting cells.",
+         "da": "عصي أو حبيبات أو خيطية؛ بتتصبغ أسود بالهيماتوكسيلين الحديدي وأخضر بـ Janus green. العدد بيختلف حسب احتياج الطاقة: حوالي 1000 في خلية الكبد النشطة وحوالي 25 في الليمفوسايت الصغيرة. عضيات متحركة بتتجمع في أماكن الاحتياج العالي للطاقة زي المناطق القاعدية في خلايا نقل الأيونات."
+        },
+        {
+         "t": "With EM",
+         "a": "بالمجهر الإلكتروني",
+         "d": "Ovoid or elongated, surrounded by double unit membranes with a narrow space between. The outer membrane is smooth; the inner is thrown into folds called cristae projecting into the matrix. The inner membrane is studded with elementary particles; the matrix contains electron-dense granules (sites of Ca++ storage) plus DNA and RNA, which explains its ability to divide.",
+         "da": "بيضاوية أو مستطيلة محاطة بغشاءين بينهم مسافة ضيقة. الغشاء الخارجي أملس والداخلي مطوي مكوّن أرفف (cristae) بارزة جوه الماتريكس. الغشاء الداخلي عليه جسيمات أولية (elementary particles)؛ والماتريكس فيه حبيبات كثيفة إلكترونياً (أماكن تخزين الكالسيوم) زائد DNA وRNA وهو اللي بيفسر قدرتها على الانقسام."
+        },
+        {
+         "t": "Functions",
+         "a": "الوظايف",
+         "d": "The powerhouses of the cell, responsible for cell respiration; they contain the oxidative phosphorylation enzymes that provide most of the cell ATP, released to the cytosol converting ATP to ADP. They also regulate calcium and magnesium ion concentration in the cytosol, and in steroid-producing cells their tubular cristae assist steroid hormone biosynthesis.",
+         "da": "بيوت الطاقة في الخلية ومسؤولة عن التنفس الخلوي؛ فيها إنزيمات الأكسدة والفوسفرة اللي بتوفر معظم ATP الخلية وبتتحرر للسيتوسول بتحويل ATP لـ ADP. وكمان بتنظم تركيز أيونات الكالسيوم والمغنسيوم في السيتوسول، وفي الخلايا المنتجة للستيرويد أرففها الأنبوبية بتساعد في تصنيع الهرمونات الستيرويدية."
+        }
+       ]
+      },
+      {
+       "t": "3. Endoplasmic reticulum",
+       "a": "٣. الشبكة الإندوبلازمية",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "Membranous organelles of communicating wide and narrow tubules, cisternae and vesicles forming a reticulum in the cytoplasm. They synthesize protein and lipid and regulate mineral metabolism. Two types by the presence or absence of ribosomes: rough (rER) and smooth (sER).",
+         "da": "عضيات غشائية من أنابيب وصهاريج (cisternae) وحويصلات متصلة مكوّنة شبكة في السيتوبلازم. بتصنع البروتين والدهون وبتنظم أيض المعادن. نوعان حسب وجود الريبوسومات: خشنة (rER) وملساء (sER)."
+        },
+        {
+         "t": "A. Rough ER (rER)",
+         "a": "أ. الشبكة الخشنة (rER)",
+         "d": "Concerned principally with synthesis and secretion of proteins; rough because of the ribosomes attached to its outer surface. With LM it appears as basophilic areas called chromidial substance: diffuse in plasma cells, localized in pancreatic acinar cells (ergastoplasm) or in clumps as Nissl granules in nerve cells. With EM: interconnected parallel flattened cisternae studded with ribosomes, the lumen containing flocculent newly formed proteins, packaged in transfer vesicles that travel to and fuse with the forming face of the Golgi apparatus. Abundant in protein-secreting cells (fibroblast, osteoblast, plasma cell, pancreatic acinar cells). Functions: synthesis of secretory proteins and lysosomal enzymes, and of proteins for cell membranes and other membranous parts.",
+         "da": "شغلتها الأساسية تصنيع وإفراز البروتينات؛ خشنة بسبب الريبوسومات على سطحها الخارجي. بالضوئي بتظهر مناطق قاعدية الصبغة اسمها المادة الكروميدية (chromidial): منتشرة في الخلايا البلازمية، متمركزة في خلايا البنكرياس العنبية (ergastoplasm)، أو كتل زي حبيبات نيسل (Nissl) في الخلايا العصبية. بالإلكتروني: صهاريج مسطحة متوازية متصلة عليها ريبوسومات، تجويفها فيه مادة متخثرة من البروتينات الجديدة، بتتعبأ في حويصلات نقل بتروح تندمج مع وجه التكوين في جهاز جولجي. وفيرة في الخلايا المفرزة للبروتين (fibroblast, osteoblast, plasma, pancreatic acinar). الوظايف: تصنيع البروتينات الإفرازية وإنزيمات الليزوسومات، وبروتينات لأغشية الخلية وأجزائها الغشائية."
+        },
+        {
+         "t": "B. Smooth ER (sER)",
+         "a": "ب. الشبكة الملساء (sER)",
+         "d": "Anastomosing branched narrow tubules and vesicles with smooth walls, devoid of ribosomes. With LM it does not appear; cells rich in sER usually appear acidophilic. With EM: an irregular network of tubules and vesicles without ribosomes, may be continuous with rER and Golgi. Abundant in steroid-secreting cells (adrenal cortex, ovary, testis) and in muscle and liver cells. Functions: synthesis of lipid, glycogen and the cholesterol of the cell membrane; steroid hormone synthesis in testicular interstitial cells, corpus luteum cells and adrenal cortex cells; regulation of mineral metabolism; lipid synthesis in liver and intestinal absorptive cells; drug detoxification in hepatocytes; regulation of muscle contraction through storage and release of Ca++; production of hydrochloric acid in gastric parietal cells.",
+         "da": "أنابيب ضيقة متفرعة متشابكة وحويصلات بجدران ملساء من غير ريبوسومات. بالضوئي مش بتظهر؛ الخلايا الغنية بيها بتظهر حامضية الصبغة (acidophilic). بالإلكتروني: شبكة غير منتظمة من أنابيب وحويصلات من غير ريبوسومات، ممكن تتصل بالـ rER وجولجي. وفيرة في الخلايا المفرزة للستيرويد (قشر الغدة الكظرية والمبيض والخصية) وفي خلايا العضلات والكبد. الوظايف: تصنيع الدهون والجليكوجين وكوليسترول الغشاء الخلوي؛ تصنيع الهرمونات الستيرويدية في الخلايا الخلالية للخصية وخلايا الجسم الأصفر وخلايا قشر الكظرية؛ تنظيم أيض المعادن؛ تصنيع الدهون في الكبد والخلايا الامتصاصية المعوية؛ إزالة سمية الأدوية في خلايا الكبد؛ تنظيم انقباض العضلات بتخزين وإطلاق الكالسيوم؛ إنتاج حمض الهيدروكلوريك في الخلايا الجدارية للمعدة."
+        }
+       ]
+      },
+      {
+       "t": "4. Golgi apparatus",
+       "a": "٤. جهاز جولجي",
+       "c": [
+        {
+         "t": "Definition and site",
+         "a": "التعريف والمكان",
+         "d": "Membranous organelle responsible for accumulation, concentration, packaging and adding specific materials to the secretory products of the cell. Around the nucleus in liver and nerve cells; between the nucleus and the free border in secretory cells.",
+         "da": "عضية غشائية مسؤولة عن تجميع وتركيز وتعبئة وإضافة مواد محددة لمنتجات إفراز الخلية. حوالين النواة في خلايا الكبد والأعصاب، وبين النواة والحد الحر في الخلايا المفرزة."
+        },
+        {
+         "t": "With LM and EM",
+         "a": "بالضوئي والإلكتروني",
+         "d": "Does not stain with routine H&E; selectively stained with silver salts, iron hematoxylin or osmium tetroxide as a black network near the nucleus; in plasma cells it may show as a lighter region called the negative Golgi image. With EM: flattened curved cisternae (Golgi saccules of 4-8 parallel cisternae) slightly expanded at the ends; a convex cis (forming) face receiving small protein vesicles from the rER, and a concave trans (maturing) face with larger secretory vesicles. Some vesicles migrate to the cell membrane and discharge by exocytosis; others carry hydrolytic enzymes and remain as primary lysosomes.",
+         "da": "مش بتتصبغ بـ H&E العادية؛ بتتصبغ انتقائي بأملاح الفضة أو الهيماتوكسيلين الحديدي أو رابع أكسيد الأوزميوم كشبكة سودا جنب النواة؛ وفي الخلايا البلازمية ممكن تظهر منطقة أفتح اسمها صورة جولجي السلبية. بالإلكتروني: صهاريج مسطحة منحنية (أكياس جولجي، 4-8 صهاريج متوازية) متوسعة شوية عند الأطراف؛ وجه سيس محدب (وجه التكوين) بيستقبل حويصلات بروتين صغيرة من الـ rER، ووجه ترانس مقعر (وجه النضج) معاه حويصلات إفرازية أكبر. بعض الحويصلات بتهاجر للغشاء الخلوي وتفرغ بالإخراج الخلوي؛ وتانية بتحمل إنزيمات هاضمة وبتفضل كليزوسومات أولية."
+        },
+        {
+         "t": "Functions",
+         "a": "الوظايف",
+         "d": "1) Collection, packaging, concentration and release of secretory products. 2) Modification of products by adding carbohydrate (glycosylation) and sulfate to proteins, forming glycoproteins and sulfated glycoproteins (mucus). 3) Production of primary lysosomes, hormones and enzymes. 4) Dynamic turnover of the cell membrane.",
+         "da": "١) تجميع وتعبئة وتركيز وإطلاق منتجات الإفراز. ٢) تعديل المنتجات بإضافة كربوهيدرات (glycosylation) وكبريتات للبروتينات مكوّنة جليكوبروتينات وجليكوبروتينات مكبرتة (مخاط). ٣) إنتاج الليزوسومات الأولية والهرمونات والإنزيمات. ٤) التجدد الديناميكي للغشاء الخلوي."
+        }
+       ]
+      },
+      {
+       "t": "5. Lysosomes",
+       "a": "٥. الليزوسومات",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "Membrane-bounded vesicles (0.2-0.4 µm) containing hydrolytic enzymes for intracytoplasmic digestion of nutritive substances, residues and foreign bodies. The number varies with the cell function; abundant in phagocytic cells.",
+         "da": "حويصلات محاطة بغشاء (0.2-0.4 ميكرومتر) فيها إنزيمات هاضمة للهضم داخل السيتوبلازم للمواد الغذائية والبقايا والأجسام الغريبة. عددها بيختلف حسب وظيفة الخلية؛ وفيرة في الخلايا البلعمية."
+        },
+        {
+         "t": "With LM and EM",
+         "a": "بالضوئي والإلكتروني",
+         "d": "Identified by histochemical staining of their enzyme content (e.g. acid phosphatase). With EM: round or irregular membrane-bounded vesicles with contents of varying electron density.",
+         "da": "بتتحدد بالصبغ الهيستوكيميائي لمحتواها الإنزيمي (زي الفوسفاتاز الحمضي). بالإلكتروني: حويصلات مستديرة أو غير منتظمة محاطة بغشاء، محتواها متفاوت الكثافة الإلكترونية."
+        },
+        {
+         "t": "Types",
+         "a": "الأنواع",
+         "d": "Primary lysosomes: homogenous rounded vesicles with a single membrane containing nothing but hydrolytic enzymes. Secondary lysosomes: heterogenous vesicles containing digestive elements, formed by fusion of primary lysosomes with phagosomes (a phagosome with exogenous material like bacteria is a heterophagosome; with endogenous material like a damaged organelle an autophagosome). Multivesicular bodies: fusion of primary lysosomes with pinocytotic vesicles. Residual bodies: debris vacuoles, the terminal stage; contents are extruded by exocytosis or accumulate as lipofuscin pigments.",
+         "da": "الأولية: حويصلات مستديرة متجانسة بغشاء واحد مفيهاش غير إنزيمات هاضمة. الثانوية: حويصلات غير متجانسة فيها عناصر هضم، بتتكون من اندماج الأولية مع الفاجوسومات (الفاجوسوم بمادة خارجية زي البكتيريا اسمه heterophagosome، وبمادة داخلية زي عضية تالفة اسمه autophagosome). الأجسام متعددة الحويصلات: اندماج الأولية مع حويصلات الشرب الخلوي. الأجسام المتبقية (residual bodies): فجوات حطام وهي المرحلة الأخيرة؛ محتواها بيُطرح بالإخراج الخلوي أو بيتراكم كصبغة الليبوفوسين."
+        },
+        {
+         "t": "Functions",
+         "a": "الوظايف",
+         "d": "1) Intracytoplasmic digestion of nutritive materials. 2) Defense against invading microorganisms (bacteria, viruses). 3) Degradation of exogenous macromolecules (phagocytosis and pinocytosis). 4) Autophagy: digestion of dead parts of the cell itself. 5) Facilitate penetration of the sperm into the ovum at fertilization (the sperm head is rich in lysosomes). 6) Concerned with post-mortem changes in the body after death.",
+         "da": "١) الهضم داخل السيتوبلازم للمواد الغذائية. ٢) الدفاع ضد الميكروبات الغازية (بكتيريا وفيروسات). ٣) تحليل الجزيئات الكبيرة الخارجية (بلعمة وشرب خلوي). ٤) الالتهام الذاتي (autophagy): هضم الأجزاء الميتة من الخلية نفسها. ٥) تسهيل اختراق الحيوان المنوي للبويضة عند الإخصاب (رأس الحيوان المنوي غني بالليزوسومات). ٦) مسؤولة عن التغيرات بعد الوفاة في الجسم."
+        }
+       ]
+      },
+      {
+       "t": "6. Peroxisomes",
+       "a": "٦. البيروكسيسومات",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "Small organelles surrounded by a membrane, containing peroxidase and catalase enzymes involved in the formation and degradation of intracellular hydrogen peroxide (H2O2).",
+         "da": "عضيات صغيرة محاطة بغشاء، فيها إنزيما البيروكسيداز والكاتالاز المشاركين في تكوين وتحليل بيروكسيد الهيدروجين داخل الخلية (H2O2)."
+        },
+        {
+         "t": "With LM and EM",
+         "a": "بالضوئي والإلكتروني",
+         "d": "With LM they do not appear. With EM: membrane-bounded vacuoles varying in size and appearance with species and cell types; relatively large in hepatocytes and kidney cells, small in intestinal cells (microperoxisomes). In human cells a finely granular matrix of moderate density; in many other species a crystalline core called a nucleoid.",
+         "da": "بالمجهر الضوئي مش بتظهر. بالإلكتروني: فجوات محاطة بغشاء بتختلف في الحجم والمظهر حسب النوع والخلية؛ كبيرة نسبياً في خلايا الكبد والكلى وصغيرة في خلايا الأمعاء (microperoxisomes). في خلايا الإنسان ماتريكس حبيبي دقيق متوسط الكثافة؛ وفي أنواع كتير قلب بلوري اسمه النيوكليويد (nucleoid)."
+        },
+        {
+         "t": "Functions",
+         "a": "الوظايف",
+         "d": "1) Transform amino acids and fatty acids to glucose. 2) Detoxification of toxic molecules, e.g. alcohol dehydrogenases degrade alcohol. 3) Catalase breaks down hydrogen peroxide to water and oxygen used for oxidation and energy release.",
+         "da": "١) تحويل الأحماض الأمينية والدهنية لجلوكوز. ٢) إزالة سمية الجزيئات السامة، مثل نازعات هيدروجين الكحول اللي بتحلل الكحول. ٣) الكاتالاز بيكسر بيروكسيد الهيدروجين لمية وأكسجين بيُستخدموا في الأكسدة وإطلاق الطاقة."
+        }
+       ]
+      },
+      {
+       "t": "Non-membranous organelles",
+       "a": "العضيات غير الغشائية",
+       "c": [
+        {
+         "t": "1. Ribosomes",
+         "a": "١. الريبوسومات",
+         "d": "Rounded or oval ribonucleoprotein particles (20-30 nm) responsible for protein synthesis; formed in the nucleolus and passing through the nuclear pores to the cytoplasm. With LM too small to see, but ribosome-rich cells have basophilic cytoplasm (they stain with basic stains like hematoxylin because of their RNA). With EM: two subunits, one twice the size of the other; the large subunit holds the polypeptide chain (formed proteins are pushed into the rER cisternae), the small subunit attaches to mRNA, and ribosomes attach to the ER by their large subunits. Forms: free ribosomes (scattered in the cytoplasm, synthesizing protein for cell growth), attached (fixed) ribosomes on the outer surface of the rER (protein for secretion), and polysomes (ribosomes linked by mRNA molecules in a spiral rosette). Functions: protein synthesis; internal proteins (cytoplasmic proteins and enzymes) by polysomes and free ribosomes; proteins for external use (secretory or lysosomal enzymes) by attached ribosomes.",
+         "da": "جسيمات ريبونيوكليوبروتينية مستديرة أو بيضاوية (20-30 نانومتر) مسؤولة عن تصنيع البروتين؛ بتتكون في النوية وبتعدي من المسام النووية للسيتوبلازم. بالضوئي صغيرة أوي، لكن الخلايا الغنية بيها سيتوبلازمها قاعدي الصبغة (بتتصبغ بالصبغات القاعدية زي الهيماتوكسيلين بسبب الـ RNA). بالإلكتروني: وحدتين، واحدة ضعف التانية؛ الكبيرة شايلة سلسلة البولي بيبتيد (البروتين المتكون بيتدفع لصهاريج الـ rER)، والصغيرة بترتبط بالـ mRNA، والريبوسومات بترتبط بالشبكة بوحدتها الكبيرة. الأشكال: ريبوسومات حرة (منتشرة في السيتوبلازم بتصنع بروتين لنمو الخلية)، مرتبطة على السطح الخارجي للـ rER (بروتين للإفراز)، وبوليسومات (polysomes، ريبوسومات مربوطة بجزيئات mRNA في شكل وردة حلزونية). الوظايف: تصنيع البروتين؛ البروتين الداخلي (بروتينات وإنزيمات سيتوبلازمية) بالبوليسومات والحرة؛ وبروتين الاستخدام الخارجي (الإنزيمات الإفرازية والليزوسومية) بالمرتبطة."
+        },
+        {
+         "t": "2. Centrioles",
+         "a": "٢. الجسيمات المركزية (centrioles)",
+         "d": "They form the cytoskeleton of the cell and lie near the nucleus in an area called the centrosome: a pair of tubular structures at right angles to one another. The centrosome is found in all cells except mature nerve cells and erythrocytes, so these cells cannot divide. With LM they appear as dark small granules when stained with iron hematoxylin. With EM each centriole is a hollow cylinder, closed at one end and open at the other; its wall is made of nine triplets of parallel microtubules connected by a fine protein link (each microtubule formed of 13 protofilaments). Functions: formation of the mitotic spindle during cell division; microtubular organization center; acting as basal bodies and sites of origin of epithelial cilia.",
+         "da": "بتكوّن الهيكل الخلوي وموجودة جنب النواة في منطقة اسمها السنتروسوم (centrosome): زوج من التراكيب الأنبوبية متعامدين على بعض. السنتروسوم موجود في كل الخلايا إلا الخلايا العصبية الناضجة وكريات الدم الحمرا، عشان كده الخلايا دي مبتنقسمش. بالضوئي بتظهر حبيبات صغيرة غامقة بالهيماتوكسيلين الحديدي. بالإلكتروني كل جسيم أسطوانة مجوفة مقفولة من طرف ومفتوحة من التاني؛ حيطتها من تسع ثلاثيات من الأنيبيبات الدقيقة المتوازية متصلة ببعض برابط بروتيني دقيق (كل أنيبيب من 13 بروتوفيلامنت). الوظايف: تكوين المغزل الانقسامي وقت انقسام الخلية؛ مركز تنظيم الأنيبيبات الدقيقة؛ والاشتغال كأجسام قاعدية ومناشئ لأهداب الخلايا الظهارية."
+        }
+       ]
+      },
+      {
+       "t": "Cytoskeleton",
+       "a": "الهيكل الخلوي",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "A complex network of minute filaments and tubules within every cell that maintains cell shape and stability and is responsible for some cell functions. It includes microtubules and microfilaments.",
+         "da": "شبكة معقدة من خيوط وأنابيب دقيقة جوه كل خلية بتحافظ على شكل الخلية وثباتها ومسؤولة عن بعض وظايفها. بتشمل الأنيبيبات الدقيقة والخيوط الدقيقة."
+        },
+        {
+         "t": "1. Microtubules",
+         "a": "١. الأنيبيبات الدقيقة (microtubules)",
+         "d": "Cylindrical filamentous structures of variable length with a constant diameter of 25 nm. Stable permanent structures in cilia, flagella, centrioles and basal bodies. Each is made of tubulin protein molecules organized into protofilaments running parallel to its length; 13 protofilaments make the wall of a microtubule. Functions: cell skeleton; transport of particles in the cytoplasm; movement of cilia and flagella; an important role during cell division.",
+         "da": "تراكيب خيطية أسطوانية متغيرة الطول بقطر ثابت 25 نانومتر. تراكيب ثابتة دائمة في الأهداب والأسواط والجسيمات المركزية والأجسام القاعدية. كل أنيبيب من جزيئات بروتين التيوبيولين (tubulin) منظمة في بروتوفيلامنتات ماشية بالطول؛ 13 بروتوفيلامنت بتكوّن حيطة الأنيبيب. الوظايف: هيكل الخلية؛ نقل الجسيمات في السيتوبلازم؛ حركة الأهداب والأسواط؛ دور مهم وقت انقسام الخلية."
+        },
+        {
+         "t": "2. Microfilaments",
+         "a": "٢. الخيوط الدقيقة (microfilaments)",
+         "d": "Minute thread-like structures (7-10 nm). Three types: A. Actin (thin filaments, about 5 nm): found in muscle cells, in the core of each microvillus, in motile cells like macrophages and in developing nerve cells. B. Myosin (thick filaments, 15 nm): in muscle cells in association with actin. C. Intermediate filaments (10 nm): neurofilaments in neurons, glial filaments in astrocytes and tonofilaments in epithelial cells. Functions of the cytoskeleton: structural support for the plasmalemma, organelles and some cytosol enzyme systems; movement of intracellular organelles; cell motility and the framework of motile structures (cilia, flagella); contractility of muscle cells; epithelial cell adhesion and cell division.",
+         "da": "تراكيب خيطية دقيقة (7-10 نانومتر). تلات أنواع: أ. الأكتين (خيوط رفيعة حوالي 5 نانومتر): في الخلايا العضلية وفي قلب كل زائدة دقيقة (microvillus) وفي الخلايا المتحركة زي البلاعم وفي الخلايا العصبية النامية. ب. الميوسين (خيوط سميكة 15 نانومتر): في الخلايا العضلية مع الأكتين. ج. الخيوط الوسيطة (10 نانومتر): النيوروفيلامنت في العصبونات والخيوط الدبقية في الخلايا النجمية والتونوفيلامنت في الخلايا الظهارية. وظايف الهيكل الخلوي: دعم تركيبي للغشاء الخلوي والعضيات وبعض أنظمة إنزيمات السيتوسول؛ حركة العضيات جوه السيتوبلازم؛ حركة الخلية وهيكل التراكيب المتحركة (أهداب وأسواط)؛ قابلية انقباض الخلايا العضلية؛ التصاق الخلايا الظهارية وانقسام الخلية."
+        }
+       ]
+      },
+      {
+       "t": "Cell inclusions",
+       "a": "المدرجات الخلوية",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "Temporary lifeless accumulations of metabolites or cell products such as stored food, pigments and crystals; temporary deposits that may not participate in cellular metabolism.",
+         "da": "تراكمات مؤقتة غير حية من نواتج الأيض أو منتجات الخلية زي الأكل المخزن والأصباغ والبلورات؛ رواسب مؤقتة ممكن ماتشاركش في أيض الخلية."
+        },
+        {
+         "t": "1. Stored food",
+         "a": "١. الأكل المخزن",
+         "c": [
+          {
+           "t": "A. Glycogen",
+           "a": "أ. الجليكوجين",
+           "d": "Stored in hepatocytes and muscle cells. In H&E sections it appears as clear rough-edged spaces; demonstrated by Best’s carmine and PAS. With EM it is electron-dense in two forms: α-particles (rosettes, in chondrocytes and hepatocytes) and β-particles (single fine granules, in muscle cells).",
+           "da": "بيختزن في خلايا الكبد والعضلات. في قطاعات H&E بيظهر مسافات فاضية خشنة الحواف؛ وبيظهر بصبغة كارمين بست وPAS. بالإلكتروني كثيف إلكترونياً في شكلين: جسيمات ألفا (وردات، في خلايا الغضاريف والكبد) وجسيمات بيتا (حبيبات مفردة دقيقة، في الخلايا العضلية)."
+          },
+          {
+           "t": "B. Lipids",
+           "a": "ب. الدهون",
+           "d": "Stored in adipocytes of adipose tissue or as small droplets in liver cells. In H&E sections lipid droplets appear as unstained vacuoles; they stain black with osmium oxide and orange with Sudan III.",
+           "da": "بتختزن في الخلايا الدهنية للنسيج الدهني أو كقطرات صغيرة في خلايا الكبد. في قطاعات H&E القطرات بتظهر فجوات غير مصبوغة؛ بتتصبغ أسود بأكسيد الأوزميوم وبرتقالي بسودان III."
+          }
+         ]
+        },
+        {
+         "t": "2. Pigments",
+         "a": "٢. الأصباغ",
+         "c": [
+          {
+           "t": "Exogenous (from outside the body)",
+           "a": "خارجية المصدر",
+           "d": "Carotenes: fat-soluble compounds in vegetables (carrots, tomatoes); color body fat yellow and may convert to vitamin A. Dusts: carbon particles blacken the lungs of heavy smokers via alveolar macrophages. Minerals: silver causes gray pigmentation; lead imparts a blue line to the gum. Tattoo marks: inorganic pigments inserted deep into the skin, ingested by subcutaneous macrophages and remaining permanently in their cytoplasm.",
+           "da": "الكاروتينات: مركبات ذوابة في الدهون في الخضار (جزر وطماطم)؛ بتلوّن دهون الجسم أصفر وممكن تتحول لفيتامين أ. الأتربة: جسيمات الكربون بتسود رئة المدخنين الشرهين عن طريق البلاعم السنخية. المعادن: الفضة بتعمل تصبغ رمادي والرصاص بيدي خط أزرق على اللثة. الوشم: أصباغ غير عضوية بتتحقن عميق في الجلد، بتلتهمها بلاعم تحت الجلد وبتفضل في سيتوبلازمها للأبد."
+          },
+          {
+           "t": "Endogenous (from inside the body)",
+           "a": "داخلية المصدر",
+           "d": "Hemoglobin: the iron-containing pigment of erythrocytes for oxygen transport. Hemosiderin and bilirubin: from degradation of old erythrocytes by spleen macrophages; hemosiderin is golden-brown iron-containing, seen in splenic macrophages, bilirubin is yellowish-brown, removed by the liver and excreted in bile. Melanin: brown-to-black pigment of skin, hair and eyes, formed by melanocytes in the epidermis; two types, eumelanin (brownish black) and phaeomelanin (reddish yellow). Lipofuscin: golden-brown intracellular pigment, a normal product of organelle degradation; accumulates with age in long-lived cells like neurons and cardiac muscle cells (wear-and-tear pigments).",
+           "da": "الهيموجلوبين: صبغة كريات الدم الحمرا المحتوية على الحديد لنقل الأكسجين. الهيموسيدرين والبيليروبين: من تحلل كريات الدم الحمرا العجوز بواسطة بلاعم الطحال؛ الهيموسيدرين ذهبي-بني محتوي على حديد بيظهر في بلاعم الطحال، والبيليروبين بني مصفر بيتشيله الكبد وبيُفرز في الصفرا. الميلانين: صبغة بنية لسودا في الجلد والشعر والعينين، بتصنعها الخلايا الميلانية في البشرة؛ نوعان، يوميلانين (بني مسود) وفايميلانين (أحمر مُصفر). الليبوفوسين: صبغة ذهبية بنية داخل الخلية، ناتج طبيعي لتحلل العضيات؛ بيتراكم مع السن في الخلايا طويلة العمر زي العصبونات وخلايا العضلة القلبية (صبغات الاستهلاك)."
+          }
+         ]
+        },
+        {
+         "t": "3. Crystals",
+         "a": "٣. البلورات",
+         "d": "Such as calcium oxalate and calcium carbonate crystals, seen in the cytoplasm during certain disease conditions.",
+         "da": "زي بلورات أوكسالات الكالسيوم وكربونات الكالسيوم، بتظهر في السيتوبلازم في بعض الحالات المرضية."
+        }
+       ]
+      },
+      {
+       "t": "The nucleus",
+       "a": "النواة",
+       "c": [
+        {
+         "t": "Overview",
+         "a": "نظرة عامة",
+         "d": "An essential organelle present in all mammalian cells, important in heredity, cell division and controlling all cellular functions. With LM nuclei are basophilic, central, eccentric or peripheral; shape varies with the cell (spherical, ovoid, spindle-shaped in smooth muscle, multilobulated in neutrophils). Usually one nucleus per cell; hepatocytes may be binucleated, osteoclasts and striated muscle cells multinucleated.",
+         "da": "عضية أساسية موجودة في كل خلايا الثدييات، مهمة في الوراثة وانقسام الخلية والتحكم في كل وظايفها. بالضوئي النوى قاعدية الصبغة، في المنتصف أو خارجة عن المركز أو طرفية؛ شكلها بيتبع شكل الخلية (كروية، بيضاوية، مغزلية في العضلات الملساء، متعددة الفصوص في العدلات). غالباً نواة واحدة لكل خلية؛ خلايا الكبد ممكن تبقى ثنائية النواة، وكاسرات العظم وخلايا العضلات المخططة متعددة الأنوية."
+        },
+        {
+         "t": "1. Nuclear envelope",
+         "a": "١. الغلاف النووي",
+         "d": "With LM a single basophilic line (condensed peripheral chromatin on its inner surface plus ribosomes outside). With EM: two membranes separated by a 25 nm perinuclear space; the outer membrane is continuous with rER and sER and may carry ribosomes; the inner is attached to the peripheral chromatin; the two fuse at many points forming nuclear pores that permit movement of molecules between cytoplasm and nucleoplasm. Each pore is a circular complex of 8 sets of globular subunits with a central granule.",
+         "da": "بالضوئي خط قاعدي واحد (الكروماتين الطرفي المكثف على سطحه الداخلي زائد ريبوسومات بره). بالإلكتروني: غشاءان بينهم مسافة حول نووية 25 نانومتر؛ الغشاء الخارجي متصل بالـ rER والـ sER وممكن يحمل ريبوسومات؛ الداخلي مرتبط بالكروماتين الطرفي؛ الغشاءان بيلتحما في نقاط كتير مكوّنين المسام النووية اللي بتسمح بحركة الجزيئات بين السيتوبلازم والنوى-plasm. كل مسام عبارة عن معقد دائري من 8 مجموعات وحدات كروية مع حبيبة مركزية."
+        },
+        {
+         "t": "2. Chromatin",
+         "a": "٢. الكروماتين",
+         "c": [
+          {
+           "t": "a. Heterochromatin (condensed, inactive)",
+           "a": "أ. متباين الكروماتين (مكثف، غير نشط)",
+           "d": "Visible by LM as coarse granules stained dark with basic stains; genes are present but no transcription occurs; predominates in inactive cells. With EM: electron-dense areas clumped around the nuclear periphery (peripheral chromatin), around the nucleolus (nucleolus-associated chromatin) and as irregular clumps (chromatin islets). In females the inactive X-chromosome forms the Barr body at the edge of the nucleus.",
+           "da": "بيظهر بالضوئي حبيبات خشنة بتتصبغ غامق بالصبغات القاعدية؛ الجينات موجودة لكن مفيش نسخ (transcription) بيحصل؛ بيغلب في الخلايا غير النشطة. بالإلكتروني: مناطق كثيفة إلكترونياً متكتلة حوالين محيط النواة (كروماتين طرفي)، حوالين النوية (كروماتين مصاحب للنوية) وكتل غير منتظمة (جزر كروماتين). في الإناث كروموسوم X غير النشط بيكوّن جسم بار (Barr body) عند حافة النواة."
+          },
+          {
+           "t": "b. Euchromatin (extended, active)",
+           "a": "ب. حقيقي الكروماتين (ممتد، نشط)",
+           "d": "The extended uncoiled parts of the chromosomal threads in which DNA transcription is active; found in active cells. Invisible with LM (too thin and extended); with EM electron-lucent nuclear material representing the DNA parts active in RNA synthesis.",
+           "da": "الأجزاء الممتدة غير الملتفة من الخيوط الكروموسومية اللي بيحصل فيها نسخ نشط للـ DNA؛ موجودة في الخلايا النشطة. مش بتظهر بالضوئي (رفيعة وممتدة جداً)؛ بالإلكتروني مادة نووية شفافة إلكترونياً بتمثل أجزاء الـ DNA النشطة في تصنيع الـ RNA."
+          }
+         ]
+        },
+        {
+         "t": "3. Nucleolus",
+         "a": "٣. النوية (nucleolus)",
+         "d": "A basophilic mass of RNA and DNA, a distinct spheroidal structure usually eccentrically placed, primarily concerned with synthesis of ribosomal RNA. With LM a dark basophilic mass; one or more per nucleus. With EM: light areas rich in nuclear sap (pars amorpha) and dark areas (nucleolonema) composed of a granular part (pars granulosa, granules of RNA) and a fibrillar part (pars fibrosa, condensed filaments of transcribed tRNA). Function: synthesis of ribosomal RNA (rRNA) and messenger mRNA.",
+         "da": "كتلة قاعدية الصبغة من RNA وDNA، تركيب كروي مميز غالباً غير مركزي، شغلتها الأساسية تصنيع الريبوسومال RNA. بالضوئي كتلة غامقة قاعدية؛ واحدة أو أكتر في النواة. بالإلكتروني: مناطق فاتحة غنية بالعصارة النووية (pars amorpha) ومناطق غامقة (nucleolonema) من جزء حبيبي (pars granulosa، حبيبات RNA) وجزء ليفي (pars fibrosa، خيوط مكثفة من tRNA منسوخ). الوظيفة: تصنيع الريبوسومال rRNA والرسول mRNA."
+        },
+        {
+         "t": "4. Nuclear sap (karyolymph)",
+         "a": "٤. العصارة النووية (karyolymph)",
+         "d": "A colloidal solution in which the chromatin is suspended, formed of nucleoprotein, enzymes, phosphorus, potassium, calcium and water. Function: helps the movement of RNA (rRNA, tRNA, mRNA) toward the nuclear pores.",
+         "da": "محلول غروي الكروماتين معلق فيه، مكوّن من نيوكليوبروتين وإنزيمات وفوسفور وبوتاسيوم وكالسيوم ومية. الوظيفة: بتساعد حركة الـ RNA (rRNA وtRNA وmRNA) ناحية المسام النووية."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -6157,6 +6620,641 @@
         ]
        ]
       }
+     }
+    ]
+   },
+   {
+    "subject": "histology",
+    "id": "lecture-1-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الأولى",
+    "title_en": "Lecture 1 summary",
+    "terms": [
+     [
+      "Cytology / Histology",
+      "علم الخلية / علم الأنسجة"
+     ],
+     [
+      "Protoplasm",
+      "البروتوبلازم"
+     ],
+     [
+      "Organelle (membranous / non-membranous)",
+      "عضية (غشائية / غير غشائية)"
+     ],
+     [
+      "Plasmalemma / Glycocalyx",
+      "غشاء البلازما / الجليكوكاليكس"
+     ],
+     [
+      "Cristae / Matrix",
+      "الأرفف / الماتريكس (في الميتوكوندريا)"
+     ],
+     [
+      "Cisternae",
+      "الصهاريج (في الشبكة وجولجي)"
+     ],
+     [
+      "Cis face / Trans face",
+      "وجه التكوين / وجه النضج (جولجي)"
+     ],
+     [
+      "Phagosome / Autophagosome",
+      "الفاجوسوم / الفاجوسوم الذاتي"
+     ],
+     [
+      "Polysome",
+      "البوليسوم (مجموعة ريبوسومات)"
+     ],
+     [
+      "Centrosome / Centrioles",
+      "السنتروسوم / الجسيمات المركزية"
+     ],
+     [
+      "Heterochromatin / Euchromatin",
+      "الكروماتين المتباين / الحقيقي"
+     ],
+     [
+      "Barr body / Nucleolus / Karyolymph",
+      "جسم بار / النوية / العصارة النووية"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "The cell and the cytoplasm",
+      "a": "الخلية والسيتوبلازم",
+      "pts": [
+       [
+        "Cytology is the study of individual cells of the body, while histology is the study of the microscopic structure of the tissues. The cell is the smallest structural and functional unit of body tissues.",
+        "علم الخلية (cytology) بيدرس خلايا الجسم منفردة، وعلم الأنسجة (histology) بيدرس التركيب المجهري للأنسجة. الخلية هي أصغر وحدة بنائية ووظيفية في أنسجة الجسم."
+       ],
+       [
+        "The cell consists of a mass of protoplasm divided into nucleus and cytoplasm. The cytoplasm performs synthetic and metabolic activities and contains the matrix (cytosol), the organelles, the cytoskeleton and inclusions.",
+        "الخلية كتلة بروتوبلازم بتنقسم لنواة وسيتوبلازم. السيتوبلازم بيقوم بالأنشطة التخليقية والأيضية وفيه المصفوفة (cytosol) والعضيات والهيكل الخلوي والمدرجات."
+       ],
+       [
+        "Cell functions: secretions, excretions, respiration, absorption, conduction, contraction, sensation and digestion. Size ranges from very small (cerebellum cells) to very large (muscle and ovarian cells); shapes vary (spherical, rounded, oval, flat, cuboidal).",
+        "وظايف الخلية: الإفراز والإخراج والتنفس والامتصاص والتوصيل والانقباض والإحساس والهضم. الحجم من الصغير جداً (خلايا المخيخ) للكبير جداً (العضلية والمبيضية)؛ والأشكال متنوعة (كروية، مستديرة، بيضاوية، مفلطحة، مكعبة)."
+       ],
+       [
+        "By the presence or absence of a nucleus there are two cell types: prokaryotic (no nuclear envelope, e.g. bacteria) and eukaryotic (nucleus surrounded by a nuclear envelope, e.g. mammalian cells).",
+        "حسب وجود النواة فيه نوعان: بدائية النواة (من غير غلاف نووي، زي البكتيريا) وحقيقية النواة (النواة محاطة بغلاف نووي، زي خلايا الثدييات)."
+       ],
+       [
+        "Cytoplasmic organelles are small permanent living structures with specific functions, of two types: membranous (cell membrane, mitochondria, rER, sER, Golgi, lysosomes, peroxisomes) and non-membranous (ribosomes, microtubules, microfilaments, centrioles).",
+        "العضيات السيتوبلازمية تراكيب صغيرة دائمة حية ليها وظايف محددة، نوعان: غشائية (الغشاء الخلوي والميتوكوندريا والشبكة الخشنة والملساء وجولجي والليزوسومات والبيروكسيسومات) وغير غشائية (الريبوسومات والأنيبيبات والخيوط الدقيقة والجسيمات المركزية)."
+       ]
+      ]
+     },
+     {
+      "t": "The cell membrane (plasmalemma)",
+      "a": "الغشاء الخلوي (plasmalemma)",
+      "pts": [
+       [
+        "With LM it cannot be demonstrated (8-10 nm thick); the visible boundary is due to condensation of cytoplasm, stain condensation on the carbohydrate-rich coat, and obliquity of sections. With EM it is trilaminar: two electron-dense layers separated by an electron-lucent layer.",
+        "بالمجهر الضوئي مش بيظهر (سماكته 8-10 نانومتر)؛ الحدود المرئية سببها تكاثف السيتوبلازم وتكاثف الصبغة على الغلاف الغني بالكربوهيدرات وميل القطاعات. بالإلكتروني ثلاثي الطبقات: طبقتان كثيفتان إلكترونياً بينهم طبقة شفافة."
+       ],
+       [
+        "Molecular structure: lipids 30% (phospholipid bilayer with hydrophilic heads outward and hydrophobic tails inward, plus cholesterol mainly on the inner aspect), proteins 60% (extrinsic floating on the surfaces, intrinsic spanning the bilayer as transmembrane channels), carbohydrates 10% (glycoprotein and glycolipid projecting outward as the cell coat or glycocalyx). The phospholipid bilayer is fluid with proteins moving in it: the fluid mosaic model.",
+        "التركيب الجزيئي: دهون 30% (طبقة ثنائية فوسفوليبيدية رؤوسها المحبة للمية للخارج وذيولها الكارهة للمية للداخل، زائد كوليسترول غالباً على الناحية الداخلية)، بروتينات 60% (خارجية طافية على السطحين، وجوهرية مخترقة للطبقة كقنوات عابرة للغشاء)، كربوهيدرات 10% (جليكوبروتين وجليكوليبيد بارزان للخارج كغلاف خلوي أو جليكوكاليكس). الطبقة الفوسفوليبيدية سائلة والبروتينات بتتحرك فيها: نموذج الفسيفساء السائلة."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Transport mechanism",
+         "آلية النقل"
+        ],
+        [
+         "What crosses",
+         "ما يعبر"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Passive transport (diffusion)",
+          "النقل السلبي (الانتشار)"
+         ],
+         [
+          "Dissolved gases, ions, water and oxygen in; carbon dioxide and metabolic wastes out.",
+          "الغازات الذائبة والأيونات والمية والأكسجين دخولاً؛ وثاني أكسيد الكربون والفضلات الأيضية خروجاً."
+         ]
+        ],
+        [
+         [
+          "Facilitated diffusion",
+          "الانتشار الميسر"
+         ],
+         [
+          "Large water-soluble molecules (glucose, amino acids) via a carrier.",
+          "الجزيئات الكبيرة الذوابة في المية (جلوكوز، أحماض أمينية) عن طريق ناقل."
+         ]
+        ],
+        [
+         [
+          "Active transport",
+          "النقل النشط"
+         ],
+         [
+          "Needs ATP energy (sodium-potassium pump).",
+          "بيحتاج طاقة ATP (مضخة الصوديوم-بوتاسيوم)."
+         ]
+        ],
+        [
+         [
+          "Selective transport",
+          "النقل الانتقائي"
+         ],
+         [
+          "Cell receptors pick up specific molecules (hormones).",
+          "المستقبلات الخلوية بتالتقط جزيئات معينة (هرمونات)."
+         ]
+        ],
+        [
+         [
+          "Endocytosis / Exocytosis",
+          "الإدخال / الإخراج الخلوي"
+         ],
+         [
+          "In: pinocytosis (fluid droplets) or phagocytosis (solid particles). Out: by secretion or excretion.",
+          "دخول: شرب خلوي (قطرات سائل) أو بلعمة (جسيمات صلبة). خروج: بالإفراز أو الإخراج."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Specialized functions of the membrane and the glycocalyx",
+      "a": "الوظايف المتخصصة للغشاء والجليكوكاليكس",
+      "pts": [
+       [
+        "Specialized functions: formation of microvilli, cilia, flagella and cell junctions; transmission of nerve impulses in muscle and nerve cells; myelin sheath formation by Schwann cells around peripheral nerves.",
+        "الوظايف المتخصصة: تكوين الزوائد الدقيقة والأهداب والأسواط والوصلات الخلوية؛ نقل السيالات العصبية في الخلايا العضلية والعصبية؛ تكوين غمد الميالين بواسطة خلايا شوان حوالين الأعصاب الطرفية."
+       ],
+       [
+        "Glycocalyx functions: 1) adhesion of adjacent cells, 2) site for binding of hormones, 3) recognition of cell types, 4) cell immunity and allergy, 5) contributes to the basement membrane.",
+        "وظايف الجليكوكاليكس: ١) التصاق الخلايا المتجاورة، ٢) موضع ارتباط الهرمونات، ٣) التعرف على أنواع الخلايا، ٤) المناعة والحساسية الخلوية، ٥) بيساهم في الغشاء القاعدي."
+       ]
+      ]
+     },
+     {
+      "t": "Mitochondria",
+      "a": "الميتوكوندريا",
+      "pts": [
+       [
+        "Membranous organelles in all nucleated cells, concerned primarily with cell respiration and energy production (the powerhouses).",
+        "عضيات غشائية في كل الخلايا ذات النواة، شغلتها الأساسية التنفس الخلوي وإنتاج الطاقة (بيوت الطاقة)."
+       ],
+       [
+        "With LM: rods, granules or thread-like, staining black with iron hematoxylin and green with Janus green; number varies with energy needs (about 1000 in a liver cell, about 25 in a small lymphocyte); motile, gathering at high-energy sites like the basal regions of ion-transporting cells.",
+        "بالضوئي: عصي أو حبيبات أو خيطية، بتتصبغ أسود بالهيماتوكسيلين الحديدي وأخضر بـ Janus green؛ العدد حسب احتياج الطاقة (حوالي 1000 في خلية كبد، 25 في ليمفوسايت صغيرة)؛ متحركة بتتجمع في أماكن الاحتياج العالي زي المناطق القاعدية لخلايا نقل الأيونات."
+       ],
+       [
+        "With EM: double unit membranes; the outer is smooth, the inner folded into cristae projecting into the matrix; the inner membrane carries elementary particles; the matrix has Ca++-storing granules plus DNA and RNA (explaining its ability to divide).",
+        "بالإلكتروني: غشاءان؛ الخارجي أملس والداخلي مطوي في أرفف (cristae) بارزة في الماتريكس؛ الغشاء الداخلي عليه جسيمات أولية؛ الماتريكس فيه حبيبات مخزنة للكالسيوم زائد DNA وRNA (وده بيفسر قدرتها على الانقسام)."
+       ],
+       [
+        "Functions: oxidative phosphorylation enzymes provide most of the cell ATP (released to the cytosol, ATP to ADP); regulation of calcium and magnesium in the cytosol; tubular cristae assist steroid hormone biosynthesis in steroid-producing cells.",
+        "الوظايف: إنزيمات الأكسدة والفوسفرة بتوفر معظم ATP الخلية (بيتحرر للسيتوسول، ATP لـ ADP)؛ تنظيم الكالسيوم والمغنسيوم في السيتوسول؛ الأرفف الأنبوبية بتساعد تصنيع الهرمونات الستيرويدية في الخلايا المنتجة للستيرويد."
+       ]
+      ]
+     },
+     {
+      "t": "Endoplasmic reticulum",
+      "a": "الشبكة الإندوبلازمية",
+      "pts": [
+       [
+        "Membranous tubules, cisternae and vesicles forming a reticulum in the cytoplasm; they synthesize protein and lipid and regulate mineral metabolism. Two types by the presence or absence of ribosomes.",
+        "أنابيب وصهاريج وحويصلات غشائية مكوّنة شبكة في السيتوبلازم؛ بتصنع البروتين والدهون وبتنظم أيض المعادن. نوعان حسب وجود الريبوسومات."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Feature",
+         "الصفة"
+        ],
+        [
+         "Rough ER (rER)",
+         "الخشنة (rER)"
+        ],
+        [
+         "Smooth ER (sER)",
+         "الملساء (sER)"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Ribosomes",
+          "الريبوسومات"
+         ],
+         [
+          "Present on the outer surface (hence rough).",
+          "موجودة على السطح الخارجي (ومن هنا الخشونة)."
+         ],
+         [
+          "Absent (smooth or agranular).",
+          "غائبة (ملساء أو غير حبيبية)."
+         ]
+        ],
+        [
+         [
+          "Main role",
+          "الوظيفة الأساسية"
+         ],
+         [
+          "Synthesis and secretion of proteins (secretory proteins, lysosomal enzymes, membrane proteins).",
+          "تصنيع وإفراز البروتينات (الإفرازية وإنزيمات الليزوسومات وبروتينات الأغشية)."
+         ],
+         [
+          "Synthesis of lipid, glycogen and membrane cholesterol; steroid hormones; mineral metabolism.",
+          "تصنيع الدهون والجليكوجين وكوليسترول الغشاء؛ الهرمونات الستيرويدية؛ أيض المعادن."
+         ]
+        ],
+        [
+         [
+          "LM appearance",
+          "المظهر الضوئي"
+         ],
+         [
+          "Basophilic chromidial substance: diffuse (plasma cell), localized (pancreatic acinar ergastoplasm), clumps (Nissl granules in nerve cells).",
+          "مادة كروميدية قاعدية الصبغة: منتشرة (البلازمية)، متمركزة (إرجاستوبلازم البنكرياس العنبية)، كتل (حبيبات نيسل في العصبية)."
+         ],
+         [
+          "Does not appear; sER-rich cytoplasm is acidophilic.",
+          "مش بتظهر؛ السيتوبلازم الغني بيها حامضي الصبغة."
+         ]
+        ],
+        [
+         [
+          "EM appearance",
+          "المظهر الإلكتروني"
+         ],
+         [
+          "Interconnected parallel flattened cisternae studded with ribosomes; lumen holds flocculent new proteins packed into transfer vesicles going to the Golgi forming face.",
+          "صهاريج مسطحة متوازية متصلة عليها ريبوسومات؛ التجويف فيه بروتينات جديدة متخثرة بتتعبأ في حويصلات نقل رايحة لوجه تكوين جولجي."
+         ],
+         [
+          "Irregular network of anastomosing tubules and vesicles without ribosomes; may continue with rER and Golgi.",
+          "شبكة غير منتظمة من أنابيب وحويصلات متشابكة من غير ريبوسومات؛ ممكن تتصل بالـ rER وجولجي."
+         ]
+        ],
+        [
+         [
+          "Abundant in",
+          "وفيرة في"
+         ],
+         [
+          "Protein-secreting cells: fibroblast, osteoblast, plasma cell, pancreatic acinar cells.",
+          "الخلايا المفرزة للبروتين: fibroblast وosteoblast والبلازمية والبنكرياسية العنبية."
+         ],
+         [
+          "Steroid-secreting cells (adrenal cortex, ovary, testis), muscle and liver cells.",
+          "الخلايا المفرزة للستيرويد (قشر الكظرية والمبيض والخصية) وخلايا العضلات والكبد."
+         ]
+        ],
+        [
+         [
+          "Other functions",
+          "وظايف أخرى"
+         ],
+         [
+          "-",
+          "-"
+         ],
+         [
+          "Drug detoxification in hepatocytes; muscle contraction via Ca++ storage and release; HCl production in gastric parietal cells; lipid synthesis in liver and intestinal absorptive cells.",
+          "إزالة سمية الأدوية في خلايا الكبد؛ انقباض العضلات بتخزين وإطلاق الكالسيوم؛ إنتاج HCl في الخلايا الجدارية للمعدة؛ تصنيع الدهون في الكبد والخلايا الامتصاصية المعوية."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Golgi apparatus",
+      "a": "جهاز جولجي",
+      "pts": [
+       [
+        "Membranous organelle for accumulation, concentration, packaging and adding materials to the secretory products. Around the nucleus in liver and nerve cells; between the nucleus and the free border in secretory cells.",
+        "عضية غشائية لتجميع وتركيز وتعبئة وإضافة مواد لمنتجات الإفراز. حوالين النواة في خلايا الكبد والأعصاب؛ وبين النواة والحد الحر في الخلايا المفرزة."
+       ],
+       [
+        "Not stained by H&E; selectively stained by silver salts, iron hematoxylin or osmium tetroxide as a black network near the nucleus; in plasma cells a lighter negative Golgi image may show.",
+        "مش بتتصبغ بـ H&E؛ بتتصبغ انتقائي بأملاح الفضة أو الهيماتوكسيلين الحديدي أو رابع أكسيد الأوزميوم كشبكة سودا جنب النواة؛ وفي الخلايا البلازمية ممكن تظهر صورة جولجي السلبية الأفتح."
+       ],
+       [
+        "With EM: stacks of 4-8 flattened curved cisternae (saccules); a convex cis (forming) face receiving rER protein vesicles and a concave trans (maturing) face with larger secretory vesicles; some vesicles go to the membrane for exocytosis, others stay as primary lysosomes.",
+        "بالإلكتروني: رزم من 4-8 صهاريج مسطحة منحنية (أكياس)؛ وجه سيس محدب (التكوين) بيستقبل حويصلات بروتين الـ rER ووجه ترانس مقعر (النضج) معاه حويصلات إفرازية أكبر؛ بعض الحويصلات بتروح للغشاء للإخراج وتانية بتفضل ليزوسومات أولية."
+       ],
+       [
+        "Functions: collection, packaging, concentration and release of secretory products; modification by glycosylation and sulfation (glycoproteins and mucus); production of primary lysosomes, hormones and enzymes; dynamic turnover of the cell membrane.",
+        "الوظايف: تجميع وتعبئة وتركيز وإطلاق منتجات الإفراز؛ تعديلها بإضافة الكربوهيدرات والكبريتات (جليكوبروتينات ومخاط)؛ إنتاج الليزوسومات الأولية والهرمونات والإنزيمات؛ التجدد الديناميكي للغشاء الخلوي."
+       ]
+      ]
+     },
+     {
+      "t": "Lysosomes and peroxisomes",
+      "a": "الليزوسومات والبيروكسيسومات",
+      "pts": [
+       [
+        "Lysosomes: membrane-bounded vesicles (0.2-0.4 µm) with hydrolytic enzymes for intracytoplasmic digestion of nutritive substances, residues and foreign bodies; abundant in phagocytic cells; identified histochemically (acid phosphatase).",
+        "الليزوسومات: حويصلات محاطة بغشاء (0.2-0.4 ميكرومتر) فيها إنزيمات هاضمة للهضم داخل السيتوبلازم للمواد الغذائية والبقايا والأجسام الغريبة؛ وفيرة في الخلايا البلعمية؛ بتتحدد هيستوكيميائياً (الفوسفاتاز الحمضي)."
+       ],
+       [
+        "Functions of lysosomes: intracytoplasmic digestion; defense against bacteria and viruses; degradation of exogenous macromolecules; autophagy of dead cell parts; sperm penetration of the ovum at fertilization; post-mortem changes.",
+        "وظايف الليزوسومات: الهضم داخل السيتوبلازم؛ الدفاع ضد البكتيريا والفيروسات؛ تحليل الجزيئات الكبيرة الخارجية؛ الالتهام الذاتي لأجزاء الخلية الميتة؛ اختراق الحيوان المنوي للبويضة عند الإخصاب؛ التغيرات بعد الوفاة."
+       ],
+       [
+        "Peroxisomes: small membrane-bounded organelles with peroxidase and catalase for the formation and degradation of hydrogen peroxide. Invisible with LM; with EM they vary by species (large in hepatocytes and kidney cells, microperoxisomes in intestinal cells); a crystalline nucleoid core in many species. Functions: transform amino and fatty acids to glucose; detoxification (alcohol dehydrogenases degrade alcohol); catalase breaks H2O2 to water and oxygen.",
+        "البيروكسيسومات: عضيات صغيرة محاطة بغشاء فيها بيروكسيداز وكاتالاز لتكوين وتحليل بيروكسيد الهيدروجين. مش بتظهر بالضوئي؛ بالإلكتروني بتختلف حسب النوع (كبيرة في الكبد والكلى، ميكروبيروكسيسومات في الأمعاء)؛ قلب بلوري (nucleoid) في أنواع كتير. الوظايف: تحويل الأحماض الأمينية والدهنية لجلوكوز؛ إزالة السمية (نازعات هيدروجين الكحول)؛ الكاتالاز بيكسر H2O2 لمية وأكسجين."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Lysosome type",
+         "نوع الليزوسوم"
+        ],
+        [
+         "What it is",
+         "تعريفه"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Primary",
+          "أولي"
+         ],
+         [
+          "Homogenous rounded vesicle, single membrane, only hydrolytic enzymes.",
+          "حويصلة مستديرة متجانسة بغشاء واحد، فيها إنزيمات هاضمة فقط."
+         ]
+        ],
+        [
+         [
+          "Secondary",
+          "ثانوي"
+         ],
+         [
+          "Heterogenous vesicle with digestive elements; primary lysosome fused with a phagosome (heterophagosome: exogenous material like bacteria; autophagosome: endogenous material like a damaged organelle).",
+          "حويصلة غير متجانسة فيها عناصر هضم؛ أولي اندمج مع فاجوسوم (heterophagosome بمادة خارجية زي البكتيريا؛ autophagosome بمادة داخلية زي عضية تالفة)."
+         ]
+        ],
+        [
+         [
+          "Multivesicular body",
+          "الجسم متعدد الحويصلات"
+         ],
+         [
+          "Primary lysosomes fused with pinocytotic vesicles.",
+          "ليزوسومات أولية اندمجت مع حويصلات الشرب الخلوي."
+         ]
+        ],
+        [
+         [
+          "Residual body",
+          "الجسم المتبقي"
+         ],
+         [
+          "Debris vacuole, the terminal stage; contents extruded by exocytosis or stored as lipofuscin pigment.",
+          "فجوة حطام، المرحلة الأخيرة؛ المحتوى بيُطرح بالإخراج أو بيختزن كصبغة ليبوفوسين."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Ribosomes and centrioles (non-membranous)",
+      "a": "الريبوسومات والجسيمات المركزية (غير الغشائية)",
+      "pts": [
+       [
+        "Ribosomes: ribonucleoprotein particles (20-30 nm) for protein synthesis, formed in the nucleolus and passing through the nuclear pores. Ribosome-rich cytoplasm is basophilic. With EM two subunits: the large holds the polypeptide chain and attaches the ribosome to the rER; the small binds mRNA.",
+        "الريبوسومات: جسيمات ريبونيوكليوبروتينية (20-30 نانومتر) لتصنيع البروتين، بتتكون في النوية وبتعدي من المسام النووية. السيتوبلازم الغني بيها قاعدي الصبغة. بالإلكتروني وحدتان: الكبيرة شايلة سلسلة البولي بيبتيد وبتوصل الريبوسوم بالـ rER؛ والصغيرة بترتبط بالـ mRNA."
+       ],
+       [
+        "Forms: free ribosomes (protein for cell growth), attached ribosomes on the rER (protein for secretion, lysosomal enzymes), polysomes (ribosomes linked by mRNA, internal cytoplasmic proteins).",
+        "الأشكال: حرة (بروتين لنمو الخلية)، مرتبطة على الـ rER (بروتين للإفراز وإنزيمات ليزوسومية)، بوليسومات (ريبوسومات مربوطة بـ mRNA، بروتينات سيتوبلازمية داخلية)."
+       ],
+       [
+        "Centrioles: a pair of tubular structures at right angles near the nucleus in the centrosome, found in all cells except mature nerve cells and erythrocytes (so these cannot divide). Each is a hollow cylinder closed at one end; its wall is nine triplets of microtubules linked by protein filaments (each microtubule of 13 protofilaments). Functions: mitotic spindle formation, microtubular organization center, basal bodies for epithelial cilia.",
+        "الجسيمات المركزية: زوج تراكيب أنبوبية متعامدة جنب النواة في السنتروسوم، موجودة في كل الخلايا إلا العصبية الناضجة وكريات الدم الحمرا (عشان كده دي مبتنقسمش). كل واحد أسطوانة مجوفة مقفولة من طرف؛ حيطتها تسع ثلاثيات أنيبيبات دقيقة مربوطة بخيوط بروتينية (كل أنيبيب من 13 بروتوفيلامنت). الوظايف: تكوين المغزل الانقسامي، مركز تنظيم الأنيبيبات، أجسام قاعدية لأهداب الخلايا الظهارية."
+       ]
+      ]
+     },
+     {
+      "t": "Cytoskeleton",
+      "a": "الهيكل الخلوي",
+      "pts": [
+       [
+        "A network of minute filaments and tubules maintaining cell shape and stability: microtubules and microfilaments.",
+        "شبكة خيوط وأنابيب دقيقة بتحافظ على شكل الخلية وثباتها: الأنيبيبات الدقيقة والخيوط الدقيقة."
+       ],
+       [
+        "Microtubules: cylindrical, variable length, constant 25 nm diameter; permanent in cilia, flagella, centrioles and basal bodies; tubulin organized into 13 protofilaments. Functions: cell skeleton, particle transport, cilia and flagella movement, cell division.",
+        "الأنيبيبات الدقيقة: أسطوانية متغيرة الطول بقطر ثابت 25 نانومتر؛ دائمة في الأهداب والأسواط والجسيمات المركزية والأجسام القاعدية؛ التيوبيولين منظم في 13 بروتوفيلامنت. الوظايف: هيكل الخلية، نقل الجسيمات، حركة الأهداب والأسواط، انقسام الخلية."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Microfilament type",
+         "نوع الخيط الدقيق"
+        ],
+        [
+         "Diameter",
+         "القطر"
+        ],
+        [
+         "Where",
+         "مكانه"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Actin (thin)",
+          "الأكتين (رفيع)"
+         ],
+         [
+          "About 5 nm",
+          "حوالي 5 نانومتر"
+         ],
+         [
+          "Muscle cells, core of each microvillus, motile cells (macrophages), developing nerve cells.",
+          "الخلايا العضلية، قلب كل زائدة دقيقة، الخلايا المتحركة (البلاعم)، الخلايا العصبية النامية."
+         ]
+        ],
+        [
+         [
+          "Myosin (thick)",
+          "الميوسين (سميك)"
+         ],
+         [
+          "15 nm",
+          "15 نانومتر"
+         ],
+         [
+          "Muscle cells, with actin.",
+          "الخلايا العضلية، مع الأكتين."
+         ]
+        ],
+        [
+         [
+          "Intermediate",
+          "الوسيطة"
+         ],
+         [
+          "10 nm",
+          "10 نانومتر"
+         ],
+         [
+          "Neurofilaments in neurons, glial filaments in astrocytes, tonofilaments in epithelial cells.",
+          "النيوروفيلامنت في العصبونات، الخيوط الدبقية في الخلايا النجمية، التونوفيلامنت في الخلايا الظهارية."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Cell inclusions",
+      "a": "المدرجات الخلوية",
+      "pts": [
+       [
+        "Temporary lifeless accumulations of metabolites or cell products: stored food, pigments and crystals.",
+        "تراكمات مؤقتة غير حية من نواتج الأيض أو منتجات الخلية: أكل مخزن وأصباغ وبلورات."
+       ],
+       [
+        "Stored food - glycogen (hepatocytes and muscle cells; clear rough-edged spaces in H&E; Best's carmine and PAS positive; EM: α-particles rosettes in chondrocytes and hepatocytes, β-particles single granules in muscle) and lipids (adipocytes or droplets in liver cells; unstained vacuoles in H&E; black with osmium oxide, orange with Sudan III).",
+        "الأكل المخزن - جليكوجين (خلايا الكبد والعضلات؛ مسافات فاضية خشنة الحواف في H&E؛ موجبة مع كارمين بست وPAS؛ بالإلكتروني: جسيمات ألفا وردية في خلايا الغضاريف والكبد، بيتا حبيبات مفردة في العضلات) ودهون (خلايا دهنية أو قطرات في خلايا الكبد؛ فجوات غير مصبوغة في H&E؛ أسود بأكسيد الأوزميوم وبرتقالي بسودان III)."
+       ],
+       [
+        "Crystals: calcium oxalate and calcium carbonate, seen in the cytoplasm in certain disease conditions.",
+        "البلورات: أوكسالات وكربونات الكالسيوم، بتظهر في السيتوبلازم في بعض الحالات المرضية."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Pigment",
+         "الصبغة"
+        ],
+        [
+         "Notes",
+         "ملاحظات"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Carotenes (exogenous)",
+          "الكاروتينات (خارجية)"
+         ],
+         [
+          "Fat-soluble, from vegetables (carrots, tomatoes); color body fat yellow; provitamins convertible to vitamin A.",
+          "ذوابة في الدهون من الخضار (جزر وطماطم)؛ بتلوّن دهون الجسم أصفر؛ بروفيتامينات ممكن تتحول لفيتامين أ."
+         ]
+        ],
+        [
+         [
+          "Dusts (exogenous)",
+          "الأتربة (خارجية)"
+         ],
+         [
+          "Carbon particles in alveolar macrophages blacken the lungs of heavy smokers.",
+          "جسيمات كربون في البلاعم السنخية بتسود رئة المدخنين الشرهين."
+         ]
+        ],
+        [
+         [
+          "Minerals (exogenous)",
+          "المعادن (خارجية)"
+         ],
+         [
+          "Silver gives gray pigmentation; lead gives a blue line on the gum.",
+          "الفضة تصبغ رمادي؛ الرصاص خط أزرق على اللثة."
+         ]
+        ],
+        [
+         [
+          "Tattoo marks (exogenous)",
+          "الوشم (خارجي)"
+         ],
+         [
+          "Inorganic pigments deep in the skin, permanently kept in subcutaneous macrophages.",
+          "أصباغ غير عضوية عميقة في الجلد، بتفضل للأبد في بلاعم تحت الجلد."
+         ]
+        ],
+        [
+         [
+          "Hemoglobin (endogenous)",
+          "الهيموجلوبين (داخلية)"
+         ],
+         [
+          "Iron-containing pigment of erythrocytes for oxygen transport.",
+          "صبغة كريات الدم الحمرا المحتوية على الحديد لنقل الأكسجين."
+         ]
+        ],
+        [
+         [
+          "Hemosiderin + bilirubin (endogenous)",
+          "الهيموسيدرين والبيليروبين (داخلية)"
+         ],
+         [
+          "From degradation of old erythrocytes by spleen macrophages; hemosiderin golden-brown (iron), bilirubin yellowish-brown excreted in bile.",
+          "من تحلل كريات الدم الحمرا العجوز بواسطة بلاعم الطحال؛ الهيموسيدرين ذهبي بني (حديد)، والبيليروبين بني مصفر بيُفرز في الصفرا."
+         ]
+        ],
+        [
+         [
+          "Melanin (endogenous)",
+          "الميلانين (داخلية)"
+         ],
+         [
+          "Brown-to-black, in skin, hair and eyes; made by melanocytes in the epidermis; eumelanin brownish black, phaeomelanin reddish yellow.",
+          "بنية لسودا في الجلد والشعر والعينين؛ بتصنعها الخلايا الميلانية في البشرة؛ يوميلانين بني مسود وفايميلانين أحمر مصفر."
+         ]
+        ],
+        [
+         [
+          "Lipofuscin (endogenous)",
+          "الليبوفوسين (داخلية)"
+         ],
+         [
+          "Golden-brown, a normal product of organelle degradation; accumulates with age in neurons and cardiac muscle cells (wear-and-tear pigment).",
+          "ذهبية بنية، ناتج طبيعي لتحلل العضيات؛ بتتراكم مع السن في العصبونات وخلايا العضلة القلبية (صبغة الاستهلاك)."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "The nucleus",
+      "a": "النواة",
+      "pts": [
+       [
+        "An essential organelle in all mammalian cells for heredity, cell division and control of cellular functions. With LM basophilic, central/eccentric/peripheral, shape varying with the cell; usually one per cell (hepatocytes may be binucleated, osteoclasts and striated muscle multinucleated). With EM it has four components.",
+        "عضية أساسية في كل خلايا الثدييات للوراثة وانقسام الخلية والتحكم في الوظايف الخلوية. بالضوئي قاعدية الصبغة، مركزية أو خارجة عن المركز أو طرفية، شكلها بيتبع الخلية؛ غالباً واحدة لكل خلية (خلايا الكبد ممكن ثنائية النواة، وكاسرات العظم والعضلات المخططة متعددة الأنوية). بالإلكتروني ليها أربع مكونات."
+       ],
+       [
+        "1. Nuclear envelope: two membranes with a 25 nm perinuclear space; the outer continues with rER and sER and may carry ribosomes; the inner attaches to peripheral chromatin; the two fuse forming nuclear pores (8 sets of globular subunits with a central granule) for movement between cytoplasm and nucleoplasm.",
+        "١. الغلاف النووي: غشاءان بينهم مسافة حول نووية 25 نانومتر؛ الخارجي متصل بالـ rER والـ sER وممكن يحمل ريبوسومات؛ الداخلي مرتبط بالكروماتين الطرفي؛ الاتنين بيلتحما مكوّنين المسام النووية (8 مجموعات وحدات كروية مع حبيبة مركزية) لحركة الجزيئات بين السيتوبلازم والنيوكليوبلازم."
+       ],
+       [
+        "2. Chromatin: heterochromatin (condensed, inactive; coarse dark granules with LM; clumped peripherally, around the nucleolus and as islets with EM; the inactive X-chromosome in females forms the Barr body) and euchromatin (extended, active in DNA transcription; invisible with LM; in active cells).",
+        "٢. الكروماتين: متباين (مكثف، غير نشط؛ حبيبات خشنة غامقة بالضوئي؛ متكتل طرفياً وحوالين النوية وكجزر بالإلكتروني؛ كروموسوم X غير النشط في الإناث بيكوّن جسم بار) وحقيقي (ممتد، نشط في نسخ الـ DNA؛ مش بيظهر بالضوئي؛ في الخلايا النشطة)."
+       ],
+       [
+        "3. Nucleolus: a basophilic RNA+DNA spheroid, usually eccentric; synthesis of rRNA and mRNA. With EM light areas (pars amorpha, rich in nuclear sap) and dark areas (nucleolonema: pars granulosa with RNA granules and pars fibrosa with condensed tRNA filaments).",
+        "٣. النوية: كتلة كروية قاعدية الصبغة من RNA+DNA، غالباً خارجة عن المركز؛ تصنيع rRNA وmRNA. بالإلكتروني مناطق فاتحة (pars amorpha غنية بالعصارة النووية) وغامقة (nucleolonema: جزء حبيبي فيه حبيبات RNA وجزء ليفي فيه خيوط tRNA مكثفة)."
+       ],
+       [
+        "4. Nuclear sap (karyolymph): a colloidal solution suspending the chromatin (nucleoprotein, enzymes, phosphorus, potassium, calcium, water); helps the movement of RNA toward the nuclear pores.",
+        "٤. العصارة النووية (karyolymph): محلول غروي الكروماتين معلق فيه (نيوكليوبروتين وإنزيمات وفوسفور وبوتاسيوم وكالسيوم ومية)؛ بتساعد حركة الـ RNA ناحية المسام النووية."
+       ]
+      ]
      }
     ]
    }
