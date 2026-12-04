@@ -2441,6 +2441,405 @@
       }
      ]
     }
+   },
+   {
+    "title": "المحاضرة الثالثة",
+    "title_en": "Lecture 3",
+    "type": "map",
+    "subject": "anatomy",
+    "id": "lecture-3",
+    "tree": {
+     "t": "Anatomy: Lecture 3",
+     "a": "أناتومي: المحاضرة الثالثة",
+     "c": [
+      {
+       "t": "Syndesomology (Arthrology)",
+       "a": "علم المفاصل",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "Syndesomology (arthrology) is the study of joints, an integral part of the locomotor system. Joint components are not only involved in normal locomotion, but also in numerous disease processes. Knowledge of normal joint form and function is necessary to understand locomotion and disease processes.",
+         "da": "علم المفاصل (Syndesomology / Arthrology) هو دراسة المفاصل، وهو جزء أساسي من الجهاز الحركي. مكونات المفصل مش بس داخلة في الحركة الطبيعية، لكن كمان في عمليات مرضية كتير، فمعرفة شكل المفصل الطبيعي ووظيفته ضرورية لفهم الحركة والأمراض."
+        }
+       ]
+      },
+      {
+       "t": "Objectives",
+       "a": "الأهداف",
+       "c": [
+        {
+         "t": "Define a joint.",
+         "a": "تعريف المفصل."
+        },
+        {
+         "t": "Explain and give examples of various joint types.",
+         "a": "شرح أنواع المفاصل المختلفة مع الأمثلة."
+        },
+        {
+         "t": "Describe the major joints in relation to form, function, gross anatomical features and/or components of each type.",
+         "a": "وصف المفاصل الرئيسية من حيث الشكل والوظيفة والصفات التشريحية أو مكونات كل نوع."
+        },
+        {
+         "t": "Describe the types and features of the joints of the thoracic and pelvic limbs and vertebral column.",
+         "a": "وصف أنواع وصفات مفاصل الطرفين الصدري والحوضي والعمود الفقري."
+        }
+       ]
+      },
+      {
+       "t": "N.B. The prefix \"Syn-\"",
+       "a": "ملحوظة: البادئة \"Syn-\"",
+       "d": "\"Syn\" is a prefix meaning \"together\"; added to the joint type it explains its structure.",
+       "da": "البادئة Syn معناها \"معاً\"، ولما بتتضاف لنوع المفصل بتوضح تركيبه.",
+       "c": [
+        {
+         "t": "Synosteosis = Bony joint",
+         "a": "Synosteosis = مفصل عظمي"
+        },
+        {
+         "t": "Syndesmosis = Fibrous joint [desmos = fibrous]",
+         "a": "Syndesmosis = مفصل ليفي (desmos = ليفي)"
+        },
+        {
+         "t": "Synchondrosis = Cartilaginous joint",
+         "a": "Synchondrosis = مفصل غضروفي"
+        },
+        {
+         "t": "Synovial = Synovial joint [contains synovia]",
+         "a": "Synovial = مفصل زلالي (فيه سائل زلالي synovia)"
+        }
+       ]
+      },
+      {
+       "t": "Common names of joints",
+       "a": "الأسماء الشائعة للمفاصل",
+       "d": "Anatomic name vs common name in human, dog and horse (full table in the summary).",
+       "da": "الاسم التشريحي مقابل الاسم الشائع في الإنسان والكلب والحصان (الجدول كامل في الملخص).",
+       "c": [
+        {
+         "t": "Scapulohumeral = shoulder",
+         "a": "المفصل الكتفي العضدي = الكتف (shoulder)"
+        },
+        {
+         "t": "Humeroradioulnar = elbow",
+         "a": "العضدي الزندي الكعبري = الكوع (elbow)"
+        },
+        {
+         "t": "Antebrachiocarpal: wrist / carpus / knee (horse)",
+         "a": "الساعدي الرسغي: الرسغ في الإنسان / carpus في الكلب / الركبة في الحصان"
+        },
+        {
+         "t": "Metacarpophalangeal: knuckle / paw-foot / fetlock",
+         "a": "المشطي السلامي: knuckle / paw-foot / المفصل الحصاني (fetlock)"
+        },
+        {
+         "t": "Middle interphalangeal = pastern (horse)",
+         "a": "بين السلاميات الأوسط = pastern في الحصان"
+        },
+        {
+         "t": "Distal interphalangeal = coffin (horse)",
+         "a": "بين السلاميات البعيد = مفصل الحافر (coffin) في الحصان"
+        },
+        {
+         "t": "Coxofemoral = hip",
+         "a": "الوركي الفخذي = الورك (hip)"
+        },
+        {
+         "t": "Femorotibial: knee / stifle",
+         "a": "الفخذي الظنبوبي: الركبة في الإنسان / stifle في الكلب والحصان"
+        },
+        {
+         "t": "Tibiotarsal: ankle / tarsus or hock",
+         "a": "الظنبوبي الرصغي: الكاحل / tarsus أو hock"
+        }
+       ]
+      },
+      {
+       "t": "I. Fibrous joints (Synarthrosis)",
+       "a": "أولاً: المفاصل الليفية (Synarthrosis)",
+       "d": "Mostly immovable or slightly movable; opposing surfaces connected by fibrous tissue (thin membrane \"sutures\" or thick membranes \"synosteoses\"). No joint cavities; most are temporary. Classified into sutures, syndesmosis and gomphosis.",
+       "da": "معظمها ثابتة أو محدودة الحركة؛ الأسطح المتقابلة متصلة بنسيج ليفي (غشاء رفيع \"درزات sutures\" أو أغشية سميكة \"synosteoses\"). مفيهاش تجويف مفصلي ومعظمها مؤقتة. بتتقسم لدرزات ورباط ليفي (syndesmosis) وغرس (gomphosis).",
+       "c": [
+        {
+         "t": "1. Sutures",
+         "a": "١. الدرزات (Sutures)",
+         "d": "The uniting medium is a thin fibrous membrane of connective tissue. Found mostly in the skull. They allow growth of the bone plates and stop as ossification occurs. Four types by the shape of the opposed margins.",
+         "da": "الوسط الرابط غشاء ليفي رفيع من النسيج الضام. موجودة غالباً في الجمجمة، وبتسمح بنمو صفائح العظم، وبتقفل لما يحصل تعظم. أربع أنواع حسب شكل الحواف المتقابلة.",
+         "c": [
+          {
+           "t": "Serrated (serra = saw): teeth-like pointed, e.g. interfrontal suture",
+           "a": "مسننة (serra = منشار): حواف مدببة زي الأسنان، مثل الدرزة بين الجبهيتين (interfrontal)"
+          },
+          {
+           "t": "Squamous (squama = scale): flattened overlapping, e.g. between squamous temporal and parietal bones",
+           "a": "حرشفية (squama = حرشفة): مفلطحة متداخلة، مثل الدرزة بين الجزء الحرشفي للعظم الصدغي والجداري"
+          },
+          {
+           "t": "Plane: slightly round or smooth, e.g. internasal suture",
+           "a": "مستوية: مستديرة قليلاً أو ناعمة، مثل الدرزة بين الأنفيتين (internasal)"
+          },
+          {
+           "t": "Foliate (folium = leaf): edge of one bone fits in a fissure of the adjacent bone, e.g. between presphenoid wing and frontal bone",
+           "a": "ورقية (folium = ورقة): حرف العظمة بيدخل في شق العظمة المجاورة، مثل ما بين جناح الوتدي الأمامي والجبهي"
+          }
+         ]
+        },
+        {
+         "t": "2. Syndesmosis",
+         "a": "٢. الرباط الليفي (Syndesmosis)",
+         "d": "A fibrous joint in which the intervening fibrous connective tissue forms an interosseous membrane or ligament. When this membrane ossifies with advancing age the process is known as synostosis, e.g. between the bodies of the radius and ulna, and the tibia and fibula in the horse.",
+         "da": "مفصل ليفي النسيج الضام الليفي فيه بيكوّن غشاء بين العظمتين (interosseous membrane) أو رباط. لما الغشاء ده يتعظم مع تقدم العمر العملية اسمها synostosis، مثل ما بين جسم الكعبرة والزند، والظنبوب والشظية في الحصان."
+        },
+        {
+         "t": "3. Gomphosis",
+         "a": "٣. الغرس (Gomphosis)",
+         "d": "Seen in the connection of the teeth to the alveoli of the jaws (mandible and maxilla); each tooth is implanted in an alveolus with a periodontal membrane in between. It is not considered a joint because the teeth are not parts of the skeleton.",
+         "da": "بيشاف في اتصال الأسنان بالحُويصلات السنية (alveoli) للفكين؛ كل سنة مغروسة في حويصلة وبينهم الغشاء حول السني (periodontal membrane). ومش بيتعتبر مفصل لأن الأسنان مش جزء من الهيكل العظمي."
+        }
+       ]
+      },
+      {
+       "t": "II. Cartilaginous joints (Amphiarthrosis)",
+       "a": "ثانياً: المفاصل الغضروفية (Amphiarthrosis)",
+       "d": "The bones unite by fibrocartilage or hyaline cartilage or a combination of the two. Two types.",
+       "da": "العظام بتتحد بغضروف ليفي أو هياليني أو الاتنين معاً. نوعين.",
+       "c": [
+        {
+         "t": "1. Hyaline (Synchondrosis = primary)",
+         "a": "١. هيالينية (Synchondrosis = أولية)",
+         "d": "Temporary joints that become transformed into bony (synosteotic) joints before adult life. The opposed surfaces are covered by hyaline cartilage. Examples: the epiphyseal plate (physis) between epiphysis and metaphysis of a long bone, and the costochondral junction.",
+         "da": "مفاصل مؤقتة بتتحول لمفاصل عظمية (synosteotic) قبل البلوغ. الأسطح المتقابلة مغطاة بغضروف هياليني. أمثلة: صفيحة النمو (epiphyseal plate) بين المشاشة والميتافيز في العظمة الطويلة، والوصلة الضلعية الغضروفية (costochondral junction)."
+        },
+        {
+         "t": "2. Fibrocartilaginous (Symphysis = secondary)",
+         "a": "٢. ليفية غضروفية (Symphysis = ثانوية)",
+         "d": "Mainly seen in the middle of the body, so called mid-plane joints. They never ossify with age. Examples: pelvic symphysis, mandibular symphysis and the intervertebral disc. The disc consists of two layers of different embryonic origin: an outer layer (annulus fibrosus) and an inner layer (nucleus pulposus), so they are easily prolapsed (spondylosis).",
+         "da": "موجودة غالباً في منتصف الجسم عشان كده اسمها مفاصل الخط الناصف. ولا بتتعظم مع السن أبداً. أمثلة: ارتفاق الحوض (pelvic symphysis) وارتفاق الفك السفلي والقرص بين الفقرات (intervertebral disc). القرص بيتكوّن من طبقتين مختلفتين في الأصل الجنيني: طبقة خارجية (annulus fibrosus) وداخلية (nucleus pulposus)، وعشان كده بيسهل انزلاقه (spondylosis)."
+        }
+       ]
+      },
+      {
+       "t": "III. Synovial joints (Diarthrosis)",
+       "a": "ثالثاً: المفاصل الزلالية (Diarthrosis)",
+       "d": "Mostly seen in the limbs. Freely movable (true) joints, so they have joint cavities. The opposed articular surfaces are covered by hyaline cartilage. Eight structures enter in their formation.",
+       "da": "موجودة غالباً في الأطراف. مفاصل حرة الحركة (حقيقية) عشان كده ليها تجاويف مفصلية، والأسطح المفصلية المتقابلة مغطاة بغضروف هياليني. ثمانية تراكيب بتدخل في تكوينها.",
+       "c": [
+        {
+         "t": "1. Articular surfaces",
+         "a": "١. الأسطح المفصلية",
+         "d": "Smooth, formed of a thin layer of compact bone.",
+         "da": "ناعمة، متكوّنة من طبقة رفيعة من العظم المكتّز."
+        },
+        {
+         "t": "2. Articular cartilage",
+         "a": "٢. الغضروف المفصلي",
+         "d": "Mostly hyaline cartilage covering the articular surfaces. Completely avascular with no nerve supply. Nutrition comes from the synovial fluid (mainly) and by diffusion from blood vessels of the joint capsule and epiphysis. Not covered by periosteum or synovial membrane. On concave surfaces it is thickest at the periphery and thin centrally (vice versa on convex). It diminishes concussion and reduces friction.",
+         "da": "غالباً غضروف هياليني بيغطي الأسطح المفصلية. مفيهوش أوعية دموية ولا أعصاب إطلاقاً، وتغذيته من السائل الزلالي (أساساً) وبالانتشار من أوعية المحفظة والمشاشة. مش متغطي بسمحاق ولا غشاء زلالي. على الأسطح المقعرة بيكون أسمن في الأطراف وأرفع في المنتصف (والعكس في المحدبة). بيقلل تأثير الصدمات والاحتكاك بين العظام."
+        },
+        {
+         "t": "3. Articular capsule",
+         "a": "٣. المحفظة المفصلية",
+         "d": "Surrounds the joint, connects the articulating bones together and continues with the periosteum. Formed of an outer fibrous layer and an inner synovial layer.",
+         "da": "بتحيط بالمفصل وبتوصل العظام ببعضها ومتصلة بالسمحاق. بتتكوّن من طبقة خارجية ليفية وطبقة داخلية زلالية.",
+         "c": [
+          {
+           "t": "(a) Fibrous layer",
+           "a": "(أ) الطبقة الليفية",
+           "d": "Bundles of collagen fibers (longitudinal, transverse or spiral) and few elastic fibers. Its thickness varies; may be very thick or absent. It sometimes forms a capsular ligament, and cartilage or bone sometimes develops in it. It may show an opening through which the synovial membrane protrudes to form a bursa around the joint.",
+           "da": "حزم من ألياف الكولاجين (طولية أو عرضية أو حلزونية) وألياف مرنة قليلة. سماكتها بتختلف، ممكن تبقى سميكة جداً أو غايبة. أحياناً بتكوّن رباط محفظي (capsular ligament)، وأحياناً بيتكوّن فيها غضروف أو عظم. وممكن يكون فيها فتحة بيندب منها الغشاء الزلالي مكوّناً كيساً زلالياً (bursa) حوالين المفصل."
+          },
+          {
+           "t": "(b) Synovial membrane",
+           "a": "(ب) الغشاء الزلالي",
+           "d": "In the adult it lines the fibrous capsule and is reflected to cover all intracapsular structures but does not cover the articular cartilages. Loosely attached to the fibrous capsule; internally it may be thrown into folds and villi to increase its surface area and fill any potential space during movement. Thin and richly supplied with blood vessels and nerves. It secretes the synovial fluid (synovia).",
+           "da": "في البالغ بيبطن المحفظة الليفية وبينعكس يغطي كل التراكيب داخل المحفظة لكن مش بيغطي الغضاريف المفصلية. متصل بالمحفظة الليفية اتصالاً مرناً، ومن جوّه ممكن يتكوّن فيه ثنيات وزغابات (villi) تزود مساحته وتملا أي فراغ محتمل أثناء الحركة. رفيع وغني بالأوعية الدموية والأعصاب. وهو اللي بيفرز السائل الزلالي (synovia)."
+          }
+         ]
+        },
+        {
+         "t": "4. Synovial fluid (synovia)",
+         "a": "٤. السائل الزلالي (synovia)",
+         "d": "A transparent, viscid fluid with the consistency and appearance of egg white (\"joint oil\"), present in joint cavities, tendon sheaths and bursae. Formed as ultrafiltration of blood plasma plus mucin (mainly hyaluronic acid secreted by the synovial cells).",
+         "da": "سائل شفاف لزج قوامه وشكله زي بياض البيض (\"زيت المفصل\")، موجود في التجاويف المفصلية وأغماد الأوتار والأكياس الزلالية. بيتكوّن من ترشيح فائق لبلازما الدم زائد الميوسين (mucin) اللي معظمه حمض الهيالورونيك وتفرزه الخلايا الزلالية.",
+         "c": [
+          {
+           "t": "Drainage",
+           "a": "التصريف",
+           "d": "By absorption from the joint cavity (may be by osmosis); the route depends on particle size: small particles enter blood capillaries or lymphatics, larger particles enter lymphatics, very large particles are phagocytized. The rate of absorption is increased by movement.",
+           "da": "بالامتصاص من التجويف المفصلي (ممكن بالخاصية الأسموزية)؛ والطريق بيعتمد على حجم الجسيمات: الصغيرة تدخل الشعيرات الدموية أو الليمفاوية، الأكبر تدخل الليمفاوية، والكبيرة جداً تُبتلع بالبلعمة (phagocytosis). ومعدل الامتصاص بيزيد مع الحركة."
+          },
+          {
+           "t": "Functions",
+           "a": "الوظايف",
+           "d": "a. Lubricate the moving surfaces of the synovial joint. b. Nourish the articular cartilage, disc and menisci.",
+           "da": "أ. تزليق الأسطح المتحركة للمفصل الزلالي. ب. تغذية الغضروف المفصلي والقرص والهلالات (menisci)."
+          }
+         ]
+        },
+        {
+         "t": "5. Ligaments of the joint",
+         "a": "٥. أربطة المفصل",
+         "d": "Connective tissue bands uniting bones together. Pliable but not elastic (except ligamentum nuchae, which has elastic fibers). Named by their location in relation to the joint capsule: extracapsular and intracapsular.",
+         "da": "أحزمة من النسيج الضام بتوصل العظام ببعضها. مرنة لكن مش مطاطة (ما عدا الرباط القفوي ligamentum nuchae اللي فيه ألياف مرنة). بتتسمى حسب مكانها بالنسبة لمحفظة المفصل: خارج المحفظة وداخلها.",
+         "c": [
+          {
+           "t": "(a) Extracapsular (peri-articular)",
+           "a": "(أ) خارج المحفظة (حول المفصل)",
+           "d": "They blend with or form part of the fibrous capsule: collateral ligaments (on the sides), cranial and caudal ligaments, and annular ligaments (surround the joint). They may also be extensions from a muscle tendon. Some ligaments are remnants of phylogenetically degenerated muscles, such as the sacrotuberous ligament, part of the biceps femoris muscle.",
+           "da": "بتمتزج بالمحفظة الليفية أو بتكون جزء منها: الأربطة الجانبية (collateral) على جانبي المفصل، والأربطة الأمامية والخلفية (cranial/caudal)، والحلقية (annular) اللي بتحيط بالمفصل. وممكن تكون امتداد من وتر عضلة. وبعض الأربطة بقايا عضلات ضمرت نشوئياً زي الرباط العجزي الحبلي (sacrotuberous) اللي هو جزء من العضلة ذات الرأسين الفخذية."
+          },
+          {
+           "t": "(b) Intracapsular (intra-articular)",
+           "a": "(ب) داخل المحفظة (داخل المفصل)",
+           "d": "Found within the joint, surrounded by the joint capsule, with the synovial membrane reflected over them. They connect directly opposed surfaces of bone, e.g. intercarpal ligaments and cruciate ligaments.",
+           "da": "موجودة جوّه المفصل ومحاطة بمحفظته، والغشاء الزلالي منعكس عليها. بتوصل الأسطح المتقابلة للعظام مباشرة، مثل الأربطة بين الرسغية (intercarpal) والأربطة الصليبية (cruciate)."
+          }
+         ]
+        },
+        {
+         "t": "6. Articular (joint) cavity",
+         "a": "٦. التجويف المفصلي",
+         "d": "Enclosed by the synovial membrane and the articular cartilages. Normally it contains only a sufficient amount of synovia.",
+         "da": "محاط بالغشاء الزلالي والغضاريف المفصلية. طبيعياً مش بيحتوي إلا على كمية كافية من السائل الزلالي."
+        },
+        {
+         "t": "7. Articular discs and menisci",
+         "a": "٧. الأقراص والهلالات المفصلية",
+         "d": "Plates of fibrocartilage or dense fibrous tissue placed within articular cavities; they divide the joint cavity partially or completely into compartments. They allow greater range or variety of movement and diminish concussion, e.g. menisci in the stifle joint and the intervertebral disc.",
+         "da": "صفائح من غضروف ليفي أو نسيج ليفي كثيف جوّه التجاويف المفصلية؛ بتقسم التجويف جزئياً أو كلياً لحجرات. بتسمح بمدى أو تنوع أكبر في الحركة وبتقلل الصدمات، مثل الهلالات في مفصل الـ stifle والقرص بين الفقرات."
+        },
+        {
+         "t": "8. Marginal cartilage",
+         "a": "٨. الغضروف الحافي",
+         "d": "A ring of fibrocartilage which encircles the rim of an articular cavity. It enlarges the cavity and tends to prevent fracture of the margin, e.g. around the acetabulum and the glenoid cavity of the scapula.",
+         "da": "حلقة من الغضروف الليفي بتحيط بحرف التجويف المفصلي. بتكبّر التجويف وبتمنع كسر الحرف، مثل اللي حوالين الحق (acetabulum) والحفرة الحقانية للوح الكتف."
+        }
+       ]
+      },
+      {
+       "t": "Movements of the synovial joints",
+       "a": "حركات المفاصل الزلالية",
+       "c": [
+        {
+         "t": "1. Gliding",
+         "a": "١. الانزلاق (Gliding)",
+         "d": "Sliding without changing orientation, e.g. joints between adjacent carpal bones and between articular processes of cervical vertebrae.",
+         "da": "انزلاق من غير تغيير الاتجاه، مثل المفاصل بين عظام الرسغ المتجاورة وبين النتوءات المفصلية للفقرات الرقبية."
+        },
+        {
+         "t": "2. Rotation",
+         "a": "٢. الدوران (Rotation)",
+         "d": "Rotation of one segment around the longitudinal axis of the other, e.g. atlanto-axial joint, or twisting the segment around its own axis, e.g. turning the head from side to side.",
+         "da": "دوران قطعة حوالين المحور الطولي لقطعة تانية، مثل المفصل الأطلسي المحوري (atlanto-axial)، أو لف القطعة حوالين محورها هي، مثل لف الرأس من جنب لجنب."
+        },
+        {
+         "t": "3. Angular",
+         "a": "٣. الزاوية (Angular)",
+         "d": "Swinging about an axis.",
+         "da": "التأرجح حوالين محور.",
+         "c": [
+          {
+           "t": "A. Flexion: the angle between two bones is decreased",
+           "a": "أ. الثني (Flexion): الزاوية بين عظمتين بتقل"
+          },
+          {
+           "t": "B. Extension: the angle between the two bones is increased",
+           "a": "ب. البسط (Extension): الزاوية بين العظمتين بتزيد"
+          },
+          {
+           "t": "C. Adduction: movement of an extremity towards the median plane",
+           "a": "ج. التقريب (Adduction): حركة الطرف ناحية المستوى المنصف"
+          },
+          {
+           "t": "D. Abduction: movement of an extremity away from the median plane",
+           "a": "د. التبعيد (Abduction): حركة الطرف بعيداً عن المستوى المنصف"
+          },
+          {
+           "t": "E. Circumduction: combination of flexion, extension and abduction; the bone describes a conical space (base at the distal end, apex at the articular cavity), e.g. shoulder joint",
+           "a": "هـ. الحركة الدائرية (Circumduction): مجموعة الثني والبسط والتبعيد؛ العظمة بترسم فراغاً مخروطياً (قاعدته عند الطرف البعيد ورأسه عند التجويف المفصلي)، مثل مفصل الكتف"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Classification of the synovial joints",
+       "a": "تصنيف المفاصل الزلالية",
+       "c": [
+        {
+         "t": "A. By the number of articulating bones",
+         "a": "أ. حسب عدد العظام المتفصلة",
+         "c": [
+          {
+           "t": "1. Simple: only two bones in one capsule, e.g. shoulder joint",
+           "a": "١. بسيط: عظمتين بس في محفظة واحدة، مثل مفصل الكتف"
+          },
+          {
+           "t": "2. Compound: more than two bones in one capsule, e.g. elbow and carpal joints",
+           "a": "٢. مركّب: أكتر من عظمتين في محفظة واحدة، مثل مفصلي الكوع والرسغ"
+          },
+          {
+           "t": "3. Complex: contain intra-articular discs dividing the joint space into two or more compartments, e.g. temporomandibular and femorotibial joints",
+           "a": "٣. معقّد: فيه أقراص داخل المفصل بتقسمه لحجرتين أو أكتر، مثل المفصل الصدغي الفكي (temporomandibular) والفخذي الظنبوبي"
+          }
+         ]
+        },
+        {
+         "t": "C. By the shape of the articular surface",
+         "a": "ج. حسب شكل السطح المفصلي",
+         "d": "This classification is easier and more acceptable as it also considers the number of axes of the joint. (The PDF jumps from A directly to C; there is no B on the slides.)",
+         "da": "التصنيف ده أسهل وأكثر قبولاً لأنه بياخد في الاعتبار عدد محاور المفصل كمان. (الملف بينط من أ لـ ج مباشرة، مفيش ب في الشرائح.)",
+         "c": [
+          {
+           "t": "1. Enarthrodial (multiaxial)",
+           "a": "١. كروي حقي (Enarthrodial - متعدد المحاور)",
+           "d": "Multiaxial joints: the bones move around three axes with one common center. The ball-to-socket size relation determines the range of movement; two types.",
+           "da": "مفاصل متعددة المحاور: العظام بتتحرك حوالين تلات محاور ليها مركز واحد مشترك. والعلاقة بين حجم الكرة والتجويف بتحدد مدى الحركة؛ نوعين.",
+           "c": [
+            {
+             "t": "A. Ball and socket (spheroidal): spherical head fits a shallow glenoid cavity; head larger than the cavity; free joint (flexion, extension, rotation, abduction, adduction, circumduction), e.g. shoulder joint",
+             "a": "أ. كروي حُقّي (ball and socket): رأس كروي محدب في حفرة حقانية ضحلة؛ الرأس أكبر من الحفرة؛ مفصل حر (ثني وبسط ودوران وتبعيد وتقريب وحركة دائرية)، مثل مفصل الكتف"
+            },
+            {
+             "t": "B. Cotyloid: spherical surface in a roughly equal cup-shaped depression, so the convex surface is embraced nearly completely and movement is somewhat limited, e.g. hip joint",
+             "a": "ب. كأسي (cotyloid): سطح كروي في تجويف كأسي مساوٍ له تقريباً، فالسطح المحدب متعانق بالكامل تقريباً والحركة أقل شوية، مثل مفصل الورك"
+            }
+           ]
+          },
+          {
+           "t": "2. Hinge (ginglymus): uniaxial (transverse axis); only flexion and extension; trochlea/pulley-shaped surface, e.g. elbow and fetlock joints",
+           "a": "٢. رزّي (hinge / ginglymus): محور واحد (المحور المستعرض)؛ ثني وبسط بس؛ السطح بكرة الشكل، مثل مفصلي الكوع والـ fetlock"
+          },
+          {
+           "t": "3. Pivot (trochoid): uniaxial around a longitudinal axis; rotation of one segment around the other, e.g. atlanto-axial joint (dens of axis into fovea dentis of atlas) and radio-ulnar joint in the dog",
+           "a": "٣. محوري (pivot / trochoid): محور واحد طولي؛ دوران قطعة حوالين الأخرى، مثل المفصل الأطلسي المحوري (ناب المحور في نقرة الأطلس) والمفصل الكعبري الزندي في الكلب"
+          },
+          {
+           "t": "4. Sledge (sliding): one surface slides over the other like a sledge, e.g. femoro-patellar joint (patella slides over the trochlea of the femur)",
+           "a": "٤. مزلقي (sledge): سطح بينزلق على التاني زي المزلقة، مثل المفصل الفخذي الرضفي (الرضفة بتنزلق على بكرة الفخذ)"
+          },
+          {
+           "t": "5. Arthrodial (plane = gliding): flat or slightly concave surfaces moving across each other; gliding movement, e.g. intercarpal, intertarsal, carpometacarpal joints and joints between articular processes of cervical and thoracic vertebrae",
+           "a": "٥. مستوي (arthrodial / plane): أسطح مستوية أو مقعرة قليلاً بتتحرك على بعضها؛ حركة انزلاقية، مثل المفاصل بين الرسغية وبين الرصغية والرسغي المشطي ومفاصل النتوءات المفصلية للفقرات الرقبية والصدرية"
+          },
+          {
+           "t": "6. Ellipsoid: biaxial; oval concave and convex surfaces; flexion/extension in one plane plus adduction/abduction in a perpendicular plane, e.g. radio-carpal joint",
+           "a": "٦. إهليجي (ellipsoid): محورين؛ أسطح بيضاوية مقعرة ومحدبة؛ ثني وبسط في مستوى وتقريب وتبعيد في مستوى عمودي عليه، مثل المفصل الكعبري الرسغي"
+          },
+          {
+           "t": "7. Condyloid (knuckle): biaxial but the collateral ligaments permit only uniaxial movement; often have menisci to fill bony irregularities; flexion, extension, abduction, adduction, e.g. stifle joint",
+           "a": "٧. لقمي (condyloid): محورين لكن الأربطة الجانبية بتسمح بحركة في محور واحد بس؛ غالباً فيه هلالات تملا عدم انتظام العظام؛ ثني وبسط وتبعيد وتقريب، مثل مفصل الـ stifle"
+          },
+          {
+           "t": "8. Saddle (sellar): biaxial; concavo-convex surfaces; primarily flexion and extension with some adduction and abduction, e.g. pastern and coffin joints",
+           "a": "٨. سرجي (saddle / sellar): محورين؛ أسطح مقعرة-محدبة؛ أساساً ثني وبسط مع شوية تقريب وتبعيد، مثل مفصلي الـ pastern والـ coffin"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -4216,6 +4615,685 @@
           "تجويف هوائي جوّه العظمة، مبطن بغشاء مخاطي ومتصل بالخارج."
          ],
          ""
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "subject": "anatomy",
+    "id": "lecture-3-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الثالثة",
+    "title_en": "Lecture 3 summary",
+    "terms": [
+     [
+      "Syndesomology / Arthrology",
+      "علم المفاصل"
+     ],
+     [
+      "Syn- = together",
+      "بادئة Syn معناها \"معاً\""
+     ],
+     [
+      "Synosteosis / Syndesmosis / Synchondrosis / Synovial",
+      "مفصل عظمي / ليفي / غضروفي / زلالي"
+     ],
+     [
+      "Synarthrosis / Amphiarthrosis / Diarthrosis",
+      "ليفي (ثابت) / غضروفي (نصف متحرك) / زلالي (حر الحركة)"
+     ],
+     [
+      "Suture / Syndesmosis / Gomphosis",
+      "درزة / رباط ليفي / غرس الأسنان"
+     ],
+     [
+      "Symphysis / Synchondrosis",
+      "ارتفاق (غضروفي ثانوي) / غضروفي أولي"
+     ],
+     [
+      "Annulus fibrosus / Nucleus pulposus",
+      "الطبقة الخارجية / الداخلية للقرص بين الفقرات"
+     ],
+     [
+      "Synovia (synovial fluid)",
+      "السائل الزلالي (زيت المفصل)"
+     ],
+     [
+      "Menisci / Marginal cartilage",
+      "الهلالات / الغضروف الحافي"
+     ],
+     [
+      "Flexion / Extension",
+      "ثني / بسط"
+     ],
+     [
+      "Adduction / Abduction / Circumduction",
+      "تقريب / تبعيد / حركة دائرية"
+     ],
+     [
+      "Ginglymus / Trochoid / Enarthrodial",
+      "رزّي / محوري / كروي حقي"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Syndesomology (Arthrology)",
+      "a": "علم المفاصل",
+      "pts": [
+       [
+        "Syndesomology (arthrology) is the study of joints, an integral part of the locomotor system.",
+        "علم المفاصل (Syndesomology / Arthrology) هو دراسة المفاصل، وهو جزء أساسي من الجهاز الحركي (locomotor system)."
+       ],
+       [
+        "Joint components are involved in normal locomotion and in numerous disease processes, so knowledge of normal joint form and function is necessary to understand locomotion and disease.",
+        "مكونات المفصل داخلة في الحركة الطبيعية وفي عمليات مرضية كتير، عشان كده معرفة شكل المفصل الطبيعي ووظيفته ضرورية لفهم الحركة والأمراض."
+       ],
+       [
+        "Objectives: define a joint; explain and give examples of the various joint types; describe the major joints (form, function, gross anatomical features and components); describe the joints of the thoracic and pelvic limbs and the vertebral column.",
+        "الأهداف: تعريف المفصل؛ شرح أنواع المفاصل بالأمثلة؛ وصف المفاصل الرئيسية (الشكل والوظيفة والصفات التشريحية والمكونات)؛ ووصف مفاصل الطرفين الصدري والحوضي والعمود الفقري."
+       ],
+       [
+        "N.B. The prefix \"Syn-\" means \"together\": Synosteosis = bony joint, Syndesmosis = fibrous joint (desmos = fibrous), Synchondrosis = cartilaginous joint, Synovial = synovial joint (contains synovia).",
+        "ملحوظة: البادئة Syn معناها \"معاً\": Synosteosis مفصل عظمي، Syndesmosis مفصل ليفي، Synchondrosis مفصل غضروفي، Synovial مفصل زلالي (فيه سائل زلالي synovia)."
+       ]
+      ]
+     },
+     {
+      "t": "Common names of the joints",
+      "a": "الأسماء الشائعة للمفاصل",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Anatomic name",
+         "الاسم التشريحي"
+        ],
+        [
+         "Human",
+         "الإنسان"
+        ],
+        [
+         "Dog",
+         "الكلب"
+        ],
+        [
+         "Horse",
+         "الحصان"
+        ]
+       ],
+       "r": [
+        [
+         "Scapulohumeral",
+         "shoulder",
+         "shoulder",
+         "shoulder"
+        ],
+        [
+         "Humeroradioulnar",
+         "elbow",
+         "elbow",
+         "elbow"
+        ],
+        [
+         "Antebrachiocarpal",
+         "wrist",
+         "carpus",
+         "knee"
+        ],
+        [
+         "Carpometacarpal",
+         "wrist",
+         "carpus",
+         "knee"
+        ],
+        [
+         "Metacarpophalangeal",
+         "knuckle",
+         "paw/foot",
+         "fetlock"
+        ],
+        [
+         "Middle interphalangeal",
+         "knuckle",
+         "paw/foot",
+         "pastern"
+        ],
+        [
+         "Distal interphalangeal",
+         "knuckle",
+         "paw/foot",
+         "coffin"
+        ],
+        [
+         "Coxofemoral",
+         "hip",
+         "hip",
+         "hip"
+        ],
+        [
+         "Femorotibial",
+         "knee",
+         "stifle",
+         "stifle"
+        ],
+        [
+         "Tibiotarsal",
+         "ankle",
+         "tarsus or hock",
+         "tarsus or hock"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Classification of the joints",
+      "a": "تصنيف المفاصل",
+      "pts": [
+       [
+        "Joints are generally classified according to their structure and the material that unites the bones into three main types: I. Fibrous (the uniting medium is fibrous connective tissue), II. Cartilaginous (cartilage), III. Synovial (synovial).",
+        "المفاصل عموماً بتتصنف حسب تركيبها والمادة اللي بتوصل العظام لتلات أنواع رئيسية: أولاً ليفية (fibrous)، ثانياً غضروفية (cartilaginous)، ثالثاً زلالية (synovial)."
+       ]
+      ]
+     },
+     {
+      "t": "I. Fibrous joints (Synarthrosis)",
+      "a": "أولاً: المفاصل الليفية (Synarthrosis)",
+      "pts": [
+       [
+        "Most of these joints are immovable or slightly movable; the opposing articular surfaces are connected by fibrous tissue, either a thin fibrous membrane (sutures) or thick membranes (synosteoses). They have no joint cavities and most of them are temporary.",
+        "معظمها ثابتة أو محدودة الحركة؛ الأسطح المتقابلة متصلة بنسيج ليفي، إما غشاء ليفي رفيع (الدرزات) أو أغشية سميكة (synosteoses). مفيهاش تجويف مفصلي ومعظمها مؤقتة."
+       ],
+       [
+        "They are classified into: 1. Sutures, 2. Syndesmosis, 3. Gomphosis.",
+        "بتتقسم إلى: ١. الدرزات (sutures)، ٢. الرباط الليفي (syndesmosis)، ٣. الغرس (gomphosis)."
+       ],
+       [
+        "Sutures: the uniting medium is a thin fibrous membrane of connective tissue; found mostly in the skull; they allow the growth of the bone plates and stop as ossification occurs.",
+        "الدرزات: الوسط الرابط غشاء ليفي رفيع من النسيج الضام؛ موجودة غالباً في الجمجمة؛ بتسمح بنمو صفائح العظم وبتقفل لما يحصل تعظم (ossification)."
+       ],
+       [
+        "Syndesmosis: the intervening fibrous connective tissue forms an interosseous membrane or ligament. When this membrane ossifies with advancing age the process is called synostosis, e.g. between the bodies of the radius and ulna, and the tibia and fibula in the horse.",
+        "الرباط الليفي (syndesmosis): النسيج الضام الليفي بيكوّن غشاء بين العظمتين (interosseous membrane) أو رباط. لما الغشاء يتعظم مع تقدم السن العملية اسمها synostosis، مثل ما بين جسم الكعبرة والزند، والظنبوب والشظية في الحصان."
+       ],
+       [
+        "Gomphosis: the connection of the teeth to the alveoli of the jaws (mandible and maxilla); each tooth is implanted in an alveolus with a periodontal membrane in between. It is not considered a joint because the teeth are not parts of the skeleton.",
+        "الغرس (gomphosis): اتصال الأسنان بالحويصلات السنية للفكين؛ كل سنة مغروسة في حويصلة وبينهم غشاء حول سني (periodontal membrane). ومش بيتعتبر مفصل لأن الأسنان مش جزء من الهيكل العظمي."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Suture type",
+         "نوع الدرزة"
+        ],
+        [
+         "Shape of opposed margins",
+         "شكل الحواف المتقابلة"
+        ],
+        [
+         "Example",
+         "مثال"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Serrated (serra = saw)",
+          "مسننة"
+         ],
+         [
+          "Teeth-like pointed.",
+          "مدببة زي الأسنان."
+         ],
+         [
+          "Interfrontal suture.",
+          "الدرزة بين الجبهيتين."
+         ]
+        ],
+        [
+         [
+          "Squamous (squama = scale)",
+          "حرشفية"
+         ],
+         [
+          "Flattened overlapping.",
+          "مفلطحة متداخلة."
+         ],
+         [
+          "Between the squamous part of the temporal and the parietal bones.",
+          "بين الجزء الحرشفي للصدغي والعظم الجداري."
+         ]
+        ],
+        [
+         [
+          "Plane",
+          "مستوية"
+         ],
+         [
+          "Slightly round or smooth.",
+          "مستديرة قليلاً أو ناعمة."
+         ],
+         [
+          "Internasal suture.",
+          "الدرزة بين الأنفيتين."
+         ]
+        ],
+        [
+         [
+          "Foliate (folium = leaf)",
+          "ورقية"
+         ],
+         [
+          "Edge of one bone fits in a fissure or recess of an adjacent bone.",
+          "حرف عظمة بيدخل في شق أو تجويف العظمة المجاورة."
+         ],
+         [
+          "Between the presphenoid wing and the frontal bone.",
+          "بين جناح الوتدي الأمامي والعظم الجبهي."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "II. Cartilaginous joints (Amphiarthrosis)",
+      "a": "ثانياً: المفاصل الغضروفية (Amphiarthrosis)",
+      "pts": [
+       [
+        "In this type the bones unite by fibrocartilage or hyaline cartilage or a combination of the two.",
+        "في النوع ده العظام بتتحد بغضروف ليفي (fibrocartilage) أو هياليني (hyaline) أو الاتنين معاً."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Type",
+         "النوع"
+        ],
+        [
+         "Features",
+         "الصفات"
+        ],
+        [
+         "Examples",
+         "أمثلة"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Hyaline (Synchondrosis = primary)",
+          "هيالينية (أولية)"
+         ],
+         [
+          "Temporary joints that become bony (synosteotic) before adult life; the opposed surfaces are covered by hyaline cartilage.",
+          "مفاصل مؤقتة بتتحول لعظمية قبل البلوغ؛ الأسطح المتقابلة مغطاة بغضروف هياليني."
+         ],
+         [
+          "The epiphyseal plate (physis) between the epiphysis and metaphysis of a long bone; the costochondral junction.",
+          "صفيحة النمو بين المشاشة والميتافيز في العظمة الطويلة؛ والوصلة الضلعية الغضروفية."
+         ]
+        ],
+        [
+         [
+          "Fibrocartilaginous (Symphysis = secondary)",
+          "ليفية غضروفية (ثانوية)"
+         ],
+         [
+          "Mainly mid-plane joints (middle of the body); they never ossify with age. The intervertebral disc has two layers of different embryonic origin (outer annulus fibrosus, inner nucleus pulposus), so it prolapses easily (spondylosis).",
+          "غالباً مفاصل الخط الناصف (منتصف الجسم)؛ ولا بتتعظم مع السن أبداً. القرص بين الفقرات ليه طبقتين مختلفتين في الأصل الجنيني (خارجية annulus fibrosus وداخلية nucleus pulposus) عشان كده بيسهل انزلاقه (spondylosis)."
+         ],
+         [
+          "Pelvic symphysis, mandibular symphysis, intervertebral disc.",
+          "ارتفاق الحوض، ارتفاق الفك السفلي، القرص بين الفقرات."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "III. Synovial joints (Diarthrosis = movable or true joints)",
+      "a": "ثالثاً: المفاصل الزلالية (Diarthrosis)",
+      "pts": [
+       [
+        "Mostly seen in the limbs. They are freely movable joints, so they have joint cavities, and the opposed articular surfaces are covered by hyaline cartilage.",
+        "موجودة غالباً في الأطراف. مفاصل حرة الحركة عشان كده ليها تجاويف مفصلية، والأسطح المفصلية المتقابلة مغطاة بغضروف هياليني."
+       ],
+       [
+        "Eight structures enter in the formation of a synovial joint: 1. articular surfaces, 2. articular cartilage, 3. articular capsule, 4. synovial fluid, 5. ligaments, 6. articular disc and menisci, 7. marginal cartilage, 8. joint cavity.",
+        "ثمانية تراكيب بتدخل في تكوين المفصل الزلالي: ١. الأسطح المفصلية، ٢. الغضروف المفصلي، ٣. المحفظة المفصلية، ٤. السائل الزلالي، ٥. الأربطة، ٦. القرص والهلالات، ٧. الغضروف الحافي، ٨. التجويف المفصلي."
+       ],
+       [
+        "1. Articular surfaces: smooth, formed of a thin layer of compact bone.",
+        "١. الأسطح المفصلية: ناعمة، متكوّنة من طبقة رفيعة من العظم المكتّز (compact bone)."
+       ],
+       [
+        "2. Articular cartilage: mostly hyaline cartilage covering the articular surfaces. Completely avascular with no nerve supply; nutrition comes from the synovial fluid (mainly) and by diffusion from blood vessels of the joint capsule and epiphysis. It is not covered by periosteum or synovial membrane. On concave surfaces it is thickest at the periphery and thin centrally (vice versa on convex). It diminishes the effects of concussion and reduces friction between the articulated bones.",
+        "٢. الغضروف المفصلي: غالباً غضروف هياليني بيغطي الأسطح المفصلية. مفيهوش أوعية دموية ولا أعصاب إطلاقاً؛ تغذيته من السائل الزلالي (أساساً) وبالانتشار من أوعية محفظة المفصل والمشاشة. مش متغطي بسمحاق ولا غشاء زلالي. على الأسطح المقعرة أسمن في الأطراف وأرفع في المنتصف (والعكس في المحدبة). بيقلل تأثير الصدمات (concussion) والاحتكاك بين العظام."
+       ],
+       [
+        "3. Articular capsule: surrounds the joint, connects the articulating bones and continues with the periosteum. (a) The outer fibrous layer: bundles of collagen fibers (longitudinal, transverse or spiral) and few elastic fibers; its thickness varies (may be very thick or absent); it sometimes forms a capsular ligament, cartilage or bone sometimes develops in it, and it may show an opening through which the synovial membrane protrudes to form a bursa around the joint.",
+        "٣. المحفظة المفصلية: بتحيط بالمفصل وبتوصل العظام ومتصلة بالسمحاق. (أ) الطبقة الليفية الخارجية: حزم ألياف كولاجين (طولية أو عرضية أو حلزونية) وألياف مرنة قليلة؛ سماكتها متغيرة (ممكن سميكة جداً أو غايبة)؛ أحياناً بتكوّن رباط محفظي (capsular ligament)، وأحياناً بيتكوّن فيها غضروف أو عظم، وممكن يكون فيها فتحة بيندب منها الغشاء الزلالي مكوّناً كيساً زلالياً (bursa) حوالين المفصل."
+       ],
+       [
+        "(b) The inner synovial membrane: in the adult it lines the fibrous capsule and is reflected to cover all intracapsular structures but not the articular cartilages. Loosely attached to the fibrous capsule; internally it may form folds and villi to increase its surface area and fill any potential space inside the joint during movement. It is thin and richly supplied with blood vessels and nerves, and it secretes the synovial fluid (synovia).",
+        "(ب) الغشاء الزلالي الداخلي: في البالغ بيبطن المحفظة الليفية وبينعكس يغطي كل التراكيب داخل المحفظة ما عدا الغضاريف المفصلية. متصل بالمحفظة اتصالاً مرناً، ومن جوّه ممكن يكوّن ثنيات وزغابات (villi) تزود مساحته وتملا أي فراغ محتمل جوّه المفصل أثناء الحركة. رفيع وغني بالأوعية الدموية والأعصاب، وهو اللي بيفرز السائل الزلالي."
+       ],
+       [
+        "4. Synovial fluid (synovia = joint oil): a transparent, viscid fluid with the consistency and appearance of egg white, present in joint cavities, tendon sheaths and bursae. It is formed as ultrafiltration of blood plasma plus mucin (mainly hyaluronic acid secreted by the synovial cells).",
+        "٤. السائل الزلالي (synovia - زيت المفصل): سائل شفاف لزج قوامه وشكله زي بياض البيض، موجود في التجاويف المفصلية وأغماد الأوتار والأكياس الزلالية. بيتكوّن من ترشيح فائق (ultrafiltration) لبلازما الدم زائد الميوسين اللي معظمه حمض الهيالورونيك (hyaluronic acid) وتفرزه الخلايا الزلالية."
+       ],
+       [
+        "Drainage of synovial fluid: by absorption from the joint cavity (may be by osmosis). The route depends on particle size: small particles enter blood capillaries or lymphatics, larger particles enter lymphatics, very large particles are phagocytized. The rate of absorption is increased by movement.",
+        "تصريف السائل الزلالي: بالامتصاص من التجويف المفصلي (ممكن بالخاصية الأسموزية). الطريق بيعتمد على حجم الجسيمات: الصغيرة للشعيرات الدموية أو الليمفاوية، الأكبر لليمفاوية، والكبيرة جداً تُبتلع بالبلعمة (phagocytosis). ومعدل الامتصاص بيزيد مع الحركة."
+       ],
+       [
+        "Functions of synovial fluid: a. lubricate the moving surfaces of the synovial joint; b. nourish the articular cartilage, disc and menisci.",
+        "وظايف السائل الزلالي: أ. تزليق الأسطح المتحركة للمفصل الزلالي؛ ب. تغذية الغضروف المفصلي والقرص والهلالات."
+       ],
+       [
+        "5. Ligaments: connective tissue bands uniting bones together. Pliable but not elastic (except ligamentum nuchae, which has elastic fibers). Named by their relation to the joint capsule into extracapsular and intracapsular ligaments.",
+        "٥. الأربطة: أحزمة نسيج ضام بتوصل العظام ببعضها. مرنة لكن مش مطاطة (ما عدا الرباط القفوي ligamentum nuchae اللي فيه ألياف مرنة). بتتسمى حسب علاقتها بمحفظة المفصل: خارج المحفظة وداخلها."
+       ],
+       [
+        "(a) Extracapsular (peri-articular) ligaments: blend with or form part of the fibrous capsule: collateral ligaments (on the sides of the joint), cranial and caudal ligaments, and annular ligaments (surround the joint). They may also be extensions from a muscle tendon. Some are remnants of phylogenetically degenerated muscles, e.g. the sacrotuberous ligament, part of the biceps femoris muscle.",
+        "(أ) الأربطة خارج المحفظة (حول المفصل): بتمتزج بالمحفظة الليفية أو بتكون جزء منها: الأربطة الجانبية (collateral) على جانبي المفصل، والأمامية والخلفية (cranial/caudal)، والحلقية (annular) اللي بتحيط بالمفصل. وممكن تكون امتدادات من وتر عضلة. وبعضها بقايا عضلات ضمرت نشوئياً، مثل الرباط العجزي الحبلي (sacrotuberous) اللي هو جزء من العضلة ذات الرأسين الفخذية."
+       ],
+       [
+        "(b) Intracapsular (intra-articular) ligaments: found within the joint, surrounded by the joint capsule, with the synovial membrane reflected over them. They connect directly opposed surfaces of bone, e.g. intercarpal ligaments and cruciate ligaments.",
+        "(ب) الأربطة داخل المحفظة (داخل المفصل): موجودة جوّه المفصل ومحاطة بمحفظته والغشاء الزلالي منعكس عليها. بتوصل الأسطح المتقابلة للعظام مباشرة، مثل الأربطة بين الرسغية (intercarpal) والأربطة الصليبية (cruciate)."
+       ],
+       [
+        "6. Articular (joint) cavity: enclosed by the synovial membrane and the articular cartilages; normally it contains only a sufficient amount of synovia.",
+        "٦. التجويف المفصلي: محاط بالغشاء الزلالي والغضاريف المفصلية؛ وطبيعياً مش فيه إلا كمية كافية من السائل الزلالي."
+       ],
+       [
+        "7. Articular discs and menisci: plates of fibrocartilage or dense fibrous tissue placed within articular cavities; they divide the joint cavity partially or completely into compartments. They allow greater range or variety of movement and diminish concussion, e.g. menisci in the stifle joint and the intervertebral disc.",
+        "٧. الأقراص والهلالات: صفائح من غضروف ليفي أو نسيج ليفي كثيف جوّه التجاويف المفصلية؛ بتقسم التجويف جزئياً أو كلياً لحجرات. بتسمح بمدى أو تنوع أكبر في الحركة وبتقلل الصدمات، مثل الهلالات (menisci) في مفصل الـ stifle والقرص بين الفقرات."
+       ],
+       [
+        "8. Marginal cartilage: a ring of fibrocartilage encircling the rim of an articular cavity; it enlarges the cavity and tends to prevent fracture of the margin, e.g. around the acetabulum and the glenoid cavity of the scapula.",
+        "٨. الغضروف الحافي (marginal cartilage): حلقة من الغضروف الليفي بتحيط بحرف التجويف المفصلي؛ بتكبّر التجويف وبتمنع كسر الحرف، مثل اللي حوالين الحق (acetabulum) والحفرة الحقانية (glenoid cavity) للوح الكتف."
+       ]
+      ]
+     },
+     {
+      "t": "Movements of the synovial joints",
+      "a": "حركات المفاصل الزلالية",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Movement",
+         "الحركة"
+        ],
+        [
+         "Description",
+         "الوصف"
+        ],
+        [
+         "Example",
+         "مثال"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Gliding",
+          "انزلاق"
+         ],
+         [
+          "Sliding without changing orientation.",
+          "انزلاق من غير تغيير الاتجاه."
+         ],
+         [
+          "Joints between adjacent carpal bones; between articular processes of cervical vertebrae.",
+          "المفاصل بين عظام الرسغ المتجاورة؛ وبين النتوءات المفصلية للفقرات الرقبية."
+         ]
+        ],
+        [
+         [
+          "Rotation",
+          "دوران"
+         ],
+         [
+          "Rotation of one segment around the longitudinal axis of the other, or twisting the segment around its own axis.",
+          "دوران قطعة حوالين المحور الطولي لأخرى، أو لف القطعة حوالين محورها."
+         ],
+         [
+          "Atlanto-axial joint; turning the head from side to side.",
+          "المفصل الأطلسي المحوري؛ لف الرأس من جنب لجنب."
+         ]
+        ],
+        [
+         [
+          "Flexion",
+          "ثني"
+         ],
+         [
+          "Angular: the angle between two bones is decreased.",
+          "زاوية: الزاوية بين عظمتين بتقل."
+         ],
+         [
+          "Flexing the carpus (knee).",
+          "ثني الرسغ."
+         ]
+        ],
+        [
+         [
+          "Extension",
+          "بسط"
+         ],
+         [
+          "Angular: the angle between the two bones is increased.",
+          "زاوية: الزاوية بين العظمتين بتزيد."
+         ],
+         [
+          "Extending the carpus.",
+          "بسط الرسغ."
+         ]
+        ],
+        [
+         [
+          "Adduction",
+          "تقريب"
+         ],
+         [
+          "Angular: movement of an extremity towards the median plane.",
+          "زاوية: حركة الطرف ناحية المستوى المنصف."
+         ],
+         [
+          "Bringing the limb toward the midline.",
+          "تقريب الطرف لخط النص."
+         ]
+        ],
+        [
+         [
+          "Abduction",
+          "تبعيد"
+         ],
+         [
+          "Angular: movement of an extremity away from the median plane.",
+          "زاوية: حركة الطرف بعيداً عن المستوى المنصف."
+         ],
+         [
+          "Moving the limb away from the midline.",
+          "تبعيد الطرف عن خط النص."
+         ]
+        ],
+        [
+         [
+          "Circumduction",
+          "حركة دائرية"
+         ],
+         [
+          "Combination of flexion, extension and abduction; the bone describes a conical space (base at the distal end of the bone, apex at the articular cavity).",
+          "مجموعة الثني والبسط والتبعيد؛ العظمة بترسم فراغاً مخروطياً (قاعدته عند الطرف البعيد ورأسه عند التجويف المفصلي)."
+         ],
+         [
+          "Shoulder joint.",
+          "مفصل الكتف."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Classification of the synovial joints",
+      "a": "تصنيف المفاصل الزلالية",
+      "pts": [
+       [
+        "A. According to the number of articulating bones: 1. Simple (only two bones in one capsule, e.g. shoulder joint), 2. Compound (more than two bones in one capsule, e.g. elbow and carpal joints), 3. Complex (contain intra-articular discs dividing the joint space into two or more compartments, e.g. temporomandibular and femorotibial joints).",
+        "أ. حسب عدد العظام المتفصلة: ١. بسيط (عظمتين بس في محفظة واحدة، مثل الكتف)، ٢. مركّب (أكتر من عظمتين في محفظة واحدة، مثل الكوع والرسغ)، ٣. معقّد (فيه أقراص داخل المفصل بتقسمه لحجرتين أو أكتر، مثل المفصل الصدغي الفكي والفخذي الظنبوبي)."
+       ],
+       [
+        "C. According to the shape of the articular surface (this classification is easier and more acceptable as it also considers the number of axes of the joint). N.B. the PDF jumps from A directly to C; there is no B on the slides.",
+        "ج. حسب شكل السطح المفصلي (التصنيف ده أسهل وأكثر قبولاً لأنه بياخد في الاعتبار عدد محاور المفصل). ملحوظة: الملف بينط من أ لـ ج مباشرة؛ مفيش ب في الشرائح."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Type",
+         "النوع"
+        ],
+        [
+         "Axes & movement",
+         "المحاور والحركة"
+        ],
+        [
+         "Example",
+         "مثال"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Enarthrodial - ball and socket (spheroidal)",
+          "كروي حقي - كروي حُقّي"
+         ],
+         [
+          "Multiaxial (three axes, one common center). A spherical head in a shallow glenoid cavity; the head is larger than the cavity. Free joint: flexion, extension, rotation, abduction, adduction, circumduction.",
+          "متعدد المحاور (تلاتة بمركز مشترك). رأس كروي في حفرة حقانية ضحلة؛ الرأس أكبر من الحفرة. مفصل حر: ثني وبسط ودوران وتبعيد وتقريب وحركة دائرية."
+         ],
+         [
+          "Shoulder joint.",
+          "مفصل الكتف."
+         ]
+        ],
+        [
+         [
+          "Enarthrodial - cotyloid",
+          "كروي حقي - كأسي"
+         ],
+         [
+          "Multiaxial. A spherical surface in a roughly equal cup-shaped depression, so the convex surface is embraced nearly completely; movement as ball and socket but somewhat limited.",
+          "متعدد المحاور. سطح كروي في تجويف كأسي مساوٍ له تقريباً فالسطح المحدب متعانق بالكامل تقريباً؛ الحركة زي الكروي الحُقّي لكن أقل شوية."
+         ],
+         [
+          "Hip joint.",
+          "مفصل الورك."
+         ]
+        ],
+        [
+         [
+          "Hinge (ginglymus)",
+          "رزّي"
+         ],
+         [
+          "Uniaxial (transverse axis). Only flexion and extension; the articular surface may be trochlea or pulley shaped.",
+          "محور واحد (مستعرض). ثني وبسط بس؛ السطح المفصلي بكرة الشكل."
+         ],
+         [
+          "Elbow joint, fetlock joint.",
+          "مفصل الكوع، مفصل الـ fetlock."
+         ]
+        ],
+        [
+         [
+          "Pivot (trochoid)",
+          "محوري"
+         ],
+         [
+          "Uniaxial (longitudinal axis). Rotation of one segment around the longitudinal axis of the other (peg in a ring).",
+          "محور واحد (طولي). دوران قطعة حوالين المحور الطولي للأخرى (وتد في حلقة)."
+         ],
+         [
+          "Atlanto-axial joint (dens of the axis into the fovea dentis of the atlas); radio-ulnar joint in the dog.",
+          "المفصل الأطلسي المحوري؛ والكعبري الزندي في الكلب."
+         ]
+        ],
+        [
+         [
+          "Sledge (sliding)",
+          "مزلقي"
+         ],
+         [
+          "One surface slides over the other like a sledge on its track; sliding movement.",
+          "سطح بينزلق على التاني زي المزلقة على مسارها؛ حركة انزلاقية."
+         ],
+         [
+          "Femoro-patellar joint (the patella slides over the groove and ridges of the trochlea of the femur).",
+          "المفصل الفخذي الرضفي (الرضفة بتنزلق على بكرة عظمة الفخذ)."
+         ]
+        ],
+        [
+         [
+          "Arthrodial (plane = gliding)",
+          "مستوي"
+         ],
+         [
+          "Flat or slightly concave surfaces moving across each other; gliding movement.",
+          "أسطح مستوية أو مقعرة قليلاً بتتحرك على بعضها؛ حركة انزلاقية."
+         ],
+         [
+          "Intercarpal, intertarsal, carpometacarpal joints; joints between articular processes of cervical and thoracic vertebrae.",
+          "المفاصل بين الرسغية وبين الرصغية والرسغي المشطي؛ ومفاصل النتوءات المفصلية للفقرات الرقبية والصدرية."
+         ]
+        ],
+        [
+         [
+          "Ellipsoid",
+          "إهليجي"
+         ],
+         [
+          "Biaxial. Ellipsoidal (oval) concave and convex surfaces; flexion and extension in one plane, adduction and abduction in a perpendicular plane.",
+          "محورين. أسطح بيضاوية مقعرة ومحدبة؛ ثني وبسط في مستوى وتقريب وتبعيد في مستوى عمودي عليه."
+         ],
+         [
+          "Radio-carpal joint.",
+          "المفصل الكعبري الرسغي."
+         ]
+        ],
+        [
+         [
+          "Condyloid (knuckle)",
+          "لقمي"
+         ],
+         [
+          "Biaxial, but the collateral ligaments permit only uniaxial movement; often have menisci to fill bony irregularities. Flexion, extension, abduction, adduction.",
+          "محورين لكن الأربطة الجانبية بتسمح بحركة في محور واحد بس؛ غالباً فيه هلالات تملا عدم انتظام العظام. ثني وبسط وتبعيد وتقريب."
+         ],
+         [
+          "Stifle joint.",
+          "مفصل الـ stifle."
+         ]
+        ],
+        [
+         [
+          "Saddle (sellar)",
+          "سرجي"
+         ],
+         [
+          "Biaxial; concavo-convex articular surfaces. Primarily flexion and extension, but also some adduction and abduction.",
+          "محورين؛ أسطح مقعرة-محدبة. أساساً ثني وبسط مع شوية تقريب وتبعيد."
+         ],
+         [
+          "Pastern and coffin joints.",
+          "مفصلا الـ pastern والـ coffin."
+         ]
         ]
        ]
       }
