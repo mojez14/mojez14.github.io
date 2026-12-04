@@ -195,11 +195,11 @@ function render(){
   b.addEventListener('click',function(){play(t);if(t.kind==='b'&&t.file)act({a:'track',file:t.file})});w.appendChild(b);
   if(t.kind==='u'){var x=document.createElement('button');x.type='button';x.className='sp-rm';x.setAttribute('aria-label',T('حذف','Remove'));x.innerHTML='&times;';x.addEventListener('click',function(){remove(t)});w.appendChild(x)}
   l.appendChild(w)}
- if(ytRes.length){sec(T('يوتيوب','YouTube'));ytRes.forEach(function(r){
+ if(ytRes.length){sec(pvMode?T('معاينات ٣٠ ثانية','30-second previews'):T('يوتيوب','YouTube'));ytRes.forEach(function(r){
   var w=document.createElement('div');w.className='sp-row';var b=document.createElement('button');b.type='button';b.className='sp-b'+(ytCur&&ytCur.id===r.id?' cur':'');
   var sp=document.createElement('span');sp.textContent=r.title;sp.setAttribute('dir','auto');b.appendChild(sp);
   if(r.by){var a2=document.createElement('small');a2.textContent=r.by;a2.setAttribute('dir','auto');b.appendChild(a2)}
-  b.addEventListener('click',function(){ytPick(r.id,r.title)});w.appendChild(b);l.appendChild(w)})}
+  b.addEventListener('click',function(){if(r.url)YAUR[r.id]=r.url;ytPick(r.id,r.title)});w.appendChild(b);l.appendChild(w)})}
  if(rxTracks.length){sec(T('من الغرفة','From the room'));rxTracks.forEach(row)}
  if(mine.length){sec(T('من جهازك','From your device'));mine.forEach(row)}
  sec(T('الأغاني الجاهزة','Built-in'));built.forEach(row);
@@ -260,7 +260,7 @@ function playRemoteClip(id){var t=null;rxTracks.forEach(function(x){if(x.id===id
 /* ---- youtube without an iframe: resolve the audio stream and play it in the audio element ---- */
 var YTS=['https://mojez-yt.mojez14.workers.dev','https://api.piped.private.coffee','https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de','https://pipedapi.drgns.space','https://pipedapi.orangenet.cc','https://pipedapi.leptons.xyz'];
 var YAUD=YTS,YAUR={};
-var ytCur=null,ytRes=[],ytBusy=false;
+var ytCur=null,ytRes=[],ytBusy=false,pvMode=true;
 function ytPos(){try{return (cur&&cur.kind==='yt'&&au)?au.currentTime:0}catch(e){return 0}}
 function ytOn(){try{return !!(cur&&cur.kind==='yt'&&au&&!au.paused)}catch(e){return false}}
 function ytTapShow(){var b=document.getElementById('spTap');if(!b||!ov)return;
@@ -301,7 +301,7 @@ function ytApply(m){
   ytResolve(m.id,function(u){
    if(!u){ytBad();setName(ytCur.title,T('مش متاحة','Not available'));render();return}
    note('');ensure();freeUrl();
-   cur={kind:'yt',id:m.id,title:ytCur.title,artist:T('من يوتيوب · بدون إعلانات','From YouTube · no ads')};
+   cur={kind:'yt',id:m.id,title:ytCur.title,artist:pvMode?T('معاينة ٣٠ ثانية','30-second preview'):T('من يوتيوب · بدون إعلانات','From YouTube · no ads')};
    au.src=u;au.volume=vol();
    var p=au.play();if(p&&p.catch)p.catch(function(e){failPlay(cur,e);if(e&&e.name==='NotAllowedError')ytTapShow()});
    var sk=(m.at&&Math.abs(Date.now()-m.at)<3000&&m.playing)?(Date.now()-m.at)/1000:0;
@@ -321,6 +321,11 @@ function ytApply(m){
 function ytPick(id,title){
  ytApply({id:id,title:title,pos:0,playing:true,at:Date.now()});
  if(!remote)act({a:'yt',id:id,title:title,pos:0,playing:true,at:Date.now()})}
+function pvSearch(q,cb){
+ fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=song&limit=20&country=EG&media=music',{cache:'no-store'})
+ .then(function(r){return r.json()}).then(function(d){
+  var out=((d&&d.results)||[]).map(function(r){return{id:'pv'+r.trackId,title:(r.trackName||'')+(r.artistName?' - '+r.artistName:''),by:r.artistName||'',dur:30,url:r.previewUrl}}).filter(function(x){return x.url});
+  cb(out.length?out:null)}).catch(function(){cb(null)})}
 function ytSearch(q,cb){
  var i=0;ytBusy=true;
  (function next(){if(i>=YTS.length){ytBusy=false;cb(null);return}
@@ -336,8 +341,8 @@ function ytDoSearch(){
  var m=/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(v);
  if(m){ytPick(m[1],'');return}
  if(/^[A-Za-z0-9_-]{11}$/.test(v)){ytPick(v,'');return}
- note(T('بدوّر في يوتيوب…','Searching YouTube…'));ytRes=[];
- ytSearch(v,function(list){
+ note(T('بدوّر…','Searching…'));ytRes=[];
+ (pvMode?pvSearch:ytSearch)(v,function(list){
   if(!list){note(T('البحث مش راضي يرد، جرّب تاني أو الزق لينك الأغنية','Search is not answering, try again or paste the song link'));return}
   note('');ytRes=list.slice(0,14);render()})}
 window.SongsPlayer={onshare:function(f){shareCb=f},addRemote:addRemote,playRemoteClip:playRemoteClip,onact:function(f){actCb=f},remote:remoteAct,resume:function(){if(au&&cur&&au.paused&&au.getAttribute('src')){var p=au.play();if(p&&p.catch)p.catch(function(){})}},init:load,unlock:unlock,list:listB,playFile:playFile,onchange:function(f){chg=f},open:open,close:close,isOpen:isOpen,yt:ytCur?{id:ytCur.id,title:ytCur.title,pos:ytPos(),playing:ytOn()}:null,ytApply:ytApply,ytPick:ytPick,now:function(){return{file:cur&&cur.kind==='b'&&cur.file||'',id:cur&&cur.rx||'',title:cur&&cur.title||'',pos:au?au.currentTime:0,playing:!!(au&&!au.paused&&cur)}},pause:function(){if(au)au.pause()},isMounted:function(){return !!ov}};
