@@ -617,3 +617,11 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .search input{color:var(--ink)}
 .search input::placeholder{color:rgba(23,59,54,.55)}
 .srch-top input{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/* room: quiet pill next to the songs button */
+.tm-room{position:relative;height:30px;margin-inline-start:6px;padding:0 11px;flex:none;border-radius:15px;border:1px solid var(--line,#d9d2bd);background:transparent;color:inherit;opacity:.7;font:700 .72rem Cairo,sans-serif;cursor:pointer}
+.tm-room:active{transform:scale(.96)}
+.tm-room.on{opacity:1;border-color:#6E9A5F}
+.tm-room.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#6E9A5F;margin-inline-end:5px;vertical-align:1px}
+.tm-room i{position:absolute;top:-2px;inset-inline-end:-2px;width:8px;height:8px;border-radius:50%;background:#D95F4B}
+.tm-room i[hidden]{display:none}
