@@ -629,3 +629,9 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 /* songs button: same oval as the room pill */
 .tm-mus{width:auto;height:30px;margin-inline-start:0;padding:0 11px;border-radius:15px;border:1px solid var(--line,#d9d2bd);background:transparent;opacity:.7;font:700 .72rem Cairo,sans-serif;display:inline-block;line-height:28px}
 .tm-head{gap:0}
+
+/* head row: today + streak at the start, the two pills together at the end */
+.tm-head{justify-content:flex-start;gap:8px}
+.tm-streakw{margin-inline-end:auto}
+.tm-mus{padding:0 14px;font-size:.9rem}
+.tm-room{margin-inline-start:0}
