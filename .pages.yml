@@ -1,0 +1,198 @@
+# Pages CMS: the editing panel for content.json
+# Every field here maps to a key in content.json. Nothing else on the site is editable from the panel.
+
+
+content:
+  - name: content
+    label: محتوى الموقع
+    type: file
+    path: content.json
+    operations: false
+    fields:
+      - name: site
+        label: نصوص الموقع
+        type: object
+        fields:
+          - { name: name, label: اسم الموقع, type: string }
+          - { name: tagline, label: السطر التعريفي (عربي), type: string }
+          - { name: tagline_en, label: السطر التعريفي (English), type: string }
+          - { name: hero, label: جملة الترحيب (عربي), type: string }
+          - { name: hero_f, label: جملة الترحيب للبنات (عربي), type: string }
+          - { name: hero_en, label: جملة الترحيب (English), type: string }
+          - { name: about, label: ليه الموقع ده (عربي), type: text }
+          - { name: about_en, label: ليه الموقع ده (English), type: text }
+          - { name: disclaimer, label: الحقوق والأمانة (عربي), type: text }
+          - { name: disclaimer_en, label: الحقوق والأمانة (English), type: text }
+          - { name: subjectsIntro, label: كلام فوق صفحة المواد (عربي), type: text }
+          - { name: subjectsIntro_en, label: كلام فوق صفحة المواد (English), type: text }
+
+      - name: contact
+        label: التواصل
+        type: object
+        fields:
+          - { name: email, label: الإيميل, type: string }
+
+      - name: doctorsPage
+        label: صفحة روشتة
+        type: object
+        fields:
+          - { name: title, label: العنوان (عربي), type: string }
+          - { name: title_en, label: العنوان (English), type: string }
+          - { name: heading, label: أول سطر (عربي), type: text }
+          - { name: heading_f, label: أول سطر للبنات (عربي), type: text }
+          - { name: heading_en, label: أول سطر (English), type: text }
+          - { name: note, label: الملاحظة (عربي), type: text }
+          - { name: note_en, label: الملاحظة (English), type: text }
+
+      - name: subjects
+        label: المواد
+        component: subject
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+
+      - name: practical
+        label: جدول العملي
+        type: object
+        fields:
+          - { name: title, label: العنوان, type: string }
+          - { name: columns, label: عناوين الأعمدة, type: string, list: true }
+          - name: rows
+            label: الصفوف
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{date}'
+            fields:
+              - { name: date, label: التاريخ, type: string }
+              - { name: courses, label: المواد, type: string, list: true }
+              - { name: time, label: الموعد, type: string }
+              - { name: place, label: المكان, type: string }
+
+      - name: events
+        label: أيام المعاد (المواعيد)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{date} — {title}'
+        fields:
+          - { name: date, label: التاريخ (سنة-شهر-يوم), type: string }
+          - { name: title, label: المادة (عربي), type: string }
+          - { name: title_en, label: المادة (English), type: string }
+          - { name: time, label: الموعد, type: string }
+          - { name: place, label: المكان (عربي), type: string }
+          - { name: place_en, label: المكان (English), type: string }
+          - name: kind
+            label: النوع
+            type: select
+            options:
+              values: [exam, important, deadline]
+
+      - name: notes
+        label: لوحة الملاحظات
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{text}'
+        fields:
+          - { name: date, label: التاريخ, type: string }
+          - { name: text, label: الكلام (عربي), type: text }
+          - { name: text_en, label: الكلام (English), type: text }
+          - { name: pin, label: مثبت فوق, type: boolean }
+
+components:
+  subject:
+    type: object
+    fields:
+      - { name: id, label: المعرّف (ما تغيرهوش), type: string, readonly: true }
+      - { name: name, label: الاسم (عربي), type: string }
+      - { name: english, label: الاسم (English), type: string }
+      - name: doctors
+        label: الدكاترة والمعيدين
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title} {name}'
+        fields:
+          - { name: name, label: الاسم (عربي), type: string }
+          - { name: title, label: اللقب (دكتور / ط.ب / أ), type: string }
+          - { name: ne, label: الاسم (English), type: string }
+          - { name: te, label: اللقب (English), type: string }
+      - name: youtube
+        label: شروحات يوتيوب مرشحة
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: الاسم (عربي), type: string }
+          - { name: name_en, label: الاسم (English), type: string }
+          - { name: kind, label: نظري / عملي (عربي), type: string }
+          - { name: kind_en, label: نظري / عملي (English), type: string }
+          - { name: url, label: لينك القناة, type: string }
+      - { name: books, label: الكتب, component: item, list: { collapsible: { collapsed: true, summary: '{title}' } } }
+      - { name: lectures, label: المحاضرات, component: item, list: { collapsible: { collapsed: true, summary: '{title}' } } }
+      - { name: banks, label: بنوك الأسئلة, component: item, list: { collapsible: { collapsed: true, summary: '{title}' } } }
+      - name: sections
+        label: السكاشن
+        component: section
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+
+  item:
+    type: object
+    fields:
+      - { name: title, label: الاسم (عربي), type: string }
+      - { name: e, label: الاسم (English), type: string }
+      - name: files
+        label: الملفات
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: اسم الملف, type: string }
+          - { name: type, label: النوع (pdf / pptx / docx), type: string }
+          - { name: url, label: لينك التحميل, type: string }
+          - { name: path, label: مسار داخلي (سيبه زي ما هو), type: string, hidden: true }
+
+  section:
+    type: object
+    fields:
+      - { name: title, label: الاسم (عربي), type: string }
+      - { name: e, label: الاسم (English), type: string }
+      - name: files
+        label: الملفات
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: اسم الملف, type: string }
+          - { name: type, label: النوع (pdf / pptx / docx), type: string }
+          - { name: url, label: لينك التحميل, type: string }
+          - { name: path, label: مسار داخلي (سيبه زي ما هو), type: string, hidden: true }
+      - name: video
+        label: فيديو السكشن
+        type: object
+        fields:
+          - { name: title, label: اسم الفيديو, type: string }
+          - { name: channel, label: القناة, type: string }
+          - { name: url, label: لينك الفيديو, type: string }
+          - { name: id, label: معرّف الفيديو, type: string, hidden: true }
+          - { name: channel_url, label: لينك القناة, type: string, hidden: true }
+
+# a save rewrites only the fields above and keeps any other key in content.json untouched
+settings:
+  content:
+    merge: true
