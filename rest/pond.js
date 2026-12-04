@@ -53,9 +53,17 @@ var SP={
  carp:{b:'#9c8e5e',len:[74,104],wf:1.02,tf:1,sf:.7,p:[['#7d7048',4]]},
  loach:{b:'#6a5644',len:[62,82],wf:.68,tf:.8,sf:.85,p:[['#2f251d',6]],whisk:1},
  minnow:{b:'#cfe3ea',len:[16,22],wf:.75,tf:1.1,sf:1.45,p:[['#7fb5c8',1]]}};
-function specFor(i){var r=(i*.6180339)%1;
- if(r<.12)return{kind:'koi',len:rnd(24,32)};if(r<.30)return{kind:'koi',len:rnd(38,50)};if(r<.52)return{kind:'koi',len:rnd(58,74)};if(r<.66)return{kind:'koi',len:rnd(88,112)};
- if(r<.77)return{kind:'gold'};if(r<.85)return{kind:'carp'};if(r<.92)return{kind:'loach'};return{kind:'minnow'}}
+function specFor(i){var s=i%10,c=Math.floor(i/10),u=function(a,b){var r=(i*.6180339+c*.317)%1;return a+(b-a)*r};
+ if(s===0)return{kind:'koi',len:u(88,112)};
+ if(s===1)return{kind:'koi',len:u(38,50)};
+ if(s===2)return{kind:'gold',len:u(40,58)};
+ if(s===3)return{kind:'koi',len:u(24,32)};
+ if(s===4)return{kind:'koi',len:u(58,74)};
+ if(s===5)return{kind:'minnow',len:u(16,22)};
+ if(s===6)return{kind:'koi',len:u(38,50)};
+ if(s===7)return{kind:'loach',len:u(62,82)};
+ if(s===8)return{kind:'koi',len:u(24,32)};
+ return{kind:'carp',len:u(74,104)}}
 function mk(i,lone){var sp=lone?{kind:'koi',len:rnd(24,28)}:specFor(i),def=SP[sp.kind],P,len,wf=rnd(.92,1.12),tf=1,sf;
  if(def){P={b:def.b,p:def.p};len=rnd(def.len[0],def.len[1]);wf*=def.wf;tf=def.tf;sf=def.sf}
  else{P=PALS[i%PALS.length];len=sp.len;sf=Math.max(.65,Math.min(1.15,1.2-len/200))}
@@ -67,7 +75,7 @@ function mk(i,lone){var sp=lone?{kind:'koi',len:rnd(24,28)}:specFor(i),def=SP[sp
 var fish=[],N=0,TARGET=16;
 var FN=1;
 function reassign(){var fi=0;fish.forEach(function(f,i){f.idx=i;if(f.lone||f.kind==='minnow'||f.kind==='loach'||fi>=28){f.form=false}else{f.form=true;f.fi=fi++}});FN=Math.max(1,fi);N=fish.length}
-function fit(){var n=Math.max(14,Math.min(64,Math.round(W*H/19000)));if(LOW)n=Math.max(12,Math.round(n*.7));TARGET=n;if(!fish.length)fish.push(mk(0,true));while(fish.length<n)fish.push(mk(fish.length));if(fish.length>n)fish.length=n;reassign();mkPads()}
+function fit(){var n=Math.max(16,Math.min(72,Math.round(W*H/15500)));if(LOW)n=Math.max(13,Math.round(n*.72));TARGET=n;if(!fish.length)fish.push(mk(0,true));while(fish.length<n)fish.push(mk(fish.length));if(fish.length>n)fish.length=n;reassign();mkPads()}
 function shape(m,k,n,t,R,cxx,cyy){var u=k/n*6.2832+t*.00028;
  if(m==='circle')return[cxx+Math.cos(u)*R,cyy+Math.sin(u)*R];
  if(m==='heart'){var s=R/17;return[cxx+16*Math.pow(Math.sin(u),3)*s,cyy-(13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u))*s+R*.08]}
@@ -97,7 +105,7 @@ window.__audioOn=function(on){AU.on=on};
 
 function step(k,dt,t){var tx,ty,want=cur,sp;
  if(k.food>t){tx=k.fx;ty=k.fy;sp=Math.min(150,30+Math.hypot(tx-k.x,ty-k.y)*2)}
- else if(want!=='free'&&k.form){var R=Math.min(W*.4,(H-140)*.36)*(1+AU.bass*.18),n=N,idx=k.idx,Rk=R;
+ else if(want!=='free'&&k.form){var R=Math.min(W*.42,(H-130)*.4)*(1+AU.bass*.18),n=N,idx=k.idx,Rk=R;
   n=FN;idx=k.fi;
   var sh=shape(want,idx,n,t,Rk,W/2,(H-40)/2+30);tx=sh[0];ty=sh[1];var dd=Math.hypot(tx-k.x,ty-k.y);sp=Math.min(260,Rk*.3+dd*1.7)}
  else{k.tt-=dt;if(k.tt<=0){if(k.lone){var gx=0,gy=0,c=0;fish.forEach(function(o){if(!o.lone){gx+=o.x;gy+=o.y;c++}});gx/=c||1;gy/=c||1;var bx=0,by=0,bd=-1;for(var z=0;z<5;z++){var cx2=rnd(30,W-30),cy2=rnd(90,H-120),dd2=Math.hypot(cx2-gx,cy2-gy);if(dd2>bd){bd=dd2;bx=cx2;by=cy2}}k.tx=bx;k.ty=by;k.tt=rnd(4,8)}else{k.tx=rnd(30,W-30);k.ty=rnd(80,H-110);k.tt=rnd(3,7)}}tx=k.tx;ty=k.ty;sp=(k.idx%2?52:68)*(k.sf||1)}
