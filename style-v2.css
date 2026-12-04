@@ -403,3 +403,9 @@ main{margin-inline-start:146px;max-width:none}
 .greet{align-items:flex-end}
 @media(max-width:520px){.fig{width:92px}}
 @media(min-width:961px){.fig{width:118px}}
+
+/* overflow hardening: grid children must shrink; stats line may wrap; no page-level horizontal scroll */
+html,body{overflow-x:clip}
+.home-grid>*{min-width:0}
+.tops{min-width:0}
+.sline{white-space:normal}
