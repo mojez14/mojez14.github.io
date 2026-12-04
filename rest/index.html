@@ -128,7 +128,7 @@ button,label.btn{color:#184E4E}
 label.btn{background:#F2E5C3;color:#184E4E}
 #set{top:calc(114px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 122px - env(safe-area-inset-top,0px));overflow-y:auto}
 #showMenu,#hideMenu{top:calc(60px + env(safe-area-inset-top,0px))}
-.ui{top:calc(112px + env(safe-area-inset-top,0px));overflow-y:auto}
+.ui{max-height:calc(100dvh - 118px - env(safe-area-inset-top,0px));overflow-y:auto}
 #mzbar{position:fixed;top:0;left:0;right:0;z-index:10025;display:flex;align-items:center;gap:10px;background:#184E4E;color:#F2E5C3;padding:calc(6px + env(safe-area-inset-top,0px)) 14px 6px;font-family:Cairo,sans-serif;min-height:42px;box-shadow:0 2px 14px rgba(0,0,0,.25)}
 #mzbar a.mzb{display:flex;align-items:center;gap:8px;color:#F2E5C3;text-decoration:none;font-weight:900;font-size:22px}
 #mzbar a.mzb i{width:10px;height:10px;background:#F2E5C3;border-radius:2px;display:inline-block}
@@ -201,7 +201,7 @@ label.btn{background:#F2E5C3;color:#184E4E}
 </div>
 <div id="qrBox" role="dialog" aria-label="ربط بالـ QR" hidden><div class="qrCard"><strong>صوّر الكود بكاميرا الهاتف التاني</strong><img id="qrImg" alt="QR للانضمام للغرفة"><p id="qrCode"></p><button id="qrClose" type="button">تم</button></div></div>
 <div class="ui" id="ui">
-  <h1 id="title">rest</h1>
+  <h1 id="title">رقصة الأسماك</h1>
   <p id="msg">شغّل أغنية والسمك هيرقص على إحساسها. اكتب كلمة، أو ارسم، أو قوده بصباعك</p>
   <button id="ambienceBtn" type="button" aria-pressed="true">🌊 مؤثرات البحر: مفعّلة</button>
   <div class="quick-actions" aria-label="مساعدة وتثبيت التطبيق">
@@ -945,7 +945,7 @@ ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(237,216,
 
 let last=performance.now();
 // ===== إضافات: رسائل منبثقة، لحظة الـ Drop، الإمالة، أصوات المية، المقدمة، لحظات القرآن =====
-(()=>{const s=document.createElement('style');s.textContent='#toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);left:50%;transform:translate(-50%,-12px);max-width:88vw;padding:10px 18px;border-radius:16px;background:rgba(6,19,43,.85);color:#f6e7c7;font:600 15px Cairo,sans-serif;text-align:center;direction:rtl;z-index:10030;opacity:0;transition:.35s;pointer-events:none;border:1px solid rgba(243,217,164,.35);box-shadow:0 8px 26px rgba(0,0,0,.45)}#toast.on{opacity:1;transform:translate(-50%,0)}';document.head.appendChild(s)})();
+(()=>{const s=document.createElement('style');s.textContent='#toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 110px);left:50%;transform:translate(-50%,12px);max-width:88vw;padding:10px 18px;border-radius:16px;background:rgba(6,19,43,.85);color:#f6e7c7;font:600 15px Cairo,sans-serif;text-align:center;direction:rtl;z-index:999;opacity:0;transition:.35s;pointer-events:none;border:1px solid rgba(243,217,164,.35)}#toast.on{opacity:1;transform:translate(-50%,0)}';document.head.appendChild(s)})();
 const $T=document.createElement('div');$T.id='toast';$T.setAttribute('role','status');document.body.appendChild($T);
 function toast(t){t=String(t||'').trim();if(!t||tQ.includes(t)||($T.textContent===t&&$T.classList.contains('on')))return;tQ.push(t);if(tQ.length>3)tQ.shift();if(!tBusy)tNext()}
 function tNext(){const t=tQ.shift();if(!t){tBusy=0;return}tBusy=1;$T.textContent=t;$T.classList.add('on');setTimeout(()=>{$T.classList.remove('on');setTimeout(tNext,380)},Math.min(5000,1800+t.length*45))}
