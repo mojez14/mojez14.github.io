@@ -1,9 +1,9 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261204B';
+var VER='20261204C';
 var STR={
-en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'Your name stays with us for next time.',ngErr:'Write your real name, letters only, no numbers or symbols.',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',video:'Video'},
-ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'اسمك معانا للمرة الجاية',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],video:'فيديو'}};
+en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'Your name is saved for Muhamad so he knows who is using the site.',ngErr:'Write your real name, letters only, no numbers or symbols.',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',video:'Video'},
+ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'اسمك بيتسجل عند محمد عشان يعرف مين بيستخدم الموقع.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],video:'فيديو'}};
 function getLang(){try{return localStorage.getItem('briefy-lang')||'en'}catch(x){return 'en'}}
 var L=getLang();
 var ARNAME=(L==='ar'?'مُوجز':'Mojez');
@@ -118,6 +118,7 @@ function home(){
  '<section class="cta blk"><h2>'+e(sv('cta')||t('contactCta'))+'</h2><a class="btn dark" href="#/contact">'+t('contact')+ARR+'</a></section></div>'+
  '<aside class="hg-side">'+cal()+'</aside></div>'}
 function visitorName(){try{return localStorage.getItem('briefy-name')||''}catch(x){return ''}}
+function visitorGenderRaw(){try{return localStorage.getItem('briefy-gender')||''}catch(x){return ''}}
 function visitorGender(){try{return localStorage.getItem('briefy-gender')||'b'}catch(x){return 'b'}}
 function badName(v){
  var s=v.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
@@ -133,15 +134,20 @@ function sendName(n){
 }
 window.askName=function(edit){
  var ov=document.createElement('div');ov.className='ng-ov';
- var g=visitorGender();
- ov.innerHTML='<form class="ng-card blk" id="ngf"><span class="wm">Mojez</span><p>'+(edit?t('ngEdit'):t('ngAsk'))+'</p><input id="ngi" type="text" autocomplete="name" maxlength="40" placeholder="'+t('ngPh')+'" value="'+e(visitorName())+'"><p class="ng-note">'+t('ngNote')+'</p><p class="ng-err" id="ngerr" role="alert" style="display:none">'+t('ngErr')+'</p><div class="ng-opts"><button type="button" class="ng-opt'+(g==='b'?' on':'')+'" data-g="b">'+t('ngBoy')+'</button><button type="button" class="ng-opt'+(g==='g'?' on':'')+'" data-g="g">'+t('ngGirl')+'</button></div><button class="btn" type="submit">'+t('ngGo')+ARR+'</button></form>';
+ var g=visitorGenderRaw(),sel=g;
+ ov.innerHTML='<form class="ng-card blk" id="ngf"><span class="wm">Mojez</span><p>'+(edit?t('ngEdit'):t('ngAsk'))+'</p><input id="ngi" type="text" autocomplete="name" maxlength="40" placeholder="'+t('ngPh')+'" value="'+e(visitorName())+'"><p class="ng-note">'+t('ngNote')+'</p><div class="ng-opts"><button type="button" class="ng-opt'+(g==='b'?' on':'')+'" data-g="b" aria-pressed="'+(g==='b')+'">'+t('ngBoy')+'</button><button type="button" class="ng-opt'+(g==='g'?' on':'')+'" data-g="g" aria-pressed="'+(g==='g')+'">'+t('ngGirl')+'</button></div><p class="ng-err" id="ngerr" role="alert" style="display:none">'+t('ngErr')+'</p><button class="btn" id="nggo" type="submit" disabled>'+t('ngGo')+ARR+'</button></form>';
  document.body.appendChild(ov);var i=document.getElementById('ngi');i.focus();
- [].forEach.call(ov.querySelectorAll('.ng-opt'),function(b){b.onclick=function(){var g0=b.getAttribute('data-g');try{localStorage.setItem('briefy-gender',g0)}catch(x){}[].forEach.call(ov.querySelectorAll('.ng-opt'),function(o){o.classList.toggle('on',o===b)})}});
- var er=document.getElementById('ngerr');
- i.oninput=function(){er.style.display='none'};
- document.getElementById('ngf').onsubmit=function(ev){ev.preventDefault();var v=i.value.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
-  if(badName(v)){er.style.display='block';i.focus();return}
-  er.style.display='none';
+ var er=document.getElementById('ngerr'),go=document.getElementById('nggo');
+ function ready(){var ok=(sel==='b'||sel==='g')&&!badName(i.value);go.disabled=!ok;go.classList.toggle('off',!ok);return ok}
+ [].forEach.call(ov.querySelectorAll('.ng-opt'),function(b){b.onclick=function(){
+  sel=b.getAttribute('data-g');try{localStorage.setItem('briefy-gender',sel)}catch(x){}
+  [].forEach.call(ov.querySelectorAll('.ng-opt'),function(o){var on=o===b;o.classList.toggle('on',on);o.setAttribute('aria-pressed',on?'true':'false')});
+  er.style.display='none';ready()}});
+ i.oninput=function(){er.style.display='none';ready()};
+ ready();
+ document.getElementById('ngf').onsubmit=function(ev){ev.preventDefault();
+  if(!ready()){if(badName(i.value)){er.style.display='block';i.focus()}return}
+  var v=i.value.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
   try{localStorage.setItem('briefy-name',v)}catch(x){}
   sendName(v);
   ov.parentNode.removeChild(ov);route()}}

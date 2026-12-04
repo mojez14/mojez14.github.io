@@ -407,6 +407,7 @@ main{margin-inline-start:146px;max-width:none}
 .ng-opts{display:flex;gap:8px;margin-top:4px}
 .ng-opt{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .ng-opt.on{background:var(--dark);color:#F2E5C3;border-color:var(--dark)}
+.ng-card .btn[disabled],.ng-card .btn.off{opacity:.4;cursor:not-allowed;filter:saturate(.6)}
 /* characters at reference scale: ~2/3 of the greeting card height */
 .fig{width:104px;flex:none;align-self:flex-end;margin-inline-end:4px}
 .greet{align-items:flex-end}
