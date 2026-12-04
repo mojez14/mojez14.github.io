@@ -4955,7 +4955,7 @@
          "t": "Parts of a lever",
          "a": "أجزاء الرافعة",
          "d": "Axis or fulcrum A (joint), applied force F (muscle insertion point), resistance R (weight, etc.). Force arm is between A and F; resistance arm is between A and R.",
-         "da": "المحور A (المفصل)، والقوة المطبقة F (نقطة ارتباط العضلة)، والمقاومة R (الوزن مثلاً). ذراع القوة بين A وF، وذراع المقاومة بين A وR."
+         "da": "المحور A (المفصل)، والقوة المطبقة F (نقطة ارتباط العضلة)، والمقاومة R (الوزن مثلاً). ذراع القوة بين A، F، وذراع المقاومة بين A، R."
         }
        ]
       },
@@ -5003,7 +5003,7 @@
          "t": "Example 1",
          "a": "مثال ١",
          "d": "Move 45 kg with RA = 0.25 m and FA = 0.1 m: F x 0.1 = 45 x 0.25 = 11.25 kg-m, so F = 112.5 kg.",
-         "da": "تحريك 45 كجم وRA = 0.25 م وFA = 0.1 م: F × 0.1 = 45 × 0.25 = 11.25 كجم·م، فـ F = 112.5 كجم."
+         "da": "تحريك 45 كجم، RA = 0.25 م، FA = 0.1 م: F × 0.1 = 45 × 0.25 = 11.25 كجم·م، فـ F = 112.5 كجم."
         },
         {
          "t": "Example 2: increase FA",
@@ -5021,7 +5021,7 @@
          "t": "Summary",
          "a": "الخلاصة",
          "d": "The torque needed to move a resistance depends on FA and RA. As FA increases or RA decreases, the required force decreases. As FA decreases or RA increases, it increases. (The slide says \"torque\" here, though its examples change the force.)",
-         "da": "القوة المطلوبة لتحريك مقاومة بتعتمد على FA وRA. لما FA تزيد أو RA تقل القوة المطلوبة بتقل. ولما FA تقل أو RA تزيد بتزيد. (الشريحة بتقول \"torque\" هنا مع إن أمثلتها بتغير القوة.)"
+         "da": "القوة المطلوبة لتحريك مقاومة بتعتمد على FA، RA. لما FA تزيد أو RA تقل القوة المطلوبة بتقل. ولما FA تقل أو RA تزيد بتزيد. (الشريحة بتقول \"torque\" هنا مع إن أمثلتها بتغير القوة.)"
         }
        ]
       },
@@ -5093,7 +5093,7 @@
          "t": "Equation",
          "a": "المعادلة",
          "d": "P + ρgh + 1/2 ρv² = constant, where P is pressure, h height, ρ density and v velocity.",
-         "da": "P + ρgh + 1/2 ρv² = ثابت، حيث P الضغط وh الارتفاع وρ الكثافة وv السرعة."
+         "da": "P + ρgh + 1/2 ρv² = ثابت، حيث P الضغط، h الارتفاع، ρ الكثافة، v السرعة."
         },
         {
          "t": "Three terms",
@@ -5105,7 +5105,7 @@
          "t": "Pipe example",
          "a": "مثال الأنبوب",
          "d": "A fluid flows through a pipe with two segments of cross-sectional areas A1 and A2: P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². (The slide ends here, no worked solution.)",
-         "da": "مائع بيجري في أنبوب فيه جزئين بمساحتي مقطع A1 وA2: P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². (الشرائح بتخلص هنا من غير حل.)"
+         "da": "مائع بيجري في أنبوب فيه جزئين بمساحتي مقطع A1، A2: P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². (الشرائح بتخلص هنا من غير حل.)"
         }
        ]
       }
@@ -10623,7 +10623,7 @@
         [
          [
           "2nd: F = ma, F gravity = mg",
-          "التاني: F = ma وF gravity = mg"
+          "التاني: F = ma، F gravity = mg"
          ],
          [
           "Acceleration is proportional to the sum of forces on the center of mass (static and dynamic equilibrium)",
@@ -10671,7 +10671,7 @@
       "pts": [
        [
         "Torque is the turning effect of a force: T = F x d (N m), where F is the muscle force and d is the distance from the insertion to the joint.",
-        "العزم هو التأثير الدوراني للقوة: T = F × d (N m)، F قوة العضلة وd المسافة من نقطة الارتباط للمفصل."
+        "العزم هو التأثير الدوراني للقوة: T = F × d (N m)، F قوة العضلة، d المسافة من نقطة الارتباط للمفصل."
        ],
        [
         "Change torque by changing F, changing d, or changing the direction of F. The best direction is 90 degrees.",
@@ -10759,7 +10759,7 @@
       "pts": [
        [
         "F is the muscle force, FA the distance from the joint to where the force acts, RA the distance from the joint to the resistance. Balance rule: F x FA = R x RA.",
-        "F قوة العضلة، وFA المسافة من المفصل لنقطة تأثير القوة، وRA المسافة من المفصل للمقاومة. قاعدة الاتزان: F × FA = R × RA."
+        "F قوة العضلة، FA المسافة من المفصل لنقطة تأثير القوة، RA المسافة من المفصل للمقاومة. قاعدة الاتزان: F × FA = R × RA."
        ]
       ],
       "table": {
@@ -10781,7 +10781,7 @@
         [
          [
           "1: RA 0.25 m, FA 0.1 m, 45 kg",
-          "١: RA 0.25 م وFA 0.1 م و45 كجم"
+          "١: RA 0.25 م، FA 0.1 م و45 كجم"
          ],
          [
           "F x 0.1 = 45 x 0.25 = 11.25",
@@ -10927,7 +10927,7 @@
        ],
        [
         "Pipe example (last slide): two segments with areas A1 and A2 give P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². No solution is shown.",
-        "مثال الأنبوب (آخر شريحة): جزئين بمساحتي A1 وA2 بيدّوا P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². مفيش حل مكتوب."
+        "مثال الأنبوب (آخر شريحة): جزئين بمساحتي A1، A2 بيدّوا P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². مفيش حل مكتوب."
        ]
       ]
      }
