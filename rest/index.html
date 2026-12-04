@@ -24,6 +24,7 @@ canvas#pond{position:fixed;inset:0;width:100%;height:100%;touch-action:none;disp
 #songs .ctl{border:1px solid rgba(255,255,255,.6);width:44px;height:44px;border-radius:50%;background:#F2E5C3;color:#184E4E;font:900 1.05rem Cairo,sans-serif}
 #seek{width:100%;accent-color:#F2E5C3;direction:ltr}
 #plist{max-height:min(32vh,230px);overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+#plist .prow{display:flex;gap:6px;align-items:stretch}#plist .pbtn{flex:1;min-width:0}#plist .pbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#plist .rm{flex:0 0 42px;justify-content:center;font-size:1.2rem;padding:0}#plist .bad{opacity:.5}#plist .sec{font-size:.74rem;opacity:.8;margin:6px 4px 2px}#plist .empty{opacity:.5;padding:2px 8px;font-size:.8rem}.addrow{display:flex}.addbtn{flex:1;min-height:42px;border-radius:12px;border:1px dashed rgba(255,255,255,.6);color:#fff;display:flex;align-items:center;justify-content:center;gap:4px;font:600 .88rem Cairo,sans-serif;background:rgba(255,255,255,.08)}
 #plist button{border:0;border-radius:12px;min-height:42px;padding:6px 12px;background:rgba(255,255,255,.1);color:#fff;text-align:start;font:500 .85rem Cairo,sans-serif;display:flex;gap:8px;align-items:center}
 #plist button.cur{background:#F2E5C3;color:#184E4E}
 #plist small{opacity:.7;font-size:.74rem;margin-inline-start:auto;direction:ltr}
@@ -58,9 +59,9 @@ canvas#pond{position:fixed;inset:0;width:100%;height:100%;touch-action:none;disp
 </div>
   <button id="menuTog" type="button" aria-label="القائمة"><i></i></button>
 </div>
-<script src="./pond.js?v=10"></script>
-<script src="./songs.js?v=10"></script>
-<script src="./i18n.js?v=10"></script>
+<script src="./pond.js?v=11"></script>
+<script src="./songs.js?v=11"></script>
+<script src="./i18n.js?v=11"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{})</script>
 <script>(function(){var p=document.getElementById('panel'),b=document.getElementById('menuTog');b.onclick=function(){var hide=!p.classList.contains('sunk');p.classList.toggle('sunk',hide);var r=p.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,P=window.__pond;if(P&&P.ripple){[0,90,180].forEach(function(d,i){setTimeout(function(){P.ripple(x+(i-1)*28,y+(hide?i*10:-i*10),.55-i*.1)},d)})}};})();</script>
 </body>
