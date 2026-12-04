@@ -1,5 +1,5 @@
 (function(){
-var cv=document.getElementById('pond'),cx=cv.getContext('2d');
+var cv=document.getElementById('pond');if(!cv)return;var cx=cv.getContext('2d');
 var W=0,H=0,DPR=1,LOW=false,vig=null;
 function rnd(a,b){return a+Math.random()*(b-a)}
 function hex(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
@@ -146,6 +146,7 @@ function step(k,dt,t){var tx,ty,want=cur,base=14,live=AU.on?1:0;
  k.bank+=(k.av-k.bank)*Math.min(1,dt*1.8);
  k.lean=Math.max(-1,Math.min(1,k.bank*k.len*.42));
  k.x+=Math.cos(k.a)*k.spd*dt;k.y+=Math.sin(k.a)*k.spd*dt;
+ if(avoid){var qx=avoid.x-24,qy=avoid.y-24,qw=avoid.w+48,qh=avoid.h+48;if(k.x>qx&&k.x<qx+qw&&k.y>qy&&k.y<qy+qh){var l1=k.x-qx,r1=qx+qw-k.x,u1=k.y-qy,d1=qy+qh-k.y,mn=Math.min(l1,r1,u1,d1);if(mn===l1)k.x=qx;else if(mn===r1)k.x=qx+qw;else if(mn===u1)k.y=qy;else k.y=qy+qh;k.spd*=.5}}
  if(k.x<-60)k.x=W+50;if(k.x>W+60)k.x=-50;if(k.y<-60)k.y=H+50;if(k.y>H+60)k.y=-50;
  k.ph+=dt*(2+k.spd*.055+AU.level*7*live+Math.abs(k.av)*k.len*.012);
  var p=k.pts;p[0].x=k.x;p[0].y=k.y;var seg=k.len/k.N;
@@ -193,8 +194,9 @@ function director(t){var playing=!!AU.on&&AU.level>.05;
   var quiet=playing&&quietSince&&t-quietSince>1800;
   if(el>holdFor||quiet){cur='free';phase='free';phaseAt=t;holdFor=playing?rnd(4000,7000):rnd(16000,26000);quietSince=0;burst(.4)}}}
 function burst(f){fish.forEach(function(k){k.spd=Math.min(120,k.spd+f*22)})}
-var last=performance.now(),acc=0,fcount=0;
-function frame(t){var dt=Math.min(.05,(t-last)/1000);acc+=t-last;last=t;fcount++;
+var last=performance.now(),acc=0,fcount=0,avoid=null;
+function frame(t){
+ if(!document.body.classList.contains('pond-on')){last=t;requestAnimationFrame(frame);return}var dt=Math.min(.05,(t-last)/1000);acc+=t-last;last=t;fcount++;
  if(fcount===90){var avg=acc/90;acc=0;fcount=0;if(avg>26&&!LOW){LOW=true;resize()}else if(avg>30&&LOW&&TARGET>12){fish.length=Math.max(12,Math.round(fish.length*.85));reassign()}}
  if(!warmAt)warmAt=t;auUpdate(t);director(t);schoolUpdate(dt,t);
  water(t);drawPads(t);
@@ -204,6 +206,6 @@ function frame(t){var dt=Math.min(.05,(t-last)/1000);acc+=t-last;last=t;fcount++
  fish.slice().sort(function(a,b){return a.len-b.len}).forEach(drawKoi);
  cx.drawImage(vig,0,0,W,H);
  requestAnimationFrame(frame)}
-window.__pond={kinds:function(){var o={};fish.forEach(function(k){o[k.kind]=(o[k.kind]||0)+1});return o},lone:function(){var l=fish.filter(function(k){return k.lone})[0];return l?[Math.round(l.x),Math.round(l.y),Math.round(l.len)]:null},dir:function(){return{phase:phase,cur:cur,last:lastShape}},ripple:function(x,y,a){addRipple(x,y,a||.6)},tick:function(dt,t){if(!warmAt)warmAt=t;schoolUpdate(dt,t);fish.forEach(function(k){step(k,dt,t)})},sim:function(sec){var t0=performance.now();for(var i=0;i<sec*30;i++){var t=t0+i*33;if(!warmAt)warmAt=t;schoolUpdate(.033,t);fish.forEach(function(k){step(k,.033,t)})}},nolow:function(){LOW=false;acc=-1e9},AU:AU,fish:fish,mode:function(){return cur},n:function(){return N},low:function(){return LOW}};
+window.__pond={avoid:function(r){avoid=r;return !!r},kinds:function(){var o={};fish.forEach(function(k){o[k.kind]=(o[k.kind]||0)+1});return o},lone:function(){var l=fish.filter(function(k){return k.lone})[0];return l?[Math.round(l.x),Math.round(l.y),Math.round(l.len)]:null},dir:function(){return{phase:phase,cur:cur,last:lastShape}},ripple:function(x,y,a){addRipple(x,y,a||.6)},tick:function(dt,t){if(!warmAt)warmAt=t;schoolUpdate(dt,t);fish.forEach(function(k){step(k,dt,t)})},sim:function(sec){var t0=performance.now();for(var i=0;i<sec*30;i++){var t=t0+i*33;if(!warmAt)warmAt=t;schoolUpdate(.033,t);fish.forEach(function(k){step(k,.033,t)})}},nolow:function(){LOW=false;acc=-1e9},AU:AU,fish:fish,mode:function(){return cur},n:function(){return N},low:function(){return LOW}};
 addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 })();

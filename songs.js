@@ -1,6 +1,6 @@
 (function(){
-var built=[],mine=[],cur=null,au=null,bound=false,CACHE='rest-songs',curUrl=null,seq=0;
-var box=document.getElementById('songs'),pl=document.getElementById('plist'),pp=document.getElementById('pp'),nx=document.getElementById('nx'),ttl=document.getElementById('ttl'),seek=document.getElementById('seek');
+var built=[],mine=[],cur=null,au=null,bound=false,CACHE='mojez-songs',curUrl=null,seq=0;
+var box=document.getElementById('songs');if(!box)return;var pl=document.getElementById('plist'),pp=document.getElementById('pp'),nx=document.getElementById('nx'),ttl=document.getElementById('ttl'),seek=document.getElementById('seek');
 // ---- IndexedDB: 'meta' (small rows listed in UI) + 'blobs' (audio, read one at a time)
 var dbp=null;
 function db(){if(dbp)return dbp;dbp=new Promise(function(res,rej){try{var q=indexedDB.open('rest-songs-db',1);q.onupgradeneeded=function(){var d=q.result;d.createObjectStore('meta',{keyPath:'id',autoIncrement:true});d.createObjectStore('blobs')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}});return dbp}
@@ -43,7 +43,7 @@ inp.onchange=function(){addFiles(inp.files);inp.value=''};
 pp.onclick=function(){ensure();if(!cur){var l=all();if(l.length)play(l[0]);return}if(au.paused)au.play().catch(function(){});else au.pause()};
 nx.onclick=function(){next()};
 seek.oninput=function(){if(au&&au.duration)au.currentTime=au.duration*seek.value/1000};
-document.getElementById('songBtn').onclick=function(){box.classList.toggle('open');this.classList.toggle('on',box.classList.contains('open'));var h=document.getElementById('hint');if(h)h.style.display='none'};
+var sb=document.getElementById('songBtn');if(sb)sb.onclick=function(){box.classList.toggle('open');this.classList.toggle('on',box.classList.contains('open'));var h=document.getElementById('hint');if(h)h.style.display='none'};
 fetch('songs.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){built=j.map(function(x){x.kind='b';return x});render()}).catch(function(){});
 getAllMeta().then(function(m){mine=m.map(function(x){return{kind:'u',id:x.id,title:x.name,artist:''}});render()}).catch(function(){});
 render();
