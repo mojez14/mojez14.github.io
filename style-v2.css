@@ -483,3 +483,6 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .mn-d p{margin:0;font-size:14px;font-weight:600;line-height:1.65;color:var(--ink);text-align:left}
 .mn-d p.mn-da{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);text-align:right;font-weight:700}
 .mn-leaf>.mn-lb{padding:10px 14px;font-weight:800;font-size:14px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink)}
+
+.mm-cr{margin:2px 0 0;font-size:13px;line-height:1.5;font-weight:600;opacity:.8;display:flex;flex-direction:column;gap:2px}
+.mm-cr span{display:block}

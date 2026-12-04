@@ -1,1580 +1,1582 @@
 {
-  "site": {
-    "name": "Mojez",
-    "tagline": "خاص بطلاب بيطري السادات الأهلية (الفرقة الأولى)",
-    "hero": "خاص بطلاب بيطري السادات الأهلية (الفرقة الأولى)",
-    "about": "أنا محمد معاكم في الكلية، والفكرة بدأت معايا من قلب المعاناة مع زنقة السكاشن وطول المحاضرات! ليه عملت الموقع ده؟ عشان اريحك من تشتيت جروبات الواتس والتليجرام وتوفر الوقت اللي بيضيع وانت بتدور علي محاضره او سكشن ناقصك..كل حاجة مترتبة ومكانها واضح من غير تعب ومنوجعش دماغ الادمنز والدكاترة (الناس عندها التزامات بردوا).",
-    "disclaimer": "الحقوق والأمانة: كل المحاضرات والمواد العلمية اللي على الموقع ده هي ملك لدكاترتنا وأساتذتنا الأفاضل. أنا بعمل إيه؟: الموقع ده عبارة عن مبادرة شخصية ومجانية للطلاب، وهدفي الأساسي هو بس اجمع وأنظم المواد عشان أسهل على زمايلنا الوصول ليها ومش أكتر. لو في أي تعديل مطلوب: لو سيادة الدكتور أو أي حد من أعضاء هيئة التدريس حب يعدل أو يشيل أي مادة تخصه، يقدر يكلمنا فوراً على الإيميل motoon144@gmail.com وهنفذ طلبه في ثواني.",
-    "subjectsIntro": "الترم ده معانا ٧ مواد ، الاناتومي والهيستولوجي هما المواد الأساسية كل ماده ثلاث ساعات أما الكيمياء العامة والبيوفيزياء والبيولوجي واللغة والمصطلحات فدول مواد ترم واحد فقط كل ماده ساعتين ، وقضايا مجتمعية.",
-    "tagline_en": "For first-year vet students at Sadat City Private University",
-    "hero_en": "For first-year vet students at Sadat City Private University",
-    "about_en": "I'm Muhamad, I'm with you at the faculty, and the idea started from the heart of the struggle with packed sections and long lectures! Why did I make this site? To save you from the mess of WhatsApp and Telegram groups and the time wasted hunting for a lecture or a section you're missing. Everything is organized and in a clear place, with no hassle and without pestering the admins and the doctors (people have commitments too).",
-    "disclaimer_en": "Rights & honesty: all lectures and scientific materials on this site belong to our dear doctors and professors. What do I do? This site is a personal, free initiative for students; my main goal is simply to collect and organize the materials to make it easier for our colleagues to reach them, nothing more. If any change is needed: if a doctor or any faculty member would like to edit or remove any of their material, they can contact us right away at motoon144@gmail.com and the request will be carried out in seconds.",
-    "subjectsIntro_en": "This term we have 7 subjects: Anatomy and Histology are the core subjects at three hours each, while General Chemistry, Biophysics, Biology and Language & Terminology are one-term subjects at two hours each, plus Community Issues.",
-    "hero_f": "خاص بطلاب بيطري السادات الأهلية (الفرقة الأولى)",
-    "logUrl": "https://api.web3forms.com/submit",
-    "logKey": "770a5f8e-d9f9-428e-a320-146bcc1ae4b2"
-  },
-  "subjects": [
+ "site": {
+  "name": "Mojez",
+  "tagline": "خاص بطلاب بيطري السادات الأهلية (الفرقة الأولى)",
+  "hero": "خاص بطلاب بيطري السادات الأهلية (الفرقة الأولى)",
+  "about": "أنا محمد معاكم في الكلية، والفكرة بدأت معايا من قلب المعاناة مع زنقة السكاشن وطول المحاضرات! ليه عملت الموقع ده؟ عشان اريحك من تشتيت جروبات الواتس والتليجرام وتوفر الوقت اللي بيضيع وانت بتدور علي محاضره او سكشن ناقصك..كل حاجة مترتبة ومكانها واضح من غير تعب ومنوجعش دماغ الادمنز والدكاترة (الناس عندها التزامات بردوا).",
+  "disclaimer": "الحقوق والأمانة: كل المحاضرات والمواد العلمية اللي على الموقع ده هي ملك لدكاترتنا وأساتذتنا الأفاضل. أنا بعمل إيه؟: الموقع ده عبارة عن مبادرة شخصية ومجانية للطلاب، وهدفي الأساسي هو بس اجمع وأنظم المواد عشان أسهل على زمايلنا الوصول ليها ومش أكتر. لو في أي تعديل مطلوب: لو سيادة الدكتور أو أي حد من أعضاء هيئة التدريس حب يعدل أو يشيل أي مادة تخصه، يقدر يكلمنا فوراً على الإيميل motoon144@gmail.com وهنفذ طلبه في ثواني.",
+  "subjectsIntro": "الترم ده معانا ٧ مواد ، الاناتومي والهيستولوجي هما المواد الأساسية كل ماده ثلاث ساعات أما الكيمياء العامة والبيوفيزياء والبيولوجي واللغة والمصطلحات فدول مواد ترم واحد فقط كل ماده ساعتين ، وقضايا مجتمعية.",
+  "tagline_en": "For first-year vet students at Sadat City Private University",
+  "hero_en": "For first-year vet students at Sadat City Private University",
+  "about_en": "I'm Muhamad, I'm with you at the faculty, and the idea started from the heart of the struggle with packed sections and long lectures! Why did I make this site? To save you from the mess of WhatsApp and Telegram groups and the time wasted hunting for a lecture or a section you're missing. Everything is organized and in a clear place, with no hassle and without pestering the admins and the doctors (people have commitments too).",
+  "disclaimer_en": "Rights & honesty: all lectures and scientific materials on this site belong to our dear doctors and professors. What do I do? This site is a personal, free initiative for students; my main goal is simply to collect and organize the materials to make it easier for our colleagues to reach them, nothing more. If any change is needed: if a doctor or any faculty member would like to edit or remove any of their material, they can contact us right away at motoon144@gmail.com and the request will be carried out in seconds.",
+  "subjectsIntro_en": "This term we have 7 subjects: Anatomy and Histology are the core subjects at three hours each, while General Chemistry, Biophysics, Biology and Language & Terminology are one-term subjects at two hours each, plus Community Issues.",
+  "hero_f": "خاص بطلاب بيطري السادات الأهلية (الفرقة الأولى)",
+  "logUrl": "https://api.web3forms.com/submit",
+  "logKey": "770a5f8e-d9f9-428e-a320-146bcc1ae4b2"
+ },
+ "subjects": [
+  {
+   "id": "anatomy",
+   "name": "أناتومي",
+   "english": "Anatomy",
+   "doctors": [
     {
-      "id": "anatomy",
-      "name": "أناتومي",
-      "english": "Anatomy",
-      "doctors": [
-        {
-          "name": "سهام سعيد",
-          "title": "دكتور",
-          "te": "Dr.",
-          "ne": "Saham Said"
-        },
-        {
-          "name": "فاطمه عبدالمنعم",
-          "title": "ط.ب",
-          "te": "TA",
-          "ne": "Fatma Abdelmoneim"
-        },
-        {
-          "name": "شروق طارق",
-          "title": "ط.ب",
-          "te": "TA",
-          "ne": "Shorouk Tarek"
-        }
-      ],
-      "youtube": [
-        {
-          "name": "خالد الشوجي",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@dr.khaledshoghy",
-          "name_en": "Khaled El-Shogy",
-          "kind_en": "Theory",
-          "title": "دكتور",
-          "te": "Dr."
-        },
-        {
-          "name": "فاطمه الخولي",
-          "kind": "عملي",
-          "url": "https://www.youtube.com/@FatimaAlkhouly-e8q",
-          "name_en": "Fatma El-Khouly",
-          "kind_en": "Practical",
-          "title": "ط.ب",
-          "te": "TA"
-        },
-        {
-          "name": "انور الشافعي",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@anwarelshafey5828/videos",
-          "name_en": "Anwar El-Shafey",
-          "kind_en": "Theory",
-          "title": "دكتور",
-          "te": "Dr."
-        }
-      ],
-      "books": [
-        {
-          "title": "سكاشن الاناتومي كاملة",
-          "files": [
-            {
-              "name": "سكاشن الأناتومي.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/book/01-سكاشن_الأناتومي.pdf",
-              "url": "https://mojez.odoo.com/web/content/992?unique=b209642fceb052d44b656bf8b2f1599604dfedcb&download=true"
-            }
-          ],
-          "e": "Complete anatomy dissections"
-        }
-      ],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "lecture 1 1st year 1st term.pptx",
-              "type": "pptx",
-              "path": "files/anatomy/lecture/01-lecture_1_1st_year_1st_term.pptx",
-              "url": "https://mojez.odoo.com/web/content/990?unique=6f0e47a7c196568fdabe6bb1d5e05476002fec8c&download=true"
-            }
-          ],
-          "e": "Lecture 1"
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [],
-          "e": "Lecture 2"
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "lecture 3 arthrology.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/lecture/03-lecture_3_arthrology.pdf",
-              "url": "https://mojez.odoo.com/web/content/995?unique=5da285f1facf6bfcc4aff5fb0eb9606459fec295&download=true"
-            }
-          ],
-          "e": "Lecture 3"
-        },
-        {
-          "title": "المحاضره الرابعة",
-          "files": [
-            {
-              "name": "lecture 4 Myology.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/lecture/04-lecture_4_Myology.pdf",
-              "url": "https://mojez.odoo.com/web/content/994?unique=88327e559951b2ad5d194d0cccba900e5f5cc3e3&download=true"
-            }
-          ],
-          "e": "Lecture 4"
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [
-            {
-              "name": "Anatomy_Section_1 فرقة اولى اهلية.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/section/01-Anatomy_Section_1_فرقة_اولى_اهلية.pdf",
-              "url": "https://mojez.odoo.com/web/content/991?unique=97786436fc58cd9fcc0ae3275f60048a30c6baf3&download=true"
-            }
-          ],
-          "e": "Section 1"
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": [],
-          "e": "Section 2",
-          "video": {
-            "id": "H4CgGiWVMAc",
-            "url": "https://youtu.be/H4CgGiWVMAc",
-            "title": "Scapula and its comparative",
-            "channel": "Fatima Alkhouly",
-            "channel_url": "https://www.youtube.com/@FatimaAlkhouly-e8q"
-          }
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": [
-            {
-              "name": "Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/section/03-Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf",
-              "url": "https://mojez.odoo.com/web/content/993?unique=5edac812e41e98f49e235874b8b97bd13a0d3530&download=true"
-            }
-          ],
-          "e": "Section 3"
-        },
-        {
-          "title": "السكشن الرابع",
-          "files": [],
-          "e": "Section 4",
-          "video": {
-            "id": "2mKeQpirjiI",
-            "url": "https://youtu.be/2mKeQpirjiI",
-            "title": "Radius and ulna+comparative",
-            "channel": "Fatima Alkhouly",
-            "channel_url": "https://www.youtube.com/@FatimaAlkhouly-e8q"
-          }
-        },
-        {
-          "title": "السكشن الخامس",
-          "files": [
-            {
-              "name": "ANATOMY SEC 4    فرقة اولى.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/section/05-ANATOMY_SEC_4_فرقة_اولى.pdf",
-              "url": "https://mojez.odoo.com/web/content/1374?unique=b89ce716b040fc480c17dc1b19cca47a241d4339&download=true"
-            }
-          ],
-          "e": "Section 5"
-        }
-      ],
-      "banks": [
-        {
-          "title": "MCQ",
-          "files": [
-            {
-              "name": "General anatomy MCQ .docx",
-              "type": "docx",
-              "path": "files/anatomy/bank/01-General_anatomy_MCQ_.docx",
-              "url": "https://mojez.odoo.com/web/content/996?unique=fa425afcc37b77e29a6e4b1be1cbeb6e068916fe&download=true"
-            }
-          ],
-          "e": "MCQ"
-        }
-      ]
+     "name": "سهام سعيد",
+     "title": "دكتور",
+     "te": "Dr.",
+     "ne": "Saham Said"
     },
     {
-      "id": "histology",
-      "name": "هيستولوجي",
-      "english": "Histology",
-      "doctors": [
-        {
-          "name": "امين حسانين",
-          "title": "دكتور",
-          "te": "Dr.",
-          "ne": "Amin Hassanin"
-        },
-        {
-          "name": "ريهام حسن",
-          "title": "دكتور",
-          "te": "Dr.",
-          "ne": "Reham Hassan"
-        },
-        {
-          "name": "ايه زكريا",
-          "title": "ط.ب",
-          "te": "TA",
-          "ne": "Aya Zakaria"
-        }
-      ],
-      "youtube": [
-        {
-          "name": "خالد المسلماني",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@prof.dr.khaledelmosalamy-histo",
-          "name_en": "Khaled El-Mosalamy",
-          "kind_en": "Theory",
-          "title": "دكتور",
-          "te": "Dr."
-        },
-        {
-          "name": "ايمان نبيل",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@dr.imannabil",
-          "name_en": "Iman Nabil",
-          "kind_en": "Theory",
-          "title": "دكتور",
-          "te": "Dr."
-        }
-      ],
-      "books": [
-        {
-          "title": "كتاب النظري",
-          "files": [
-            {
-              "name": "Lectures Cytology  Histology (A).pdf",
-              "type": "pdf",
-              "path": "files/histology/book/01-Lectures_Cytology_Histology_(A).pdf",
-              "url": "https://mojez.odoo.com/web/content/1277?unique=c6c3dc5985cded30fcb3f9a8709d92934debbbab&download=true"
-            }
-          ],
-          "e": "Theory book"
-        },
-        {
-          "title": "كتاب العملي",
-          "files": [
-            {
-              "name": "Practical Cytology Histology A.pdf",
-              "type": "pdf",
-              "path": "files/histology/book/02-Practical_Cytology_Histology_A.pdf",
-              "url": "https://mojez.odoo.com/web/content/1278?unique=03f195f704b25f4db4959811da05f83e212d56a7&download=true"
-            }
-          ],
-          "e": "Practical book"
-        }
-      ],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "1. Cytology (Text).pdf",
-              "type": "pdf",
-              "path": "files/histology/lecture/01-1._Cytology_(Text).pdf",
-              "url": "https://mojez.odoo.com/web/content/1058?unique=acf10365ab50a2e2f10c137f747670373288b282&download=true"
-            },
-            {
-              "name": "1. Cytology PDF lecture.pdf",
-              "type": "pdf",
-              "path": "files/histology/lecture/01-1._Cytology_PDF_lecture.pdf",
-              "url": "https://mojez.odoo.com/web/content/1059?unique=94867fcbe7a5f6239b0ca270dbb3c20b0a3877d7&download=true"
-            }
-          ],
-          "e": "Lecture 1"
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "2.  Epithelial tissue (Nat. Vet I).pdf",
-              "type": "pdf",
-              "path": "files/histology/lecture/02-2._Epithelial_tissue_(Nat._Vet_I).pdf",
-              "url": "https://mojez.odoo.com/web/content/1060?unique=8b78a056667c425e070c95949769587499fb7cc8&download=true"
-            }
-          ],
-          "e": "Lecture 2"
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [
-            {
-              "name": "Mordecai histology Section 1 -10   .pdf",
-              "type": "pdf",
-              "path": "files/histology/section/01-Mordecai_histology_Section_1_-10_.pdf",
-              "url": "https://mojez.odoo.com/web/content/1061?unique=48687a859abaaa7a853b7c032f0f14e00a4f3315&download=true"
-            }
-          ],
-          "e": "Section 1"
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": [
-            {
-              "name": "practical section of cytology.pdf",
-              "type": "pdf",
-              "path": "files/histology/section/02-practical_section_of_cytology.pdf",
-              "url": "https://mojez.odoo.com/web/content/1062?unique=2ed27090a443f8d518d98408b51c8f1373b9784e&download=true"
-            }
-          ],
-          "e": "Section 2"
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": [
-            {
-              "name": "practical section of epithelium1.pdf",
-              "type": "pdf",
-              "path": "files/histology/section/03-practical_section_of_epithelium1.pdf",
-              "url": "https://mojez.odoo.com/web/content/1063?unique=70a44623850692180572c2e5d208c28da7b0cd51&download=true"
-            }
-          ],
-          "e": "Section 3"
-        }
-      ],
-      "banks": []
+     "name": "فاطمه عبدالمنعم",
+     "title": "ط.ب",
+     "te": "TA",
+     "ne": "Fatma Abdelmoneim"
     },
     {
-      "id": "biology",
-      "name": "بيولوجي",
-      "english": "Biology",
-      "doctors": [
-        {
-          "name": "نجوى شريبة",
-          "title": "دكتور",
-          "te": "Dr.",
-          "ne": "Nagwa Sheriba"
-        },
-        {
-          "name": "يسرا محمد العبد",
-          "title": "ط.ب",
-          "te": "TA",
-          "ne": "Yosra Mohamed El-Abd"
-        },
-        {
-          "name": "اسماء السيد محمد",
-          "title": "ط.ب",
-          "te": "TA",
-          "ne": "Asmaa El-Sayed Mohamed"
-        }
-      ],
-      "youtube": [
-        {
-          "name": "ولاء سرحان",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@DrWalaaSarhan",
-          "name_en": "Walaa Sarhan",
-          "kind_en": "Theory",
-          "title": "دكتور",
-          "te": "Dr."
-        },
-        {
-          "name": "محمد الطويل",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@ettaweel",
-          "name_en": "Mohamed El-Taweel",
-          "kind_en": "Theory",
-          "title": "دكتور",
-          "te": "Dr."
-        }
-      ],
-      "books": [
-        {
-          "title": "الكتاب النظري",
-          "files": [
-            {
-              "name": "Biology lectures.pdf",
-              "type": "pdf",
-              "path": "files/biology/book/01-Biology_lectures.pdf",
-              "url": "https://mojez.odoo.com/web/content/1275?unique=ad705884f53446dd4efb7b61b75adb144880a83c&download=true"
-            }
-          ],
-          "e": "Theory book"
-        },
-        {
-          "title": "الكتاب العملى",
-          "files": [
-            {
-              "name": "Practical Animal biology.pdf",
-              "type": "pdf",
-              "path": "files/biology/book/02-Practical_Animal_biology.pdf",
-              "url": "https://mojez.odoo.com/web/content/1276?unique=b208077e4c4daa52969dc251a6e69784dbc1eb2e&download=true"
-            }
-          ],
-          "e": "Practical book"
-        }
-      ],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "lec1 introduction to animal biology.pdf",
-              "type": "pdf",
-              "path": "files/biology/lecture/01-lec1_introduction_to_animal_biology.pdf",
-              "url": "https://mojez.odoo.com/web/content/1064?unique=3489a73f0672cdc23f1e5e33b359b7847e31be8c&download=true"
-            },
-            {
-              "name": "lecture1.pdf",
-              "type": "pdf",
-              "path": "files/biology/lecture/01-lecture1.pdf",
-              "url": "https://mojez.odoo.com/web/content/1065?unique=814c1eb1f36d2304ba7c0a074a01e1d349cb623f&download=true"
-            }
-          ],
-          "e": "Lecture 1"
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "Lec 2.pdf",
-              "type": "pdf",
-              "path": "files/biology/lecture/02-Lec_2.pdf",
-              "url": "https://mojez.odoo.com/web/content/1066?unique=182d1f6d2351d42f85415267e5248b4afc7dff04&download=true"
-            }
-          ],
-          "e": "Lecture 2"
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "Lec 3.pdf",
-              "type": "pdf",
-              "path": "files/biology/lecture/03-Lec_3.pdf",
-              "url": "https://mojez.odoo.com/web/content/1067?unique=36300de3fcb994d586b885f28ec00cf20f8b3fee&download=true"
-            }
-          ],
-          "e": "Lecture 3"
-        },
-        {
-          "title": "المحاضره الرابعة",
-          "files": [
-            {
-              "name": "Lec 4.pdf",
-              "type": "pdf",
-              "path": "files/biology/lecture/04-Lec_4.pdf",
-              "url": "https://mojez.odoo.com/web/content/1068?unique=b1cafdd30fbd69bca85944e89826a76e0ab5bd73&download=true"
-            }
-          ],
-          "e": "Lecture 4"
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [
-            {
-              "name": "Section 1.pdf",
-              "type": "pdf",
-              "path": "files/biology/section/01-Section_1.pdf",
-              "url": "https://mojez.odoo.com/web/content/1069?unique=f8b31fb25eb084aa2fdb6fa8fc6821616b553e39&download=true"
-            }
-          ],
-          "e": "Section 1"
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": [],
-          "e": "Section 2"
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": [],
-          "e": "Section 3"
-        },
-        {
-          "title": "السكشن الرابع",
-          "files": [],
-          "e": "Section 4"
-        },
-        {
-          "title": "السكشن الخامس",
-          "files": [],
-          "e": "Section 5"
-        }
-      ],
-      "banks": [
-        {
-          "title": "MCQ",
-          "files": [
-            {
-              "name": "1 Qiestion Banck of Animal Biology.pdf",
-              "type": "pdf",
-              "path": "files/biology/bank/01-1_Qiestion_Banck_of_Animal_Biology.pdf",
-              "url": "https://mojez.odoo.com/web/content/1070?unique=0f4512332b52eb230533cad0b46175fd044bd390&download=true"
-            }
-          ],
-          "e": "MCQ"
-        }
-      ]
-    },
-    {
-      "id": "biophysics",
-      "name": "بيوفيزياء",
-      "english": "Biophysics",
-      "doctors": [
-        {
-          "name": "سعيد القطلاوي",
-          "title": "دكتور",
-          "te": "Dr.",
-          "ne": "Said El-Qatlawy"
-        },
-        {
-          "name": "ساره علي عبدالمنعم",
-          "title": "دكتور",
-          "te": "Dr.",
-          "ne": "Sara Ali Abdelmoneim"
-        },
-        {
-          "name": "احمد مصطفي السيد",
-          "title": "أ",
-          "te": "Mr.",
-          "ne": "Ahmed Mostafa El-Sayed"
-        }
-      ],
-      "youtube": [
-        {
-          "name": "احمد النجار",
-          "kind": "عملي",
-          "url": "https://www.youtube.com/@ahmedelnagar333",
-          "name_en": "Ahmed El-Naggar",
-          "kind_en": "Practical",
-          "title": "أ",
-          "te": "Mr."
-        }
-      ],
-      "books": [],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "1.pdf",
-              "type": "pdf",
-              "path": "files/biophysics/lecture/01-1.pdf",
-              "url": "https://mojez.odoo.com/web/content/1007?unique=913c45f48a89bd226d0d609be6f29d271b8519d4&download=true"
-            }
-          ],
-          "e": "Lecture 1"
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "2.pdf",
-              "type": "pdf",
-              "path": "files/biophysics/lecture/02-2.pdf",
-              "url": "https://mojez.odoo.com/web/content/1008?unique=16da5023bbd9041786004d0db2860d8933885348&download=true"
-            }
-          ],
-          "e": "Lecture 2"
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [],
-          "e": "Section 1",
-          "video": {
-            "id": "bnHaqK0GQZ8",
-            "url": "https://youtu.be/bnHaqK0GQZ8",
-            "title": "البندول البسيط",
-            "channel": "Ahmed ELnagar",
-            "channel_url": "https://www.youtube.com/@ahmedelnagar333"
-          }
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": [],
-          "e": "Section 2",
-          "video": {
-            "id": "l7UqmP9SSiU",
-            "url": "https://youtu.be/l7UqmP9SSiU",
-            "title": "تعيين معامل اللزوجة",
-            "channel": "Ahmed ELnagar",
-            "channel_url": "https://www.youtube.com/@ahmedelnagar333"
-          }
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": [],
-          "e": "Section 3"
-        }
-      ],
-      "banks": []
-    },
-    {
-      "id": "general-chemistry",
-      "name": "الكيمياء العامة",
-      "english": "General Chemistry",
-      "doctors": [
-        {
-          "name": "فايز عيسي",
-          "title": "دكتور",
-          "te": "Dr.",
-          "ne": "Fayez Eissa"
-        },
-        {
-          "name": "خالد الكيلاني",
-          "title": "دكتور",
-          "te": "Dr.",
-          "ne": "Khaled El-Kilani"
-        },
-        {
-          "name": "هاجر ياسر",
-          "title": "ط.ب",
-          "te": "TA",
-          "ne": "Hager Yasser"
-        },
-        {
-          "name": "فاطمه محمد صابر",
-          "title": "ط.ب",
-          "te": "TA",
-          "ne": "Fatma Mohamed Saber"
-        }
-      ],
-      "youtube": [
-        {
-          "name": "ولاء سرحان",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@DrWalaaSarhan",
-          "name_en": "Walaa Sarhan",
-          "kind_en": "Theory",
-          "title": "دكتور",
-          "te": "Dr."
-        },
-        {
-          "name": "محمد الطويل",
-          "kind": "نظري",
-          "url": "https://www.youtube.com/@ettaweel",
-          "name_en": "Mohamed El-Taweel",
-          "kind_en": "Theory",
-          "title": "دكتور",
-          "te": "Dr."
-        }
-      ],
-      "books": [],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "Lect 1 & 2.pdf",
-              "type": "pdf",
-              "path": "files/general-chemistry/lecture/01-Lect_1_&_2.pdf",
-              "url": "https://mojez.odoo.com/web/content/1009?unique=ee9a448f496920f4c21e0d3c4c2ad4a8c230c9b4&download=true"
-            }
-          ],
-          "e": "Lecture 1"
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "Lect 3.pdf",
-              "type": "pdf",
-              "path": "files/general-chemistry/lecture/02-Lect_3.pdf",
-              "url": "https://mojez.odoo.com/web/content/1010?unique=fc040fe0a445aae0f4832f4d81ab286b19814030&download=true"
-            }
-          ],
-          "e": "Lecture 2"
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "Lecture 4.pdf",
-              "type": "pdf",
-              "path": "files/general-chemistry/lecture/03-Lecture_4.pdf",
-              "url": "https://mojez.odoo.com/web/content/1011?unique=18d270d8392ecb364294b4aa30b96fb3f28fc237&download=true"
-            }
-          ],
-          "e": "Lecture 3"
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [
-            {
-              "name": "Mordecai bio chemistry Section Lab Safety  1-10 .pdf",
-              "type": "pdf",
-              "path": "files/general-chemistry/section/01-Mordecai_bio_chemistry_Section_Lab_Safety_1-10_.pdf",
-              "url": "https://mojez.odoo.com/web/content/1012?unique=f957eadbb1eeb34e816f23deee22f188b4c13d97&download=true"
-            }
-          ],
-          "e": "Section 1"
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": [],
-          "e": "Section 2"
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": [],
-          "e": "Section 3"
-        }
-      ],
-      "banks": []
-    },
-    {
-      "id": "terminology",
-      "name": "لغة ومصطلحات",
-      "english": "Terminology",
-      "doctors": [
-        {
-          "name": "عباس فتحي",
-          "title": "دكتور",
-          "te": "Dr.",
-          "ne": "Abbas Fathy"
-        }
-      ],
-      "youtube": [],
-      "books": [],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "1 Parts of the medical term-1.pdf",
-              "type": "pdf",
-              "path": "files/terminology/lecture/01-1_Parts_of_the_medical_term-1.pdf",
-              "url": "https://mojez.odoo.com/web/content/1004?unique=a2768a00cd62431b8f45aca09b0159d7f65304f5&download=true"
-            }
-          ],
-          "e": "Lecture 1"
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "1 Parts of the medical term -2.pdf",
-              "type": "pdf",
-              "path": "files/terminology/lecture/02-1_Parts_of_the_medical_term_-2.pdf",
-              "url": "https://mojez.odoo.com/web/content/1005?unique=44c3e1cc9ba3556e1a2af72b631e33c416a6d1f4&download=true"
-            }
-          ],
-          "e": "Lecture 2"
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "2 Positional terms.pdf",
-              "type": "pdf",
-              "path": "files/terminology/lecture/03-2_Positional_terms.pdf",
-              "url": "https://mojez.odoo.com/web/content/1006?unique=8c5f998f8946191db8e994c59a7afa37e86cc9f5&download=true"
-            }
-          ],
-          "e": "Lecture 3"
-        }
-      ],
-      "sections": [],
-      "banks": []
-    },
-    {
-      "id": "community",
-      "name": "قضايا مجتمعية",
-      "english": "Community Issues",
-      "doctors": [],
-      "youtube": [],
-      "books": [],
-      "lectures": [],
-      "sections": [],
-      "banks": []
+     "name": "شروق طارق",
+     "title": "ط.ب",
+     "te": "TA",
+     "ne": "Shorouk Tarek"
     }
-  ],
-  "doctorsPage": {
-    "title": "روشتة",
-    "heading": "لو انت تايه ومحتاج مساعدة الصفحة دي ليك.",
-    "note": "الترشيحات دي خلاصة تجربة وأراء إخواتنا السينيورز اللي سبقونا في الكلية.",
-    "title_en": "Guide",
-    "heading_en": "If you're lost and need help, this page is for you.",
-    "note_en": "These picks are the distilled experience and opinions of our senior colleagues who were at the faculty before us.",
-    "heading_f": "لو انتي تايهة ومحتاجة مساعدة الصفحة دي ليكي."
-  },
-  "contact": {
-    "email": "motoon144@gmail.com"
-  },
-  "practical": {
-    "title": "جدول العملي",
-    "columns": [
-      "التاريخ",
-      "المقررات",
-      "موعد الامتحان",
-      "المكان"
-    ],
-    "rows": [
-      {
-        "date": "الأحد 2026/12/13",
-        "courses": [
-          "خلية وأنسجة (أ) — Cytology & Histology (A)"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "معمل الخلية والأنسجة (الحكومية)"
-      },
-      {
-        "date": "الاثنين 2026/12/14",
-        "courses": [
-          "فيزياء حيوي — Biophysics"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "معمل الفيزياء الحيوي"
-      },
-      {
-        "date": "الثلاثاء 2026/12/15",
-        "courses": [
-          "فسيولوجي (أ) — Physiology A"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "معمل الفسيولوجي (الحكومية)"
-      },
-      {
-        "date": "الخميس 2026/12/17",
-        "courses": [
-          "كيمياء عامة — General Chemistry"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "معامل الكيمياء الحيوية (الحكومية)"
-      },
-      {
-        "date": "الأحد 2026/12/20",
-        "courses": [
-          "بيولوجيا (علوم حيوان) — Biology (Zoology)"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "معمل الخلية والأنسجة (الأهلية)"
-      },
-      {
-        "date": "الاثنين 2026/12/21",
-        "courses": [
-          "تشريح وأجنة (أ) — Anatomy & Embryology (A)",
-          "تشريح وأجنة (ب) — Anatomy & Embryology (B)"
-        ],
-        "time": "2:00 - 9:30",
-        "place": "المشرحة (الحكومية)"
-      }
-    ]
-  },
-  "events": [
+   ],
+   "youtube": [
     {
-      "date": "2026-12-13",
-      "title": "خلية وأنسجة (أ)",
-      "kind": "exam",
-      "time": "2:00 - 9:30",
-      "place": "معمل الخلية والأنسجة (الحكومية)",
-      "title_en": "Cytology & Histology (A)",
-      "place_en": "Cytology & Histology Lab (Govt.)"
+     "name": "خالد الشوجي",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@dr.khaledshoghy",
+     "name_en": "Khaled El-Shogy",
+     "kind_en": "Theory",
+     "title": "دكتور",
+     "te": "Dr."
     },
     {
-      "date": "2026-12-14",
-      "title": "فيزياء حيوي",
-      "kind": "exam",
-      "time": "2:00 - 9:30",
-      "place": "معمل الفيزياء الحيوي",
-      "title_en": "Biophysics",
-      "place_en": "Biophysics Lab"
+     "name": "فاطمه الخولي",
+     "kind": "عملي",
+     "url": "https://www.youtube.com/@FatimaAlkhouly-e8q",
+     "name_en": "Fatma El-Khouly",
+     "kind_en": "Practical",
+     "title": "ط.ب",
+     "te": "TA"
     },
     {
-      "date": "2026-12-15",
-      "title": "فسيولوجي (أ)",
-      "kind": "exam",
-      "time": "2:00 - 9:30",
-      "place": "معمل الفسيولوجي (الحكومية)",
-      "title_en": "Physiology (A)",
-      "place_en": "Physiology Lab (Govt.)"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "كيمياء عامة",
-      "kind": "exam",
-      "time": "2:00 - 9:30",
-      "place": "معامل الكيمياء الحيوية (الحكومية)",
-      "title_en": "General Chemistry",
-      "place_en": "Biochemistry Labs (Govt.)"
-    },
-    {
-      "date": "2026-12-20",
-      "title": "بيولوجيا (علوم حيوان)",
-      "kind": "exam",
-      "time": "2:00 - 9:30",
-      "place": "معمل الخلية والأنسجة (الأهلية)",
-      "title_en": "Biology (Zoology)",
-      "place_en": "Cytology & Histology Lab (Private)"
-    },
-    {
-      "date": "2026-12-21",
-      "title": "تشريح وأجنة (أ)",
-      "kind": "exam",
-      "time": "2:00 - 9:30",
-      "place": "المشرحة (الحكومية)",
-      "title_en": "Anatomy & Embryology (A)",
-      "place_en": "Dissection Hall (Govt.)"
+     "name": "انور الشافعي",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@anwarelshafey5828/videos",
+     "name_en": "Anwar El-Shafey",
+     "kind_en": "Theory",
+     "title": "دكتور",
+     "te": "Dr."
     }
-  ],
-  "notes": [],
-  "revision": {
-    "mindmaps": [
+   ],
+   "books": [
+    {
+     "title": "سكاشن الاناتومي كاملة",
+     "files": [
       {
-        "title": "المحاضرة الأولى",
-        "title_en": "Lecture 1",
-        "type": "map",
-        "tree": {
-          "t": "Anatomy: Lecture 1",
-          "a": "أناتومي: المحاضرة الأولى",
-          "c": [
-            {
-              "t": "General Introduction",
-              "a": "مقدمة عامة",
-              "c": [
-                {
-                  "t": "Anatomy and Embryology",
-                  "a": "التشريح والأجنة",
-                  "d": "Anatomy and Embryology under the supervision of Prof. Dr. Seham Said Haddad, Faculty of Veterinary Medicine, National University of Sadat City.",
-                  "da": "عُرفت مادة التشريح والأجنة (Anatomy & Embryology) تحت إشراف الأستاذة الدكتورة سهام سعيد حداد بكلية الطب البيطري - جامعة مدينة السادات الأهلية."
-                },
-                {
-                  "t": "Definition of Anatomy",
-                  "a": "تعريف التشريح",
-                  "c": [
-                    {
-                      "t": "What it is",
-                      "a": "التعريف",
-                      "d": "The study of the form and structure of the organism.",
-                      "da": "هو دراسة شكل وبنية الكائنات الحية."
-                    },
-                    {
-                      "t": "The word anatomy",
-                      "a": "كلمة تشريح",
-                      "d": "The word anatomy means to cut apart.",
-                      "da": "كلمة \"تشريح\" تعني لغةً التقطيع أو القطع (to cut apart)."
-                    },
-                    {
-                      "t": "How it is studied",
-                      "a": "طريقة الدراسة",
-                      "d": "Anatomical studies can be done on preserved carcasses and living animals, both macro- and microscopically.",
-                      "da": "ويمكن إجراء الدراسات التشريحية على الذبائح المحفوظة (preserved carcasses) أو الحيوانات الحية (living animals)، سواء بالطريقة الكبيرة/العينية (macro) أو المجهرية (microscopically)."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "t": "Vet. Anatomy Reference Books",
-              "a": "المراجع العلمية لتوثيق تشريح الحيوان",
-              "d": "Basic, well-known references used by veterinary students.",
-              "da": "يستعين طلاب الطب البيطري بعدة مراجع أساسية ومشهورة، وهي:",
-              "c": [
-                {
-                  "t": "Nickel, Schummer & Seiferle",
-                  "a": "نيكل وشومر وسيفيرل",
-                  "d": "R. Nickel, A. Schummer, E. Seiferle: The Viscera of the Domestic Mammals.",
-                  "da": "كتب \"نيكل وشومر وسيفيرل\" (R. Nickel, A. Schummer, E. Seiferle) مثل كتاب أحشاء الثدييات المنزلية (The Viscera of the Domestic Mammals)."
-                },
-                {
-                  "t": "Textbook of Veterinary Anatomy",
-                  "a": "المرجع في التشريح البيطري",
-                  "d": "Textbook of Veterinary Anatomy by Dyce, Sack, Wensing.",
-                  "da": "كتاب المرجع في التشريح البيطري (Textbook of Veterinary Anatomy) تأليف دايس وساك وونزينغ (Dyce, Sack, Wensing)."
-                },
-                {
-                  "t": "Applied Veterinary Anatomy",
-                  "a": "التشريح البيطري التطبيقي",
-                  "d": "Applied Veterinary Anatomy by de Lahunta and Habel.",
-                  "da": "كتاب التشريح البيطري التطبيقي (Applied Veterinary Anatomy) تأليف دي لاهونتا وهابيل (de Lahunta and Habel)."
-                },
-                {
-                  "t": "Atlas of Veterinary Anatomy",
-                  "a": "أطلس التشريح البيطري",
-                  "d": "Atlas of Veterinary Anatomy for Veterinary Students by Ashraf Sobhy Saber.",
-                  "da": "أطلس التشريح البيطري لطلاب الطب البيطري إعداد د. أشرف صبحي صابر (Atlas of Veterinary Anatomy for Veterinary Students by Ashraf Sobhy Saber)."
-                },
-                {
-                  "t": "Comparative Veterinary Anatomy",
-                  "a": "الجداول المصورة للتشريح البيطري المقارن",
-                  "d": "Comparative Veterinary Anatomy - Illustrated Tables, by the same author, Prof. Dr. Ashraf Sobhy Mohamad Saber, Menoufia University.",
-                  "da": "كتاب الجداول المصورة للتشريح البيطري المقارن (Comparative Veterinary Anatomy - Illustrated Tables) لنفس المؤلف د. أشرف صبحي محمد صابر بجامعة المنوفية."
-                }
-              ]
-            },
-            {
-              "t": "Domestic Animal Species",
-              "a": "أنواع الحيوانات الأليفة ونطاقاتها",
-              "d": "Domestic animals are divided by diet and classification into the following groups.",
-              "da": "تنقسم الحيوانات المنزلية حسب طبيعة غذائها وتصنيفها إلى الفئات التالية:",
-              "c": [
-                {
-                  "t": "Herbivores",
-                  "a": "آكلات الأعشاب",
-                  "c": [
-                    {
-                      "t": "Equidae",
-                      "a": "الخيول",
-                      "d": "Horse, donkey, mule.",
-                      "da": "مثل الحصان (Horse)، الحمار (Donkey)، البغل (Mule)."
-                    },
-                    {
-                      "t": "Large Ruminants",
-                      "a": "مجترات كبيرة",
-                      "d": "Ox / Cow.",
-                      "da": "مثل الثور أو البقر (Ox / Cow)."
-                    },
-                    {
-                      "t": "Small Ruminants",
-                      "a": "مجترات صغيرة",
-                      "d": "Sheep and goat.",
-                      "da": "مثل الأغنام (Sheep) والماعز (Goat)."
-                    },
-                    {
-                      "t": "Tylopoda",
-                      "a": "ذات الخف",
-                      "d": "Camels, Llama.",
-                      "da": "مثل الجمال (Camels)، اللاما (Llama)."
-                    }
-                  ]
-                },
-                {
-                  "t": "Carnivores",
-                  "a": "آكلات اللحوم",
-                  "c": [
-                    {
-                      "t": "Canines",
-                      "a": "الكلبيات",
-                      "d": "Dogs.",
-                      "da": "مثل الكلاب (Dogs)."
-                    },
-                    {
-                      "t": "Felines",
-                      "a": "السنوريات/قططيات",
-                      "d": "Cats.",
-                      "da": "مثل القطط (Cats)."
-                    }
-                  ]
-                },
-                {
-                  "t": "Omnivores",
-                  "a": "آكلات كل شيء",
-                  "c": [
-                    {
-                      "t": "Swines / Pigs",
-                      "a": "الخنازير"
-                    },
-                    {
-                      "t": "Human",
-                      "a": "الإنسان"
-                    }
-                  ]
-                },
-                {
-                  "t": "Existing camel species",
-                  "a": "أنواع الجمال الحالية",
-                  "c": [
-                    {
-                      "t": "Camelus dromedarius",
-                      "a": "Camelus dromedarius",
-                      "d": "One-humped camel.",
-                      "da": "الجمل ذو السنام الواحد."
-                    },
-                    {
-                      "t": "Camelus bactrianus",
-                      "a": "Camelus bactrianus",
-                      "d": "Two-humped camel.",
-                      "da": "الجمل ذو السنامين."
-                    }
-                  ]
-                },
-                {
-                  "t": "Existing Lama species",
-                  "a": "أنواع عائلة اللاما الحالية",
-                  "c": [
-                    {
-                      "t": "Llama",
-                      "a": "لاما"
-                    },
-                    {
-                      "t": "Guanaco",
-                      "a": "جواناكو"
-                    },
-                    {
-                      "t": "Alpaca",
-                      "a": "ألباكا"
-                    },
-                    {
-                      "t": "Vicuna",
-                      "a": "فيكونا"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "t": "Branches of Anatomical Study",
-              "a": "فروع علم التشريح",
-              "c": [
-                {
-                  "t": "I. Macroscopic or Gross Anatomy",
-                  "a": "التشريح العيني/الكبير",
-                  "d": "It describes simple dissection using scalpels, forceps, and scissors, either by the naked eye or with the help of hand lenses or low-power magnification systems.",
-                  "da": "يصف عمليات التشريح البسيطة باستخدام المشارط، والملاقط، والمقصات، إما بالعين المجردة أو بمساعدة العدسات اليدوية أو أنظمة التكبير الضعيفة."
-                },
-                {
-                  "t": "II. Microscopical Anatomy",
-                  "a": "التشريح المجهري",
-                  "d": "It describes the study of the minute structure of cells (Cytology) and tissues (Histology) with the aid of different types of microscopes.",
-                  "da": "يختص بدراسة التراكيب الدقيقة للخلايا ويسمى علم الخلايا (Cytology)، وللأنسجة ويسمى علم الأنسجة (Histology) باستخدام أنواع مختلفة من المجاهر."
-                }
-              ]
-            },
-            {
-              "t": "How to Study Macroscopic Anatomy",
-              "a": "طرق دراسة التشريح العيني",
-              "d": "Macroscopic anatomy is divided into two main parts.",
-              "da": "ينقسم التشريح العيني إلى قسمين رئيسيين:",
-              "c": [
-                {
-                  "t": "A. Topographical Anatomy",
-                  "a": "التشريح الطبوغرافي",
-                  "d": "It covers the anatomy of a particular region of the body, dealing with its different structures and their relative interrelation.",
-                  "da": "يغطي تشريح منطقة معينة من الجسم متعاملاً مع تراكيبها المختلفة وعلاقاتها المتبادلة."
-                },
-                {
-                  "t": "B. Systematic Anatomy",
-                  "a": "التشريح الجهازى أو النظامي",
-                  "d": "The body is regarded as consisting of systems which are similar in origin and are associated in the performance of functions. It includes:",
-                  "da": "يُنظر إلى الجسم على أنه يتكون من أجهزة تشترك في الأصل وتترابط في أداء الوظائف، وتشمل:",
-                  "c": [
-                    {
-                      "t": "Osteology",
-                      "a": "علم العظام",
-                      "d": "The description of the skeleton (bones & cartilages).",
-                      "da": "وصف الهيكل العظمي (العظام والغضاريف)."
-                    },
-                    {
-                      "t": "Syndesmology (Arthrology)",
-                      "a": "علم المفاصل",
-                      "d": "The description of the joints.",
-                      "da": "وصف المفاصل."
-                    },
-                    {
-                      "t": "Myology",
-                      "a": "علم العضلات",
-                      "d": "The description of the muscles and the accessory structures.",
-                      "da": "وصف العضلات والهياكل المساعدة لها."
-                    },
-                    {
-                      "t": "Splanchnology",
-                      "a": "علم الأحشاء",
-                      "d": "The description of the viscera, which includes: digestive, respiratory, urogenital and endocrine system.",
-                      "da": "وصف الأحشاء والتي تشمل: الجهاز الهضمي، الجهاز التنفسي، الجهاز البولي التناسلي، وجهاز الغدد الصماء."
-                    },
-                    {
-                      "t": "Angiology",
-                      "a": "علم الأوعية",
-                      "d": "The description of the organ of circulation (heart, arteries, veins, lymphatics and spleen).",
-                      "da": "وصف أجهزة الدوران (القلب، الشرايين، الأوردة، الجهاز اللمفاوي، والطحال)."
-                    },
-                    {
-                      "t": "Neuroanatomy",
-                      "a": "علم الأعصاب",
-                      "d": "Description of the nervous system.",
-                      "da": "وصف الجهاز العصبي."
-                    },
-                    {
-                      "t": "Esthesiology",
-                      "a": "علم الحواس",
-                      "d": "Esthesiology (sense organs): description of the eye and ear.",
-                      "da": "وصف العين والأذن."
-                    },
-                    {
-                      "t": "Common integument",
-                      "a": "الغلاف المشترك",
-                      "d": "The study of the skin and its structures.",
-                      "da": "دراسة الجلد وملحقاته."
-                    }
-                  ]
-                },
-                {
-                  "t": "C. Other Fields",
-                  "a": "مجالات أخرى لدراسة التشريح",
-                  "c": [
-                    {
-                      "t": "Applied / Clinical Anatomy",
-                      "a": "التشريح التطبيقي أو السريري",
-                      "d": "Application of all anatomical facts on living subject to be able to examine different organs.",
-                      "da": "تطبيق الحقائق التشريحية على الكائن الحي لفحص الأعضاء المختلفة."
-                    },
-                    {
-                      "t": "Surgical Anatomy",
-                      "a": "التشريح الجراحي",
-                      "d": "A subdivision of clinical anatomy which deals with surgical procedures based on anatomical facts such as planning of incisions, approach to deep structures, punctures etc.",
-                      "da": "فرع من التشريح السريري يتعامل مع الإجراءات الجراحية المبنية على حقائق تشريحية (مثل تخطيط الشقوق، الوصول للتراكيب العميقة، الحقن... إلخ)."
-                    },
-                    {
-                      "t": "Surface Anatomy",
-                      "a": "التشريح السطحي",
-                      "d": "Deals with projections (land marks) of internal structures on the surface for the purpose of clinical examination.",
-                      "da": "يتعامل مع إسقاطات وتضاريس التراكيب الداخلية على سطح الجسم لغرض الفحص السريري."
-                    },
-                    {
-                      "t": "Comparative Anatomy",
-                      "a": "التشريح المقارن",
-                      "d": "Comparison of the structure of animal and forms the basis for their classification (structural evolution).",
-                      "da": "مقارنة تراكيب الحيوانات ويمثل أساس تصنيفها (التطور التركيبي)."
-                    },
-                    {
-                      "t": "Special Anatomy",
-                      "a": "التشريح الخاص",
-                      "d": "Description of the structure of a single type or species e.g. birds anatomy and fish anatomy.",
-                      "da": "وصف تركيب نوع واحد أو صنف منفرد (مثل تشريح الطيور والأسماك)."
-                    },
-                    {
-                      "t": "Instrumental Anatomy",
-                      "a": "التشريح الآلي أو بالأجهزة",
-                      "d": "The use of helpful instruments to visualize deeply seated living structures in action, or hollowed organs prior to any treatment. Many methods are included:",
-                      "da": "استخدام أدوات مساعدة لرؤية التراكيب الحية العميقة أو الأعضاء المجوفة، ويشمل:",
-                      "c": [
-                        {
-                          "t": "Endoscope",
-                          "a": "المنظار",
-                          "d": "By using special optical instruments such as gastro scope, bronchoscope, laparoscope, cystoscope etc.",
-                          "da": "كمنظار المعدة، الشعب الهوائية، البطن، والمثانة."
-                        },
-                        {
-                          "t": "Radiography",
-                          "a": "التصوير بالأشعة",
-                          "d": "By x-ray for recording anatomical structures in the region. Radiography can be done simply (plan radiography) or by the use of contrast media (salt or heavy metals) either by injection or swallowing.",
-                          "da": "باستخدام الأشعة السينية (إما بسيطة أو باستخدام مواد ظليلة للتباين مثل الأملاح أو المعادن الثقيلة)."
-                        },
-                        {
-                          "t": "CAT",
-                          "a": "التصوير المقطعي المحوسب",
-                          "d": "Computerized Aid Tomography (CAT): it is scanning which shows the interior of transverse section of living part.",
-                          "da": "مسح يظهر القطاع العرضي الداخلي للحيوان الحي."
-                        },
-                        {
-                          "t": "Ultrasonography / Sonar",
-                          "a": "الموجات فوق الصوتية",
-                          "d": "It is the study of different anatomical facts and relations especially in moving organs like the heart or the fetus during pregnancy.",
-                          "da": "دراسة الحقائق والعلاقات التشريحية بالأخص للأعضاء المتحركة كقلب الجنين أثناء الحمل."
-                        },
-                        {
-                          "t": "NMR",
-                          "a": "التصوير بالرنين المغناطيسي النووي",
-                          "d": "Nuclear Magnetic resonance (NMR): this technique records the resonance of the protons against the nuclei of the cells when they are exposed to a strong magnetic field. It is the latest method of recording not only anatomical information, but even the physiological and biochemical changes occurring in the tissue before they become evident pathologically. NMR gives minute details more than those recorded by x-rays or CAT scanning.",
-                          "da": "أحدث تقنية تسجل صدى البروتونات داخل نوى الخلايا عند تعرضها لمجال مغناطيسي قوي، وتعطي تفاصيل دقيقة تتجاوز الأشعة السينية أو المقطعية وتشمل التغيرات الفسيولوجية والكيميائية."
-                        }
-                      ]
-                    },
-                    {
-                      "t": "Developmental Anatomy / Embryology",
-                      "a": "تشريح التطور أو الأجنة",
-                      "d": "The study of the developmental changes which occur from the time of fertilization of ovum till birth.",
-                      "da": "دراسة التغيرات التطورية التي تحدث منذ تلقيح البويضة وحتى الولادة."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "t": "Anatomical Directions",
-              "a": "الاتجاهات والمصطلحات التشريحية",
-              "d": "Directional terms come in opposing pairs (like East/West & North/South) and describe relative position, so that the different parts of the body can be described easily.",
-              "da": "لتسهيل وصف أجزاء الجسم المختلفة، تُستخدم مصطلحات اتجاهية متقابلة (مثل شرق/غرب، شمال/جنوب) لوصف المواقع النسبية.",
-              "c": [
-                {
-                  "t": "Note: -al and -ad",
-                  "a": "ملحوظة: النهاية al و ad",
-                  "d": "Note: -al = adjective, e.g., dorsal; -ad = adverb (toward), e.g., dorsad.",
-                  "da": "ملحوظة: النهاية al تدل على صفة مثل Dorsal، والنهاية ad تدل على ظرف بمعنى \"نحو\" مثل Dorsad."
-                },
-                {
-                  "t": "Dorsal / Ventral",
-                  "a": "ظهرى / بطنى",
-                  "c": [
-                    {
-                      "t": "Dorsal",
-                      "a": "ظهرى",
-                      "d": "Directed toward the back [head, neck, trunk & tail]; also applied to manus & pes.",
-                      "da": "متجه نحو الظهر (الرأس، العنق، الجذع، الذيل) ويُطبق أيضاً على اليد والقدم (Manus & Pes)."
-                    },
-                    {
-                      "t": "Ventral",
-                      "a": "بطنى",
-                      "d": "Directed toward the belly [head, neck, trunk & tail].",
-                      "da": "متجه نحو البطن (الرأس، العنق، الجذع، الذيل)."
-                    }
-                  ]
-                },
-                {
-                  "t": "Medial / Lateral",
-                  "a": "إنسي / وحشي",
-                  "c": [
-                    {
-                      "t": "Medial",
-                      "a": "إنسي / قريباً من الخط المنصف",
-                      "d": "Directed toward the midline (median plane) [head, neck, trunk, tail, & limbs].",
-                      "da": "متجه نحو خط المنتصف (الخط المنصف للجسم median plane)."
-                    },
-                    {
-                      "t": "Lateral",
-                      "a": "وحشي / جانبي",
-                      "d": "Directed away from the midline, toward the side [head, neck, trunk, tail, & limbs].",
-                      "da": "متجه بعيداً عن خط المنتصف نحو الجانب."
-                    }
-                  ]
-                },
-                {
-                  "t": "Cranial / Caudal / Rostral",
-                  "a": "جمجمي / ذيلي / منقاري",
-                  "c": [
-                    {
-                      "t": "Cranial",
-                      "a": "جمجمي / أمامي",
-                      "d": "Directed toward the cranium (brain case) [neck, trunk, tail, limbs].",
-                      "da": "متجه نحو الجمجمة (أو الرأس/العلبة الدماغية) في العنق والجذع والذيل والأطراف."
-                    },
-                    {
-                      "t": "Caudal",
-                      "a": "ذيلي / خلفي",
-                      "d": "Directed toward the tail (& beyond) [head, neck, trunk, tail, limbs].",
-                      "da": "متجه نحو الذيل (وما بعده) في الرأس والعنق والجذع والأطراف."
-                    },
-                    {
-                      "t": "Rostral",
-                      "a": "منقاري / خطمي",
-                      "d": "Directed toward the nose (beak) [head].",
-                      "da": "متجه نحو الأنف (أو المنقار) ويُستخدم في منطقة الرأس فقط."
-                    }
-                  ]
-                },
-                {
-                  "t": "Proximal / Distal",
-                  "a": "قريب / بعيد",
-                  "c": [
-                    {
-                      "t": "Proximal",
-                      "a": "قريب / داني",
-                      "d": "Directed toward the torso (trunk) [limbs, useful for the tail].",
-                      "da": "متجه نحو الجذع (الجزء القريب من اتصال الطرف بالجذع) في الأطراف أو الذيل."
-                    },
-                    {
-                      "t": "Distal",
-                      "a": "بعيد / قاصي",
-                      "d": "Directed away from the torso (trunk) [limbs, useful for the tail].",
-                      "da": "متجه بعيداً عن الجذع في الأطراف أو الذيل."
-                    }
-                  ]
-                },
-                {
-                  "t": "Manus & Pes",
-                  "a": "القدم اليدوية والقدم الخلفية",
-                  "c": [
-                    {
-                      "t": "Dorsal",
-                      "a": "Dorsal",
-                      "d": "Directed toward the anti-ground (upper) surface of the manus or pes.",
-                      "da": "السطح العلوي (المخالف للأرض) لليد أو القدم."
-                    },
-                    {
-                      "t": "Palmar",
-                      "a": "راحي",
-                      "d": "Directed toward the ground surface of the manus.",
-                      "da": "السطح الملامس للأرض لليد (Manus)."
-                    },
-                    {
-                      "t": "Plantar",
-                      "a": "اخمصي",
-                      "d": "Directed toward the ground surface of the pes.",
-                      "da": "السطح الملامس للأرض للقدم (Pes)."
-                    }
-                  ]
-                },
-                {
-                  "t": "Other commonly used terms",
-                  "a": "مصطلحات إضافية شائعة",
-                  "c": [
-                    {
-                      "t": "Supra / Inferior (infra)",
-                      "a": "Supra",
-                      "d": "(supra): Above. Inferior (infra): Below.",
-                      "da": "أعلى (أو فوق) / أسفل (أو تحت)."
-                    },
-                    {
-                      "t": "Superficial / Deep (Profundus)",
-                      "a": "Superficial / Deep",
-                      "d": "Superficial: close to surface. Deep (profundus): beneath surface.",
-                      "da": "سطحي (قريب من السطح) / عميق (تحت السطح)."
-                    },
-                    {
-                      "t": "Peripheral",
-                      "a": "Peripheral",
-                      "d": "Peripheral (Peri): the part nearest to the surface.",
-                      "da": "الجزء الأقرب للسطح المحيطي."
-                    },
-                    {
-                      "t": "Parietal / Visceral",
-                      "a": "Parietal / Visceral",
-                      "d": "Parietal: the body wall or the wall of the cavity. Visceral: the viscera or organ in the cavity.",
-                      "da": "جداري (يخص جدار الجسم أو التجويف) / حشوي (يخص الأحشاء أو العضو داخل التجويف)."
-                    },
-                    {
-                      "t": "Somatic",
-                      "a": "Somatic",
-                      "d": "The part of the body other than viscera.",
-                      "da": "الجزء من الجسم غير الأحشاء (الجسمي)."
-                    },
-                    {
-                      "t": "Axial / Abaxial",
-                      "a": "Axial / Abaxial",
-                      "d": "Axial: towards the central line of body or any body part. Abaxial: away from the central line of body or any body part.",
-                      "da": "محوري (نحو الخط المركزي للجسم أو العضو) / جانبى محوري (بعيد عن الخط المركزي)."
-                    },
-                    {
-                      "t": "Dexter / Sinister",
-                      "a": "Dexter / Sinister",
-                      "d": "Dexter means right. Sinister means left.",
-                      "da": "الأيمن (Right) / الأيسر (Left)."
-                    },
-                    {
-                      "t": "Intra / Inter / Sub",
-                      "a": "Intra / Inter / Sub",
-                      "d": "Intra: inside. Inter: between. Sub: under.",
-                      "da": "داخل (Intra) / بين (Inter) / تحت (Sub)."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "t": "Anatomical Planes",
-              "a": "المستويات التشريحية",
-              "c": [
-                {
-                  "t": "A. Planes of the Trunk",
-                  "a": "مستويات الجذع",
-                  "c": [
-                    {
-                      "t": "The Median Plane",
-                      "a": "المستوى المنصف",
-                      "d": "Divides the trunk into equal right and left halves.",
-                      "da": "يقسم الجذع إلى نصفين متساويين أيمن وأيسر."
-                    },
-                    {
-                      "t": "The Paramedian (Sagittal) Plane",
-                      "a": "المستوى المجاور للوسط أو السهمي",
-                      "d": "Is parallel to the median plane.",
-                      "da": "يوازي المستوى المنصف."
-                    },
-                    {
-                      "t": "The Transverse Plane",
-                      "a": "المستوى المستعرض",
-                      "d": "Is at right angles to the long axis of the trunk and divides the trunk into cranial and caudal segments.",
-                      "da": "يعامد المحور الطولي للجذع ويقسّمه إلى قطاعين جمجمي (أمامي) وذيلي (خلفي)."
-                    },
-                    {
-                      "t": "The Dorsal (Horizontal) Plane",
-                      "a": "المستوى الظهري أو الأفقي",
-                      "d": "Is at right angles to the median and transverse plane of the trunk (the term frontal plane is not recommended) and divides the trunk into dorsal and ventral segments. NB: the same planes of the trunk can be applied to the head.",
-                      "da": "يعامد المستوى المنصف والمستعرض (لا يُفضل استخدام مصطلح المستوى الجبهي frontal plane)، ويقسم الجذع إلى جزأين ظهري وبطني. (ملاحظة: تنطبق نفس المستويات على الرأس)."
-                    }
-                  ]
-                },
-                {
-                  "t": "B. Planes of the Limbs",
-                  "a": "مستويات الأطراف",
-                  "c": [
-                    {
-                      "t": "Median & Paramedian planes",
-                      "a": "المستويان المنصف والمجاور للوسط",
-                      "d": "As in the trunk.",
-                      "da": "نفس مستويات الجذع."
-                    },
-                    {
-                      "t": "Transverse plane",
-                      "a": "المستوى المستعرض",
-                      "d": "Is at right angles to the long axis of the limb and divides the limb into proximal and distal segments.",
-                      "da": "يعامد المحور الطولي للطرف ويقسّمه إلى جزء داني (proximal) وجزء قاصي (distal)."
-                    },
-                    {
-                      "t": "Dorsal plane",
-                      "a": "المستوى الظهري",
-                      "d": "Is perpendicular to the paramedian and transverse planes and divides the limb into cranial (dorsal) and caudal (palmar/plantar) segments.",
-                      "da": "عمودي على المستويين السهمي والمستعرض، ويقسّم الطرف إلى قطاع جمجمي/ظهري (cranial/dorsal) وقطاع راحي/أخمصي (palmar/plantar)."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "t": "Common Animal Terms",
-              "a": "مصطلحات الحيوانات الشائعة حسب الجنس والعمر",
-              "d": "Animal, male, female, young and family.",
-              "da": "جدول يوضح المسميات الخاصة بكل حيوان حسب جنسه وعمره وفصيلته:",
-              "c": [
-                {
-                  "t": "Dog",
-                  "a": "كلبيات / آكلات لحوم",
-                  "d": "Male: dog. Female: bitch. Young: puppy. Family: Carnivores / Canine.",
-                  "da": "الذكر: Dog (كلب). الأنثى: Bitch (كلبة). الصغير: Puppy (جرو)."
-                },
-                {
-                  "t": "Cat",
-                  "a": "سنوريات / آكلات لحوم",
-                  "d": "Male: tom. Female: queen. Young: kitten. Family: Carnivores / Canine.",
-                  "da": "الذكر: Tom (قط ذكر). الأنثى: Queen (قطة أنثى). الصغير: Kitten (هريرة)."
-                },
-                {
-                  "t": "Pig",
-                  "a": "خنازير / آكلات لحوم وأعشاب",
-                  "d": "Male: boar. Female: sow. Young: pig. Family: Omnivores / Swine.",
-                  "da": "الذكر: Boar (خنزير بري/ذكر). الأنثى: Sow (خنزيرة). الصغير: Pig (خنزير صغير)."
-                },
-                {
-                  "t": "Horse",
-                  "a": "خيول / آكلات أعشاب",
-                  "d": "Male: stallion. Female: mare. Young: foal. Family: Herbivores / Equine.",
-                  "da": "الذكر: Stallion (حصان فحل). الأنثى: Mare (فرس). الصغير: Foal (مهر)."
-                },
-                {
-                  "t": "Cattle",
-                  "a": "مجترات كبيرة / آكلات أعشاب",
-                  "d": "Male: ox (bull). Female: cow. Young: calf. Family: Herbivores / Large ruminant.",
-                  "da": "الذكر: Ox / Bull (ثور). الأنثى: Cow (بقرة). الصغير: Calf (عجل)."
-                },
-                {
-                  "t": "Sheep",
-                  "a": "مجترات صغيرة / آكلات أعشاب",
-                  "d": "Male: ram. Female: ewe. Young: lamb. Family: Herbivores / Small ruminant.",
-                  "da": "الذكر: Ram (كبش). الأنثى: Ewe (نعجة). الصغير: Lamb (حمل)."
-                },
-                {
-                  "t": "Goat",
-                  "a": "مجترات صغيرة / آكلات أعشاب (كبش/ماعز)",
-                  "d": "Male: buck. Female: doe. Young: kid. Family: Herbivores / Small ruminant.",
-                  "da": "الذكر: Buck (تيس). الأنثى: Doe (عنزة). الصغير: Kid (جدي)."
-                }
-              ]
-            }
-          ]
-        },
-        "subject": "anatomy",
-        "id": "lecture-1"
+       "name": "سكاشن الأناتومي.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/book/01-سكاشن_الأناتومي.pdf",
+       "url": "https://mojez.odoo.com/web/content/992?unique=b209642fceb052d44b656bf8b2f1599604dfedcb&download=true"
       }
-    ],
-    "summaries": [],
-    "quizzes": []
+     ],
+     "e": "Complete anatomy dissections"
+    }
+   ],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "lecture 1 1st year 1st term.pptx",
+       "type": "pptx",
+       "path": "files/anatomy/lecture/01-lecture_1_1st_year_1st_term.pptx",
+       "url": "https://mojez.odoo.com/web/content/990?unique=6f0e47a7c196568fdabe6bb1d5e05476002fec8c&download=true"
+      }
+     ],
+     "e": "Lecture 1"
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [],
+     "e": "Lecture 2"
+    },
+    {
+     "title": "المحاضره الثالثة",
+     "files": [
+      {
+       "name": "lecture 3 arthrology.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/lecture/03-lecture_3_arthrology.pdf",
+       "url": "https://mojez.odoo.com/web/content/995?unique=5da285f1facf6bfcc4aff5fb0eb9606459fec295&download=true"
+      }
+     ],
+     "e": "Lecture 3"
+    },
+    {
+     "title": "المحاضره الرابعة",
+     "files": [
+      {
+       "name": "lecture 4 Myology.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/lecture/04-lecture_4_Myology.pdf",
+       "url": "https://mojez.odoo.com/web/content/994?unique=88327e559951b2ad5d194d0cccba900e5f5cc3e3&download=true"
+      }
+     ],
+     "e": "Lecture 4"
+    }
+   ],
+   "sections": [
+    {
+     "title": "السكشن الاول",
+     "files": [
+      {
+       "name": "Anatomy_Section_1 فرقة اولى اهلية.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/section/01-Anatomy_Section_1_فرقة_اولى_اهلية.pdf",
+       "url": "https://mojez.odoo.com/web/content/991?unique=97786436fc58cd9fcc0ae3275f60048a30c6baf3&download=true"
+      }
+     ],
+     "e": "Section 1"
+    },
+    {
+     "title": "السكشن الثاني",
+     "files": [],
+     "e": "Section 2",
+     "video": {
+      "id": "H4CgGiWVMAc",
+      "url": "https://youtu.be/H4CgGiWVMAc",
+      "title": "Scapula and its comparative",
+      "channel": "Fatima Alkhouly",
+      "channel_url": "https://www.youtube.com/@FatimaAlkhouly-e8q"
+     }
+    },
+    {
+     "title": "السكشن الثالث",
+     "files": [
+      {
+       "name": "Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/section/03-Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf",
+       "url": "https://mojez.odoo.com/web/content/993?unique=5edac812e41e98f49e235874b8b97bd13a0d3530&download=true"
+      }
+     ],
+     "e": "Section 3"
+    },
+    {
+     "title": "السكشن الرابع",
+     "files": [],
+     "e": "Section 4",
+     "video": {
+      "id": "2mKeQpirjiI",
+      "url": "https://youtu.be/2mKeQpirjiI",
+      "title": "Radius and ulna+comparative",
+      "channel": "Fatima Alkhouly",
+      "channel_url": "https://www.youtube.com/@FatimaAlkhouly-e8q"
+     }
+    },
+    {
+     "title": "السكشن الخامس",
+     "files": [
+      {
+       "name": "ANATOMY SEC 4    فرقة اولى.pdf",
+       "type": "pdf",
+       "path": "files/anatomy/section/05-ANATOMY_SEC_4_فرقة_اولى.pdf",
+       "url": "https://mojez.odoo.com/web/content/1374?unique=b89ce716b040fc480c17dc1b19cca47a241d4339&download=true"
+      }
+     ],
+     "e": "Section 5"
+    }
+   ],
+   "banks": [
+    {
+     "title": "MCQ",
+     "files": [
+      {
+       "name": "General anatomy MCQ .docx",
+       "type": "docx",
+       "path": "files/anatomy/bank/01-General_anatomy_MCQ_.docx",
+       "url": "https://mojez.odoo.com/web/content/996?unique=fa425afcc37b77e29a6e4b1be1cbeb6e068916fe&download=true"
+      }
+     ],
+     "e": "MCQ"
+    }
+   ]
+  },
+  {
+   "id": "histology",
+   "name": "هيستولوجي",
+   "english": "Histology",
+   "doctors": [
+    {
+     "name": "امين حسانين",
+     "title": "دكتور",
+     "te": "Dr.",
+     "ne": "Amin Hassanin"
+    },
+    {
+     "name": "ريهام حسن",
+     "title": "دكتور",
+     "te": "Dr.",
+     "ne": "Reham Hassan"
+    },
+    {
+     "name": "ايه زكريا",
+     "title": "ط.ب",
+     "te": "TA",
+     "ne": "Aya Zakaria"
+    }
+   ],
+   "youtube": [
+    {
+     "name": "خالد المسلماني",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@prof.dr.khaledelmosalamy-histo",
+     "name_en": "Khaled El-Mosalamy",
+     "kind_en": "Theory",
+     "title": "دكتور",
+     "te": "Dr."
+    },
+    {
+     "name": "ايمان نبيل",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@dr.imannabil",
+     "name_en": "Iman Nabil",
+     "kind_en": "Theory",
+     "title": "دكتور",
+     "te": "Dr."
+    }
+   ],
+   "books": [
+    {
+     "title": "كتاب النظري",
+     "files": [
+      {
+       "name": "Lectures Cytology  Histology (A).pdf",
+       "type": "pdf",
+       "path": "files/histology/book/01-Lectures_Cytology_Histology_(A).pdf",
+       "url": "https://mojez.odoo.com/web/content/1277?unique=c6c3dc5985cded30fcb3f9a8709d92934debbbab&download=true"
+      }
+     ],
+     "e": "Theory book"
+    },
+    {
+     "title": "كتاب العملي",
+     "files": [
+      {
+       "name": "Practical Cytology Histology A.pdf",
+       "type": "pdf",
+       "path": "files/histology/book/02-Practical_Cytology_Histology_A.pdf",
+       "url": "https://mojez.odoo.com/web/content/1278?unique=03f195f704b25f4db4959811da05f83e212d56a7&download=true"
+      }
+     ],
+     "e": "Practical book"
+    }
+   ],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "1. Cytology (Text).pdf",
+       "type": "pdf",
+       "path": "files/histology/lecture/01-1._Cytology_(Text).pdf",
+       "url": "https://mojez.odoo.com/web/content/1058?unique=acf10365ab50a2e2f10c137f747670373288b282&download=true"
+      },
+      {
+       "name": "1. Cytology PDF lecture.pdf",
+       "type": "pdf",
+       "path": "files/histology/lecture/01-1._Cytology_PDF_lecture.pdf",
+       "url": "https://mojez.odoo.com/web/content/1059?unique=94867fcbe7a5f6239b0ca270dbb3c20b0a3877d7&download=true"
+      }
+     ],
+     "e": "Lecture 1"
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [
+      {
+       "name": "2.  Epithelial tissue (Nat. Vet I).pdf",
+       "type": "pdf",
+       "path": "files/histology/lecture/02-2._Epithelial_tissue_(Nat._Vet_I).pdf",
+       "url": "https://mojez.odoo.com/web/content/1060?unique=8b78a056667c425e070c95949769587499fb7cc8&download=true"
+      }
+     ],
+     "e": "Lecture 2"
+    }
+   ],
+   "sections": [
+    {
+     "title": "السكشن الاول",
+     "files": [
+      {
+       "name": "Mordecai histology Section 1 -10   .pdf",
+       "type": "pdf",
+       "path": "files/histology/section/01-Mordecai_histology_Section_1_-10_.pdf",
+       "url": "https://mojez.odoo.com/web/content/1061?unique=48687a859abaaa7a853b7c032f0f14e00a4f3315&download=true"
+      }
+     ],
+     "e": "Section 1"
+    },
+    {
+     "title": "السكشن الثاني",
+     "files": [
+      {
+       "name": "practical section of cytology.pdf",
+       "type": "pdf",
+       "path": "files/histology/section/02-practical_section_of_cytology.pdf",
+       "url": "https://mojez.odoo.com/web/content/1062?unique=2ed27090a443f8d518d98408b51c8f1373b9784e&download=true"
+      }
+     ],
+     "e": "Section 2"
+    },
+    {
+     "title": "السكشن الثالث",
+     "files": [
+      {
+       "name": "practical section of epithelium1.pdf",
+       "type": "pdf",
+       "path": "files/histology/section/03-practical_section_of_epithelium1.pdf",
+       "url": "https://mojez.odoo.com/web/content/1063?unique=70a44623850692180572c2e5d208c28da7b0cd51&download=true"
+      }
+     ],
+     "e": "Section 3"
+    }
+   ],
+   "banks": []
+  },
+  {
+   "id": "biology",
+   "name": "بيولوجي",
+   "english": "Biology",
+   "doctors": [
+    {
+     "name": "نجوى شريبة",
+     "title": "دكتور",
+     "te": "Dr.",
+     "ne": "Nagwa Sheriba"
+    },
+    {
+     "name": "يسرا محمد العبد",
+     "title": "ط.ب",
+     "te": "TA",
+     "ne": "Yosra Mohamed El-Abd"
+    },
+    {
+     "name": "اسماء السيد محمد",
+     "title": "ط.ب",
+     "te": "TA",
+     "ne": "Asmaa El-Sayed Mohamed"
+    }
+   ],
+   "youtube": [
+    {
+     "name": "ولاء سرحان",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@DrWalaaSarhan",
+     "name_en": "Walaa Sarhan",
+     "kind_en": "Theory",
+     "title": "دكتور",
+     "te": "Dr."
+    },
+    {
+     "name": "محمد الطويل",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@ettaweel",
+     "name_en": "Mohamed El-Taweel",
+     "kind_en": "Theory",
+     "title": "دكتور",
+     "te": "Dr."
+    }
+   ],
+   "books": [
+    {
+     "title": "الكتاب النظري",
+     "files": [
+      {
+       "name": "Biology lectures.pdf",
+       "type": "pdf",
+       "path": "files/biology/book/01-Biology_lectures.pdf",
+       "url": "https://mojez.odoo.com/web/content/1275?unique=ad705884f53446dd4efb7b61b75adb144880a83c&download=true"
+      }
+     ],
+     "e": "Theory book"
+    },
+    {
+     "title": "الكتاب العملى",
+     "files": [
+      {
+       "name": "Practical Animal biology.pdf",
+       "type": "pdf",
+       "path": "files/biology/book/02-Practical_Animal_biology.pdf",
+       "url": "https://mojez.odoo.com/web/content/1276?unique=b208077e4c4daa52969dc251a6e69784dbc1eb2e&download=true"
+      }
+     ],
+     "e": "Practical book"
+    }
+   ],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "lec1 introduction to animal biology.pdf",
+       "type": "pdf",
+       "path": "files/biology/lecture/01-lec1_introduction_to_animal_biology.pdf",
+       "url": "https://mojez.odoo.com/web/content/1064?unique=3489a73f0672cdc23f1e5e33b359b7847e31be8c&download=true"
+      },
+      {
+       "name": "lecture1.pdf",
+       "type": "pdf",
+       "path": "files/biology/lecture/01-lecture1.pdf",
+       "url": "https://mojez.odoo.com/web/content/1065?unique=814c1eb1f36d2304ba7c0a074a01e1d349cb623f&download=true"
+      }
+     ],
+     "e": "Lecture 1"
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [
+      {
+       "name": "Lec 2.pdf",
+       "type": "pdf",
+       "path": "files/biology/lecture/02-Lec_2.pdf",
+       "url": "https://mojez.odoo.com/web/content/1066?unique=182d1f6d2351d42f85415267e5248b4afc7dff04&download=true"
+      }
+     ],
+     "e": "Lecture 2"
+    },
+    {
+     "title": "المحاضره الثالثة",
+     "files": [
+      {
+       "name": "Lec 3.pdf",
+       "type": "pdf",
+       "path": "files/biology/lecture/03-Lec_3.pdf",
+       "url": "https://mojez.odoo.com/web/content/1067?unique=36300de3fcb994d586b885f28ec00cf20f8b3fee&download=true"
+      }
+     ],
+     "e": "Lecture 3"
+    },
+    {
+     "title": "المحاضره الرابعة",
+     "files": [
+      {
+       "name": "Lec 4.pdf",
+       "type": "pdf",
+       "path": "files/biology/lecture/04-Lec_4.pdf",
+       "url": "https://mojez.odoo.com/web/content/1068?unique=b1cafdd30fbd69bca85944e89826a76e0ab5bd73&download=true"
+      }
+     ],
+     "e": "Lecture 4"
+    }
+   ],
+   "sections": [
+    {
+     "title": "السكشن الاول",
+     "files": [
+      {
+       "name": "Section 1.pdf",
+       "type": "pdf",
+       "path": "files/biology/section/01-Section_1.pdf",
+       "url": "https://mojez.odoo.com/web/content/1069?unique=f8b31fb25eb084aa2fdb6fa8fc6821616b553e39&download=true"
+      }
+     ],
+     "e": "Section 1"
+    },
+    {
+     "title": "السكشن الثاني",
+     "files": [],
+     "e": "Section 2"
+    },
+    {
+     "title": "السكشن الثالث",
+     "files": [],
+     "e": "Section 3"
+    },
+    {
+     "title": "السكشن الرابع",
+     "files": [],
+     "e": "Section 4"
+    },
+    {
+     "title": "السكشن الخامس",
+     "files": [],
+     "e": "Section 5"
+    }
+   ],
+   "banks": [
+    {
+     "title": "MCQ",
+     "files": [
+      {
+       "name": "1 Qiestion Banck of Animal Biology.pdf",
+       "type": "pdf",
+       "path": "files/biology/bank/01-1_Qiestion_Banck_of_Animal_Biology.pdf",
+       "url": "https://mojez.odoo.com/web/content/1070?unique=0f4512332b52eb230533cad0b46175fd044bd390&download=true"
+      }
+     ],
+     "e": "MCQ"
+    }
+   ]
+  },
+  {
+   "id": "biophysics",
+   "name": "بيوفيزياء",
+   "english": "Biophysics",
+   "doctors": [
+    {
+     "name": "سعيد القطلاوي",
+     "title": "دكتور",
+     "te": "Dr.",
+     "ne": "Said El-Qatlawy"
+    },
+    {
+     "name": "ساره علي عبدالمنعم",
+     "title": "دكتور",
+     "te": "Dr.",
+     "ne": "Sara Ali Abdelmoneim"
+    },
+    {
+     "name": "احمد مصطفي السيد",
+     "title": "أ",
+     "te": "Mr.",
+     "ne": "Ahmed Mostafa El-Sayed"
+    }
+   ],
+   "youtube": [
+    {
+     "name": "احمد النجار",
+     "kind": "عملي",
+     "url": "https://www.youtube.com/@ahmedelnagar333",
+     "name_en": "Ahmed El-Naggar",
+     "kind_en": "Practical",
+     "title": "أ",
+     "te": "Mr."
+    }
+   ],
+   "books": [],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "1.pdf",
+       "type": "pdf",
+       "path": "files/biophysics/lecture/01-1.pdf",
+       "url": "https://mojez.odoo.com/web/content/1007?unique=913c45f48a89bd226d0d609be6f29d271b8519d4&download=true"
+      }
+     ],
+     "e": "Lecture 1"
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [
+      {
+       "name": "2.pdf",
+       "type": "pdf",
+       "path": "files/biophysics/lecture/02-2.pdf",
+       "url": "https://mojez.odoo.com/web/content/1008?unique=16da5023bbd9041786004d0db2860d8933885348&download=true"
+      }
+     ],
+     "e": "Lecture 2"
+    }
+   ],
+   "sections": [
+    {
+     "title": "السكشن الاول",
+     "files": [],
+     "e": "Section 1",
+     "video": {
+      "id": "bnHaqK0GQZ8",
+      "url": "https://youtu.be/bnHaqK0GQZ8",
+      "title": "البندول البسيط",
+      "channel": "Ahmed ELnagar",
+      "channel_url": "https://www.youtube.com/@ahmedelnagar333"
+     }
+    },
+    {
+     "title": "السكشن الثاني",
+     "files": [],
+     "e": "Section 2",
+     "video": {
+      "id": "l7UqmP9SSiU",
+      "url": "https://youtu.be/l7UqmP9SSiU",
+      "title": "تعيين معامل اللزوجة",
+      "channel": "Ahmed ELnagar",
+      "channel_url": "https://www.youtube.com/@ahmedelnagar333"
+     }
+    },
+    {
+     "title": "السكشن الثالث",
+     "files": [],
+     "e": "Section 3"
+    }
+   ],
+   "banks": []
+  },
+  {
+   "id": "general-chemistry",
+   "name": "الكيمياء العامة",
+   "english": "General Chemistry",
+   "doctors": [
+    {
+     "name": "فايز عيسي",
+     "title": "دكتور",
+     "te": "Dr.",
+     "ne": "Fayez Eissa"
+    },
+    {
+     "name": "خالد الكيلاني",
+     "title": "دكتور",
+     "te": "Dr.",
+     "ne": "Khaled El-Kilani"
+    },
+    {
+     "name": "هاجر ياسر",
+     "title": "ط.ب",
+     "te": "TA",
+     "ne": "Hager Yasser"
+    },
+    {
+     "name": "فاطمه محمد صابر",
+     "title": "ط.ب",
+     "te": "TA",
+     "ne": "Fatma Mohamed Saber"
+    }
+   ],
+   "youtube": [
+    {
+     "name": "ولاء سرحان",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@DrWalaaSarhan",
+     "name_en": "Walaa Sarhan",
+     "kind_en": "Theory",
+     "title": "دكتور",
+     "te": "Dr."
+    },
+    {
+     "name": "محمد الطويل",
+     "kind": "نظري",
+     "url": "https://www.youtube.com/@ettaweel",
+     "name_en": "Mohamed El-Taweel",
+     "kind_en": "Theory",
+     "title": "دكتور",
+     "te": "Dr."
+    }
+   ],
+   "books": [],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "Lect 1 & 2.pdf",
+       "type": "pdf",
+       "path": "files/general-chemistry/lecture/01-Lect_1_&_2.pdf",
+       "url": "https://mojez.odoo.com/web/content/1009?unique=ee9a448f496920f4c21e0d3c4c2ad4a8c230c9b4&download=true"
+      }
+     ],
+     "e": "Lecture 1"
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [
+      {
+       "name": "Lect 3.pdf",
+       "type": "pdf",
+       "path": "files/general-chemistry/lecture/02-Lect_3.pdf",
+       "url": "https://mojez.odoo.com/web/content/1010?unique=fc040fe0a445aae0f4832f4d81ab286b19814030&download=true"
+      }
+     ],
+     "e": "Lecture 2"
+    },
+    {
+     "title": "المحاضره الثالثة",
+     "files": [
+      {
+       "name": "Lecture 4.pdf",
+       "type": "pdf",
+       "path": "files/general-chemistry/lecture/03-Lecture_4.pdf",
+       "url": "https://mojez.odoo.com/web/content/1011?unique=18d270d8392ecb364294b4aa30b96fb3f28fc237&download=true"
+      }
+     ],
+     "e": "Lecture 3"
+    }
+   ],
+   "sections": [
+    {
+     "title": "السكشن الاول",
+     "files": [
+      {
+       "name": "Mordecai bio chemistry Section Lab Safety  1-10 .pdf",
+       "type": "pdf",
+       "path": "files/general-chemistry/section/01-Mordecai_bio_chemistry_Section_Lab_Safety_1-10_.pdf",
+       "url": "https://mojez.odoo.com/web/content/1012?unique=f957eadbb1eeb34e816f23deee22f188b4c13d97&download=true"
+      }
+     ],
+     "e": "Section 1"
+    },
+    {
+     "title": "السكشن الثاني",
+     "files": [],
+     "e": "Section 2"
+    },
+    {
+     "title": "السكشن الثالث",
+     "files": [],
+     "e": "Section 3"
+    }
+   ],
+   "banks": []
+  },
+  {
+   "id": "terminology",
+   "name": "لغة ومصطلحات",
+   "english": "Terminology",
+   "doctors": [
+    {
+     "name": "عباس فتحي",
+     "title": "دكتور",
+     "te": "Dr.",
+     "ne": "Abbas Fathy"
+    }
+   ],
+   "youtube": [],
+   "books": [],
+   "lectures": [
+    {
+     "title": "المحاضره الاولي",
+     "files": [
+      {
+       "name": "1 Parts of the medical term-1.pdf",
+       "type": "pdf",
+       "path": "files/terminology/lecture/01-1_Parts_of_the_medical_term-1.pdf",
+       "url": "https://mojez.odoo.com/web/content/1004?unique=a2768a00cd62431b8f45aca09b0159d7f65304f5&download=true"
+      }
+     ],
+     "e": "Lecture 1"
+    },
+    {
+     "title": "المحاضره الثانية",
+     "files": [
+      {
+       "name": "1 Parts of the medical term -2.pdf",
+       "type": "pdf",
+       "path": "files/terminology/lecture/02-1_Parts_of_the_medical_term_-2.pdf",
+       "url": "https://mojez.odoo.com/web/content/1005?unique=44c3e1cc9ba3556e1a2af72b631e33c416a6d1f4&download=true"
+      }
+     ],
+     "e": "Lecture 2"
+    },
+    {
+     "title": "المحاضره الثالثة",
+     "files": [
+      {
+       "name": "2 Positional terms.pdf",
+       "type": "pdf",
+       "path": "files/terminology/lecture/03-2_Positional_terms.pdf",
+       "url": "https://mojez.odoo.com/web/content/1006?unique=8c5f998f8946191db8e994c59a7afa37e86cc9f5&download=true"
+      }
+     ],
+     "e": "Lecture 3"
+    }
+   ],
+   "sections": [],
+   "banks": []
+  },
+  {
+   "id": "community",
+   "name": "قضايا مجتمعية",
+   "english": "Community Issues",
+   "doctors": [],
+   "youtube": [],
+   "books": [],
+   "lectures": [],
+   "sections": [],
+   "banks": []
   }
+ ],
+ "doctorsPage": {
+  "title": "روشتة",
+  "heading": "لو انت تايه ومحتاج مساعدة الصفحة دي ليك.",
+  "note": "الترشيحات دي خلاصة تجربة وأراء إخواتنا السينيورز اللي سبقونا في الكلية.",
+  "title_en": "Guide",
+  "heading_en": "If you're lost and need help, this page is for you.",
+  "note_en": "These picks are the distilled experience and opinions of our senior colleagues who were at the faculty before us.",
+  "heading_f": "لو انتي تايهة ومحتاجة مساعدة الصفحة دي ليكي."
+ },
+ "contact": {
+  "email": "motoon144@gmail.com"
+ },
+ "practical": {
+  "title": "جدول العملي",
+  "columns": [
+   "التاريخ",
+   "المقررات",
+   "موعد الامتحان",
+   "المكان"
+  ],
+  "rows": [
+   {
+    "date": "الأحد 2026/12/13",
+    "courses": [
+     "خلية وأنسجة (أ) — Cytology & Histology (A)"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "معمل الخلية والأنسجة (الحكومية)"
+   },
+   {
+    "date": "الاثنين 2026/12/14",
+    "courses": [
+     "فيزياء حيوي — Biophysics"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "معمل الفيزياء الحيوي"
+   },
+   {
+    "date": "الثلاثاء 2026/12/15",
+    "courses": [
+     "فسيولوجي (أ) — Physiology A"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "معمل الفسيولوجي (الحكومية)"
+   },
+   {
+    "date": "الخميس 2026/12/17",
+    "courses": [
+     "كيمياء عامة — General Chemistry"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "معامل الكيمياء الحيوية (الحكومية)"
+   },
+   {
+    "date": "الأحد 2026/12/20",
+    "courses": [
+     "بيولوجيا (علوم حيوان) — Biology (Zoology)"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "معمل الخلية والأنسجة (الأهلية)"
+   },
+   {
+    "date": "الاثنين 2026/12/21",
+    "courses": [
+     "تشريح وأجنة (أ) — Anatomy & Embryology (A)",
+     "تشريح وأجنة (ب) — Anatomy & Embryology (B)"
+    ],
+    "time": "2:00 - 9:30",
+    "place": "المشرحة (الحكومية)"
+   }
+  ]
+ },
+ "events": [
+  {
+   "date": "2026-12-13",
+   "title": "خلية وأنسجة (أ)",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "معمل الخلية والأنسجة (الحكومية)",
+   "title_en": "Cytology & Histology (A)",
+   "place_en": "Cytology & Histology Lab (Govt.)"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "فيزياء حيوي",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "معمل الفيزياء الحيوي",
+   "title_en": "Biophysics",
+   "place_en": "Biophysics Lab"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "فسيولوجي (أ)",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "معمل الفسيولوجي (الحكومية)",
+   "title_en": "Physiology (A)",
+   "place_en": "Physiology Lab (Govt.)"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "كيمياء عامة",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "معامل الكيمياء الحيوية (الحكومية)",
+   "title_en": "General Chemistry",
+   "place_en": "Biochemistry Labs (Govt.)"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "بيولوجيا (علوم حيوان)",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "معمل الخلية والأنسجة (الأهلية)",
+   "title_en": "Biology (Zoology)",
+   "place_en": "Cytology & Histology Lab (Private)"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "تشريح وأجنة (أ)",
+   "kind": "exam",
+   "time": "2:00 - 9:30",
+   "place": "المشرحة (الحكومية)",
+   "title_en": "Anatomy & Embryology (A)",
+   "place_en": "Dissection Hall (Govt.)"
+  }
+ ],
+ "notes": [],
+ "revision": {
+  "mindmaps": [
+   {
+    "title": "المحاضرة الأولى",
+    "title_en": "Lecture 1",
+    "type": "map",
+    "tree": {
+     "t": "Anatomy: Lecture 1",
+     "a": "أناتومي: المحاضرة الأولى",
+     "c": [
+      {
+       "t": "General Introduction",
+       "a": "مقدمة عامة",
+       "c": [
+        {
+         "t": "Anatomy and Embryology",
+         "a": "التشريح والأجنة",
+         "d": "Anatomy is the study of the form and structure of the body. Embryology is the study of how the body develops before birth.",
+         "da": "التشريح (Anatomy) هو علم شكل الجسم وتركيبه. والأجنة (Embryology) هي علم نمو الجسم قبل الولادة."
+        },
+        {
+         "t": "Definition of Anatomy",
+         "a": "تعريف التشريح",
+         "c": [
+          {
+           "t": "What it is",
+           "a": "التعريف",
+           "d": "The study of the form and structure of the organism.",
+           "da": "هو دراسة شكل وبنية الكائنات الحية."
+          },
+          {
+           "t": "The word anatomy",
+           "a": "كلمة تشريح",
+           "d": "The word anatomy means to cut apart.",
+           "da": "كلمة \"تشريح\" تعني لغةً التقطيع أو القطع (to cut apart)."
+          },
+          {
+           "t": "How it is studied",
+           "a": "طريقة الدراسة",
+           "d": "Anatomical studies can be done on preserved carcasses and living animals, both macro- and microscopically.",
+           "da": "ويمكن إجراء الدراسات التشريحية على الذبائح المحفوظة (preserved carcasses) أو الحيوانات الحية (living animals)، سواء بالطريقة الكبيرة/العينية (macro) أو المجهرية (microscopically)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Vet. Anatomy Reference Books",
+       "a": "المراجع العلمية لتوثيق تشريح الحيوان",
+       "d": "Basic, well-known references used by veterinary students.",
+       "da": "يستعين طلاب الطب البيطري بعدة مراجع أساسية ومشهورة، وهي:",
+       "c": [
+        {
+         "t": "Nickel, Schummer & Seiferle",
+         "a": "نيكل وشومر وسيفيرل",
+         "d": "R. Nickel, A. Schummer, E. Seiferle: The Viscera of the Domestic Mammals.",
+         "da": "كتب \"نيكل وشومر وسيفيرل\" (R. Nickel, A. Schummer, E. Seiferle) مثل كتاب أحشاء الثدييات المنزلية (The Viscera of the Domestic Mammals)."
+        },
+        {
+         "t": "Textbook of Veterinary Anatomy",
+         "a": "المرجع في التشريح البيطري",
+         "d": "Textbook of Veterinary Anatomy by Dyce, Sack, Wensing.",
+         "da": "كتاب المرجع في التشريح البيطري (Textbook of Veterinary Anatomy) تأليف دايس وساك وونزينغ (Dyce, Sack, Wensing)."
+        },
+        {
+         "t": "Applied Veterinary Anatomy",
+         "a": "التشريح البيطري التطبيقي",
+         "d": "Applied Veterinary Anatomy by de Lahunta and Habel.",
+         "da": "كتاب التشريح البيطري التطبيقي (Applied Veterinary Anatomy) تأليف دي لاهونتا وهابيل (de Lahunta and Habel)."
+        },
+        {
+         "t": "Atlas of Veterinary Anatomy",
+         "a": "أطلس التشريح البيطري",
+         "d": "Atlas of Veterinary Anatomy for Veterinary Students by Ashraf Sobhy Saber.",
+         "da": "أطلس التشريح البيطري لطلاب الطب البيطري إعداد د. أشرف صبحي صابر (Atlas of Veterinary Anatomy for Veterinary Students by Ashraf Sobhy Saber)."
+        },
+        {
+         "t": "Comparative Veterinary Anatomy",
+         "a": "الجداول المصورة للتشريح البيطري المقارن",
+         "d": "Comparative Veterinary Anatomy - Illustrated Tables, by the same author, Prof. Dr. Ashraf Sobhy Mohamad Saber, Menoufia University.",
+         "da": "كتاب الجداول المصورة للتشريح البيطري المقارن (Comparative Veterinary Anatomy - Illustrated Tables) لنفس المؤلف د. أشرف صبحي محمد صابر بجامعة المنوفية."
+        }
+       ]
+      },
+      {
+       "t": "Domestic Animal Species",
+       "a": "أنواع الحيوانات الأليفة ونطاقاتها",
+       "d": "Domestic animals are divided by diet and classification into the following groups.",
+       "da": "تنقسم الحيوانات المنزلية حسب طبيعة غذائها وتصنيفها إلى الفئات التالية:",
+       "c": [
+        {
+         "t": "Herbivores",
+         "a": "آكلات الأعشاب",
+         "c": [
+          {
+           "t": "Equidae",
+           "a": "الخيول",
+           "d": "Horse, donkey, mule.",
+           "da": "مثل الحصان (Horse)، الحمار (Donkey)، البغل (Mule)."
+          },
+          {
+           "t": "Large Ruminants",
+           "a": "مجترات كبيرة",
+           "d": "Ox / Cow.",
+           "da": "مثل الثور أو البقر (Ox / Cow)."
+          },
+          {
+           "t": "Small Ruminants",
+           "a": "مجترات صغيرة",
+           "d": "Sheep and goat.",
+           "da": "مثل الأغنام (Sheep) والماعز (Goat)."
+          },
+          {
+           "t": "Tylopoda",
+           "a": "ذات الخف",
+           "d": "Camels, Llama.",
+           "da": "مثل الجمال (Camels)، اللاما (Llama)."
+          }
+         ]
+        },
+        {
+         "t": "Carnivores",
+         "a": "آكلات اللحوم",
+         "c": [
+          {
+           "t": "Canines",
+           "a": "الكلبيات",
+           "d": "Dogs.",
+           "da": "مثل الكلاب (Dogs)."
+          },
+          {
+           "t": "Felines",
+           "a": "السنوريات/قططيات",
+           "d": "Cats.",
+           "da": "مثل القطط (Cats)."
+          }
+         ]
+        },
+        {
+         "t": "Omnivores",
+         "a": "آكلات كل شيء",
+         "c": [
+          {
+           "t": "Swines / Pigs",
+           "a": "الخنازير"
+          },
+          {
+           "t": "Human",
+           "a": "الإنسان"
+          }
+         ]
+        },
+        {
+         "t": "Existing camel species",
+         "a": "أنواع الجمال الحالية",
+         "c": [
+          {
+           "t": "Camelus dromedarius",
+           "a": "Camelus dromedarius",
+           "d": "One-humped camel.",
+           "da": "الجمل ذو السنام الواحد."
+          },
+          {
+           "t": "Camelus bactrianus",
+           "a": "Camelus bactrianus",
+           "d": "Two-humped camel.",
+           "da": "الجمل ذو السنامين."
+          }
+         ]
+        },
+        {
+         "t": "Existing Lama species",
+         "a": "أنواع عائلة اللاما الحالية",
+         "c": [
+          {
+           "t": "Llama",
+           "a": "لاما"
+          },
+          {
+           "t": "Guanaco",
+           "a": "جواناكو"
+          },
+          {
+           "t": "Alpaca",
+           "a": "ألباكا"
+          },
+          {
+           "t": "Vicuna",
+           "a": "فيكونا"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Branches of Anatomical Study",
+       "a": "فروع علم التشريح",
+       "c": [
+        {
+         "t": "I. Macroscopic or Gross Anatomy",
+         "a": "التشريح العيني/الكبير",
+         "d": "It describes simple dissection using scalpels, forceps, and scissors, either by the naked eye or with the help of hand lenses or low-power magnification systems.",
+         "da": "يصف عمليات التشريح البسيطة باستخدام المشارط، والملاقط، والمقصات، إما بالعين المجردة أو بمساعدة العدسات اليدوية أو أنظمة التكبير الضعيفة."
+        },
+        {
+         "t": "II. Microscopical Anatomy",
+         "a": "التشريح المجهري",
+         "d": "It describes the study of the minute structure of cells (Cytology) and tissues (Histology) with the aid of different types of microscopes.",
+         "da": "يختص بدراسة التراكيب الدقيقة للخلايا ويسمى علم الخلايا (Cytology)، وللأنسجة ويسمى علم الأنسجة (Histology) باستخدام أنواع مختلفة من المجاهر."
+        }
+       ]
+      },
+      {
+       "t": "How to Study Macroscopic Anatomy",
+       "a": "طرق دراسة التشريح العيني",
+       "d": "Macroscopic anatomy is divided into two main parts.",
+       "da": "ينقسم التشريح العيني إلى قسمين رئيسيين:",
+       "c": [
+        {
+         "t": "A. Topographical Anatomy",
+         "a": "التشريح الطبوغرافي",
+         "d": "It covers the anatomy of a particular region of the body, dealing with its different structures and their relative interrelation.",
+         "da": "يغطي تشريح منطقة معينة من الجسم متعاملاً مع تراكيبها المختلفة وعلاقاتها المتبادلة."
+        },
+        {
+         "t": "B. Systematic Anatomy",
+         "a": "التشريح الجهازى أو النظامي",
+         "d": "The body is regarded as consisting of systems which are similar in origin and are associated in the performance of functions. It includes:",
+         "da": "يُنظر إلى الجسم على أنه يتكون من أجهزة تشترك في الأصل وتترابط في أداء الوظائف، وتشمل:",
+         "c": [
+          {
+           "t": "Osteology",
+           "a": "علم العظام",
+           "d": "The description of the skeleton (bones & cartilages).",
+           "da": "وصف الهيكل العظمي (العظام والغضاريف)."
+          },
+          {
+           "t": "Syndesmology (Arthrology)",
+           "a": "علم المفاصل",
+           "d": "The description of the joints.",
+           "da": "وصف المفاصل."
+          },
+          {
+           "t": "Myology",
+           "a": "علم العضلات",
+           "d": "The description of the muscles and the accessory structures.",
+           "da": "وصف العضلات والهياكل المساعدة لها."
+          },
+          {
+           "t": "Splanchnology",
+           "a": "علم الأحشاء",
+           "d": "The description of the viscera, which includes: digestive, respiratory, urogenital and endocrine system.",
+           "da": "وصف الأحشاء والتي تشمل: الجهاز الهضمي، الجهاز التنفسي، الجهاز البولي التناسلي، وجهاز الغدد الصماء."
+          },
+          {
+           "t": "Angiology",
+           "a": "علم الأوعية",
+           "d": "The description of the organ of circulation (heart, arteries, veins, lymphatics and spleen).",
+           "da": "وصف أجهزة الدوران (القلب، الشرايين، الأوردة، الجهاز اللمفاوي، والطحال)."
+          },
+          {
+           "t": "Neuroanatomy",
+           "a": "علم الأعصاب",
+           "d": "Description of the nervous system.",
+           "da": "وصف الجهاز العصبي."
+          },
+          {
+           "t": "Esthesiology",
+           "a": "علم الحواس",
+           "d": "Esthesiology (sense organs): description of the eye and ear.",
+           "da": "وصف العين والأذن."
+          },
+          {
+           "t": "Common integument",
+           "a": "الغلاف المشترك",
+           "d": "The study of the skin and its structures.",
+           "da": "دراسة الجلد وملحقاته."
+          }
+         ]
+        },
+        {
+         "t": "C. Other Fields",
+         "a": "مجالات أخرى لدراسة التشريح",
+         "c": [
+          {
+           "t": "Applied / Clinical Anatomy",
+           "a": "التشريح التطبيقي أو السريري",
+           "d": "Application of all anatomical facts on living subject to be able to examine different organs.",
+           "da": "تطبيق الحقائق التشريحية على الكائن الحي لفحص الأعضاء المختلفة."
+          },
+          {
+           "t": "Surgical Anatomy",
+           "a": "التشريح الجراحي",
+           "d": "A subdivision of clinical anatomy which deals with surgical procedures based on anatomical facts such as planning of incisions, approach to deep structures, punctures etc.",
+           "da": "فرع من التشريح السريري يتعامل مع الإجراءات الجراحية المبنية على حقائق تشريحية (مثل تخطيط الشقوق، الوصول للتراكيب العميقة، الحقن... إلخ)."
+          },
+          {
+           "t": "Surface Anatomy",
+           "a": "التشريح السطحي",
+           "d": "Deals with projections (land marks) of internal structures on the surface for the purpose of clinical examination.",
+           "da": "يتعامل مع إسقاطات وتضاريس التراكيب الداخلية على سطح الجسم لغرض الفحص السريري."
+          },
+          {
+           "t": "Comparative Anatomy",
+           "a": "التشريح المقارن",
+           "d": "Comparison of the structure of animal and forms the basis for their classification (structural evolution).",
+           "da": "مقارنة تراكيب الحيوانات ويمثل أساس تصنيفها (التطور التركيبي)."
+          },
+          {
+           "t": "Special Anatomy",
+           "a": "التشريح الخاص",
+           "d": "Description of the structure of a single type or species e.g. birds anatomy and fish anatomy.",
+           "da": "وصف تركيب نوع واحد أو صنف منفرد (مثل تشريح الطيور والأسماك)."
+          },
+          {
+           "t": "Instrumental Anatomy",
+           "a": "التشريح الآلي أو بالأجهزة",
+           "d": "The use of helpful instruments to visualize deeply seated living structures in action, or hollowed organs prior to any treatment. Many methods are included:",
+           "da": "استخدام أدوات مساعدة لرؤية التراكيب الحية العميقة أو الأعضاء المجوفة، ويشمل:",
+           "c": [
+            {
+             "t": "Endoscope",
+             "a": "المنظار",
+             "d": "By using special optical instruments such as gastro scope, bronchoscope, laparoscope, cystoscope etc.",
+             "da": "كمنظار المعدة، الشعب الهوائية، البطن، والمثانة."
+            },
+            {
+             "t": "Radiography",
+             "a": "التصوير بالأشعة",
+             "d": "By x-ray for recording anatomical structures in the region. Radiography can be done simply (plan radiography) or by the use of contrast media (salt or heavy metals) either by injection or swallowing.",
+             "da": "باستخدام الأشعة السينية (إما بسيطة أو باستخدام مواد ظليلة للتباين مثل الأملاح أو المعادن الثقيلة)."
+            },
+            {
+             "t": "CAT",
+             "a": "التصوير المقطعي المحوسب",
+             "d": "Computerized Aid Tomography (CAT): it is scanning which shows the interior of transverse section of living part.",
+             "da": "مسح يظهر القطاع العرضي الداخلي للحيوان الحي."
+            },
+            {
+             "t": "Ultrasonography / Sonar",
+             "a": "الموجات فوق الصوتية",
+             "d": "It is the study of different anatomical facts and relations especially in moving organs like the heart or the fetus during pregnancy.",
+             "da": "دراسة الحقائق والعلاقات التشريحية بالأخص للأعضاء المتحركة كقلب الجنين أثناء الحمل."
+            },
+            {
+             "t": "NMR",
+             "a": "التصوير بالرنين المغناطيسي النووي",
+             "d": "Nuclear Magnetic resonance (NMR): this technique records the resonance of the protons against the nuclei of the cells when they are exposed to a strong magnetic field. It is the latest method of recording not only anatomical information, but even the physiological and biochemical changes occurring in the tissue before they become evident pathologically. NMR gives minute details more than those recorded by x-rays or CAT scanning.",
+             "da": "أحدث تقنية تسجل صدى البروتونات داخل نوى الخلايا عند تعرضها لمجال مغناطيسي قوي، وتعطي تفاصيل دقيقة تتجاوز الأشعة السينية أو المقطعية وتشمل التغيرات الفسيولوجية والكيميائية."
+            }
+           ]
+          },
+          {
+           "t": "Developmental Anatomy / Embryology",
+           "a": "تشريح التطور أو الأجنة",
+           "d": "The study of the developmental changes which occur from the time of fertilization of ovum till birth.",
+           "da": "دراسة التغيرات التطورية التي تحدث منذ تلقيح البويضة وحتى الولادة."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Anatomical Directions",
+       "a": "الاتجاهات والمصطلحات التشريحية",
+       "d": "Directional terms come in opposing pairs (like East/West & North/South) and describe relative position, so that the different parts of the body can be described easily.",
+       "da": "لتسهيل وصف أجزاء الجسم المختلفة، تُستخدم مصطلحات اتجاهية متقابلة (مثل شرق/غرب، شمال/جنوب) لوصف المواقع النسبية.",
+       "c": [
+        {
+         "t": "Note: -al and -ad",
+         "a": "ملحوظة: النهاية al و ad",
+         "d": "Note: -al = adjective, e.g., dorsal; -ad = adverb (toward), e.g., dorsad.",
+         "da": "ملحوظة: النهاية al تدل على صفة مثل Dorsal، والنهاية ad تدل على ظرف بمعنى \"نحو\" مثل Dorsad."
+        },
+        {
+         "t": "Dorsal / Ventral",
+         "a": "ظهرى / بطنى",
+         "c": [
+          {
+           "t": "Dorsal",
+           "a": "ظهرى",
+           "d": "Directed toward the back [head, neck, trunk & tail]; also applied to manus & pes.",
+           "da": "متجه نحو الظهر (الرأس، العنق، الجذع، الذيل) ويُطبق أيضاً على اليد والقدم (Manus & Pes)."
+          },
+          {
+           "t": "Ventral",
+           "a": "بطنى",
+           "d": "Directed toward the belly [head, neck, trunk & tail].",
+           "da": "متجه نحو البطن (الرأس، العنق، الجذع، الذيل)."
+          }
+         ]
+        },
+        {
+         "t": "Medial / Lateral",
+         "a": "إنسي / وحشي",
+         "c": [
+          {
+           "t": "Medial",
+           "a": "إنسي / قريباً من الخط المنصف",
+           "d": "Directed toward the midline (median plane) [head, neck, trunk, tail, & limbs].",
+           "da": "متجه نحو خط المنتصف (الخط المنصف للجسم median plane)."
+          },
+          {
+           "t": "Lateral",
+           "a": "وحشي / جانبي",
+           "d": "Directed away from the midline, toward the side [head, neck, trunk, tail, & limbs].",
+           "da": "متجه بعيداً عن خط المنتصف نحو الجانب."
+          }
+         ]
+        },
+        {
+         "t": "Cranial / Caudal / Rostral",
+         "a": "جمجمي / ذيلي / منقاري",
+         "c": [
+          {
+           "t": "Cranial",
+           "a": "جمجمي / أمامي",
+           "d": "Directed toward the cranium (brain case) [neck, trunk, tail, limbs].",
+           "da": "متجه نحو الجمجمة (أو الرأس/العلبة الدماغية) في العنق والجذع والذيل والأطراف."
+          },
+          {
+           "t": "Caudal",
+           "a": "ذيلي / خلفي",
+           "d": "Directed toward the tail (& beyond) [head, neck, trunk, tail, limbs].",
+           "da": "متجه نحو الذيل (وما بعده) في الرأس والعنق والجذع والأطراف."
+          },
+          {
+           "t": "Rostral",
+           "a": "منقاري / خطمي",
+           "d": "Directed toward the nose (beak) [head].",
+           "da": "متجه نحو الأنف (أو المنقار) ويُستخدم في منطقة الرأس فقط."
+          }
+         ]
+        },
+        {
+         "t": "Proximal / Distal",
+         "a": "قريب / بعيد",
+         "c": [
+          {
+           "t": "Proximal",
+           "a": "قريب / داني",
+           "d": "Directed toward the torso (trunk) [limbs, useful for the tail].",
+           "da": "متجه نحو الجذع (الجزء القريب من اتصال الطرف بالجذع) في الأطراف أو الذيل."
+          },
+          {
+           "t": "Distal",
+           "a": "بعيد / قاصي",
+           "d": "Directed away from the torso (trunk) [limbs, useful for the tail].",
+           "da": "متجه بعيداً عن الجذع في الأطراف أو الذيل."
+          }
+         ]
+        },
+        {
+         "t": "Manus & Pes",
+         "a": "القدم اليدوية والقدم الخلفية",
+         "c": [
+          {
+           "t": "Dorsal",
+           "a": "Dorsal",
+           "d": "Directed toward the anti-ground (upper) surface of the manus or pes.",
+           "da": "السطح العلوي (المخالف للأرض) لليد أو القدم."
+          },
+          {
+           "t": "Palmar",
+           "a": "راحي",
+           "d": "Directed toward the ground surface of the manus.",
+           "da": "السطح الملامس للأرض لليد (Manus)."
+          },
+          {
+           "t": "Plantar",
+           "a": "اخمصي",
+           "d": "Directed toward the ground surface of the pes.",
+           "da": "السطح الملامس للأرض للقدم (Pes)."
+          }
+         ]
+        },
+        {
+         "t": "Other commonly used terms",
+         "a": "مصطلحات إضافية شائعة",
+         "c": [
+          {
+           "t": "Supra / Inferior (infra)",
+           "a": "Supra",
+           "d": "(supra): Above. Inferior (infra): Below.",
+           "da": "أعلى (أو فوق) / أسفل (أو تحت)."
+          },
+          {
+           "t": "Superficial / Deep (Profundus)",
+           "a": "Superficial / Deep",
+           "d": "Superficial: close to surface. Deep (profundus): beneath surface.",
+           "da": "سطحي (قريب من السطح) / عميق (تحت السطح)."
+          },
+          {
+           "t": "Peripheral",
+           "a": "Peripheral",
+           "d": "Peripheral (Peri): the part nearest to the surface.",
+           "da": "الجزء الأقرب للسطح المحيطي."
+          },
+          {
+           "t": "Parietal / Visceral",
+           "a": "Parietal / Visceral",
+           "d": "Parietal: the body wall or the wall of the cavity. Visceral: the viscera or organ in the cavity.",
+           "da": "جداري (يخص جدار الجسم أو التجويف) / حشوي (يخص الأحشاء أو العضو داخل التجويف)."
+          },
+          {
+           "t": "Somatic",
+           "a": "Somatic",
+           "d": "The part of the body other than viscera.",
+           "da": "الجزء من الجسم غير الأحشاء (الجسمي)."
+          },
+          {
+           "t": "Axial / Abaxial",
+           "a": "Axial / Abaxial",
+           "d": "Axial: towards the central line of body or any body part. Abaxial: away from the central line of body or any body part.",
+           "da": "محوري (نحو الخط المركزي للجسم أو العضو) / جانبى محوري (بعيد عن الخط المركزي)."
+          },
+          {
+           "t": "Dexter / Sinister",
+           "a": "Dexter / Sinister",
+           "d": "Dexter means right. Sinister means left.",
+           "da": "الأيمن (Right) / الأيسر (Left)."
+          },
+          {
+           "t": "Intra / Inter / Sub",
+           "a": "Intra / Inter / Sub",
+           "d": "Intra: inside. Inter: between. Sub: under.",
+           "da": "داخل (Intra) / بين (Inter) / تحت (Sub)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Anatomical Planes",
+       "a": "المستويات التشريحية",
+       "c": [
+        {
+         "t": "A. Planes of the Trunk",
+         "a": "مستويات الجذع",
+         "c": [
+          {
+           "t": "The Median Plane",
+           "a": "المستوى المنصف",
+           "d": "Divides the trunk into equal right and left halves.",
+           "da": "يقسم الجذع إلى نصفين متساويين أيمن وأيسر."
+          },
+          {
+           "t": "The Paramedian (Sagittal) Plane",
+           "a": "المستوى المجاور للوسط أو السهمي",
+           "d": "Is parallel to the median plane.",
+           "da": "يوازي المستوى المنصف."
+          },
+          {
+           "t": "The Transverse Plane",
+           "a": "المستوى المستعرض",
+           "d": "Is at right angles to the long axis of the trunk and divides the trunk into cranial and caudal segments.",
+           "da": "يعامد المحور الطولي للجذع ويقسّمه إلى قطاعين جمجمي (أمامي) وذيلي (خلفي)."
+          },
+          {
+           "t": "The Dorsal (Horizontal) Plane",
+           "a": "المستوى الظهري أو الأفقي",
+           "d": "Is at right angles to the median and transverse plane of the trunk (the term frontal plane is not recommended) and divides the trunk into dorsal and ventral segments. NB: the same planes of the trunk can be applied to the head.",
+           "da": "يعامد المستوى المنصف والمستعرض (لا يُفضل استخدام مصطلح المستوى الجبهي frontal plane)، ويقسم الجذع إلى جزأين ظهري وبطني. (ملاحظة: تنطبق نفس المستويات على الرأس)."
+          }
+         ]
+        },
+        {
+         "t": "B. Planes of the Limbs",
+         "a": "مستويات الأطراف",
+         "c": [
+          {
+           "t": "Median & Paramedian planes",
+           "a": "المستويان المنصف والمجاور للوسط",
+           "d": "As in the trunk.",
+           "da": "نفس مستويات الجذع."
+          },
+          {
+           "t": "Transverse plane",
+           "a": "المستوى المستعرض",
+           "d": "Is at right angles to the long axis of the limb and divides the limb into proximal and distal segments.",
+           "da": "يعامد المحور الطولي للطرف ويقسّمه إلى جزء داني (proximal) وجزء قاصي (distal)."
+          },
+          {
+           "t": "Dorsal plane",
+           "a": "المستوى الظهري",
+           "d": "Is perpendicular to the paramedian and transverse planes and divides the limb into cranial (dorsal) and caudal (palmar/plantar) segments.",
+           "da": "عمودي على المستويين السهمي والمستعرض، ويقسّم الطرف إلى قطاع جمجمي/ظهري (cranial/dorsal) وقطاع راحي/أخمصي (palmar/plantar)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Common Animal Terms",
+       "a": "مصطلحات الحيوانات الشائعة حسب الجنس والعمر",
+       "d": "Animal, male, female, young and family.",
+       "da": "جدول يوضح المسميات الخاصة بكل حيوان حسب جنسه وعمره وفصيلته:",
+       "c": [
+        {
+         "t": "Dog",
+         "a": "كلبيات / آكلات لحوم",
+         "d": "Male: dog. Female: bitch. Young: puppy. Family: Carnivores / Canine.",
+         "da": "الذكر: Dog (كلب). الأنثى: Bitch (كلبة). الصغير: Puppy (جرو)."
+        },
+        {
+         "t": "Cat",
+         "a": "سنوريات / آكلات لحوم",
+         "d": "Male: tom. Female: queen. Young: kitten. Family: Carnivores / Canine.",
+         "da": "الذكر: Tom (قط ذكر). الأنثى: Queen (قطة أنثى). الصغير: Kitten (هريرة)."
+        },
+        {
+         "t": "Pig",
+         "a": "خنازير / آكلات لحوم وأعشاب",
+         "d": "Male: boar. Female: sow. Young: pig. Family: Omnivores / Swine.",
+         "da": "الذكر: Boar (خنزير بري/ذكر). الأنثى: Sow (خنزيرة). الصغير: Pig (خنزير صغير)."
+        },
+        {
+         "t": "Horse",
+         "a": "خيول / آكلات أعشاب",
+         "d": "Male: stallion. Female: mare. Young: foal. Family: Herbivores / Equine.",
+         "da": "الذكر: Stallion (حصان فحل). الأنثى: Mare (فرس). الصغير: Foal (مهر)."
+        },
+        {
+         "t": "Cattle",
+         "a": "مجترات كبيرة / آكلات أعشاب",
+         "d": "Male: ox (bull). Female: cow. Young: calf. Family: Herbivores / Large ruminant.",
+         "da": "الذكر: Ox / Bull (ثور). الأنثى: Cow (بقرة). الصغير: Calf (عجل)."
+        },
+        {
+         "t": "Sheep",
+         "a": "مجترات صغيرة / آكلات أعشاب",
+         "d": "Male: ram. Female: ewe. Young: lamb. Family: Herbivores / Small ruminant.",
+         "da": "الذكر: Ram (كبش). الأنثى: Ewe (نعجة). الصغير: Lamb (حمل)."
+        },
+        {
+         "t": "Goat",
+         "a": "مجترات صغيرة / آكلات أعشاب (كبش/ماعز)",
+         "d": "Male: buck. Female: doe. Young: kid. Family: Herbivores / Small ruminant.",
+         "da": "الذكر: Buck (تيس). الأنثى: Doe (عنزة). الصغير: Kid (جدي)."
+        }
+       ]
+      }
+     ]
+    },
+    "subject": "anatomy",
+    "id": "lecture-1",
+    "credit": "Under the supervision of Prof. Dr. Seham Said Haddad, Faculty of Veterinary Medicine, National University of Sadat City.",
+    "credit_ar": "تحت إشراف الأستاذة الدكتورة سهام سعيد حداد، كلية الطب البيطري، جامعة مدينة السادات الأهلية."
+   }
+  ],
+  "summaries": [],
+  "quizzes": []
+ }
 }
