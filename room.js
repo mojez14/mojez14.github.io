@@ -31,7 +31,7 @@ var BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt
 var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},
  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}]};
-var mq=null,mqUp=false,me=Math.random().toString(36).slice(2,8),seen={},topic='',reg='',lastN=-1;
+var mq=null,mqUp=false,me=(function(){try{var v=localStorage.getItem('mojez-dev');if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem('mojez-dev',v)}return v}catch(e){return Math.random().toString(36).slice(2,8)}})(),seen={},topic='',reg='',lastN=-1;
 function pub(m,retain){try{if(mq&&mqUp)mq.publish(topic+'/'+(m.t==='st'?'st':'p'),JSON.stringify(m),{qos:0,retain:!!retain})}catch(e){}}
 function broadcast(m){if(m&&typeof m==='object'&&!m.from)m.from=me;pub(m)}
 function send(c,m){broadcast(m)}
