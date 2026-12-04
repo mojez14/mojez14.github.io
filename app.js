@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261208B3';window.__VER=VER;
+var VER='20261208B4';window.__VER=VER;
 var STR={
 en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name, whether you picked boy or girl, and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',timer:'Timer',tmTitle:'Study timer',tmStreakLine:'Work 30 min a day to start a streak',tmStart:'START',tmPause:'PAUSE',tmResume:'RESUME',tmReset:'RESET',tmFocus:'FOCUS',tmBreak:'BREAK',tmIdle:'READY',tmSess:'Sessions today',tmStreak:'Streak',tmDays:'days',tmPreview:'PREVIEW ONLY',tmNice:'NICE',tmCustom:'min…',tmSet:'SET',tmDone:'DONE!',tmGame:'Game',tmOffer:'Break started',search:'Search',srchPh:'Search lectures, maps, summaries…',srchNone:'No results. Try other words.',srchMap:'MAP',srchSum:'SUMMARY',srchTerm:'TERM'},
 ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك واختيارك ولد أو بنت ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],timer:'مؤقت',tmTitle:'مؤقت المذاكرة',tmStreakLine:'ذاكر ٣٠ دقيقة النهاردة عشان تبدأ سلسلة',tmStart:'ابدأ',tmPause:'وقفة',tmResume:'كمّل',tmReset:'من الأول',tmFocus:'مذاكرة',tmBreak:'بريك',tmIdle:'جاهز؟',tmSess:'جلسات النهاردة',tmStreak:'سلسلة',tmDays:'يوم',tmPreview:'بريفيو بس',tmNice:'جميل',tmCustom:'دقايق…',tmSet:'ظبط',tmDone:'خلصت!',tmGame:'اللعبة',tmOffer:'البريك بدأ',search:'دوّر',srchPh:'دوّر في المحاضرات والخرايط والملخصات…',srchNone:'مفيش نتايج. جرّب كلمات تانية.',srchMap:'خريطة',srchSum:'ملخص',srchTerm:'مصطلح'}};
@@ -113,7 +113,7 @@ function home(){
  '<p class="sline"><b class="mono">'+z(st.s)+'</b> '+t('statsA')+'</p></div></div>'+
  '<div class="home-grid"><div class="hg-main">'+
  '<section class="sec first"><div class="sh"><h2 class="hbox">'+t('subjects')+'</h2><span class="tag">'+z(st.s)+' / '+z(st.s)+'</span></div><div class="rows" id="rows">'+C.subjects.map(row).join('')+'</div></section>'+
- '<section class="cta blk"><h2>'+t('tmTitle')+'</h2><p>'+(L==='ar'?'مؤقت مذاكرة ٢٥ دقيقة وبريك، بيحسب جلساتك وسلسلتك كل يوم، وفيه لعبة صغيرة في البريك.':'A 25-minute study timer with breaks. It counts your sessions and your daily streak, and there is a small game in the break.')+'</p><a class="btn dark" href="#/timer">'+t('timer')+ARR+'</a></section>'+
+ '<section class="cta blk"><h2>'+t('tmTitle')+'</h2><p>'+(L==='ar'?'مؤقت مذاكرة ٢٥ دقيقة وبريك، بيحسب جلساتك وسلسلتك كل يوم.':'A 25-minute study timer with breaks. It counts your sessions and your daily streak, ')+'</p><a class="btn dark" href="#/timer">'+t('timer')+ARR+'</a></section>'+
  '<section class="two"><div class="note-wrap c-purple blk"><span class="tag t-white">ABOUT</span><div class="polaroid"><h2>'+t('about')+'</h2><p>'+e(sv('about'))+'</p></div></div>'+
  '<div class="rights c-lime blk"><span class="tag t-white">RIGHTS</span><div class="rbox"><h2>'+t('rights')+'</h2><p>'+e((L==='ar'?sv('disclaimer').replace(/^الحقوق والأمانة:\s*/,''):sv('disclaimer').replace(/^Rights & honesty:\s*/,'')))+'</p></div></div></section>'+
  '<section class="cta blk"><h2>'+e(sv('cta')||t('contactCta'))+'</h2><a class="btn dark" href="#/contact">'+t('contact')+ARR+'</a></section></div>'+
@@ -495,8 +495,7 @@ var TMR=(function(){
    if(justFired.length)brk=justFired[justFired.length-1].brk;
    MILS.forEach(function(m){if(st.fired.indexOf(m.t)<=-1&&workNow()>=m.ms)fireMile(m)});
    run={phase:'break',dur:brk*60e3,remain:brk*60e3,endAt:Date.now()+brk*60e3,startAt:0};
-   setTimeout(offerGame,400);
-  }else if(run.phase==='break'){alarm();closeGame();var set=settings();run={phase:'idle',dur:set.min*60e3,remain:set.min*60e3,endAt:0,startAt:0}}
+  }else if(run.phase==='break'){alarm();var set=settings();run={phase:'idle',dur:set.min*60e3,remain:set.min*60e3,endAt:0,startAt:0}}
   save();paint()}
  function tick(){
   var now=Date.now();
@@ -529,30 +528,15 @@ var TMR=(function(){
   d.innerHTML='<div class="tm-win"><div class="tm-win-h" style="background:'+m.c+'"><b class="px">'+e(L==='ar'?m.a:m.t)+'</b><button type="button" class="tm-win-x">&times;</button></div><div class="tm-win-b">'+pixSvg(m.art,7)+'<p>'+e(L==='ar'?m.ra:m.rt)+'</p><button type="button" class="tm-nice px">'+t('tmNice')+(preview?'<span>'+t('tmPreview')+'</span>':'')+'</button></div></div>';
   document.body.appendChild(d);
   d.addEventListener('click',function(ev){if(ev.target===d||ev.target.closest('.tm-win-x')||ev.target.closest('.tm-nice'))d.parentNode.removeChild(d)})}
- function loadGame(cb){
-  if(window.FeedingFrenzy)return cb();
-  var s0=document.createElement('script');s0.src='game.js?v='+VER;s0.onload=function(){cb()};s0.onerror=function(){cb(1)};document.head.appendChild(s0)}
  function loadSongs(cb){if(window.SongsPlayer)return cb();var s0=document.createElement('script');s0.src='player.js?v='+VER;s0.onload=function(){cb()};s0.onerror=function(){cb(1)};document.head.appendChild(s0)}
  function loadRoom(cb){if(window.MojezRoom)return cb();var s0=document.createElement('script');s0.src='room.js?v='+VER;s0.onload=function(){cb()};s0.onerror=function(){cb(1)};document.head.appendChild(s0)}
  function withRoom(cb){loadSongs(function(e1){loadRoom(function(e2){if(e2||!window.MojezRoom)return;window.MojezRoom.init({lang:L,timer:TMR,songs:e1?null:window.SongsPlayer});cb()})})}
  function openRoom(){if(window.SongsPlayer)window.SongsPlayer.close();withRoom(function(){window.MojezRoom.open()})}
  function restoreRoom(){var v='';try{v=localStorage.getItem('mojez-room-v1')||''}catch(x){}if(!v&&!/[?&]r=[A-Za-z0-9]{4}/.test(location.hash||''))return;withRoom(function(){window.MojezRoom.restore()})}
  function openSongs(){if(window.MojezRoom)window.MojezRoom.close();loadSongs(function(err){if(err||!window.SongsPlayer)return;window.SongsPlayer.open({lang:L})})}
- function openGame(){
-  if(window.SongsPlayer)window.SongsPlayer.close();if(window.MojezRoom)window.MojezRoom.close();
-  loadGame(function(err){if(err||!window.FeedingFrenzy){return}
-   window.FeedingFrenzy.open({lang:L,onClose:function(){paint()}})})}
- function offerGame(){
-  if(document.getElementById('tm-offer'))return;
-  var d=document.createElement('div');d.id='tm-offer';
-  d.innerHTML='<span>'+t('tmOffer')+'</span><button type="button" class="tm-offer-go">'+t('tmGame')+'</button><button type="button" class="tm-offer-x" aria-label="x">&times;</button>';
-  document.body.appendChild(d);
-  d.querySelector('.tm-offer-go').onclick=function(){d.parentNode.removeChild(d);openGame()};
-  d.querySelector('.tm-offer-x').onclick=function(){d.parentNode.removeChild(d)}}
- function closeGame(){if(window.FeedingFrenzy&&window.FeedingFrenzy.isOpen())window.FeedingFrenzy.close();var o=document.getElementById('tm-offer');if(o&&o.parentNode)o.parentNode.removeChild(o)}
+ function closeGame(){var o=document.getElementById('tm-offer');if(o&&o.parentNode)o.parentNode.removeChild(o)}
  function mount(){
   load();paint();
-  var gb=el('tm-game');if(gb)gb.addEventListener('click',openGame);
   var sb=el('tm-songs');if(sb)sb.addEventListener('click',openSongs);
   var rb=el('tm-room');if(rb)rb.addEventListener('click',openRoom);
   restoreRoom();
@@ -587,7 +571,7 @@ function timerview(){
  '<section class="tm-card"><div class="tm-head"><span class="tm-today px">TODAY</span><span class="tm-streakw">'+t('tmStreak')+': <b id="tm-streak">0</b> '+t('tmDays')+'</span><button type="button" class="tm-mus" id="tm-songs" aria-label="'+(L==='ar'?'الأغاني':'Songs')+'" title="'+(L==='ar'?'الأغاني':'Songs')+'">&#9835;</button><button type="button" class="tm-room" id="tm-room" aria-label="'+(L==='ar'?'الغرفة':'Room')+'" title="'+(L==='ar'?'الغرفة':'Room')+'">'+(L==='ar'?'غرفة':'Room')+'<i id="tm-room-n" hidden></i></button></div>'+
  '<div class="tm-time px" id="tm-time">0:25:00</div><div class="tm-sub" id="tm-sub"></div>'+
  '<div class="tm-presets">'+[25,45,60].map(function(m){return '<button type="button" class="tm-preset'+(set.min===m?' on':'')+'" data-m="'+m+'">'+m+'</button>'}).join('')+'<span class="tm-cw"><input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="'+t('tmCustom')+'"><button type="button" id="tm-cset" class="px">'+t('tmSet')+'</button></span></div>'+
- '<div class="tm-ctrls"><button type="button" class="tm-go px" id="tm-go">'+t('tmStart')+'</button><button type="button" class="tm-rs" id="tm-rs">'+t('tmReset')+'</button><button type="button" class="tm-game" id="tm-game">'+t('tmGame')+'</button></div>'+
+ '<div class="tm-ctrls"><button type="button" class="tm-go px" id="tm-go">'+t('tmStart')+'</button><button type="button" class="tm-rs" id="tm-rs">'+t('tmReset')+'</button></div>'+
  '<div class="tm-sessw">'+t('tmSess')+': <b id="tm-sess">0</b></div>'+
  '<div class="tm-mils">'+rows+'</div></section>'}
 
