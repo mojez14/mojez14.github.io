@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261204w';
+var VER='20261204x';
 var STR={
 en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'Your name is saved for Muhamad so he knows who is using the site.',ngErr:'Write your real name, letters only, no numbers or symbols.',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',video:'Video'},
 ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'اسمك بيتسجل عند محمد عشان يعرف مين بيستخدم الموقع.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],video:'فيديو'}};
@@ -123,18 +123,13 @@ function badName(v){
  var s=v.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
  if(!/^[A-Za-z\u0621-\u063A\u0641-\u064A\u0671-\u06D3\u0640 ]+$/.test(s))return true;
  var l=s.replace(/ /g,'');
- if(l.length<2)return true;
+ if(l.length<3)return true;
  if(/^(.)\1*$/.test(l))return true;
- var low=l.toLowerCase(),junk=['test','testing','asdf','asdfg','asdfgh','qwerty','name','student','admin','user','abc','aaa','xx','hello','hi','me','you','ana','اسم','اسمك','انا','اسمى','تجربة'];
+ var low=l.toLowerCase();
+ if(!/[\u0600-\u06FF]/.test(l)&&!/[aeiouy]/.test(low))return true;
+ var junk=['test','testing','asdf','asdfg','asdfgh','qwerty','qwe','xyz','abc','asd','kh','kk','aa','bb','zzz','name','student','admin','user','hello','hi','me','you','ana','اسم','اسمك','انا','اسمى','تجربة'];
  if(junk.indexOf(low)>=0)return true;
  return false}
-function sendName(n){
- var u=(C.site&&C.site.logUrl)||'';if(!u)return;
- try{
-  var body='name='+encodeURIComponent(n)+'&lang='+encodeURIComponent(L)+'&_subject=Mojez%3A+'+encodeURIComponent(n);
-  fetch(u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).catch(function(){});
- }catch(x){}
-}
 window.askName=function(edit){
  var ov=document.createElement('div');ov.className='ng-ov';
  var g=visitorGender();
