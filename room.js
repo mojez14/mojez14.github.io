@@ -131,6 +131,7 @@ function onData(c,m){
   var isNew=!seen[m.from];seen[m.from]={t:Date.now(),main:!!m.main,mic:m.mic||''};
   if(isNew&&isMain){notify(T('حد دخل الغرفة','Someone joined the room'),T('الكود ','Code ')+code);pub(stateMsg(),true)}}
  if(m.t==='here'){
+  if(m.from===me)return;
   if(isMain){pub(stateMsg(),true)}
   else if(m.main&&!joined){joined=true;msg('');view()}
   if(!isMain)setLink(mainSeen()?'ok':'re');
