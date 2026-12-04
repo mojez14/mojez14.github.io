@@ -45,7 +45,7 @@ function paint(){
  b.classList.toggle('brk',run.phase==='break');
  var ph=el('tm-ph');if(ph)ph.textContent=run.phase==='focus'?T('مذاكرة','Focus'):run.phase==='break'?T('بريك','Break'):T('جاهز؟','Ready?');
  var w=workNow();
- MILS.forEach(function(m,i){var bar=el('tm-b-'+i),lb=el('tm-l-'+i);if(bar)bar.style.width=Math.min(100,w/m.ms*100)+'%';if(lb)lb.textContent=w>=m.ms?'✓':'IN '+inStr(m.ms-w)});
+ MILS.forEach(function(m,i){var bar=el('tm-b-'+i),lb=el('tm-l-'+i),cp=el('tm-c-'+i);if(bar)bar.style.width=Math.min(100,w/m.ms*100)+'%';if(lb)lb.textContent=w>=m.ms?'✓':inStr(m.ms);if(cp)cp.classList.toggle('hit',w>=m.ms)});
  var s1=el('tm-s');if(s1)s1.textContent=st.sess||0;
  var s2=el('tm-k');if(s2)s2.textContent=st.streak||0;
  var g=el('tm-go');if(g)g.textContent=run.phase==='idle'?T('ابدأ','START'):(run.endAt?T('وقفة','PAUSE'):T('كمّل','RESUME'));
@@ -63,7 +63,7 @@ function build(){
  '<div class="tm-pres">'+[25,45,60].map(function(m){return '<button type="button" class="tm-pre" data-m="'+m+'">'+m+'</button>'}).join('')+'<input id="tm-cin" type="number" min="1" max="480" inputmode="numeric" placeholder="'+T('دقايق…','min…')+'"><button type="button" id="tm-cset" class="px">'+T('ظبط','SET')+'</button></div>'+
  '<div class="tm-btns"><button type="button" id="tm-go" class="px">'+T('ابدأ','START')+'</button><button type="button" id="tm-rs">'+T('من الأول','RESET')+'</button></div>'+
  '<div class="tm-meta">'+T('جلسات النهاردة','Sessions')+': <b id="tm-s">0</b> · '+T('سلسلة','Streak')+': <b id="tm-k">0</b> '+T('يوم','days')+'</div>'+
- '<div class="tm-ms">'+MILS.map(function(m,i){return '<div class="tm-row"><span class="tm-dot" style="background:'+m.c+'"></span><b class="px" id="tm-l-'+i+'">IN '+inStr(m.ms)+'</b><span class="tm-pb"><i id="tm-b-'+i+'"></i></span><span class="tm-nm">'+T(m.ar,m.en)+'</span></div>'}).join('')+'</div>'+
+ '<div class="tm-ms">'+MILS.map(function(m,i){return '<span class="tm-chip" id="tm-c-'+i+'" title="'+T(m.ar,m.en)+'"><i style="background:'+m.c+'"></i><b class="px" id="tm-l-'+i+'">'+inStr(m.ms)+'</b></span>'}).join('')+'</div>'+
  '<div id="tmToast" class="tm-toast"></div>';
  [].forEach.call(box.querySelectorAll('.tm-pre'),function(x){x.addEventListener('click',function(){var m=+x.getAttribute('data-m');saveSettings(m);if(run.phase==='idle'){run.dur=m*60e3;run.remain=m*60e3}save();paint()})});
  el('tm-cset').addEventListener('click',function(){var v=Math.max(1,Math.min(480,parseInt(el('tm-cin').value,10)||0));if(!v)return;saveSettings(v);if(run.phase==='idle'){run.dur=v*60e3;run.remain=v*60e3}save();paint()});

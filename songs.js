@@ -2,6 +2,8 @@
 var built=[],mine=[],cur=null,au=null,bound=false,chg=null,CACHE='mojez-songs',curUrl=null,seq=0;
 var box=document.getElementById('songs');if(!box)return;
 var BASE=(function(){var ss=document.querySelectorAll('script[src]'),u='';for(var i=0;i<ss.length;i++){if(/songs\.js/.test(ss[i].src))u=ss[i].getAttribute('src').replace(/songs\.js.*$/,'')}return u})();var pl=document.getElementById('plist'),pp=document.getElementById('pp'),nx=document.getElementById('nx'),ttl=document.getElementById('ttl'),seek=document.getElementById('seek');
+function lang(){try{return localStorage.getItem('briefy-lang')||'ar'}catch(e){return 'ar'}}
+function T(a,e){return lang()==='ar'?a:e}
 // ---- IndexedDB: 'meta' (small rows listed in UI) + 'blobs' (audio, read one at a time)
 var dbp=null;
 function db(){if(dbp)return dbp;dbp=new Promise(function(res,rej){try{var q=indexedDB.open('rest-songs-db',1);q.onupgradeneeded=function(){var d=q.result;d.createObjectStore('meta',{keyPath:'id',autoIncrement:true});d.createObjectStore('blobs')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}});return dbp}
@@ -16,7 +18,7 @@ function all(){return mine.concat(built)}
 function sec(txt){var s=document.createElement('div');s.className='sec';s.textContent=txt;return s}
 function row(t){var wrap=document.createElement('div');wrap.className='prow';var b=document.createElement('button');b.type='button';b.className='pbtn'+(t===cur?' cur':'')+(t.bad?' bad':'');var n=document.createElement('span');n.textContent=t.title+(t.artist?' - '+t.artist:'');b.appendChild(n);b.onclick=function(){play(t)};wrap.appendChild(b);
  if(t.kind==='u'){var x=document.createElement('button');x.type='button';x.className='rm';x.setAttribute('aria-label','حذف');x.textContent='×';x.onclick=function(){remove(t)};wrap.appendChild(x)}return wrap}
-function render(){pl.textContent='';pl.appendChild(sec('من جهازك'));if(!mine.length){var e=document.createElement('div');e.className='empty';e.textContent='—';pl.appendChild(e)}mine.forEach(function(t){pl.appendChild(row(t))});pl.appendChild(sec('الأغاني الجاهزة'));built.forEach(function(t){pl.appendChild(row(t))})}
+function render(){if(!cur){ttl.textContent=T('اختار أغنية','Pick a song');box.classList.remove('playing')}else{box.classList.add('playing')}pl.textContent='';if(mine.length){pl.appendChild(sec(T('من جهازك','From your phone')));mine.forEach(function(t){pl.appendChild(row(t))})}pl.appendChild(sec(T('الأغاني الجاهزة','Built-in')));built.forEach(function(t){pl.appendChild(row(t))})}
 // ---- audio
 function ensure(){if(au)return;au=new Audio();window.__au=au;au.preload='none';au.playsInline=true;
  au.addEventListener('ended',function(){next()});
@@ -39,7 +41,7 @@ function addFiles(files){var arr=[].slice.call(files).filter(function(f){return 
  var first=null,chain=Promise.resolve();arr.forEach(function(f){chain=chain.then(function(){return addMine(f).then(function(t){mine.push(t);if(!first)first=t}).catch(function(){})})});
  chain.then(function(){render();if(first)play(first)});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 // ---- controls
-var bar=document.createElement('div');bar.className='addrow';var lab=document.createElement('label');lab.className='addbtn';var sp=document.createElement('span');sp.textContent='+ ';var tx2=document.createElement('span');tx2.textContent='من جهازك';var inp=document.createElement('input');inp.type='file';inp.accept='audio/*';inp.multiple=true;inp.hidden=true;lab.appendChild(sp);lab.appendChild(tx2);lab.appendChild(inp);bar.appendChild(lab);pl.parentNode.insertBefore(bar,pl);
+var bar=document.createElement('div');bar.className='addrow';var lab=document.createElement('label');lab.className='addbtn';var sp=document.createElement('span');sp.textContent='+ ';var tx2=document.createElement('span');tx2.textContent='من جهازك';var inp=document.createElement('input');inp.type='file';inp.accept='audio/*';inp.multiple=true;inp.hidden=true;lab.appendChild(sp);lab.appendChild(tx2);lab.appendChild(inp);bar.appendChild(lab);pl.parentNode.insertBefore(bar,pl.nextSibling);
 inp.onchange=function(){addFiles(inp.files);inp.value=''};
 pp.onclick=function(){ensure();if(!cur){var l=all();if(l.length)play(l[0]);return}if(au.paused)au.play().catch(function(){});else au.pause()};
 nx.onclick=function(){next()};
