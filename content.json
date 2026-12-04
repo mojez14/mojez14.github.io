@@ -4822,6 +4822,295 @@
       }
      ]
     }
+   },
+   {
+    "title": "المحاضرة الأولى",
+    "title_en": "Lecture 1",
+    "type": "map",
+    "subject": "biophysics",
+    "id": "lecture-1",
+    "tree": {
+     "t": "Biophysics: Lecture 1 (Biomechanics and fluids)",
+     "a": "فيزياء حيوية: المحاضرة الأولى (الميكانيكا الحيوية والموائع)",
+     "c": [
+      {
+       "t": "Terms",
+       "a": "المصطلحات",
+       "c": [
+        {
+         "t": "Mechanics",
+         "a": "الميكانيكا (Mechanics)",
+         "d": "Study of physical actions and forces exerted on bodies.",
+         "da": "دراسة الأفعال الفيزيائية والقوى المؤثرة على الأجسام."
+        },
+        {
+         "t": "Biomechanics",
+         "a": "الميكانيكا الحيوية (Biomechanics)",
+         "d": "Studies the application of mechanical and physical principles to biological organisms. Based on Newton's laws; involves the study of the motion of living bodies and the interrelationships among the forces acting on them.",
+         "da": "بتدرس تطبيق المبادئ الميكانيكية والفيزيائية على الكائنات الحية. مبنية على قوانين نيوتن، وبتدرس حركة الأجسام الحية والعلاقات بين القوى المؤثرة عليها."
+        }
+       ]
+      },
+      {
+       "t": "Basic concepts",
+       "a": "مفاهيم أساسية",
+       "c": [
+        {
+         "t": "Simple machines",
+         "a": "الآلات البسيطة",
+         "d": "The musculoskeletal system is a series of simple machines. Machines are used to create a mechanical advantage.",
+         "da": "الجهاز العضلي الهيكلي سلسلة من الآلات البسيطة. والآلات بتُستخدم لعمل ميزة ميكانيكية."
+        },
+        {
+         "t": "What machines do",
+         "a": "وظيفة الآلات",
+         "d": "They may balance multiple forces; enhance force, reducing the force needed; or enhance the range of motion or the speed of movement.",
+         "da": "ممكن توازن قوى متعددة، أو تضخم القوة فتقلل القوة المطلوبة، أو تزود مدى الحركة أو سرعتها."
+        },
+        {
+         "t": "Skeleton as links",
+         "a": "الهيكل كسلسلة وصلات",
+         "d": "The study analyses human movement, assuming the human skeleton can be represented as a series of links.",
+         "da": "الدراسة بتحلل حركة الإنسان بافتراض إن الهيكل العظمي ممكن يتمثل كسلسلة وصلات."
+        }
+       ]
+      },
+      {
+       "t": "Newton's laws of motion",
+       "a": "قوانين نيوتن للحركة",
+       "c": [
+        {
+         "t": "1st law: inertia",
+         "a": "القانون الأول: القصور الذاتي",
+         "d": "An object in motion (or at rest) tends to stay in motion (or at rest) unless acted upon by an external force. Example: seatbelt.",
+         "da": "الجسم المتحرك (أو الساكن) بيفضل متحرك (أو ساكن) إلا لو أثرت عليه قوة خارجية. مثال: حزام الأمان."
+        },
+        {
+         "t": "2nd law: F = ma",
+         "a": "القانون التاني: F = ma",
+         "d": "Acceleration of an object of constant mass is proportional to the sum of forces acting on its center of mass. Weight: F gravity = mg. Static and dynamic equilibrium.",
+         "da": "تسارع جسم كتلته ثابتة يتناسب مع مجموع القوى المؤثرة على مركز كتلته. الوزن: F gravity = mg. اتزان ساكن وديناميكي."
+        },
+        {
+         "t": "3rd law (as written on the slide)",
+         "a": "القانون التالت (زي ما هو مكتوب في الشريحة)",
+         "d": "Titled \"Conservation of Momentum\". When a force is applied to an object there is an equal and opposite reaction force.",
+         "da": "عنوانه في الشريحة \"Conservation of Momentum\". لما قوة تتطبق على جسم بيحصل رد فعل مساوي ومعاكس."
+        }
+       ]
+      },
+      {
+       "t": "Equilibrium and stability",
+       "a": "الاتزان والثبات",
+       "c": [
+        {
+         "t": "Weight and center of gravity",
+         "a": "الوزن ومركز الثقل",
+         "d": "The Earth attracts the mass of an object; this force is the weight. It can be considered a force acting through a single point, the center of mass or center of gravity.",
+         "da": "الأرض بتجذب كتلة الجسم، والقوة دي هي الوزن. وممكن تتخيل إنها قوة بتؤثر في نقطة واحدة هي مركز الكتلة أو مركز الثقل."
+        },
+        {
+         "t": "Stable equilibrium",
+         "a": "الاتزان المستقر",
+         "d": "A body must be properly supported. Its position of center of mass relative to the base of support decides stability. It is stable if its center of mass is directly over its base of support. (Slide figure: two stable triangles and one unstable.)",
+         "da": "الجسم لازم يكون مسنود كويس. موضع مركز الكتلة بالنسبة لقاعدة الارتكاز بيحدد الثبات. بيكون مستقر لو مركز كتلته فوق قاعدة الارتكاز مباشرة. (رسمة الشريحة: مثلثين مستقرين وواحد غير مستقر.)"
+        },
+        {
+         "t": "Human body",
+         "a": "جسم الإنسان",
+         "d": "Center of gravity of an erect person with arms at the side is about 56% of the height from the soles of the feet (the figure shows 0.56h). It shifts as the person moves and bends. A person falls when the center of gravity is displaced beyond the feet.",
+         "da": "مركز الثقل للشخص الواقف وذراعيه جنبه حوالي 56% من الطول من تحت القدمين (الرسمة مكتوب فيها 0.56h). وبيتحرك لما الشخص يتحرك وينحني. والشخص بيقع لما مركز الثقل يتزحزح برة القدمين."
+        },
+        {
+         "t": "Stability and muscles",
+         "a": "الثبات والعضلات",
+         "d": "Stability against gravity is maintained by the bone structure of the skeleton. Body movements are controlled by muscle forces, by contraction or extension. Most muscle forces involve levers.",
+         "da": "ثبات الجسم ضد الجاذبية بتحافظ عليه تراكيب العظام. وحركات الجسم بتتحكم فيها قوى العضلات بالانقباض أو الانبساط. ومعظم قوى العضلات فيها روافع."
+        }
+       ]
+      },
+      {
+       "t": "Levers and torque",
+       "a": "الروافع وعزم الدوران",
+       "c": [
+        {
+         "t": "Torque",
+         "a": "العزم (Torque)",
+         "d": "The turning effect of a force. Torque = force from the muscle x force arm (distance from muscle insertion to the joint). T = F x d (N m).",
+         "da": "التأثير الدوراني للقوة. العزم = قوة العضلة × ذراع القوة (المسافة من نقطة ارتباط العضلة للمفصل). T = F × d (نيوتن متر)."
+        },
+        {
+         "t": "Changing torque",
+         "a": "تغيير العزم",
+         "d": "Three ways: change F, change d, or change the direction of F. The optimal direction is 90 degrees.",
+         "da": "تلات طرق: غيّر F، أو غيّر d، أو غيّر اتجاه القوة F. الاتجاه الأمثل هو 90 درجة."
+        },
+        {
+         "t": "Lever definition",
+         "a": "تعريف الرافعة",
+         "d": "A simple machine that works by the principle of torques. A rigid bar (bone) that turns about an axis of rotation or fulcrum (joint). It rotates as a result of a force (muscle contraction) against a resistance (weight, gravity, opponent). Levers change the direction of the applied force.",
+         "da": "آلة بسيطة بتشتغل بمبدأ العزوم. ساق صلب (عظم) بيدور حوالين محور دوران أو نقطة ارتكاز (مفصل). بيدور بفعل قوة (انقباض عضلة) ضد مقاومة (وزن أو جاذبية أو خصم). والروافع بتغير اتجاه القوة المطبقة."
+        },
+        {
+         "t": "Parts of a lever",
+         "a": "أجزاء الرافعة",
+         "d": "Axis or fulcrum A (joint), applied force F (muscle insertion point), resistance R (weight, etc.). Force arm is between A and F; resistance arm is between A and R.",
+         "da": "المحور A (المفصل)، والقوة المطبقة F (نقطة ارتباط العضلة)، والمقاومة R (الوزن مثلاً). ذراع القوة بين A وF، وذراع المقاومة بين A وR."
+        }
+       ]
+      },
+      {
+       "t": "Three classes of levers",
+       "a": "الأنواع التلاتة للروافع",
+       "c": [
+        {
+         "t": "First class: F A R",
+         "a": "النوع الأول: F A R",
+         "d": "The axis is between the force and the resistance. Examples: neck extension, elbow extension (triceps); scissors on the slide. Designed for speed and range of motion when the axis is closer to the force, and for strength when the axis is closer to the resistance.",
+         "da": "المحور بين القوة والمقاومة. أمثلة: بسط الرقبة، بسط الكوع (الترايسبس)؛ والمقص في الشريحة. مصممة للسرعة ومدى الحركة لما المحور يكون أقرب للقوة، وللقوة لما المحور يكون أقرب للمقاومة."
+        },
+        {
+         "t": "Second class: A R F",
+         "a": "النوع التاني: A R F",
+         "d": "The resistance is between the axis and the force. Examples: plantar flexion, wheelbarrow. Designed more for force.",
+         "da": "المقاومة بين المحور والقوة. أمثلة: ثني القدم للأسفل (plantar flexion)، وعربية اليد. مصممة أكتر للقوة."
+        },
+        {
+         "t": "Third class: A F R",
+         "a": "النوع التالت: A F R",
+         "d": "The force is between the axis and the resistance. Examples: elbow flexion (biceps); holding a mug on the slide.",
+         "da": "القوة بين المحور والمقاومة. أمثلة: ثني الكوع (البايسبس)؛ وحمل الكوب في الشريحة."
+        }
+       ]
+      },
+      {
+       "t": "Practical application and worked examples",
+       "a": "تطبيق عملي وأمثلة محلولة",
+       "c": [
+        {
+         "t": "Terms",
+         "a": "الرموز",
+         "d": "Force is produced by the muscle. FA is the distance from the joint (axis or fulcrum) to the insertion of the force. Resistance could be a weight, gravity, etc. RA is the distance from the joint to the center of the resistance.",
+         "da": "F القوة بتنتجها العضلة. FA المسافة من المفصل (المحور) لنقطة تأثير القوة. المقاومة ممكن تكون وزن أو جاذبية. RA المسافة من المفصل لمركز المقاومة."
+        },
+        {
+         "t": "Balance rule",
+         "a": "قاعدة الاتزان",
+         "d": "F x FA = R x RA. For a balanced equilibrium the two torques are equal.",
+         "da": "F × FA = R × RA. لتحقيق اتزان متوازن العزمين لازم يتساووا."
+        },
+        {
+         "t": "Example 1",
+         "a": "مثال ١",
+         "d": "Move 45 kg with RA = 0.25 m and FA = 0.1 m: F x 0.1 = 45 x 0.25 = 11.25 kg-m, so F = 112.5 kg.",
+         "da": "تحريك 45 كجم وRA = 0.25 م وFA = 0.1 م: F × 0.1 = 45 × 0.25 = 11.25 كجم·م، فـ F = 112.5 كجم."
+        },
+        {
+         "t": "Example 2: increase FA",
+         "a": "مثال ٢: زيادة FA",
+         "d": "FA = 0.15 m: F x 0.15 = 11.25, so F = 75 kg.",
+         "da": "FA = 0.15 م: F × 0.15 = 11.25، فـ F = 75 كجم."
+        },
+        {
+         "t": "Example 3: decrease RA",
+         "a": "مثال ٣: تقليل RA",
+         "d": "RA = 0.2 m: F x 0.1 = 45 x 0.2 = 9 kg-m, so F = 90 kg.",
+         "da": "RA = 0.2 م: F × 0.1 = 45 × 0.2 = 9 كجم·م، فـ F = 90 كجم."
+        },
+        {
+         "t": "Summary",
+         "a": "الخلاصة",
+         "d": "The torque needed to move a resistance depends on FA and RA. As FA increases or RA decreases, the required force decreases. As FA decreases or RA increases, it increases. (The slide says \"torque\" here, though its examples change the force.)",
+         "da": "القوة المطلوبة لتحريك مقاومة بتعتمد على FA وRA. لما FA تزيد أو RA تقل القوة المطلوبة بتقل. ولما FA تقل أو RA تزيد بتزيد. (الشريحة بتقول \"torque\" هنا مع إن أمثلتها بتغير القوة.)"
+        }
+       ]
+      },
+      {
+       "t": "General properties of matter",
+       "a": "الخواص العامة للمادة",
+       "c": [
+        {
+         "t": "Properties",
+         "a": "الخواص",
+         "d": "Characteristics used to describe an object (color, odor, shape, size). Used to identify a substance: mass, weight, volume and density.",
+         "da": "صفات بتوصف الجسم (لون، ريحة، شكل، حجم). وبتُستخدم للتعرف على المادة: الكتلة والوزن والحجم والكثافة."
+        },
+        {
+         "t": "Density and pressure",
+         "a": "الكثافة والضغط",
+         "d": "Density is mass per volume. Pressure is force per area.",
+         "da": "الكثافة = الكتلة ÷ الحجم. الضغط = القوة ÷ المساحة."
+        }
+       ]
+      },
+      {
+       "t": "Fluids",
+       "a": "الموائع",
+       "c": [
+        {
+         "t": "Solid, liquid, gas",
+         "a": "الصلب والسائل والغاز",
+         "d": "Differences are explained by the forces that bind the molecules. Solid: rigidly bound, definite shape and volume. Liquid: not bound strongly enough for a definite shape but enough for a definite volume.",
+         "da": "الفروق بتتفسر بقوى الربط بين الجزيئات. الصلب: جزيئات مربوطة بشدة، شكل وحجم محددين. السائل: الربط مش قوي كفاية لشكل محدد لكنه كفاية لحجم محدد."
+        },
+        {
+         "t": "Force in solids vs fluids",
+         "a": "القوة في الصلب والمائع",
+         "d": "A force on a solid is transmitted with its direction unchanged. A fluid transmits a force uniformly in all directions, so pressure at any point in a fluid at rest is the same in all directions.",
+         "da": "القوة على الصلب بتنتقل بنفس الاتجاه. والمائع بينقل القوة بانتظام في كل الاتجاهات، فالضغط عند أي نقطة في مائع ساكن واحد في كل الاتجاهات."
+        },
+        {
+         "t": "Pressure and depth",
+         "a": "الضغط والعمق",
+         "d": "Pressure increases with depth because of the weight of the fluid above. For constant density ρ: ΔP = P2 - P1 = ρgh.",
+         "da": "الضغط بيزيد مع العمق بسبب وزن المائع فوقه. لكثافة ثابتة ρ: ΔP = P2 - P1 = ρgh."
+        },
+        {
+         "t": "Units: torr",
+         "a": "الوحدات: التور",
+         "d": "Pressure is often measured in mm Hg or torr. 1 torr = 1 mm Hg = 13.5 mm water = 1.33 x 10^3 dyn/cm2 = 1.32 x 10^-3 atm = 1.93 x 10^-2 psi = 1.33 x 10^2 Pa (N/m2).",
+         "da": "الضغط كتير بيتقاس بالملليمتر زئبق أو التور. 1 torr = 1 mm Hg = 13.5 mm ماء = 1.33 × 10^3 داين/سم² = 1.32 × 10^-3 atm = 1.93 × 10^-2 psi = 1.33 × 10^2 باسكال (N/m²)."
+        },
+        {
+         "t": "Pascal's principle",
+         "a": "مبدأ باسكال",
+         "d": "A force F1 on an area A1 raises liquid pressure by P = F1/A1. In an incompressible liquid the increase is transmitted undiminished to all points. So F2 = P x A2 = (A2/A1) x F1. Example: hydraulic piston, dentist chair.",
+         "da": "قوة F1 على مساحة A1 بتزود ضغط السائل بمقدار P = F1/A1. في سائل غير قابل للانضغاط الزيادة بتنتقل كاملة لكل النقط. فـ F2 = P × A2 = (A2/A1) × F1. مثال: المكبس الهيدروليكي، كرسي الأسنان."
+        }
+       ]
+      },
+      {
+       "t": "Bernoulli's equation",
+       "a": "معادلة برنولي",
+       "c": [
+        {
+         "t": "Meaning",
+         "a": "المعنى",
+         "d": "Fluids in motion are closely related to biology and medicine. The equation is a statement of the conservation of energy for flowing fluids, relating velocity, pressure and elevation along a line of flow.",
+         "da": "حركة الموائع مرتبطة جداً بالأحياء والطب. المعادلة بيان لحفظ الطاقة للموائع المتدفقة، وبتربط السرعة والضغط والارتفاع على خط التدفق."
+        },
+        {
+         "t": "Equation",
+         "a": "المعادلة",
+         "d": "P + ρgh + 1/2 ρv² = constant, where P is pressure, h height, ρ density and v velocity.",
+         "da": "P + ρgh + 1/2 ρv² = ثابت، حيث P الضغط وh الارتفاع وρ الكثافة وv السرعة."
+        },
+        {
+         "t": "Three terms",
+         "a": "الحدود التلاتة",
+         "d": "First: potential energy per unit volume due to pressure. Second: gravitational potential energy per unit volume. Third: kinetic energy per unit volume.",
+         "da": "الأول: طاقة الوضع لكل وحدة حجم بسبب الضغط. التاني: طاقة الوضع الجاذبية لكل وحدة حجم. التالت: طاقة الحركة لكل وحدة حجم."
+        },
+        {
+         "t": "Pipe example",
+         "a": "مثال الأنبوب",
+         "d": "A fluid flows through a pipe with two segments of cross-sectional areas A1 and A2: P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². (The slide ends here, no worked solution.)",
+         "da": "مائع بيجري في أنبوب فيه جزئين بمساحتي مقطع A1 وA2: P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². (الشرائح بتخلص هنا من غير حل.)"
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -10222,6 +10511,425 @@
         ]
        ]
       }
+     }
+    ]
+   },
+   {
+    "subject": "biophysics",
+    "id": "lecture-1-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الأولى",
+    "title_en": "Lecture 1 summary",
+    "terms": [
+     [
+      "Biomechanics",
+      "الميكانيكا الحيوية"
+     ],
+     [
+      "Center of gravity",
+      "مركز الثقل"
+     ],
+     [
+      "Torque",
+      "العزم"
+     ],
+     [
+      "Lever",
+      "الرافعة"
+     ],
+     [
+      "Fulcrum (axis)",
+      "نقطة الارتكاز (المحور)"
+     ],
+     [
+      "Force arm (FA)",
+      "ذراع القوة"
+     ],
+     [
+      "Resistance arm (RA)",
+      "ذراع المقاومة"
+     ],
+     [
+      "Inertia",
+      "القصور الذاتي"
+     ],
+     [
+      "Pascal's principle",
+      "مبدأ باسكال"
+     ],
+     [
+      "Torr (mm Hg)",
+      "التور (ملم زئبق)"
+     ],
+     [
+      "Bernoulli's equation",
+      "معادلة برنولي"
+     ],
+     [
+      "Density",
+      "الكثافة"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Biomechanics and basic concepts",
+      "a": "الميكانيكا الحيوية ومفاهيم أساسية",
+      "pts": [
+       [
+        "Mechanics: the study of physical actions and forces exerted on bodies. Biomechanics: applies mechanical and physical principles to living organisms, based on Newton's laws.",
+        "الميكانيكا: دراسة الأفعال الفيزيائية والقوى المؤثرة على الأجسام. والميكانيكا الحيوية: بتطبق المبادئ الميكانيكية والفيزيائية على الكائنات الحية، ومبنية على قوانين نيوتن."
+       ],
+       [
+        "The musculoskeletal system is a series of simple machines that create a mechanical advantage: balance forces, enhance force, or enhance range of motion and speed.",
+        "الجهاز العضلي الهيكلي سلسلة آلات بسيطة بتعمل ميزة ميكانيكية: توازن القوى، أو تضخم القوة، أو تزود مدى الحركة والسرعة."
+       ],
+       [
+        "The skeleton is treated as a series of links.",
+        "الهيكل العظمي بيتعامل معاه كسلسلة وصلات."
+       ]
+      ]
+     },
+     {
+      "t": "Newton's laws",
+      "a": "قوانين نيوتن",
+      "pts": [
+       [
+        "The slide lists the three laws with the examples below.",
+        "الشريحة بتسرد القوانين التلاتة مع الأمثلة تحت."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Law",
+         "القانون"
+        ],
+        [
+         "Statement",
+         "النص"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "1st: inertia",
+          "الأول: القصور الذاتي"
+         ],
+         [
+          "An object in motion (rest) stays in motion (rest) unless an external force acts (seatbelt)",
+          "الجسم المتحرك (الساكن) بيفضل متحرك (ساكن) إلا لو أثرت عليه قوة خارجية (حزام الأمان)"
+         ]
+        ],
+        [
+         [
+          "2nd: F = ma, F gravity = mg",
+          "التاني: F = ma وF gravity = mg"
+         ],
+         [
+          "Acceleration is proportional to the sum of forces on the center of mass (static and dynamic equilibrium)",
+          "التسارع يتناسب مع مجموع القوى على مركز الكتلة (اتزان ساكن وديناميكي)"
+         ]
+        ],
+        [
+         [
+          "3rd (titled \"Conservation of Momentum\")",
+          "التالت (العنوان \"Conservation of Momentum\")"
+         ],
+         [
+          "A force on an object gives an equal and opposite reaction force",
+          "القوة على جسم بتعطي رد فعل مساوي ومعاكس"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Equilibrium and stability",
+      "a": "الاتزان والثبات",
+      "pts": [
+       [
+        "The Earth attracts a body; this is its weight, acting through one point: the center of mass (center of gravity).",
+        "الأرض بتجذب الجسم، والقوة دي هي وزنه وبتؤثر في نقطة واحدة هي مركز الكتلة (مركز الثقل)."
+       ],
+       [
+        "A body is in stable equilibrium if its center of mass is directly over its base of support.",
+        "الجسم في اتزان مستقر لو مركز كتلته فوق قاعدة الارتكاز مباشرة."
+       ],
+       [
+        "An erect person with arms at the side has the center of gravity at about 56% of height from the soles. It shifts with movement. The person falls when it goes beyond the feet.",
+        "الشخص الواقف وذراعيه جنبه مركز ثقله حوالي 56% من الطول من القدمين. وبيتحرك مع الحركة. والشخص بيقع لما يخرج برة القدمين."
+       ],
+       [
+        "Stability against gravity comes from the bone structure; movements are controlled by muscle forces, most of which involve levers.",
+        "الثبات ضد الجاذبية من تراكيب العظام؛ والحركات بتتحكم فيها قوى العضلات، ومعظمها فيها روافع."
+       ]
+      ]
+     },
+     {
+      "t": "Torque and levers",
+      "a": "العزم والروافع",
+      "pts": [
+       [
+        "Torque is the turning effect of a force: T = F x d (N m), where F is the muscle force and d is the distance from the insertion to the joint.",
+        "العزم هو التأثير الدوراني للقوة: T = F × d (N m)، F قوة العضلة وd المسافة من نقطة الارتباط للمفصل."
+       ],
+       [
+        "Change torque by changing F, changing d, or changing the direction of F. The best direction is 90 degrees.",
+        "تغير العزم بتغيير F أو d أو اتجاه F. أحسن اتجاه 90 درجة."
+       ],
+       [
+        "A lever is a rigid bar (bone) turning about a fulcrum (joint) because of a force (muscle) against a resistance (weight, gravity, opponent). Levers change the direction of the applied force.",
+        "الرافعة ساق صلب (عظم) بيدور حوالين نقطة ارتكاز (مفصل) بقوة (عضلة) ضد مقاومة (وزن أو جاذبية أو خصم). والروافع بتغير اتجاه القوة."
+       ]
+      ]
+     },
+     {
+      "t": "Three classes of levers",
+      "a": "الأنواع التلاتة للروافع",
+      "pts": [
+       [
+        "The order of the axis (A), force (F) and resistance (R) decides the class.",
+        "ترتيب المحور (A) والقوة (F) والمقاومة (R) بيحدد النوع."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Class",
+         "النوع"
+        ],
+        [
+         "Order",
+         "الترتيب"
+        ],
+        [
+         "Body example",
+         "مثال من الجسم"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "First",
+          "الأول"
+         ],
+         [
+          "F A R",
+          "F A R"
+         ],
+         [
+          "Neck extension; elbow extension (triceps). Speed and range when A is near F; strength when A is near R",
+          "بسط الرقبة؛ بسط الكوع (ترايسبس). سرعة ومدى لما A قريب من F؛ قوة لما A قريب من R"
+         ]
+        ],
+        [
+         [
+          "Second",
+          "التاني"
+         ],
+         [
+          "A R F",
+          "A R F"
+         ],
+         [
+          "Plantar flexion; wheelbarrow. Designed more for force",
+          "ثني القدم للأسفل؛ عربية اليد. مصممة أكتر للقوة"
+         ]
+        ],
+        [
+         [
+          "Third",
+          "التالت"
+         ],
+         [
+          "A F R",
+          "A F R"
+         ],
+         [
+          "Elbow flexion (biceps); holding a mug",
+          "ثني الكوع (بايسبس)؛ حمل كوب"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Worked examples: balancing torques",
+      "a": "أمثلة محلولة: توازن العزوم",
+      "pts": [
+       [
+        "F is the muscle force, FA the distance from the joint to where the force acts, RA the distance from the joint to the resistance. Balance rule: F x FA = R x RA.",
+        "F قوة العضلة، وFA المسافة من المفصل لنقطة تأثير القوة، وRA المسافة من المفصل للمقاومة. قاعدة الاتزان: F × FA = R × RA."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Case",
+         "الحالة"
+        ],
+        [
+         "Working",
+         "الحل"
+        ],
+        [
+         "F",
+         "F"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "1: RA 0.25 m, FA 0.1 m, 45 kg",
+          "١: RA 0.25 م وFA 0.1 م و45 كجم"
+         ],
+         [
+          "F x 0.1 = 45 x 0.25 = 11.25",
+          "F × 0.1 = 45 × 0.25 = 11.25"
+         ],
+         [
+          "112.5 kg",
+          "112.5 كجم"
+         ]
+        ],
+        [
+         [
+          "2: FA increased to 0.15 m",
+          "٢: FA زادت لـ 0.15 م"
+         ],
+         [
+          "F x 0.15 = 11.25",
+          "F × 0.15 = 11.25"
+         ],
+         [
+          "75 kg",
+          "75 كجم"
+         ]
+        ],
+        [
+         [
+          "3: RA decreased to 0.2 m",
+          "٣: RA قلت لـ 0.2 م"
+         ],
+         [
+          "F x 0.1 = 45 x 0.2 = 9",
+          "F × 0.1 = 45 × 0.2 = 9"
+         ],
+         [
+          "90 kg",
+          "90 كجم"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Fluids and pressure",
+      "a": "الموائع والضغط",
+      "pts": [
+       [
+        "Density is mass per volume. Pressure is force per area.",
+        "الكثافة = الكتلة ÷ الحجم. الضغط = القوة ÷ المساحة."
+       ],
+       [
+        "Solid: rigidly bound molecules, definite shape and volume. Liquid: not bound enough for a definite shape but enough for a definite volume.",
+        "الصلب: جزيئات مربوطة بشدة، شكل وحجم محددين. السائل: الربط يكفي لحجم محدد لكن مش لشكل محدد."
+       ],
+       [
+        "A solid transmits a force with its direction unchanged. A fluid transmits it uniformly in all directions, so pressure at a point in a fluid at rest is the same in all directions.",
+        "الصلب بينقل القوة بنفس اتجاهها. والمائع بينقلها بانتظام في كل الاتجاهات، فالضغط عند أي نقطة في مائع ساكن واحد في كل الاتجاهات."
+       ],
+       [
+        "Pressure rises with depth: ΔP = P2 - P1 = ρgh (constant density ρ, vertical distance h).",
+        "الضغط بيزيد مع العمق: ΔP = P2 - P1 = ρgh (كثافة ثابتة ρ ومسافة رأسية h)."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "1 torr = 1 mm Hg =",
+         "1 torr = 1 mm Hg ="
+        ],
+        [
+         "Equals",
+         "يساوي"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Water",
+          "ماء"
+         ],
+         [
+          "13.5 mm",
+          "13.5 mm"
+         ]
+        ],
+        [
+         [
+          "dyn/cm2",
+          "داين/سم²"
+         ],
+         [
+          "1.33 x 10^3",
+          "1.33 × 10^3"
+         ]
+        ],
+        [
+         [
+          "atm",
+          "atm"
+         ],
+         [
+          "1.32 x 10^-3",
+          "1.32 × 10^-3"
+         ]
+        ],
+        [
+         [
+          "psi",
+          "psi"
+         ],
+         [
+          "1.93 x 10^-2",
+          "1.93 × 10^-2"
+         ]
+        ],
+        [
+         [
+          "Pa (N/m2)",
+          "باسكال (N/m²)"
+         ],
+         [
+          "1.33 x 10^2",
+          "1.33 × 10^2"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Pascal's principle and Bernoulli's equation",
+      "a": "مبدأ باسكال ومعادلة برنولي",
+      "pts": [
+       [
+        "Pascal: a force F1 on area A1 raises the pressure by P = F1/A1. In an incompressible liquid the rise is transmitted undiminished everywhere, so F2 = P x A2 = (A2/A1) x F1. Example: hydraulic piston, dentist chair.",
+        "باسكال: قوة F1 على مساحة A1 بتزود الضغط P = F1/A1. في سائل غير قابل للانضغاط الزيادة بتنتقل كاملة، فـ F2 = P × A2 = (A2/A1) × F1. مثال: المكبس الهيدروليكي، كرسي الأسنان."
+       ],
+       [
+        "Bernoulli: P + ρgh + 1/2 ρv² = constant. It states conservation of energy for flowing fluids and relates velocity, pressure and elevation.",
+        "برنولي: P + ρgh + 1/2 ρv² = ثابت. بيعبر عن حفظ الطاقة للموائع المتدفقة وبيربط السرعة والضغط والارتفاع."
+       ],
+       [
+        "Terms: pressure potential energy per unit volume, gravitational potential energy per unit volume, kinetic energy per unit volume.",
+        "الحدود: طاقة الوضع للضغط لكل وحدة حجم، وطاقة الوضع الجاذبية لكل وحدة حجم، وطاقة الحركة لكل وحدة حجم."
+       ],
+       [
+        "Pipe example (last slide): two segments with areas A1 and A2 give P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². No solution is shown.",
+        "مثال الأنبوب (آخر شريحة): جزئين بمساحتي A1 وA2 بيدّوا P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². مفيش حل مكتوب."
+       ]
+      ]
      }
     ]
    }
