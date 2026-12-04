@@ -197,8 +197,8 @@ function render(){
   l.appendChild(w)}
  if(ytRes.length){sec(T('يوتيوب','YouTube'));ytRes.forEach(function(r){
   var w=document.createElement('div');w.className='sp-row';var b=document.createElement('button');b.type='button';b.className='sp-b'+(ytCur&&ytCur.id===r.id?' cur':'');
-  var sp=document.createElement('span');sp.textContent=r.title;b.appendChild(sp);
-  if(r.by){var a2=document.createElement('small');a2.textContent=r.by;b.appendChild(a2)}
+  var sp=document.createElement('span');sp.textContent=r.title;sp.setAttribute('dir','auto');b.appendChild(sp);
+  if(r.by){var a2=document.createElement('small');a2.textContent=r.by;a2.setAttribute('dir','auto');b.appendChild(a2)}
   b.addEventListener('click',function(){ytPick(r.id,r.title)});w.appendChild(b);l.appendChild(w)})}
  if(rxTracks.length){sec(T('من الغرفة','From the room'));rxTracks.forEach(row)}
  if(mine.length){sec(T('من جهازك','From your device'));mine.forEach(row)}
