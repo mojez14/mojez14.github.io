@@ -5418,6 +5418,277 @@
       }
      ]
     }
+   },
+   {
+    "title": "المحاضرة الأولى",
+    "title_en": "Lecture 1",
+    "type": "map",
+    "subject": "general-chemistry",
+    "id": "lecture-1",
+    "tree": {
+     "t": "Chemistry: Lecture 1 (Introducing organic chemistry)",
+     "a": "كيمياء: المحاضرة الأولى (مدخل للكيمياء العضوية)",
+     "c": [
+      {
+       "t": "What is organic chemistry?",
+       "a": "إيه هي الكيمياء العضوية؟",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "Organic chemistry is the chemistry of compounds that contain the element carbon. Carbon compounds are central to life on this planet.",
+         "da": "الكيمياء العضوية هي كيمياء المركبات اللي فيها عنصر الكربون. ومركبات الكربون أساس الحياة على الكوكب."
+        },
+        {
+         "t": "Why it matters",
+         "a": "أهميتها",
+         "d": "Organic molecules make up plant tissue, carry signals between neurons, store genetic information and are our food. Growth of living things rests on organic reactions, and organic reactions power our muscles and thought. Clothing fibers, pens, keyboards, phones, display screens, wood, paper and medicines are all organic.",
+         "da": "الجزيئات العضوية بتكوّن أنسجة النباتات وبتوصل الإشارات بين الخلايا العصبية وبتخزن المعلومات الوراثية وهي أكلنا. نمو الكائنات قائم على التفاعلات العضوية، والتفاعلات العضوية بتشغّل عضلاتنا وتفكيرنا. ألياف الملابس والأقلام والكيبورد والموبايلات والشاشات والخشب والورق والأدوية كلها عضوية."
+        },
+        {
+         "t": "Vitalism",
+         "a": "نظرية القوة الحيوية (vitalism)",
+         "d": "The science began to flower with the demise of vitalism, a 19th century theory: organic compounds were thought to come only from living organisms through a vital force; inorganic compounds came from nonliving sources.",
+         "da": "العلم بدأ يزدهر مع سقوط نظرية القوة الحيوية من القرن التسعتاشر: كانت بتقول إن المركبات العضوية بتيجي من الكائنات الحية بس عن طريق قوة حيوية، وإن المركبات غير العضوية من مصادر غير حية."
+        },
+        {
+         "t": "Wohler, 1828",
+         "a": "فوهلر، 1828",
+         "d": "Friedrich Wohler found that the organic compound urea (a constituent of urine) could be made by evaporating an aqueous solution of the inorganic compound ammonium cyanate. This started organic chemistry as a scientific discipline.",
+         "da": "فريدريك فوهلر اكتشف إن المركب العضوي يوريا (مكون من مكونات البول) ممكن يتعمل بتبخير محلول مائي من مركب غير عضوي هو سيانات الأمونيوم. وده بداية الكيمياء العضوية كعلم."
+        },
+        {
+         "t": "\"Organic\" in everyday use",
+         "a": "كلمة \"عضوي\" في الاستخدام اليومي",
+         "d": "Today \"organic food\" means food grown without synthetic fertilizers and pesticides, and an \"organic vitamin\" means one isolated from a natural source. But pure natural vitamin C and pure synthetic vitamin C are identical in all respects. In science, compounds from living organisms are called natural products chemistry.",
+         "da": "النهاردة \"الأكل العضوي\" معناه أكل اتزرع من غير أسمدة ومبيدات صناعية، و\"الفيتامين العضوي\" معناه اتعزل من مصدر طبيعي. لكن فيتامين C الطبيعي النقي والصناعي النقي متطابقين تماماً. وفي العلم دراسة مركبات الكائنات الحية اسمها كيمياء المنتجات الطبيعية."
+        },
+        {
+         "t": "Sources",
+         "a": "المصادر",
+         "d": "Most carbon compounds are now synthesized, sometimes from inorganic substances like carbonates or cyanides, more often from other organic compounds. Petroleum and coal are two large reservoirs of simple organic compounds used as building blocks.",
+         "da": "معظم مركبات الكربون النهاردة بتتصنع، أحياناً من مواد غير عضوية زي الكربونات أو السيانيدات، وأكتر من مركبات عضوية تانية. البترول والفحم مخزنين كبار للمركبات العضوية البسيطة اللي بتُستخدم كوحدات بناء."
+        }
+       ]
+      },
+      {
+       "t": "Atomic structure",
+       "a": "تركيب الذرة",
+       "c": [
+        {
+         "t": "The atom",
+         "a": "الذرة",
+         "d": "An atom has a dense, positively charged nucleus containing protons and neutrons, surrounded by a cloud of electrons. Protons have one positive charge, electrons one negative charge, and neutrons no charge. Protons and neutrons have nearly equal masses (about 1 atomic mass unit each) and are about 1800 times heavier than the electron. The volume of the atom is about 10,000 times larger than the nucleus.",
+         "da": "الذرة فيها نواة كثيفة موجبة الشحنة فيها بروتونات ونيوترونات، وحواليها سحابة إلكترونات. البروتون عليه شحنة موجبة، والإلكترون شحنة سالبة، والنيوترون بلا شحنة. البروتون والنيوترون كتلتهم متقاربة (حوالي وحدة كتل ذرية لكل واحد) وأتقل من الإلكترون 1800 مرة تقريباً. وحجم الذرة أكبر من النواة حوالي 10,000 مرة."
+        },
+        {
+         "t": "Atomic number",
+         "a": "العدد الذري",
+         "d": "Each element is distinguished by its atomic number Z, the number of protons in its nucleus. Because an atom is electrically neutral, Z also equals the number of electrons around the nucleus.",
+         "da": "كل عنصر بيتميز بعدده الذري Z، وهو عدد البروتونات في نواته. ولأن الذرة متعادلة كهربياً، فـ Z برضه بيساوي عدد الإلكترونات حوالين النواة."
+        },
+        {
+         "t": "Elements in organic molecules",
+         "a": "العناصر في الجزيئات العضوية",
+         "d": "The elements commonly found in organic molecules are carbon, hydrogen, nitrogen, oxygen, phosphorus and sulfur, plus the halogens: fluorine, chlorine, bromine and iodine.",
+         "da": "العناصر الشائعة في الجزيئات العضوية: الكربون والهيدروجين والنيتروجين والأكسجين والفوسفور والكبريت، ومعاهم الهالوجينات: الفلور والكلور والبروم واليود."
+        }
+       ]
+      },
+      {
+       "t": "The structural theory",
+       "a": "النظرية البنائية",
+       "c": [
+        {
+         "t": "Founders",
+         "a": "المؤسسون",
+         "d": "Between 1858 and 1861, August Kekule, Archibald Scott Couper and Alexander M. Butlerov independently laid the basis for the structural theory, one of the most important theories in chemistry.",
+         "da": "بين 1858 و1861، أوغست كيكوليه وأرشيبالد سكوت كوبر وألكسندر بوتليروف حطوا (كل واحد مستقل) أساس النظرية البنائية، من أهم نظريات الكيمياء."
+        },
+        {
+         "t": "Premise 1: fixed bonds",
+         "a": "الفرضية الأولى: روابط ثابتة",
+         "d": "Atoms in organic compounds can form a fixed number of bonds using their valence electrons. Carbon is tetravalent (four bonds), oxygen is divalent, and hydrogen and the halogens are monovalent.",
+         "da": "الذرات في المركبات العضوية بتقدر تعمل عدد ثابت من الروابط بإلكترونات التكافؤ. الكربون رباعي التكافؤ (4 روابط)، والأكسجين ثنائي، والهيدروجين والهالوجينات أحادية."
+        },
+        {
+         "t": "Premise 2: carbon-carbon bonds",
+         "a": "الفرضية التانية: روابط كربون-كربون",
+         "d": "A carbon atom can use one or more of its valence electrons to form bonds to other carbon atoms.",
+         "da": "ذرة الكربون بتقدر تستخدم إلكترون أو أكتر من إلكترونات تكافؤها لتكوّن روابط مع ذرات كربون تانية."
+        }
+       ]
+      },
+      {
+       "t": "Valence electrons",
+       "a": "إلكترونات التكافؤ",
+       "c": [
+        {
+         "t": "Valence shell",
+         "a": "غلاف التكافؤ",
+         "d": "Electrons around the nucleus exist in shells of increasing energy and distance. The most important shell is the valence shell, the outermost shell; its electrons are the ones an atom uses to make chemical bonds.",
+         "da": "الإلكترونات حوالين النواة في أغلفة بتزيد طاقة ومسافة. أهم غلاف هو غلاف التكافؤ، الغلاف الخارجي؛ إلكتروناته هي اللي الذرة بتستخدمها في تكوين الروابط."
+        },
+        {
+         "t": "Count by group",
+         "a": "العدد حسب المجموعة",
+         "d": "For main group elements, the number of valence electrons equals the group number: carbon is in group IVA with 4, oxygen in VIA with 6, nitrogen in VA with 5, the halogens in VIIA with 7, hydrogen in IA with 1, and the noble gases (except helium) have 8.",
+         "da": "للعناصر الرئيسية، عدد إلكترونات التكافؤ بيساوي رقم المجموعة: الكربون في المجموعة IVA عنده 4، والأكسجين في VIA عنده 6، والنيتروجين في VA عنده 5، والهالوجينات في VIIA عندها 7، والهيدروجين في IA عنده 1، والغازات النبيلة (إلا الهيليوم) عندها 8."
+        }
+       ]
+      },
+      {
+       "t": "Chemical bonds: two types",
+       "a": "الروابط الكيميائية: نوعان",
+       "c": [
+        {
+         "t": "Overview",
+         "a": "نظرة عامة",
+         "d": "The interaction between two atoms in a compound, involving valence electrons, is responsible for the chemical bond. Two major types: ionic and covalent. The central idea: atoms without the configuration of a noble gas react to reach it, because these configurations are highly stable (an octet of valence electrons, except helium).",
+         "da": "التفاعل بين ذرتين في مركب، عن طريق إلكترونات التكافؤ، هو المسؤول عن الرابطة الكيميائية. نوعان رئيسيان: أيونية وتساهمية. الفكرة المركزية: الذرات اللي مش على توزيع غاز نبيل بتتفاعل عشان توصله، لأن التوزيعات دي مستقرة جداً (ثمانية إلكترونات في غلاف التكافؤ، إلا الهيليوم)."
+        },
+        {
+         "t": "Ionic bonds",
+         "a": "الروابط الأيونية",
+         "d": "Formed by the transfer of one or more electrons from one atom to another to create ions. An ionic bond is the attractive force between oppositely charged ions. Ionic compounds are often called salts.",
+         "da": "بتتكون بنقل إلكترون أو أكتر من ذرة لتانية عشان تتكون أيونات. الرابطة الأيونية هي قوة الجذب بين الأيونات المتعاكسة الشحنة. المركبات الأيونية كتير بتتسمى أملاح."
+        },
+        {
+         "t": "Lithium fluoride example",
+         "a": "مثال فلوريد الليثيوم",
+         "d": "Lithium (a typical metal, very low electronegativity) loses one electron to become Li+ (like helium); fluorine (a nonmetal, the most electronegative element) gains it to become F- (like neon). Crystalline lithium fluoride has the formula LiF. The ions have substantially lower energies than the atoms they came from: lithium and fluorine are \"stabilized\" when they react.",
+         "da": "الليثيوم (فلز، كهرسالبية قليلة جداً) بيفقد إلكترون فيبقى Li+ (زي الهيليوم)، والفلور (لافلز، أعلى عنصر في الكهرسالبية) بيكسبه فيبقى F- (زي النيون). بلورة فلوريد الليثيوم صيغتها LiF. الأيونات طاقتها أقل بكتير من الذرات اللي جات منها: الليثيوم والفلور \"بيتثبتوا\" لما بيتفاعلوا."
+        },
+        {
+         "t": "Electronegativity",
+         "a": "الكهرسالبية (Electronegativity)",
+         "d": "A measure of the ability of an atom to attract electrons. It increases left to right across a row and up a column of the periodic table.",
+         "da": "مقياس لقدرة الذرة على جذب الإلكترونات. بتزيد من الشمال لليمين في الدورة ومن تحت لفوق في المجموعة."
+        }
+       ]
+      },
+      {
+       "t": "How to write Lewis structures",
+       "a": "إزاي نرسم تراكيب لويس",
+       "c": [
+        {
+         "t": "Rules 1-2",
+         "a": "القواعد 1-2",
+         "d": "1. Lewis structures show the connections between atoms in a molecule or ion using only the valence electrons (those of the outermost shell). 2. For main group elements, the number of valence electrons equals the group number.",
+         "da": "١. تراكيب لويس بتوري اتصالات الذرات في الجزيء أو الأيون باستخدام إلكترونات التكافؤ بس (إلكترونات الغلاف الخارجي). ٢. للعناصر الرئيسية، عدد إلكترونات التكافؤ بيساوي رقم المجموعة."
+        },
+        {
+         "t": "Rules 3-4",
+         "a": "القواعد 3-4",
+         "d": "3. For a negative ion (anion), add one electron for each negative charge; for a positive ion (cation), subtract one for each positive charge. 4. Try to give each atom the configuration of a noble gas: atoms share electrons to form covalent bonds or transfer electrons to form ions.",
+         "da": "٣. للأيون السالب (الأنيون) ضيف إلكترون لكل شحنة سالبة؛ وللأيون الموجب (الكاتيون) اطرح إلكترون لكل شحنة موجبة. ٤. حاول توصل كل ذرة لتوزيع غاز نبيل: الذرات بتشارك إلكترونات فتعمل روابط تساهمية أو بتنقلها فتعمل أيونات."
+        },
+        {
+         "t": "Octet and duet",
+         "a": "الثمانية والثنائية",
+         "d": "a. Hydrogen forms one covalent bond so it has two valence electrons, like helium. b. Carbon forms four covalent bonds, sharing its four valence electrons with four from other atoms, so it has eight like neon (the octet rule). c. To reach an octet, elements like nitrogen, oxygen and the halogens usually share only some electrons, leaving others as unshared pairs.",
+         "da": "أ. الهيدروجين بيعمل رابطة تساهمية واحدة فيبقى عنده إلكترونين زي الهيليوم. ب. الكربون بيعمل أربع روابط تساهمية بمشاركة إلكتروناته الأربعة مع أربعة من ذرات تانية، فيبقى عنده تمانية زي النيون (قاعدة الثمانية). ج. لتوصل للثمانية، عناصر زي النيتروجين والأكسجين والهالوجينات بتشارك بعض الإلكترونات بس وبتسيب الباقي أزواج غير مشتركة."
+        }
+       ]
+      },
+      {
+       "t": "Covalent bonds",
+       "a": "الروابط التساهمية",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "When two or more atoms of the same or similar electronegativities react, complete transfer does not occur; they reach noble gas configurations by sharing electrons. Molecules are composed of atoms joined exclusively or predominantly by covalent bonds. They can be written as electron-dot formulas or bond formulas, where each shared pair is a line (Lewis structures show only valence electrons).",
+         "da": "لما ذرتين أو أكتر بنفس الكهرسالبية أو متقاربة تتفاعل، النقل الكامل مش بيحصل؛ بتوصل لتوزيع غاز نبيل بمشاركة الإلكترونات. الجزيئات مكونة من ذرات مرتبطة كلياً أو غالباً بروابط تساهمية. وبتتكتب بصيغ النقط أو صيغ الروابط، وكل زوج مشترك بيتمثل بخط (تراكيب لويس بتوّلي إلكترونات التكافؤ بس)."
+        },
+        {
+         "t": "Examples",
+         "a": "أمثلة",
+         "d": "Two hydrogen atoms share electrons to form H2. Two chlorine atoms form Cl2. A carbon atom shares each of its four electrons with four hydrogens to form methane CH4 (tetrahedral structure). Two nitrogen atoms (five valence electrons each) form a triple bond in N2. Ions can contain covalent bonds too, like the ammonium ion NH4+.",
+         "da": "ذرتين هيدروجين بتشاركوا إلكترونات فيكوّنوا H2. ذرتين كلور بيكوّنوا Cl2. ذرة كربون بتشارك كل إلكترون من أربعتها مع 4 هيدروجينات فتكوّن الميثان CH4 (تركيبه رباعي الأوجه). ذرتين نيتروجين (5 إلكترونات تكافؤ لكل واحدة) بتعملوا رابطة ثلاثية في N2. والأيونات ممكن يكون فيها روابط تساهمية برضه، زي أيون الأمونيوم NH4+."
+        },
+        {
+         "t": "Review problem",
+         "a": "مسألة مراجعة",
+         "d": "Decide whether the bond in each is ionic or covalent: (a) LiH; (b) KCl; (c) F2; (d) PH3.",
+         "da": "حدد إذا كانت الرابطة أيونية ولا تساهمية: (أ) LiH؛ (ب) KCl؛ (ج) F2؛ (د) PH3."
+        }
+       ]
+      },
+      {
+       "t": "Polarity of bonds",
+       "a": "قطبية الروابط",
+       "c": [
+        {
+         "t": "Polar bond",
+         "a": "الرابطة القطبية",
+         "d": "The two nuclei of a covalent bond usually do not share the electrons equally; the electron cloud is denser around one atom. One end is relatively negative and the other relatively positive: the bond is polar. Shown with the symbols δ+ and δ- for partial charges.",
+         "da": "النواتين في الرابطة التساهمية عادة مش بتشاركوا الإلكترونات بالتساوي؛ السحابة الإلكترونية أكثف حوالين ذرة منهم. طرف يبقى سالب نسبياً والتاني موجب نسبياً: الرابطة قطبية. بتتعبر عنها بالرموز δ+، δ- للشحنات الجزئية."
+        },
+        {
+         "t": "Trend",
+         "a": "الاتجاه",
+         "d": "A bond is polar if it joins atoms that differ in electronegativity, and the greater the difference, the more polar the bond. The most electronegative elements are in the upper right of the periodic table. The order: F > O > Cl, N > Br > C, H. Hydrogen is close to carbon.",
+         "da": "الرابطة بتكون قطبية لو بتوصل ذرات مختلفة في الكهرسالبية، وكل ما الفرق يزيد تزيد القطبية. أعلى العناصر كهرسالبية في أعلى يمين الجدول الدوري. الترتيب: F > O > Cl، N > Br > C، H. الهيدروجين قريب من الكربون."
+        }
+       ]
+      },
+      {
+       "t": "Polarity of molecules",
+       "a": "قطبية الجزيئات",
+       "c": [
+        {
+         "t": "Dipole moments",
+         "a": "عزوم ثنائي القطب (Dipole moments)",
+         "d": "Used as a measure of the relative polarities of molecules. H2, O2, N2, Cl2 and Br2 have zero dipole moments (non-polar) because identical atoms share equally. Hydrogen fluoride HF has 1.75 D.",
+         "da": "بتُستخدم مقياس لقطبية الجزيئات النسبية. H2، O2، N2، Cl2، Br2 عزمها صفر (غير قطبية) لأن ذراتها المتشابهة بتشارك بالتساوي. فلوريد الهيدروجين HF عزمه 1.75 D."
+        },
+        {
+         "t": "Shape matters",
+         "a": "الشكل مهم",
+         "d": "Methane CH4 and carbon tetrachloride CCl4 have zero dipole moments: the individual bonds are polar but the symmetrical tetrahedral arrangement makes them cancel out. In methyl chloride CH3Cl the polarity is not canceled, so it has 1.86 D. Molecular polarity depends on the polarities of the bonds and the shape of the molecule.",
+         "da": "الميثان CH4 ورابع كلوريد الكربون CCl4 عزمهم صفر: الروابط المنفردة قطبية لكن الترتيب رباعي الأوجه المتماثل بيخليهم يلغوا بعض. في كلوريد الميثيل CH3Cl القطبية مش بتتلغي فعزمه 1.86 D. قطبية الجزيء بتعتمد على قطبية الروابط وعلى شكل الجزيء."
+        }
+       ]
+      },
+      {
+       "t": "Dipole-dipole and hydrogen bonding",
+       "a": "تفاعل ثنائي القطب والرابطة الهيدروجينية",
+       "c": [
+        {
+         "t": "Dipole-dipole interaction",
+         "a": "تفاعل ثنائي القطب",
+         "d": "The attraction of the positive end of one polar molecule for the negative end of another. In hydrogen chloride, the positive hydrogen of one molecule is attracted to the negative chlorine of another.",
+         "da": "جذب الطرف الموجب لجزيء قطبي للطرف السالب لجزيء تاني. في كلوريد الهيدروجين، هيدروجين جزيء الموجب بيتجذب لكلور جزيء تاني السالب."
+        },
+        {
+         "t": "Hydrogen bonding",
+         "a": "الرابطة الهيدروجينية",
+         "d": "A strong kind of dipole-dipole attraction in which a hydrogen atom serves as a bridge between two electronegative atoms, holding one by a covalent bond and the other by electrostatic forces. Hydrogen attached to a highly electronegative atom has its electron cloud distorted toward it, exposing the positive hydrogen nucleus. For hydrogen bonding to matter, both electronegative atoms must be F, O or N: only hydrogen bonded to one of these is positive enough, and only these are negative enough.",
+         "da": "نوع قوي من تفاعل ثنائي القطب بيكون فيه ذرة الهيدروجين جسر بين ذرتين كهرسالبيتين: ماسكة واحدة برابطة تساهمية والتانية بقوى إلكتروستاتيكية. الهيدروجين المرتبط بذرة عالية الكهرسالبية سحابته الإلكترونية بتتسحب ناحيتها فينكشف نواته الموجبة. عشان الرابطة الهيدروجينية تكون مهمة، الذرتين الكهرسالبيتين لازم يكونوا من F أو O أو N: بس الهيدروجين المرتبط بواحدة منهم موجب كفاية، وبس التلاتة دول سالبين كفاية."
+        }
+       ]
+      },
+      {
+       "t": "Resonance theory",
+       "a": "نظرية الرنين",
+       "c": [
+        {
+         "t": "Equivalent structures",
+         "a": "تراكيب مكافئة",
+         "d": "Often more than one equivalent Lewis structure can be written for a molecule or ion. For the carbonate ion CO3-2 we can write three different but equivalent structures. We convert one into another by changing only the positions of the electrons (curved arrows), never the nuclei.",
+         "da": "كتير ممكن يتكتب أكتر من تركيب لويس مكافئ لجزيء أو أيون. لأيون الكربونات CO3-2 نقدر نكتب تلات تراكيب مختلفة لكن مكافئة. ومنحول واحد للتاني بتغيير أماكن الإلكترونات بس (الأسهم المنحنية)، مش أماكن الأنوية."
+        },
+        {
+         "t": "Notation and energy",
+         "a": "الرمز والطاقة",
+         "d": "By convention, resonance structures are connected by double-headed arrows to show they are hypothetical, not real. The energy of the resonance hybrid is lower than that of any contributing structure: resonance stabilizes the molecule or ion, especially when the structures are equivalent; this is called resonance stabilization. The hybrid is more stable than any individual Lewis structure. Example: the two Kekule structures for benzene and the resonance hybrid.",
+         "da": "حسب الاتفاق، تراكيب الرنين بتتوصل بأسهم مزدوجة الرأس عشان يتضح إنها افتراضية مش حقيقية. طاقة هجين الرنين أقل من أي تركيب مساهم: الرنين بيثبت الجزيء أو الأيون، خصوصاً لو التراكيب مكافئة، وده اسمه تثبيت الرنين. الهجين أثبت من أي تركيب لويس منفرد. مثال: تركيبا كيكوليه للبنزين وهجين الرنين."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -11562,6 +11833,303 @@
        [
         "Thermodynamics studies heat, work and energy flow. First law: energy, including heat, is conserved - it converts but is neither created nor destroyed. Second law: spontaneous change goes from lesser to greater probability, from order to disorder. That is why the body still needs an external energy source, even though it only converts energy.",
         "الديناميكا الحرارية بتدرس الحرارة والشغل وتدفق الطاقة. القانون الأول: الطاقة (ومنها الحرارة) محفوظة، بتتحول لكن لا تُخلق ولا تُفنى. القانون التاني: التغير التلقائي بيمشي من الأقل احتمالاً للأكثر احتمالاً، من النظام للفوضى. عشان كده الجسم محتاج مصدر طاقة خارجي رغم إنه بس بيحول الطاقة."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "subject": "general-chemistry",
+    "id": "lecture-1-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الأولى",
+    "title_en": "Lecture 1 summary",
+    "terms": [
+     [
+      "Organic chemistry",
+      "الكيمياء العضوية"
+     ],
+     [
+      "Vitalism",
+      "نظرية القوة الحيوية"
+     ],
+     [
+      "Valence electrons",
+      "إلكترونات التكافؤ"
+     ],
+     [
+      "Ionic bond",
+      "الرابطة الأيونية"
+     ],
+     [
+      "Covalent bond",
+      "الرابطة التساهمية"
+     ],
+     [
+      "Lewis structure",
+      "تركيب لويس"
+     ],
+     [
+      "Electronegativity",
+      "الكهرسالبية"
+     ],
+     [
+      "Polar bond",
+      "الرابطة القطبية"
+     ],
+     [
+      "Dipole moment",
+      "عزم ثنائي القطب"
+     ],
+     [
+      "Hydrogen bond",
+      "الرابطة الهيدروجينية"
+     ],
+     [
+      "Resonance",
+      "الرنين"
+     ],
+     [
+      "Octet rule",
+      "قاعدة الثمانية"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "What is organic chemistry?",
+      "a": "إيه هي الكيمياء العضوية؟",
+      "pts": [
+       [
+        "Organic chemistry is the chemistry of compounds containing carbon, and carbon compounds are central to life: plant tissue, neuron signals, genetic information, food, clothing, wood, paper and medicines.",
+        "الكيمياء العضوية هي كيمياء المركبات اللي فيها كربون، ومركبات الكربون أساس الحياة: أنسجة النباتات وإشارات الأعصاب والمعلومات الوراثية والأكل والملابس والخشب والورق والأدوية."
+       ],
+       [
+        "Vitalism (19th century) said organic compounds come only from living organisms through a vital force. Wohler (1828) made the organic compound urea by evaporating an aqueous solution of the inorganic ammonium cyanate, starting organic chemistry as a science.",
+        "نظرية القوة الحيوية (القرن التسعتاشر) قالت إن المركبات العضوية بتيجي من الكائنات الحية بس بقوة حيوية. فوهلر (1828) عمل اليوريا العضوية بتبخير محلول مائي من سيانات الأمونيوم غير العضوية، فبدأت الكيمياء العضوية كعلم."
+       ],
+       [
+        "\"Organic food\" means grown without synthetic fertilizers and pesticides; natural and synthetic pure vitamin C are identical. The study of compounds from living organisms is natural products chemistry. Petroleum and coal are the two big reservoirs of simple organic compounds.",
+        "\"الأكل العضوي\" معناه متزرع من غير أسمدة ومبيدات صناعية؛ وفيتامين C الطبيعي والصناعي النقيين متطابقين. ودراسة مركبات الكائنات الحية اسمها كيمياء المنتجات الطبيعية. البترول والفحم أكبر مخزنين للمركبات العضوية البسيطة."
+       ]
+      ]
+     },
+     {
+      "t": "Atomic structure and valence electrons",
+      "a": "تركيب الذرة وإلكترونات التكافؤ",
+      "pts": [
+       [
+        "Atom: a dense positive nucleus (protons and neutrons) with an electron cloud around it. Proton +1, electron -1, neutron 0. Protons and neutrons are about 1800 times heavier than the electron; the atom is about 10,000 times the nucleus in volume. Atomic number Z = protons = electrons.",
+        "الذرة: نواة كثيفة موجبة (بروتونات ونيوترونات) وحواليها سحابة إلكترونات. البروتون +1 والإلكترون -1 والنيوترون 0. البروتون والنيوترون أتقل من الإلكترون 1800 مرة؛ والذرة أكبر من النواة 10,000 مرة في الحجم. العدد الذري Z = البروتونات = الإلكترونات."
+       ],
+       [
+        "Elements common in organic molecules: C, H, N, O, P, S and the halogens (F, Cl, Br, I).",
+        "العناصر الشائعة في الجزيئات العضوية: C، H، N، O، P، S والهالوجينات (F، Cl، Br، I)."
+       ],
+       [
+        "The valence shell is the outermost shell; its electrons make the bonds. For main group elements the number of valence electrons equals the group number.",
+        "غلاف التكافؤ هو الغلاف الخارجي؛ إلكتروناته هي اللي بتعمل الروابط. للعناصر الرئيسية عدد إلكترونات التكافؤ = رقم المجموعة."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Element",
+         "العنصر"
+        ],
+        [
+         "Group",
+         "المجموعة"
+        ],
+        [
+         "Valence electrons",
+         "إلكترونات التكافؤ"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "H",
+          "H"
+         ],
+         [
+          "IA",
+          "IA"
+         ],
+         [
+          "1",
+          "1"
+         ]
+        ],
+        [
+         [
+          "C",
+          "C"
+         ],
+         [
+          "IVA",
+          "IVA"
+         ],
+         [
+          "4",
+          "4"
+         ]
+        ],
+        [
+         [
+          "N",
+          "N"
+         ],
+         [
+          "VA",
+          "VA"
+         ],
+         [
+          "5",
+          "5"
+         ]
+        ],
+        [
+         [
+          "O",
+          "O"
+         ],
+         [
+          "VIA",
+          "VIA"
+         ],
+         [
+          "6",
+          "6"
+         ]
+        ],
+        [
+         [
+          "Halogens (F, Cl, Br, I)",
+          "الهالوجينات"
+         ],
+         [
+          "VIIA",
+          "VIIA"
+         ],
+         [
+          "7",
+          "7"
+         ]
+        ],
+        [
+         [
+          "Noble gases (except He)",
+          "الغازات النبيلة (إلا الهيليوم)"
+         ],
+         [
+          "-",
+          "-"
+         ],
+         [
+          "8",
+          "8"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "The structural theory",
+      "a": "النظرية البنائية",
+      "pts": [
+       [
+        "Between 1858 and 1861, Kekule, Couper and Butlerov independently laid the basis of the structural theory.",
+        "بين 1858 و1861، كيكوليه وكوبر وبوتليروف حطوا (كل واحد مستقل) أساس النظرية البنائية."
+       ],
+       [
+        "Premise 1: atoms form a fixed number of bonds with their valence electrons. Carbon is tetravalent, oxygen divalent, hydrogen and the halogens monovalent.",
+        "الفرضية الأولى: الذرات بتعمل عدد ثابت من الروابط بإلكترونات تكافؤها. الكربون رباعي والأكسجين ثنائي والهيدروجين والهالوجينات أحادية."
+       ],
+       [
+        "Premise 2: a carbon atom can use one or more of its valence electrons to bond to other carbon atoms.",
+        "الفرضية التانية: ذرة الكربون تقدر تستخدم إلكترون أو أكتر من إلكترونات تكافؤها لترتبط بذرات كربون تانية."
+       ]
+      ]
+     },
+     {
+      "t": "Ionic bonds",
+      "a": "الروابط الأيونية",
+      "pts": [
+       [
+        "Atoms react to reach a noble gas configuration (octet, except helium). Ionic bonds form by electron transfer, creating ions held by attraction between opposite charges. Ionic compounds are often called salts.",
+        "الذرات بتتفاعل عشان توصل لتوزيع غاز نبيل (ثمانية، إلا الهيليوم). الروابط الأيونية بتتكون بنقل الإلكترونات فتتكون أيونات متماسكة بجذب الشحنات المتعاكسة. المركبات الأيونية كتير اسمها أملاح."
+       ],
+       [
+        "Lithium loses one electron to become Li+ (like helium); fluorine gains it to become F- (like neon). Crystalline lithium fluoride is LiF. The ions have much lower energy than the atoms, so both are stabilized.",
+        "الليثيوم بيفقد إلكترون فيبقى Li+ (زي الهيليوم) والفلور بيكسبه فيبقى F- (زي النيون). بلورة فلوريد الليثيوم LiF. الأيونات طاقتها أقل بكتير من الذرات فالاتنين بيتثبتوا."
+       ],
+       [
+        "Electronegativity: the ability of an atom to attract electrons. It increases left to right in a row and bottom to top in a column.",
+        "الكهرسالبية: قدرة الذرة على جذب الإلكترونات. بتزيد من الشمال لليمين في الدورة ومن تحت لفوق في المجموعة."
+       ]
+      ]
+     },
+     {
+      "t": "Lewis structures and covalent bonds",
+      "a": "تراكيب لويس والروابط التساهمية",
+      "pts": [
+       [
+        "Rules: show only valence electrons; their number equals the group number for main group elements; add one electron per negative charge of an anion and subtract one per positive charge of a cation; try to give each atom a noble gas configuration (hydrogen: duet like helium; others: octet like neon).",
+        "القواعد: ورّي إلكترونات التكافؤ بس؛ عددها = رقم المجموعة للعناصر الرئيسية؛ ضيف إلكترون لكل شحنة سالبة في الأنيون واطرح واحد لكل شحنة موجبة في الكاتيون؛ وحاول توصل كل ذرة لتوزيع غاز نبيل (الهيدروجين: ثنائية زي الهيليوم؛ والباقي: ثمانية زي النيون)."
+       ],
+       [
+        "Atoms of the same or similar electronegativity share electrons instead of transferring them, forming covalent bonds. Each shared pair is a line in a bond formula.",
+        "الذرات المتشابهة في الكهرسالبية بتشارك الإلكترونات بدل نقلها فتعمل روابط تساهمية. كل زوج مشترك خط في صيغة الروابط."
+       ],
+       [
+        "Examples: H2, Cl2, CH4 (tetrahedral), the N2 triple bond, and the ammonium ion NH4+ showing ions can contain covalent bonds.",
+        "أمثلة: H2، Cl2، CH4 (رباعي الأوجه) والرابطة الثلاثية في N2، وأيون الأمونيوم NH4+ بيوري إن الأيونات ممكن يكون فيها روابط تساهمية."
+       ],
+       [
+        "Review problem on the slide: is the bond ionic or covalent in LiH, KCl, F2 and PH3?",
+        "مسألة المراجعة في الشريحة: الرابطة أيونية ولا تساهمية في LiH، KCl، F2، PH3؟"
+       ]
+      ]
+     },
+     {
+      "t": "Polarity of bonds and molecules",
+      "a": "قطبية الروابط والجزيئات",
+      "pts": [
+       [
+        "A covalent bond between atoms of different electronegativity is polar: one end is relatively negative (δ-) and the other relatively positive (δ+). The bigger the electronegativity difference, the more polar the bond. Order: F > O > Cl, N > Br > C, H.",
+        "الرابطة التساهمية بين ذرات مختلفة في الكهرسالبية بتكون قطبية: طرف سالب نسبياً (δ-) وطرف موجب نسبياً (δ+). كل ما فرق الكهرسالبية يزيد تزيد القطبية. الترتيب: F > O > Cl، N > Br > C، H."
+       ],
+       [
+        "Molecular polarity depends on the bond polarities and the shape. CH4 and CCl4 are non-polar because the symmetrical tetrahedral arrangement cancels the bond moments; CH3Cl keeps 1.86 D. HF is 1.75 D. H2, O2, N2, Cl2 and Br2 are zero.",
+        "قطبية الجزيء بتعتمد على قطبية الروابط وعلى الشكل. CH4، CCl4 غير قطبية لأن الترتيب رباعي الأوجه المتماثل بيلغي عزوم الروابط؛، CH3Cl بيفضل 1.86 D.، HF بـ 1.75 D.، H2، O2، N2، Cl2، Br2 صفر."
+       ]
+      ]
+     },
+     {
+      "t": "Dipole-dipole and hydrogen bonding",
+      "a": "تفاعل ثنائي القطب والرابطة الهيدروجينية",
+      "pts": [
+       [
+        "Dipole-dipole interaction: the positive end of one polar molecule attracts the negative end of another (example: HCl).",
+        "تفاعل ثنائي القطب: الطرف الموجب لجزيء قطبي بيجذب الطرف السالب لجزيء تاني (مثال: HCl)."
+       ],
+       [
+        "Hydrogen bonding: a strong dipole-dipole attraction where hydrogen bridges two electronegative atoms, holding one by a covalent bond and the other by electrostatic forces. It matters only when both electronegative atoms are F, O or N.",
+        "الرابطة الهيدروجينية: تفاعل ثنائي قطب قوي بيكون الهيدروجين فيه جسر بين ذرتين كهرسالبيتين، ماسك واحدة برابطة تساهمية والتانية بقوى إلكتروستاتيكية. وبتكون مهمة بس لما الذرتين الكهرسالبيتين يكونوا F أو O أو N."
+       ]
+      ]
+     },
+     {
+      "t": "Resonance theory",
+      "a": "نظرية الرنين",
+      "pts": [
+       [
+        "Often more than one equivalent Lewis structure exists for a molecule or ion, like the three structures of the carbonate ion CO3-2. We convert between them by moving only electrons (curved arrows), never nuclei, and connect them with double-headed arrows because they are hypothetical.",
+        "كتير بيكون فيه أكتر من تركيب لويس مكافئ لجزيء أو أيون، زي تراكيب أيون الكربونات CO3-2 التلاتة. وبنحول بينهم بتحريك الإلكترونات بس (الأسهم المنحنية) مش الأنوية، وبنوصلهم بأسهم مزدوجة الرأس لأنهم افتراضيين."
+       ],
+       [
+        "The resonance hybrid has lower energy than any contributing structure: resonance stabilizes the molecule or ion, especially when the structures are equivalent (resonance stabilization). Example: the two Kekule structures of benzene and its resonance hybrid.",
+        "هجين الرنين طاقته أقل من أي تركيب مساهم: الرنين بيثبت الجزيء أو الأيون، خصوصاً لو التراكيب مكافئة (تثبيت الرنين). مثال: تركيبا كيكوليه للبنزين وهجين رنينه."
        ]
       ]
      }
