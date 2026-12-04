@@ -6564,6 +6564,235 @@
       }
      ]
     }
+   },
+   {
+    "title": "خريطة المحاضرة التالتة",
+    "title_en": "Lecture 3 map",
+    "type": "map",
+    "subject": "terminology",
+    "id": "lecture-3",
+    "tree": {
+     "t": "مصطلحات المواضع",
+     "a": "Positional Terms",
+     "d": "Lecture 3: Planes of the body and directional/positional terms for the head, trunk and limbs, plus terms for lying-down positions and joint movement.",
+     "da": "المحاضرة التالتة: مستويات جسم الحيوان ومصطلحات الاتجاهات والمواضع للرأس والجذع والأطراف، وكمان مصطلحات وضعية النوم وحركة المفاصل.",
+     "c": [
+      {
+       "t": "المستويات (Planes)",
+       "a": "Planes",
+       "d": "Imaginary cuts through the body that divide it into sections.",
+       "da": "مستويات تخيلية بتقطع الجسم وتقسمه لأجزاء.",
+       "c": [
+        {
+         "t": "Median plane (Midsagittal)",
+         "a": "المستوى الناصف",
+         "d": "Passes exactly down the midline and divides the body into equal right and left halves.",
+         "da": "بيعدي في منتصف الجسم بالظبط ويقسمه لنصفين متساويين، يمين وشمال."
+        },
+        {
+         "t": "Sagittal plane",
+         "a": "المستوى السهمي",
+         "d": "Any plane parallel to the median plane; divides the body into unequal right and left portions.",
+         "da": "أي مستوى موازي للناصف؛ بيقسم الجسم لجزأين غير متساويين، يمين وشمال."
+        },
+        {
+         "t": "Dorsal plane (Frontal)",
+         "a": "المستوى الظهري",
+         "d": "Divides the body into a dorsal part (containing the back) and a ventral part (containing the belly).",
+         "da": "بيقسم الجسم لجزء ظهري (فيه الضهر) وجزء بطني (فيه البطن)."
+        },
+        {
+         "t": "Transverse plane (Horizontal / Cross-sectional)",
+         "a": "المستوى المستعرض",
+         "d": "Divides the body into cranial and caudal parts; also called horizontal or cross-sectional plane.",
+         "da": "بيقسم الجسم لجزء قحفي (ناحية الرأس) وجزء ذَنَبي (ناحية الذيل)؛ وبيتسمى كمان المستوى الأفقي أو العرضاني."
+        }
+       ]
+      },
+      {
+       "t": "مصطلحات الرأس",
+       "a": "Head terms",
+       "c": [
+        {
+         "t": "Rostral",
+         "a": "منخاري",
+         "d": "Toward the nose.",
+         "da": "ناحية المنخار."
+        },
+        {
+         "t": "Caudal",
+         "a": "ذَنَبي",
+         "d": "Toward the tail.",
+         "da": "ناحية الذيل."
+        },
+        {
+         "t": "Dorsal",
+         "a": "ظهري",
+         "d": "Toward the back.",
+         "da": "ناحية الضهر."
+        },
+        {
+         "t": "Ventral",
+         "a": "بطني",
+         "d": "Toward the belly.",
+         "da": "ناحية البطن."
+        },
+        {
+         "t": "Medial",
+         "a": "أنسي",
+         "d": "Toward the median plane.",
+         "da": "ناحية المستوى الناصف."
+        },
+        {
+         "t": "Lateral",
+         "a": "وحشي",
+         "d": "Away from the median plane.",
+         "da": "بعيد عن المستوى الناصف."
+        }
+       ]
+      },
+      {
+       "t": "مصطلحات الجذع",
+       "a": "Trunk terms",
+       "c": [
+        {
+         "t": "Cranial (Anterior)",
+         "a": "قحفي (أمامي)",
+         "d": "Toward the head.",
+         "da": "ناحية الرأس."
+        },
+        {
+         "t": "Caudal (Posterior)",
+         "a": "ذَنَبي (خلفي)",
+         "d": "Toward the tail.",
+         "da": "ناحية الذيل."
+        },
+        {
+         "t": "Dorsal / Ventral",
+         "a": "ظهري / بطني",
+         "d": "Toward the back / toward the belly.",
+         "da": "ناحية الضهر / ناحية البطن."
+        },
+        {
+         "t": "Medial / Lateral",
+         "a": "أنسي / وحشي",
+         "d": "Toward / away from the median plane.",
+         "da": "ناحية / بعيد عن المستوى الناصف."
+        },
+        {
+         "t": "Superficial",
+         "a": "سطحي",
+         "d": "Near the surface of the body.",
+         "da": "قريب من سطح الجسم."
+        },
+        {
+         "t": "Deep",
+         "a": "عميق",
+         "d": "Away from the surface of the body.",
+         "da": "بعيد عن سطح الجسم."
+        }
+       ]
+      },
+      {
+       "t": "مصطلحات الأطراف",
+       "a": "Limb terms",
+       "d": "Terms change below the carpus and tarsus.",
+       "da": "المصطلحات بتتغير تحت الرسغ والكعب.",
+       "c": [
+        {
+         "t": "Above carpus/tarsus: Cranial / Caudal",
+         "a": "فوق الرسغ والكعب: قحفي / ذَنَبي",
+         "d": "Cranial toward the front, caudal toward the back of the limb.",
+         "da": "قحفي ناحية قدام الطرف، وذَنَبي ناحية وراه."
+        },
+        {
+         "t": "Below carpus: Dorsal / Palmar",
+         "a": "تحت الرسغ: ظهري / كفي",
+         "d": "Dorsal toward the front surface of the lower limb; palmar toward the rear of the forelimb.",
+         "da": "ظهري ناحية سطح الجزء السفلي من الطرف من قدام؛ وكفي ناحية ورا في الطرف الأمامي."
+        },
+        {
+         "t": "Below tarsus: Dorsal / Plantar",
+         "a": "تحت الكعب: ظهري / أخمصي",
+         "d": "Dorsal toward the front; plantar toward the rear of the hindlimb.",
+         "da": "ظهري ناحية قدام؛ وأخمصي ناحية ورا في الطرف الخلفي."
+        },
+        {
+         "t": "Proximal",
+         "a": "داني",
+         "d": "Toward the body.",
+         "da": "ناحية الجسم."
+        },
+        {
+         "t": "Distal",
+         "a": "قاصي",
+         "d": "Away from the body (toward the hoof).",
+         "da": "بعيد عن الجسم (ناحية الحافر)."
+        },
+        {
+         "t": "Medial / Lateral",
+         "a": "أنسي / وحشي",
+         "d": "Toward the inner surface / toward the outer surface.",
+         "da": "ناحية السطح الداخلي / ناحية السطح الخارجي."
+        }
+       ]
+      },
+      {
+       "t": "وضعية النوم",
+       "a": "Lying-down terms",
+       "c": [
+        {
+         "t": "Dorsal recumbency",
+         "a": "نوم ظهري",
+         "d": "Lying on the back.",
+         "da": "نايم على ضهره."
+        },
+        {
+         "t": "Ventral = Sternal recumbency",
+         "a": "نوم بطني (قصي)",
+         "d": "Lying on the belly.",
+         "da": "نايم على بطنه."
+        },
+        {
+         "t": "Lateral recumbency (left/right)",
+         "a": "نوم وحشي (أيسر/أيمن)",
+         "d": "Lying on the side.",
+         "da": "نايم على جنبه."
+        }
+       ]
+      },
+      {
+       "t": "حركة المفاصل",
+       "a": "Joint movement",
+       "c": [
+        {
+         "t": "Adduction",
+         "a": "إدماج",
+         "d": "Movement toward the median plane of the body.",
+         "da": "حركة ناحية المستوى الناصف بتاع الجسم."
+        },
+        {
+         "t": "Abduction",
+         "a": "إبعاد",
+         "d": "Movement away from the median plane.",
+         "da": "حركة بعيد عن المستوى الناصف."
+        },
+        {
+         "t": "Flexion",
+         "a": "انحناء",
+         "d": "Closure of the joint angle; reduction of the angle between two bones.",
+         "da": "انغلاق زاوية المفصل؛ تقليل الزاوية ما بين عظمتين."
+        },
+        {
+         "t": "Extension",
+         "a": "استقامة",
+         "d": "Straightening of a joint; increase of the angle.",
+         "da": "استقامة المفصل؛ زيادة الزاوية."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -15194,6 +15423,413 @@
        [
         "Examples: Pan/leuko/penia = deficiency of all types of white blood cells. Osteomalacia = abnormal softening of bone. Subcutaneous = under the skin. Gastr/o/enter/itis = inflammation of the stomach and small intestine.",
         "أمثلة: Pan/leuko/penia = نقص كل أنواع كرات الدم البيضاء. Osteomalacia = لين غير طبيعي في العظام. Subcutaneous = تحت الجلد. Gastr/o/enter/itis = التهاب المعدة والأمعاء الدقيقة."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "subject": "terminology",
+    "id": "lecture-3-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة التالتة",
+    "title_en": "Lecture 3 Summary",
+    "terms": [
+     [
+      "Median plane",
+      "المستوى الناصف"
+     ],
+     [
+      "Midsagittal",
+      "نصفي سهمي"
+     ],
+     [
+      "Sagittal plane",
+      "المستوى السهمي"
+     ],
+     [
+      "Dorsal (Frontal) plane",
+      "المستوى الظهري (الجبهي)"
+     ],
+     [
+      "Transverse (Horizontal) plane",
+      "المستوى المستعرض (الأفقي)"
+     ],
+     [
+      "Rostral",
+      "منخاري"
+     ],
+     [
+      "Cranial (Anterior)",
+      "قحفي (أمامي)"
+     ],
+     [
+      "Caudal (Posterior)",
+      "ذَنَبي (خلفي)"
+     ],
+     [
+      "Ventral",
+      "بطني"
+     ],
+     [
+      "Proximal / Distal",
+      "داني / قاصي"
+     ],
+     [
+      "Palmar / Plantar",
+      "كفي / أخمصي"
+     ],
+     [
+      "Recumbency",
+      "وضعية النوم"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "ليه بنستخدم مصطلحات المواضع؟",
+      "a": "Why use positional terms?",
+      "pts": [
+       [
+        "نحتاج مصطلحات المواضع عشان نحدد أماكن التكوينات في الجسم وعلاقاتها ببعض.",
+        "We need positional terms to show the position of body structures and their relationship to one another."
+       ],
+       [
+        "مثال: القلب أنسي بالنسبة للرئتين (nearer to the midline of the body) والرئتان وحشيتان بالنسبة للقلب (further from the midline).",
+        "Example: the heart is medial to the lungs (nearer to the midline of the body) and the lungs are lateral to the heart (further from the midline of the body)."
+       ]
+      ]
+     },
+     {
+      "t": "مستويات الجسم (Planes)",
+      "a": "Planes of the body",
+      "pts": [
+       [
+        "أربع مستويات تخيلية بتقسم جسم الحيوان:",
+        "Four imaginary planes divide the animal body:"
+       ]
+      ],
+      "table": [
+       "Type",
+       "النوع",
+       "Meaning",
+       "المعنى",
+       [
+        [
+         "Median plane (Midsagittal)",
+         "المستوى الناصف",
+         "Divides the body into equal right and left halves.",
+         "بيقسم الجسم لنصفين متساويين يمين وشمال."
+        ],
+        [
+         "Sagittal plane",
+         "المستوى السهمي",
+         "Parallel to the median plane; divides into unequal right and left portions.",
+         "موازي للمستوى الناصف؛ بيقسم لجزأين غير متساويين يمين وشمال."
+        ],
+        [
+         "Dorsal plane (Frontal)",
+         "المستوى الظهري (الجبهي)",
+         "Divides into a dorsal part (back) and a ventral part (belly).",
+         "بيقسم لجزء ظهري (الضهر) وجزء بطني (البطن)."
+        ],
+        [
+         "Transverse plane (Horizontal / Cross-sectional)",
+         "المستوى المستعرض (الأفقي / العرضاني)",
+         "Divides into cranial and caudal parts.",
+         "بيقسم لجزء قحفي وجزء ذَنَبي."
+        ]
+       ]
+      ]
+     },
+     {
+      "t": "مصطلحات الرأس",
+      "a": "Terms of the head",
+      "pts": [],
+      "table": [
+       "Term",
+       "المصطلح",
+       "Meaning",
+       "المعنى",
+       [
+        [
+         "Rostral",
+         "منخاري",
+         "Toward the nose.",
+         "ناحية المنخار."
+        ],
+        [
+         "Caudal",
+         "ذَنَبي",
+         "Toward the tail.",
+         "ناحية الذيل."
+        ],
+        [
+         "Dorsal",
+         "ظهري",
+         "Toward the back.",
+         "ناحية الضهر."
+        ],
+        [
+         "Ventral",
+         "بطني",
+         "Toward the belly.",
+         "ناحية البطن."
+        ],
+        [
+         "Medial",
+         "أنسي",
+         "Toward the median plane.",
+         "ناحية المستوى الناصف."
+        ],
+        [
+         "Lateral",
+         "وحشي",
+         "Away from the median plane.",
+         "بعيد عن المستوى الناصف."
+        ]
+       ]
+      ]
+     },
+     {
+      "t": "مصطلحات الجذع",
+      "a": "Terms of the trunk",
+      "pts": [],
+      "table": [
+       "Term",
+       "المصطلح",
+       "Meaning",
+       "المعنى",
+       [
+        [
+         "Cranial (Anterior)",
+         "قحفي (أمامي)",
+         "Toward the head.",
+         "ناحية الرأس."
+        ],
+        [
+         "Caudal (Posterior)",
+         "ذَنَبي (خلفي)",
+         "Toward the tail.",
+         "ناحية الذيل."
+        ],
+        [
+         "Dorsal",
+         "ظهري",
+         "Toward the back.",
+         "ناحية الضهر."
+        ],
+        [
+         "Ventral",
+         "بطني",
+         "Toward the belly.",
+         "ناحية البطن."
+        ],
+        [
+         "Medial",
+         "أنسي",
+         "Toward the median plane.",
+         "ناحية المستوى الناصف."
+        ],
+        [
+         "Lateral",
+         "وحشي",
+         "Away from the median plane.",
+         "بعيد عن المستوى الناصف."
+        ],
+        [
+         "Superficial",
+         "سطحي",
+         "Near the surface of the body.",
+         "قريب من سطح الجسم."
+        ],
+        [
+         "Deep",
+         "عميق",
+         "Away from the surface of the body.",
+         "بعيد عن سطح الجسم."
+        ]
+       ]
+      ]
+     },
+     {
+      "t": "مصطلحات الأطراف",
+      "a": "Terms of the limbs",
+      "pts": [
+       [
+        "الانتباه: مصطلحات الاتجاهات بتتغير تحت الرسغ (carpus, knee) والكعب (tarsus, hock).",
+        "Note: directional terms change below the carpus (knee) and tarsus (hock)."
+       ]
+      ],
+      "table": [
+       "Region",
+       "المنطقة",
+       "Term",
+       "المصطلح",
+       "Meaning",
+       "المعنى",
+       [
+        [
+         "Above the carpus and tarsus",
+         "فوق الرسغ والكعب",
+         "Cranial",
+         "قحفي",
+         "Toward the front of the limb.",
+         "ناحية قدام الطرف."
+        ],
+        [
+         "Above the carpus and tarsus",
+         "فوق الرسغ والكعب",
+         "Caudal",
+         "ذَنَبي",
+         "Toward the back of the limb.",
+         "ناحية ورا الطرف."
+        ],
+        [
+         "Below the carpus",
+         "تحت الرسغ",
+         "Dorsal",
+         "ظهري",
+         "Toward the front surface of the lower limb.",
+         "ناحية السطح الأمامي للجزء السفلي من الطرف."
+        ],
+        [
+         "Below the carpus",
+         "تحت الرسغ",
+         "Palmar",
+         "كفي",
+         "Toward the rear of the forelimb.",
+         "ناحية ورا الطرف الأمامي."
+        ],
+        [
+         "Below the tarsus",
+         "تحت الكعب",
+         "Dorsal",
+         "ظهري",
+         "Toward the front of the limb.",
+         "ناحية قدام الطرف."
+        ],
+        [
+         "Below the tarsus",
+         "تحت الكعب",
+         "Plantar",
+         "أخمصي",
+         "Toward the rear of the hindlimb.",
+         "ناحية ورا الطرف الخلفي."
+        ],
+        [
+         "The whole limb",
+         "الطرف كله",
+         "Proximal",
+         "داني",
+         "Toward the body.",
+         "ناحية الجسم."
+        ],
+        [
+         "The whole limb",
+         "الطرف كله",
+         "Distal",
+         "قاصي",
+         "Away from the body (toward the hoof).",
+         "بعيد عن الجسم (ناحية الحافر)."
+        ],
+        [
+         "The whole limb",
+         "الطرف كله",
+         "Medial",
+         "أنسي",
+         "Toward the inner surface.",
+         "ناحية السطح الداخلي."
+        ],
+        [
+         "The whole limb",
+         "الطرف كله",
+         "Lateral",
+         "وحشي",
+         "Toward the outer surface.",
+         "ناحية السطح الخارجي."
+        ]
+       ]
+      ]
+     },
+     {
+      "t": "مصطلحات وضعية النوم",
+      "a": "Terms for lying down",
+      "pts": [],
+      "table": [
+       "Term",
+       "المصطلح",
+       "Meaning",
+       "المعنى",
+       [
+        [
+         "Dorsal recumbency",
+         "نوم ظهري",
+         "Lying on the back.",
+         "نايم على ضهره."
+        ],
+        [
+         "Ventral = Sternal recumbency",
+         "نوم بطني (قصي)",
+         "Lying on the belly.",
+         "نايم على بطنه."
+        ],
+        [
+         "Lateral recumbency (left or right)",
+         "نوم وحشي (أيسر أو أيمن)",
+         "Lying on the side.",
+         "نايم على جنبه."
+        ]
+       ]
+      ]
+     },
+     {
+      "t": "حركة المفاصل",
+      "a": "Movement of joints",
+      "pts": [],
+      "table": [
+       "Term",
+       "المصطلح",
+       "Meaning",
+       "المعنى",
+       [
+        [
+         "Adduction",
+         "إدماج",
+         "Movement toward the median plane of the body.",
+         "حركة ناحية المستوى الناصف."
+        ],
+        [
+         "Abduction",
+         "إبعاد",
+         "Movement away from the median plane.",
+         "حركة بعيد عن المستوى الناصف."
+        ],
+        [
+         "Flexion",
+         "انحناء",
+         "Closure of the joint angle; reduction of the angle between two bones.",
+         "انغلاق زاوية المفصل؛ تقليل الزاوية ما بين عظمتين."
+        ],
+        [
+         "Extension",
+         "استقامة",
+         "Straightening of a joint; increase of the angle.",
+         "استقامة المفصل؛ زيادة الزاوية."
+        ]
+       ]
+      ]
+     },
+     {
+      "t": "معلومة سريعة",
+      "a": "Quick note",
+      "pts": [
+       [
+        "في الحصان مثلًا: الضهر (dorsal surface) من فوق، البطن (ventral) من تحت، الوجه قحفي (cranial) والذيل ذَنَبي (caudal).",
+        "In the horse, for example: the back is the dorsal surface, the belly is ventral, the face is cranial and the tail is caudal."
+       ],
+       [
+        "بنستخدم المصطلحات دي في تشخيص الأمراض ووصف أماكن الإصابات بدقة.",
+        "We use these terms when diagnosing diseases and describing the exact location of lesions."
        ]
       ]
      }
