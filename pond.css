@@ -78,3 +78,25 @@ canvas#pond{position:fixed;inset:0;width:100%;height:100%;touch-action:none;disp
 #plist button.cur{background:#F2E5C3;color:#184E4E;text-shadow:none}
 #plist small{opacity:.7;font-size:.72rem;margin-inline-start:auto;direction:ltr}
 @media (prefers-reduced-motion:reduce){#panel{transition:opacity .25s}#panel.sunk{transform:none}}
+
+/* room */
+#roomBox{display:flex;flex-direction:column;gap:8px;font-size:.82rem}
+.rbtn{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#FFF6DE;border-radius:12px;padding:9px 12px;font:700 .82rem Cairo,sans-serif;text-align:center}
+.rbtn:active{transform:scale(.98)}
+.rjoin{display:flex;gap:6px}
+.rjoin input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:9px 12px;background:rgba(255,255,255,.12);color:#FFF6DE;font:800 .95rem "Space Mono",Cairo,monospace;letter-spacing:.18em;text-align:center;text-transform:uppercase;outline:none}
+.rjoin input::placeholder{letter-spacing:0;font-weight:600;text-transform:none;color:rgba(255,246,222,.6)}
+.rmsg{font-size:.76rem;opacity:.85;margin:2px 0 0;min-height:0}
+.rmsg.on{opacity:1}
+.rcode{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rcode b{font-family:"Space Mono",monospace;font-size:1.15rem;letter-spacing:.2em;color:#FFF8E6}
+.rmini{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#FFF6DE;border-radius:10px;padding:5px 10px;font:700 .74rem Cairo,sans-serif}
+.rstat{font-size:.74rem;font-weight:700;opacity:.9}
+.rstat.ok{color:#CDEFAF}
+.rstat.bad{color:#FFC9B4}
+.rreq{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:10px;padding:6px 8px;font-size:.76rem}
+.rreq b{font-size:.74rem;opacity:.85}
+.rreq span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rok{border:0;border-radius:8px;background:#6E9A5F;color:#fff;font:800 .72rem Cairo,sans-serif;padding:5px 10px}
+.rno{border:0;border-radius:8px;background:rgba(255,255,255,.16);color:#FFF6DE;font:800 .8rem Cairo,sans-serif;padding:5px 9px}
+.rpick{text-align:start}
