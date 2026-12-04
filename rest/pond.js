@@ -73,9 +73,9 @@ function auUpdate(t){if(!AU.on||!AU.an){AU.level*=.9;AU.bass*=.9;AU.beat*=.85;re
  AU.an.getByteFrequencyData(AU.buf);var b=AU.buf,i,sb=0,sm=0,sh=0;
  for(i=1;i<7;i++)sb+=b[i];for(i=7;i<40;i++)sm+=b[i];for(i=40;i<120;i++)sh+=b[i];
  sb/=6*255;sm/=33*255;sh/=80*255;AU.bass+=(sb-AU.bass)*.5;AU.mid+=(sm-AU.mid)*.4;AU.high+=(sh-AU.high)*.4;
- var lv=Math.min(1,(sb*.6+sm*.9+sh*.8)*1.15);AU.level+=(lv-AU.level)*.25;
- AU.avg=AU.avg*.96+sb*.04;AU.beat*=.88;
- if(sb>AU.avg*1.28&&sb>.3&&t-AU.lastBeat>240){AU.lastBeat=t;AU.beat=1;AU.beats++;onBeat()}}
+ var raw=sb*.6+sm*.9+sh*.8;AU.pk=Math.max(raw,(AU.pk||.3)*.997);var lv=Math.pow(Math.min(1,raw/(AU.pk+.03)),2.2);AU.level+=(lv-AU.level)*.3;
+ var dsb=sb-(AU.psb||0);AU.psb=sb;AU.avg=AU.avg*.9+sb*.1;AU.beat*=.88;
+ if(((sb>AU.avg*1.1&&dsb>.02)||dsb>.07)&&sb>.25&&t-AU.lastBeat>200){AU.lastBeat=t;AU.beat=1;AU.beats++;onBeat()}}
 function onBeat(){if(AU.level>.55)burst(.5);var k=fish[Math.floor(Math.random()*fish.length)];ripples.push({x:k.x,y:k.y,r:4,a:.55});
  fish.forEach(function(f){f.spd=Math.min(230,f.spd+40+AU.level*60)});}
 window.__audioBind=function(el){var ac=new (window.AudioContext||window.webkitAudioContext)();AU.ac=ac;window.__pondAC=ac;var src=ac.createMediaElementSource(el);AU.an=ac.createAnalyser();AU.an.fftSize=512;AU.an.smoothingTimeConstant=.7;AU.buf=new Uint8Array(AU.an.frequencyBinCount);src.connect(AU.an);AU.an.connect(ac.destination);return ac};
