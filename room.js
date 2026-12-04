@@ -197,7 +197,8 @@ function onFx(m){
     pubC({t:'fx',k:'r',id:m.id,have:have2,from:me});setTimeout(function(){try{pubC({t:'fx',k:'e',id:m.id,from:me})}catch(e){}},50);return}
    msg(T('الأغنية مش بتكمل، جرّب تبعتها تاني','The song is not completing, try sending it again'),1);return}
   var blob=new Blob(c.parts,{type:c.mime||'audio/mpeg'});c.blob=blob;c.parts=[];
-  if(c.kind==='clip'){msg('');if(!chatSeen[m.id]){chatSeen[m.id]=1;chatLine(m.from===me?'main':'guest',T('رسالة صوتية','Voice message'),m.id,null,m.from)}return}
+  if(c.kind==='clip'){msg('');clips[m.id]={blob:blob};
+   if(!chatSeen[m.id]){chatSeen[m.id]=1;chatLine(m.from===me?'main':'guest',T('رسالة صوتية','Voice message'),m.id,null,m.from)}return}
   if(c.kind==='img'){msg('');if(!chatSeen[m.id]){chatSeen[m.id]=1;clips[m.id]={blob:blob};
    chatLine(m.from===me?'main':'guest',T('صورة','Photo'),null,URL.createObjectURL(blob),m.from)}return}
   if(SP&&SP.addRemote)SP.addRemote({id:m.id,title:c.title,blob:blob});
@@ -246,7 +247,7 @@ function recTap(){
    if(!b.size){msg(T('مفيش صوت في التسجيل','The recording was empty'),1);return}
    var id=sendBlob(b,T('رسالة صوتية','Voice message'),'clip',function(id){
     clips[id]={blob:b};if(!chatSeen[id]){chatSeen[id]=1;chatLine(isMain?'main':'guest',T('رسالة صوتية','Voice message'),id)}
-    setTimeout(function(){broadcast({t:'chat',x:T('رسالة صوتية','Voice message'),clip:id})},300)})};
+    setTimeout(function(){broadcast({t:'chat',x:T('رسالة صوتية','Voice message'),clip:id});msg('')},300)})};
   mr.start();recLabel();recT=setTimeout(function(){try{mr.stop()}catch(e){}},30000);
  }).catch(function(e){msg(micErr(e),1)})}
 
@@ -269,7 +270,11 @@ function onData(c,m){
  if(m.t==='fx'){onFx(m);return}
  if(m.t==='song'){if(!cfgOn('songs'))return;if(m.from!==me&&SP){if(m.act&&m.act.a==='clip')tryClip(m.act.id);else if(SP.remote)SP.remote(m.act)}
   if(isMain)pub(stateMsg(),true);return}
- if(m.t==='chat'){if(!cfgOn('chat'))return;if(m.x&&m.from!==me)chatLine(m.w==='main'?'main':'guest',String(m.x).slice(0,400),m.clip,null,m.d||m.from);return}}
+ if(m.t==='chat'){if(!cfgOn('chat'))return;
+  if(m.x&&m.from!==me){
+   if(m.clip){if(chatSeen[m.clip])return;chatSeen[m.clip]=1}
+   chatLine(m.w==='main'?'main':'guest',String(m.x).slice(0,400),m.clip,null,m.d||m.from)}
+  return}}
 
 function busWatch(){
  if(!joined||gone)return;
