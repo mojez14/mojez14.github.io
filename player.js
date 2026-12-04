@@ -32,7 +32,7 @@ function delFile(id){return db().then(function(d){return new Promise(function(re
 function ensure(){
  if(au)return au;
  au=new Audio();au.preload='auto';au.playsInline=true;au.setAttribute('playsinline','');au.volume=vol();
- au.addEventListener('ended',function(){next();act('next')});
+ au.addEventListener('ended',function(){next();if(cur&&cur.kind==='b'&&cur.file)act({a:'track',file:cur.file});else act('next')});
  au.addEventListener('timeupdate',function(){if(dragging)return;var d=au.duration||0;
   if(els&&els.dur)els.dur.textContent=fmt(d);if(els&&els.cur)els.cur.textContent=fmt(au.currentTime);
   if(els&&els.sk&&isFinite(d)&&d>0)els.sk.value=Math.round((au.currentTime/d)*1000)});
@@ -80,7 +80,11 @@ function doAct(x){
  if(a==='play'){ensure();if(!cur){var l=all();if(l.length)play(l[0]);return}
   if(au.paused){if(!au.getAttribute('src')||cur.bad){cur.bad=false;play(cur);return}
    var p=au.play();if(p&&p.catch)p.catch(function(e){failPlay(cur,e)})}return}}
-function tap(a){doAct(a);act(a)}
+function tap(a){
+ doAct(a);
+ /* send the track that ended up playing, not the direction: the two phones may skip different broken files */
+ if((a==='next'||a==='prev')&&cur&&cur.kind==='b'&&cur.file){act({a:'track',file:cur.file});return}
+ act(a)}
 function remoteAct(a){remote=true;try{doAct(a)}finally{remote=false}}
 function toggle(){ensure();if(!cur){var l=all();if(l.length)play(l[0]);return}if(au.paused){if(!au.getAttribute('src')||cur.bad){cur.bad=false;play(cur);return}var p=au.play();if(p&&p.catch)p.catch(function(e){failPlay(cur,e)})}else au.pause()}
 
