@@ -397,7 +397,7 @@ function ensureMicPeer(cb){if(cb)cb('ok')}
 function mainId(){var id='';Object.keys(seen).forEach(function(k){if(k!==me&&seen[k].main&&Date.now()-seen[k].t<15000)id=k});return id}
 function pcFor(id){
  if(pcs[id])return pcs[id];
- var pc=new RTCPeerConnection({iceServers:ICE});
+ var pc=new RTCPeerConnection(ICE);
  pcs[id]=pc;
  pc.onicecandidate=function(e){if(e.candidate&&e.candidate.candidate)broadcast({t:'rtc',kind:'ice',to:id,cand:e.candidate})};
  pc.ontrack=function(e){try{playRemote(e.streams[0])}catch(x){}};
