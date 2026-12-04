@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261205J';
+var VER='20261205K';
 var STR={
 en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name, whether you picked boy or girl, and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',video:'Video'},
 ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك واختيارك ولد أو بنت ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],video:'فيديو'}};
@@ -117,6 +117,7 @@ function home(){
  '<div class="rights c-lime blk"><span class="tag t-white">RIGHTS</span><div class="rbox"><h2>'+t('rights')+'</h2><p>'+e((L==='ar'?sv('disclaimer').replace(/^الحقوق والأمانة:\s*/,''):sv('disclaimer').replace(/^Rights & honesty:\s*/,'')))+'</p></div></div></section>'+
  '<section class="cta blk"><h2>'+e(sv('cta')||t('contactCta'))+'</h2><a class="btn dark" href="#/contact">'+t('contact')+ARR+'</a></section></div>'+
  '<aside class="hg-side">'+cal()+'</aside></div>'}
+function arname(){try{var v=localStorage.getItem('mojez-name-'+L);if(v)return v}catch(x){}return ARNAME}
 function visitorName(){try{return localStorage.getItem('briefy-name')||''}catch(x){return ''}}
 function visitorGenderRaw(){try{return localStorage.getItem('briefy-gender')||''}catch(x){return ''}}
 function visitorGender(){try{return localStorage.getItem('briefy-gender')||'b'}catch(x){return 'b'}}
@@ -260,11 +261,12 @@ function lseg(){var A=(L==='ar'?' on':''),E=(L==='en'?' on':'');return '<span cl
 function shell(){
  var old=document.querySelector('header.top');
  var hd=document.createElement('header');hd.className='hd';
- hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">'+ARNAME+'</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/subjects" data-r="subjects">'+IC.b+'<span>'+t('subjects')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a><a href="#/revision" data-r="revision">'+IC.r+'<span>'+t('revision')+'</span></a></nav><span class="hd-side">'+lseg()+'<a class="hd-cta icn" href="#/contact" data-r="contact" aria-label="'+t('openMail')+'" title="'+t('contact')+'">'+IC.m+'</a></span>';
+ hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">'+arname()+'</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/subjects" data-r="subjects">'+IC.b+'<span>'+t('subjects')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a><a href="#/revision" data-r="revision">'+IC.r+'<span>'+t('revision')+'</span></a></nav><span class="hd-side">'+lseg()+'<a class="hd-cta icn" href="#/contact" data-r="contact" aria-label="'+t('openMail')+'" title="'+t('contact')+'">'+IC.m+'</a></span>';
  old.parentNode.replaceChild(hd,old);
  var f=document.getElementById('foot');f.className='ft';f.innerHTML='<span class="tag t-lime">MOJEZ</span>'}
 function route(){
  var h=(location.hash||'#/').slice(2).split('/'),r=h[0]||'home',html;
+ try{document.body.dataset.route=r}catch(x){}
  if(r==='home')html=home();
  else if(r==='subjects')html=subjects();
  else if(r==='s')html=subject(decodeURIComponent(h[1]||''));
@@ -272,13 +274,62 @@ function route(){
  else if(r==='doctors')html=doctors();
  else if(r==='revision')html=h[2]?revmap(decodeURIComponent(h[1]),decodeURIComponent(h[2])):h[1]?revsubject(decodeURIComponent(h[1])):revision();
  else if(r==='contact')html=contact();
+ else if(r==='mz-settings')html=mzSettings();
  else html=home();
  app.innerHTML=html;window.scrollTo(0,0);
  var act=r==='s'?'subjects':r;
  [].forEach.call(document.querySelectorAll('[data-r]'),function(a){a.classList.toggle('on',a.getAttribute('data-r')===act)});
  var s0=sub(h[1]);
- document.title=(r==='s'&&s0?nm(s0)+' | ':'')+ARNAME}
-/* keep the site working whatever the panel saves: every field is filled with a safe value first */
+ document.title=(r==='s'&&s0?nm(s0)+' | ':'')+arname()}
+/* hidden owner settings (#/mz-settings, unlinked). Gate: salted SHA-256, constant-time compare.
+   Only the hash + salt live here, never the passcode. */
+var MZ_SALT='4577b9ec3a20296d';
+var MZ_HASH='03b710aaa5b86e9804cb18279c6d54fea12e9ba47e7f4bec20bd4c96bd74a218';
+function gateOn(){try{return localStorage.getItem('mojez-gate')!=='off'}catch(x){return true}}
+function mzHash(s){
+ return crypto.subtle.digest('SHA-256',new TextEncoder().encode(MZ_SALT+'\u0000'+s)).then(function(b){
+  return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
+function mzEq(a,b){var d=a.length^b.length,i,n=Math.max(a.length,b.length);for(i=0;i<n;i++)d|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return d===0}
+function mzUnlocked(){try{return sessionStorage.getItem('mz-ok')==='1'}catch(x){return false}}
+window.mzUnlock=function(ev){
+ ev.preventDefault();
+ var v=document.getElementById('mzpw').value;
+ mzHash(v).then(function(h){
+  if(mzEq(h,MZ_HASH)){try{sessionStorage.setItem('mz-ok','1')}catch(x){}route()}
+  else{var er=document.getElementById('mzerr');if(er)er.style.display='block'}
+ });return false};
+function mzWm(){var w=document.querySelector('.wm');if(w)w.textContent=arname()}
+function mzApplyStyle(v){var c=document.getElementById('css-scrap');
+ if(v==='scrap'){if(!c){c=document.createElement('link');c.rel='stylesheet';c.id='css-scrap';c.href='style-scrap.css?v='+VER;document.head.appendChild(c)}}
+ else if(c)c.parentNode.removeChild(c)}
+window.mzStyle=function(v){try{localStorage.setItem('mojez-style',v)}catch(x){}mzApplyStyle(v);route()};
+window.mzReset=function(){try{['mojez-style','mojez-gate','mojez-name-ar','mojez-name-en'].forEach(function(k){localStorage.removeItem(k)})}catch(x){}mzApplyStyle('classic');mzWm();route()};
+window.mzLock=function(){try{sessionStorage.removeItem('mz-ok')}catch(x){}location.hash='#/'};
+window.mzGate=function(v){try{localStorage.setItem('mojez-gate',v)}catch(x){}route()};
+window.mzNameSave=function(ev){
+ ev.preventDefault();
+ var a=document.getElementById('mzna').value,e2=document.getElementById('mzne').value;
+ try{a?localStorage.setItem('mojez-name-ar',a):localStorage.removeItem('mojez-name-ar');
+     e2?localStorage.setItem('mojez-name-en',e2):localStorage.removeItem('mojez-name-en')}catch(x){}
+ mzWm();route();return false};
+function mzSettings(){
+ var ar=L==='ar';
+ if(!mzUnlocked()){
+  return '<section class="mzg blk"><form onsubmit="return mzUnlock(event)" class="mzg-f"><input id="mzpw" type="password" autocomplete="off" aria-label="passcode"><button class="btn" type="submit">OK</button></form>'+
+  '<p class="mzg-err" id="mzerr" style="display:none">'+(ar?'غلط':'Wrong')+'</p></section>'}
+ var sty='classic',gt='on',na='',ne='';
+ try{sty=localStorage.getItem('mojez-style')||'classic';gt=localStorage.getItem('mojez-gate')||'on';na=localStorage.getItem('mojez-name-ar')||'';ne=localStorage.getItem('mojez-name-en')||''}catch(x){}
+ function seg(cur,opts,fn){return '<span class="lsw mzs">'+opts.map(function(o){return '<button type="button" class="lsw-b'+(cur===o[0]?' on':'')+'" onclick="'+fn+'(\''+o[0]+'\')">'+o[1]+'</button>'}).join('')+'</span>'}
+ return '<section class="mzg blk"><h2>'+(ar?'إعدادات الموقع':'Site settings')+'</h2>'+
+ '<div class="mzrow"><b>'+(ar?'شكل الموقع':'Site style')+'</b>'+seg(sty,[['classic',ar?'الكلاسيك':'Classic'],['scrap',ar?'الجديد':'Scrapbook']],'mzStyle')+'</div>'+
+ '<div class="mzrow"><b>'+(ar?'بوابة الاسم للزوار':'Visitor name gate')+'</b>'+seg(gt,[['on',ar?'شغالة':'On'],['off',ar?'مقفولة':'Off']],'mzGate')+'</div>'+
+ '<form class="mzrow mznames" onsubmit="return mzNameSave(event)"><b>'+(ar?'اسم الموقع':'Site name')+'</b>'+
+ '<input id="mzna" type="text" maxlength="30" placeholder="'+(ar?'بالعربي (فاضي = الافتراضي)':'Arabic (blank = default)')+'" value="'+e(na)+'">'+
+ '<input id="mzne" type="text" maxlength="30" placeholder="'+(ar?'بالإنجليزي (فاضي = الافتراضي)':'English (blank = default)')+'" value="'+e(ne)+'">'+
+ '<button class="btn" type="submit">'+(ar?'احفظ':'Save')+'</button></form>'+
+ '<div class="mzrow"><button type="button" class="btn" onclick="mzReset()">'+(ar?'رجّع الافتراضي':'Reset to defaults')+'</button><button type="button" class="btn" onclick="mzLock()">'+(ar?'اقفل':'Lock')+'</button></div>'+
+ '<p class="mznote">'+(ar?'كل إعداد هنا بيتحفظ على الجهاز ده بس.':'Every setting here is saved on this device only.')+'</p></section>'}
+
 function str(v){return v==null?'':String(v)}
 function arr(v){return Array.isArray(v)?v:[]}
 function obj(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}
@@ -303,5 +354,5 @@ function N(j){j=obj(j);
  j.notes=arr(j.notes).map(function(n){n=obj(n);n.date=str(n.date);n.text=str(n.text);n.text_en=str(n.text_en);n.pin=!!n.pin;return n}).filter(function(n){return n.text||n.text_en});
  return j}
 fetch('content.json?v='+VER).then(function(r){return r.json()}).then(function(j){C=N(j);shell();
- window.addEventListener('hashchange',route);route();if(!visitorName())askName()}).catch(function(){app.innerHTML='<p class="loading">'+t('loadErr')+'</p>'});
+ window.addEventListener('hashchange',route);route();if(!visitorName()&&gateOn())askName()}).catch(function(){app.innerHTML='<p class="loading">'+t('loadErr')+'</p>'});
 })();

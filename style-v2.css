@@ -515,3 +515,14 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .qz-ex{font-size:14px;line-height:1.7;border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
 .qz-ex p{margin:0 0 6px}
 .qz-src{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);margin-top:2px}
+/* hidden owner settings page (#/mz-settings) */
+.mzg{max-width:520px;margin:40px auto;padding:26px 24px;display:flex;flex-direction:column;gap:18px}
+.mzg h2{font-size:22px;font-weight:800}
+.mzg-f{display:flex;gap:10px;flex-wrap:wrap}
+.mzg-f input{flex:1;min-width:180px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:var(--card);color:var(--ink)}
+.mzg-err{color:#B3261E;font-weight:700;font-size:14px;margin:0}
+.mzrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mzrow b{min-width:140px}
+.mzs{direction:ltr}
+.mznames input{flex:1;min-width:160px;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--card);color:var(--ink)}
+.mznote{font-size:13px;color:var(--mut);margin:0}

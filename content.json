@@ -1812,7 +1812,7 @@
              "t": "C. Reduced long tubular bones",
              "a": "ج. العظام الأنبوبية الطويلة المختزلة",
              "d": "Incompletely developed long bones which extend in one direction but are devoid of a medullary cavity, e.g. small metacarpal and metatarsal bones, fibula and ulna of the horse.",
-             "da": "عظام طويلة غير مكتملة النمو تمتد في اتجاه واحد لكن بلا تجويف نخاعي، مثل عظام المشط الصغيرة (metacarpal وmetatarsal) والشظية (fibula) والزند (ulna) في الحصان."
+             "da": "عظام طويلة غير مكتملة النمو تمتد في اتجاه واحد لكن بلا تجويف نخاعي، مثل عظام المشط الصغيرة (metacarpal ، metatarsal) والشظية (fibula) والزند (ulna) في الحصان."
             }
            ]
           },
@@ -3351,7 +3351,7 @@
          "t": "With EM",
          "a": "بالمجهر الإلكتروني",
          "d": "Ovoid or elongated, surrounded by double unit membranes with a narrow space between. The outer membrane is smooth; the inner is thrown into folds called cristae projecting into the matrix. The inner membrane is studded with elementary particles; the matrix contains electron-dense granules (sites of Ca++ storage) plus DNA and RNA, which explains its ability to divide.",
-         "da": "بيضاوية أو مستطيلة محاطة بغشاءين بينهم مسافة ضيقة. الغشاء الخارجي أملس والداخلي مطوي مكوّن أرفف (cristae) بارزة جوه الماتريكس. الغشاء الداخلي عليه جسيمات أولية (elementary particles)؛ والماتريكس فيه حبيبات كثيفة إلكترونياً (أماكن تخزين الكالسيوم) زائد DNA وRNA وهو اللي بيفسر قدرتها على الانقسام."
+         "da": "بيضاوية أو مستطيلة محاطة بغشاءين بينهم مسافة ضيقة. الغشاء الخارجي أملس والداخلي مطوي مكوّن أرفف (cristae) بارزة جوه الماتريكس. الغشاء الداخلي عليه جسيمات أولية (elementary particles)؛ والماتريكس فيه حبيبات كثيفة إلكترونياً (أماكن تخزين الكالسيوم) زائد DNA ، RNA وهو اللي بيفسر قدرتها على الانقسام."
         },
         {
          "t": "Functions",
@@ -3523,7 +3523,7 @@
            "t": "A. Glycogen",
            "a": "أ. الجليكوجين",
            "d": "Stored in hepatocytes and muscle cells. In H&E sections it appears as clear rough-edged spaces; demonstrated by Best’s carmine and PAS. With EM it is electron-dense in two forms: α-particles (rosettes, in chondrocytes and hepatocytes) and β-particles (single fine granules, in muscle cells).",
-           "da": "بيختزن في خلايا الكبد والعضلات. في قطاعات H&E بيظهر مسافات فاضية خشنة الحواف؛ وبيظهر بصبغة كارمين بست وPAS. بالإلكتروني كثيف إلكترونياً في شكلين: جسيمات ألفا (وردات، في خلايا الغضاريف والكبد) وجسيمات بيتا (حبيبات مفردة دقيقة، في الخلايا العضلية)."
+           "da": "بيختزن في خلايا الكبد والعضلات. في قطاعات H&E بيظهر مسافات فاضية خشنة الحواف؛ وبيظهر بصبغة كارمين بست ، PAS. بالإلكتروني كثيف إلكترونياً في شكلين: جسيمات ألفا (وردات، في خلايا الغضاريف والكبد) وجسيمات بيتا (حبيبات مفردة دقيقة، في الخلايا العضلية)."
           },
           {
            "t": "B. Lipids",
@@ -3597,13 +3597,13 @@
          "t": "3. Nucleolus",
          "a": "٣. النوية (nucleolus)",
          "d": "A basophilic mass of RNA and DNA, a distinct spheroidal structure usually eccentrically placed, primarily concerned with synthesis of ribosomal RNA. With LM a dark basophilic mass; one or more per nucleus. With EM: light areas rich in nuclear sap (pars amorpha) and dark areas (nucleolonema) composed of a granular part (pars granulosa, granules of RNA) and a fibrillar part (pars fibrosa, condensed filaments of transcribed tRNA). Function: synthesis of ribosomal RNA (rRNA) and messenger mRNA.",
-         "da": "كتلة قاعدية الصبغة من RNA وDNA، تركيب كروي مميز غالباً غير مركزي، شغلتها الأساسية تصنيع الريبوسومال RNA. بالضوئي كتلة غامقة قاعدية؛ واحدة أو أكتر في النواة. بالإلكتروني: مناطق فاتحة غنية بالعصارة النووية (pars amorpha) ومناطق غامقة (nucleolonema) من جزء حبيبي (pars granulosa، حبيبات RNA) وجزء ليفي (pars fibrosa، خيوط مكثفة من tRNA منسوخ). الوظيفة: تصنيع الريبوسومال rRNA والرسول mRNA."
+         "da": "كتلة قاعدية الصبغة من RNA ، DNA، تركيب كروي مميز غالباً غير مركزي، شغلتها الأساسية تصنيع الريبوسومال RNA. بالضوئي كتلة غامقة قاعدية؛ واحدة أو أكتر في النواة. بالإلكتروني: مناطق فاتحة غنية بالعصارة النووية (pars amorpha) ومناطق غامقة (nucleolonema) من جزء حبيبي (pars granulosa، حبيبات RNA) وجزء ليفي (pars fibrosa، خيوط مكثفة من tRNA منسوخ). الوظيفة: تصنيع الريبوسومال rRNA والرسول mRNA."
         },
         {
          "t": "4. Nuclear sap (karyolymph)",
          "a": "٤. العصارة النووية (karyolymph)",
          "d": "A colloidal solution in which the chromatin is suspended, formed of nucleoprotein, enzymes, phosphorus, potassium, calcium and water. Function: helps the movement of RNA (rRNA, tRNA, mRNA) toward the nuclear pores.",
-         "da": "محلول غروي الكروماتين معلق فيه، مكوّن من نيوكليوبروتين وإنزيمات وفوسفور وبوتاسيوم وكالسيوم ومية. الوظيفة: بتساعد حركة الـ RNA (rRNA وtRNA وmRNA) ناحية المسام النووية."
+         "da": "محلول غروي الكروماتين معلق فيه، مكوّن من نيوكليوبروتين وإنزيمات وفوسفور وبوتاسيوم وكالسيوم ومية. الوظيفة: بتساعد حركة الـ RNA (rRNA ، tRNA ، mRNA) ناحية المسام النووية."
         }
        ]
       }
@@ -8314,7 +8314,7 @@
        ],
        [
         "With EM: double unit membranes; the outer is smooth, the inner folded into cristae projecting into the matrix; the inner membrane carries elementary particles; the matrix has Ca++-storing granules plus DNA and RNA (explaining its ability to divide).",
-        "بالإلكتروني: غشاءان؛ الخارجي أملس والداخلي مطوي في أرفف (cristae) بارزة في الماتريكس؛ الغشاء الداخلي عليه جسيمات أولية؛ الماتريكس فيه حبيبات مخزنة للكالسيوم زائد DNA وRNA (وده بيفسر قدرتها على الانقسام)."
+        "بالإلكتروني: غشاءان؛ الخارجي أملس والداخلي مطوي في أرفف (cristae) بارزة في الماتريكس؛ الغشاء الداخلي عليه جسيمات أولية؛ الماتريكس فيه حبيبات مخزنة للكالسيوم زائد DNA ، RNA (وده بيفسر قدرتها على الانقسام)."
        ],
        [
         "Functions: oxidative phosphorylation enzymes provide most of the cell ATP (released to the cytosol, ATP to ADP); regulation of calcium and magnesium in the cytosol; tubular cristae assist steroid hormone biosynthesis in steroid-producing cells.",
@@ -8410,7 +8410,7 @@
          ],
          [
           "Protein-secreting cells: fibroblast, osteoblast, plasma cell, pancreatic acinar cells.",
-          "الخلايا المفرزة للبروتين: fibroblast وosteoblast والبلازمية والبنكرياسية العنبية."
+          "الخلايا المفرزة للبروتين: fibroblast ، osteoblast والبلازمية والبنكرياسية العنبية."
          ],
          [
           "Steroid-secreting cells (adrenal cortex, ovary, testis), muscle and liver cells.",
@@ -8630,7 +8630,7 @@
        ],
        [
         "Stored food - glycogen (hepatocytes and muscle cells; clear rough-edged spaces in H&E; Best's carmine and PAS positive; EM: α-particles rosettes in chondrocytes and hepatocytes, β-particles single granules in muscle) and lipids (adipocytes or droplets in liver cells; unstained vacuoles in H&E; black with osmium oxide, orange with Sudan III).",
-        "الأكل المخزن - جليكوجين (خلايا الكبد والعضلات؛ مسافات فاضية خشنة الحواف في H&E؛ موجبة مع كارمين بست وPAS؛ بالإلكتروني: جسيمات ألفا وردية في خلايا الغضاريف والكبد، بيتا حبيبات مفردة في العضلات) ودهون (خلايا دهنية أو قطرات في خلايا الكبد؛ فجوات غير مصبوغة في H&E؛ أسود بأكسيد الأوزميوم وبرتقالي بسودان III)."
+        "الأكل المخزن - جليكوجين (خلايا الكبد والعضلات؛ مسافات فاضية خشنة الحواف في H&E؛ موجبة مع كارمين بست ، PAS؛ بالإلكتروني: جسيمات ألفا وردية في خلايا الغضاريف والكبد، بيتا حبيبات مفردة في العضلات) ودهون (خلايا دهنية أو قطرات في خلايا الكبد؛ فجوات غير مصبوغة في H&E؛ أسود بأكسيد الأوزميوم وبرتقالي بسودان III)."
        ],
        [
         "Crystals: calcium oxalate and calcium carbonate, seen in the cytoplasm in certain disease conditions.",
@@ -8750,7 +8750,7 @@
        ],
        [
         "3. Nucleolus: a basophilic RNA+DNA spheroid, usually eccentric; synthesis of rRNA and mRNA. With EM light areas (pars amorpha, rich in nuclear sap) and dark areas (nucleolonema: pars granulosa with RNA granules and pars fibrosa with condensed tRNA filaments).",
-        "٣. النوية: كتلة كروية قاعدية الصبغة من RNA+DNA، غالباً خارجة عن المركز؛ تصنيع rRNA وmRNA. بالإلكتروني مناطق فاتحة (pars amorpha غنية بالعصارة النووية) وغامقة (nucleolonema: جزء حبيبي فيه حبيبات RNA وجزء ليفي فيه خيوط tRNA مكثفة)."
+        "٣. النوية: كتلة كروية قاعدية الصبغة من RNA+DNA، غالباً خارجة عن المركز؛ تصنيع rRNA ، mRNA. بالإلكتروني مناطق فاتحة (pars amorpha غنية بالعصارة النووية) وغامقة (nucleolonema: جزء حبيبي فيه حبيبات RNA وجزء ليفي فيه خيوط tRNA مكثفة)."
        ],
        [
         "4. Nuclear sap (karyolymph): a colloidal solution suspending the chromatin (nucleoprotein, enzymes, phosphorus, potassium, calcium, water); helps the movement of RNA toward the nuclear pores.",
