@@ -4155,6 +4155,239 @@
       }
      ]
     }
+   },
+   {
+    "title": "المحاضرة الثانية",
+    "title_en": "Lecture 2",
+    "type": "map",
+    "subject": "biology",
+    "id": "lecture-2",
+    "tree": {
+     "t": "Biology: Lecture 2 (Phylum Protozoa)",
+     "a": "بيولوجي: المحاضرة التانية (شعبة الأوليات)",
+     "c": [
+      {
+       "t": "Recap: classification of the animal kingdom",
+       "a": "مراجعة: تصنيف المملكة الحيوانية",
+       "d": "Three subkingdoms: Protozoa (phylum Protista; unicellular eukaryotic motile animals, a single protoplasmic mass performs all life activities, replicating usually by binary fission or multiple fission), Parazoa (phylum Porifera; simple multicellular sponges, cells not much differentiated), Metazoa (the rest of the animal phyla; cells well differentiated into definite tissues, graded from simple organization to complicated organ systems).",
+       "da": "تلات ممالك فرعية: الأوليات (شعبة Protista؛ حيوانات وحيدة الخلية حقيقية النواة متحركة، كتلة بروتوبلازمية واحدة لكل أنشطة الحياة، بتتكاثر غالباً بالانشطار الثنائي أو المتعدد)، البارازوا (شعبة Porifera؛ إسفنجيات بسيطة متعددة الخلايا غير متمايزة كفاية)، الميتازوا (باقي الشعب؛ خلايا متمايزة كويس بتكوّن أنسجة محددة، متدرجة من تنظيم بسيط لأجهزة معقدة)."
+      },
+      {
+       "t": "Phylum Protozoa (Protista)",
+       "a": "شعبة الأوليات (Protista)",
+       "d": "From the Greek protos (first) and zoan (animals).",
+       "da": "من اليونانية protos (الأول) وzoan (حيوانات)."
+      },
+      {
+       "t": "General characters: body",
+       "a": "الصفات العامة: الجسم",
+       "c": [
+        {
+         "t": "Size, shape and habitat",
+         "a": "الحجم والشكل والموطن",
+         "d": "Small, unicellular, microscopic organisms; free-living in freshwater or parasitic; showing variable shape and size.",
+         "da": "كائنات صغيرة وحيدة الخلية مجهرية؛ حرة المعيشة في المية العذبة أو متطفلة؛ بأشكال وأحجام متنوعة."
+        },
+        {
+         "t": "Body covering",
+         "a": "غطاء الجسم",
+         "d": "A thin plasma membrane, modified into a thick flexible pellicle in some species.",
+         "da": "غشاء بلازمي رفيع، بيتعدل لغلاف سميك مرن (pellicle) في بعض الأنواع."
+        },
+        {
+         "t": "Organization",
+         "a": "مستوى التنظيم",
+         "d": "Protoplasmic grade of organization; acellular level of organization.",
+         "da": "درجة تنظيم بروتوبلازمية؛ مستوى تنظيم لا خلوي (acellular)."
+        }
+       ]
+      },
+      {
+       "t": "General characters: inside the cell",
+       "a": "الصفات العامة: داخل الخلية",
+       "c": [
+        {
+         "t": "Cytoplasm",
+         "a": "السيتوبلازم",
+         "d": "Outer ectoplasm (thin, clear and dense) and inner endoplasm (thick, semi-transparent).",
+         "da": "إكتوبلازم خارجي (رفيع وصافٍ وكثيف) وإندوبلازم داخلي (سميك شبه شفاف)."
+        },
+        {
+         "t": "Nucleus",
+         "a": "النواة",
+         "d": "Uni-nucleated (e.g. Amoeba); some binucleated (e.g. Paramecium); some multinucleated.",
+         "da": "وحيدة النواة (زي الأميبا)؛ بعضها ثنائي النواة (زي البراميسيوم)؛ وبعضها متعدد الأنوية."
+        },
+        {
+         "t": "Osmoregulation",
+         "a": "تنظيم الضغط الأسموزي",
+         "d": "Contractile vacuoles maintain the water balance in the body of freshwater protozoans.",
+         "da": "الفجوات الانقباضية (contractile vacuoles) بتحافظ على اتزان المية في جسم أوليات المية العذبة."
+        }
+       ]
+      },
+      {
+       "t": "Digestion and nutrition",
+       "a": "الهضم والتغذية",
+       "c": [
+        {
+         "t": "Digestion",
+         "a": "الهضم",
+         "d": "Intracellular, in food vacuoles.",
+         "da": "داخل الخلية، في فجوات غذائية (food vacuoles)."
+        },
+        {
+         "t": "Types of nutrition",
+         "a": "أنواع التغذية",
+         "d": "Holozoic: ingesting solid organic material. Holophytic: utilizing photosynthesis. Saprozoic: absorbing dissolved nutrients from the environment. Parasitic: deriving nourishment from a host. Mixotrophic: more than one of these means.",
+         "da": "حيوانية (holozoic): ابتلاع مواد عضوية صلبة. نباتية (holophytic): باستخدام البناء الضوئي. مترممة (saprozoic): امتصاص مواد غذائية ذائبة من البيئة. طفيلية: التغذي من عائل. مختلطة (mixotrophic): أكتر من وسيلة من دول."
+        }
+       ]
+      },
+      {
+       "t": "Locomotion, respiration and circulation",
+       "a": "الحركة والتنفس والدوران",
+       "c": [
+        {
+         "t": "Locomotion",
+         "a": "الحركة",
+         "d": "Specialized organelles: flagella, cilia, pseudopodia.",
+         "da": "عضيات متخصصة: أسواط (flagella) وأهداب (cilia) وأرجل كاذبة (pseudopodia)."
+        },
+        {
+         "t": "Respiration and excretion",
+         "a": "التنفس والإخراج",
+         "d": "Through the general body surface by simple diffusion.",
+         "da": "عبر سطح الجسم العام بالانتشار البسيط."
+        },
+        {
+         "t": "Circulation",
+         "a": "الدوران",
+         "d": "The cytoplasm circulates different substances within the cell.",
+         "da": "السيتوبلازم بيدوّر المواد المختلفة جوه الخلية."
+        }
+       ]
+      },
+      {
+       "t": "Nervous system, reproduction and encystment",
+       "a": "الجهاز العصبي والتكاثر والتكيّس",
+       "c": [
+        {
+         "t": "Nervous system",
+         "a": "الجهاز العصبي",
+         "d": "Totally absent.",
+         "da": "غائب تماماً."
+        },
+        {
+         "t": "Reproduction",
+         "a": "التكاثر",
+         "d": "Asexual: fragmentation, budding, binary fission, multiple fission. Sexual: syngamy, conjugation or autogamy.",
+         "da": "لا جنسي: تجزؤ وتبرعم وانشطار ثنائي وانشطار متعدد. جنسي: اندماج (syngamy) أو اقتران (conjugation) أو تلقيح ذاتي (autogamy)."
+        },
+        {
+         "t": "Unique feature: encystment",
+         "a": "صفة مميزة: التكيّس (encystment)",
+         "d": "Forms a protective covering around the body called the cyst wall, to overcome unfavorable conditions.",
+         "da": "بيكوّن غطاء واقي حوالين الجسم اسمه حيطة الكيس (cyst wall)، لتخطي الظروف غير المواتية."
+        }
+       ]
+      },
+      {
+       "t": "Classification: four classes",
+       "a": "التصنيف: أربع طوائف",
+       "d": "The phylum is divided into 4 classes according to the locomotory organelles: Mastigophora, Sarcodina, Sporozoa and Ciliophora.",
+       "da": "الشعبة بتتقسم لأربع طوائف حسب عضيات الحركة: السوطيات (Mastigophora) والساركودينات (Sarcodina) والأبواغيات (Sporozoa) والهدبيات (Ciliophora)."
+      },
+      {
+       "t": "1. Class Mastigophora",
+       "a": "١. طائفة السوطيات (Mastigophora)",
+       "c": [
+        {
+         "t": "Characters",
+         "a": "الصفات",
+         "d": "The most primitive of the protozoan classes; combine the characters of plants and animals; characterized by flagellar movement; have one nucleus; divided into two subclasses.",
+         "da": "أقدم طوائف الأوليات؛ بتجمع صفات النبات والحيوان؛ مميزة بالحركة السوطية؛ ليها نواة واحدة؛ بتنقسم لتحت طائفتين."
+        },
+        {
+         "t": "A. Sub-class Phytomastigophorea",
+         "a": "أ. تحت طائفة Phytomastigophorea",
+         "d": "Plant-like free-living flagellates; have chromatophores; e.g. Euglena.",
+         "da": "سوطيات نباتية الصفة حرة المعيشة؛ ليها أجسام لونية (chromatophores)؛ مثل اليوجلينا."
+        },
+        {
+         "t": "B. Sub-class Zoomastigophorea",
+         "a": "ب. تحت طائفة Zoomastigophorea",
+         "d": "Animal-like flagellates living as parasites in large animals. Trypanosoma and Leishmania can invade the blood and tissues of humans and produce severe chronic illness; Trichomonas and Giardia inhabit the urogenital and gastrointestinal tracts and initiate disease. Trypanosoma causes sleeping sickness in mammals.",
+         "da": "سوطيات حيوانية الصفة بتعيش متطفلة في الحيوانات الكبيرة. المثقبيات (Trypanosoma) والليشمانيا بتقدر تغزو دم وأنسجة الإنسان وتعمل أمراضاً مزمنة شديدة؛ والمشعرات (Trichomonas) والجيارديا بتسكن الجهازين البولي التناسلي والهضمي وتبدأ المرض. المثقبيات بتسبب مرض النوم في الثدييات."
+        }
+       ]
+      },
+      {
+       "t": "2. Class Sarcodina",
+       "a": "٢. طائفة الساركودينات (Sarcodina)",
+       "c": [
+        {
+         "t": "Characters",
+         "a": "الصفات",
+         "d": "Bodies of a less definite shape; pseudopodia responsible for movement and trapping food. Encystment occurs under unfavorable conditions: the cyst protects the animal from death and serves as a means of spread by the wind; under favorable conditions the cyst bursts, the protoplasm flows out and reforms the animal, which resumes its normal mode of life (trophozoite).",
+         "da": "أجسام أقل تحديد الشكل؛ الأرجل الكاذبة مسؤولة عن الحركة والإمساك بالأكل. التكيّس بيحصل في الظروف غير المواتية: الكيس بيحمي الحيوان من الموت وبيعمل وسيلة انتشار بالريح؛ وفي الظروف المواتية الكيس بيتفتح والبروتوبلازم بيخرج ويعيد تكوين الحيوان اللي بيرجع لحياته الطبيعية (trophozoite)."
+        },
+        {
+         "t": "Examples",
+         "a": "أمثلة",
+         "d": "Free-living protozoan: genus Amoeba. Pathogenic species: genus Entamoeba - Entamoeba infection causes amoeboid dysentery by ingestion of mature cysts with contaminated food or water.",
+         "da": "حيوان حر المعيشة: جنس الأميبا (Amoeba). أنواع ممرضة: جنس الانتاميبا (Entamoeba) - عدواها بتسبب الزحار الأميبي بابتلاع أكياس ناضجة مع أكل أو مية ملوثة."
+        }
+       ]
+      },
+      {
+       "t": "3. Class Sporozoa",
+       "a": "٣. طائفة الأبواغيات (Sporozoa)",
+       "d": "All are parasites; no distinct locomotory organelles; reproduce by spores; a complex life cycle involving sexual and asexual reproduction and more than one host.",
+       "da": "كلها طفيليات؛ مفيش عضيات حركة مميزة؛ بتتكاثر بالأبواغ؛ دورة حياة معقدة فيها تكاثر جنسي ولا جنسي وأكتر من عائل.",
+       "c": [
+        {
+         "t": "Examples",
+         "a": "أمثلة",
+         "d": "Plasmodium spp. cause malaria (mosquitoes). Toxoplasma gondii causes toxoplasmosis (undercooked meat or cat faeces). Cryptosporidium spp. cause cryptosporidiosis (waterborne infection). Eimeria spp. cause coccidiosis in poultry and livestock.",
+         "da": "البلازموديوم بتسبب الملاريا (عن طريق البعوض). التوكسوبلازما جوندي بتسبب داء المقوسات (لحم نيئ أو غير مطهي جيداً أو براز القطط). الكريبتوسبوريديوم بتسبب داء الكريبتو (عدوى منقولة بالمية). الإيميريا بتسبب الكوكسيديا في الدواجن والماشية."
+        }
+       ]
+      },
+      {
+       "t": "4. Class Ciliophora",
+       "a": "٤. طائفة الهدبيات (Ciliophora)",
+       "d": "Have cilia as locomotory organelles; two types of nuclei - macronucleus (metabolic activities) and micronucleus (reproductive activities). Reproduction: asexual by binary fission, sexual by conjugation.",
+       "da": "ليها أهداب كعضيات حركة؛ نوعان من الأنوية - نواة كبرى (macronucleus، للأنشطة الأيضية) ونواة صغرى (micronucleus، للأنشطة التكاثرية). التكاثر: لا جنسي بالانشطار الثنائي، وجنسي بالاقتران.",
+       "c": [
+        {
+         "t": "Examples",
+         "a": "أمثلة",
+         "d": "Free-living: Paramecium (holozoic, feeds on bacteria and algae). Parasitic: Balantidium (nourishment from the host); Balantidium infection occurs when the cysts are ingested in contaminated food or water.",
+         "da": "حر المعيشة: البراميسيوم (تغذية حيوانية، بياكل بكتيريا وطحالب). متطفل: البالانتيديوم (بييتغذى من العائل)؛ عدواه بتحصل بابتلاع الأكياس في أكل أو مية ملوثة."
+        }
+       ]
+      },
+      {
+       "t": "Classification cards from the slides",
+       "a": "بطاقات التصنيف من الشرايح",
+       "c": [
+        {
+         "t": "Euglena",
+         "a": "اليوجلينا",
+         "d": "Kingdom Animalia - Phylum Protozoa - Class Mastigophora - Subclass Phytomastigophora - Genus Euglena. (The slides show its structure with the pellicle.)",
+         "da": "مملكة الحيوان - شعبة الأوليات - طائفة السوطيات - تحت طائفة Phytomastigophora - جنس اليوجلينا. (الشرايح بتوضح تركيبها مع الغلاف pellicle.)"
+        },
+        {
+         "t": "Trypanosoma",
+         "a": "المثقبيات",
+         "d": "Kingdom Animalia - Phylum Protozoa - Class Mastigophora - Subclass Zoomastigophora - Genus Trypanosoma.",
+         "da": "مملكة الحيوان - شعبة الأوليات - طائفة السوطيات - تحت طائفة Zoomastigophora - جنس المثقبيات."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -8590,6 +8823,307 @@
         ]
        ]
       }
+     }
+    ]
+   },
+   {
+    "subject": "biology",
+    "id": "lecture-2-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الثانية",
+    "title_en": "Lecture 2 summary",
+    "terms": [
+     [
+      "Protozoa / Protista",
+      "الأوليات / بروتيستا"
+     ],
+     [
+      "Pellicle",
+      "الغلاف (pellicle)"
+     ],
+     [
+      "Ectoplasm / Endoplasm",
+      "الإكتوبلازم / الإندوبلازم"
+     ],
+     [
+      "Contractile vacuole",
+      "الفجوة الانقباضية"
+     ],
+     [
+      "Holozoic / Holophytic",
+      "تغذية حيوانية / نباتية"
+     ],
+     [
+      "Saprozoic / Mixotrophic",
+      "مترممة / مختلطة"
+     ],
+     [
+      "Flagella / Cilia / Pseudopodia",
+      "أسواط / أهداب / أرجل كاذبة"
+     ],
+     [
+      "Encystment / Cyst wall",
+      "التكيّس / حيطة الكيس"
+     ],
+     [
+      "Trophozoite",
+      "الطور التغذي (trophozoite)"
+     ],
+     [
+      "Mastigophora / Sarcodina",
+      "السوطيات / الساركودينات"
+     ],
+     [
+      "Sporozoa / Ciliophora",
+      "الأبواغيات / الهدبيات"
+     ],
+     [
+      "Macronucleus / Micronucleus",
+      "النواة الكبرى / الصغرى"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Phylum Protozoa: introduction",
+      "a": "شعبة الأوليات: مقدمة",
+      "pts": [
+       [
+        "The animal kingdom is divided into three subkingdoms: Protozoa (phylum Protista), Parazoa (phylum Porifera) and Metazoa (the rest of the phyla). This lecture covers phylum Protozoa (Greek: protos = first, zoan = animals).",
+        "المملكة الحيوانية بتنقسم لتلات ممالك فرعية: الأوليات (شعبة Protista) والبارازوا (شعبة Porifera) والميتازوا (باقي الشعب). المحاضرة دي عن شعبة الأوليات (من اليونانية: protos أول، zoan حيوانات)."
+       ]
+      ]
+     },
+     {
+      "t": "General characters",
+      "a": "الصفات العامة",
+      "pts": [
+       [
+        "Size, shape and habitat: small unicellular microscopic organisms, free-living in freshwater or parasitic, of variable shape and size.",
+        "الحجم والشكل والموطن: كائنات صغيرة وحيدة الخلية مجهرية، حرة في المية العذبة أو متطفلة، أشكالها وأحجامها متنوعة."
+       ],
+       [
+        "Body covering: a thin plasma membrane, modified into a thick flexible pellicle in some species. Organization: protoplasmic grade, acellular level.",
+        "غطاء الجسم: غشاء بلازمي رفيع بيتعدل لغلاف سميك مرن (pellicle) في بعض الأنواع. التنظيم: درجة بروتوبلازمية، مستوى لا خلوي."
+       ],
+       [
+        "Cytoplasm: outer ectoplasm (thin, clear, dense) and inner endoplasm (thick, semi-transparent). Nucleus: uni-nucleated (Amoeba), binucleated (Paramecium) or multinucleated. Osmoregulation by contractile vacuoles in freshwater protozoans.",
+        "السيتوبلازم: إكتوبلازم خارجي (رفيع صافٍ كثيف) وإندوبلازم داخلي (سميك شبه شفاف). النواة: وحيدة (الأميبا) أو ثنائية (البراميسيوم) أو متعددة. تنظيم الأسموزية بفجوات انقباضية في أوليات المية العذبة."
+       ],
+       [
+        "Digestion is intracellular in food vacuoles. Locomotion by flagella, cilia or pseudopodia. Respiration and excretion by simple diffusion through the general body surface. The cytoplasm circulates substances within the cell. The nervous system is totally absent.",
+        "الهضم داخل الخلية في فجوات غذائية. الحركة بالأسواط أو الأهداب أو الأرجل الكاذبة. التنفس والإخراج بالانتشار البسيط عبر سطح الجسم. السيتوبلازم بيدوّر المواد جوه الخلية. الجهاز العصبي غائب تماماً."
+       ],
+       [
+        "Reproduction: asexual (fragmentation, budding, binary fission, multiple fission) and sexual (syngamy, conjugation or autogamy).",
+        "التكاثر: لا جنسي (تجزؤ وتبرعم وانشطار ثنائي ومتعدد) وجنسي (اندماج syngamy أو اقتران conjugation أو تلقيح ذاتي autogamy)."
+       ],
+       [
+        "Unique feature - encystment: a protective cyst wall forms around the body to overcome unfavorable conditions.",
+        "صفة مميزة - التكيّس: حيطة كيس واقية بتتكون حوالين الجسم لتخطي الظروف غير المواتية."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Nutrition type",
+         "نوع التغذية"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Holozoic",
+          "حيوانية"
+         ],
+         [
+          "Ingesting solid organic material.",
+          "ابتلاع مواد عضوية صلبة."
+         ]
+        ],
+        [
+         [
+          "Holophytic",
+          "نباتية"
+         ],
+         [
+          "Utilizing photosynthesis.",
+          "باستخدام البناء الضوئي."
+         ]
+        ],
+        [
+         [
+          "Saprozoic",
+          "مترممة"
+         ],
+         [
+          "Absorbing dissolved nutrients from the environment.",
+          "امتصاص مواد ذائبة من البيئة."
+         ]
+        ],
+        [
+         [
+          "Parasitic",
+          "طفيلية"
+         ],
+         [
+          "Deriving nourishment from a host.",
+          "التغذي من عائل."
+         ]
+        ],
+        [
+         [
+          "Mixotrophic",
+          "مختلطة"
+         ],
+         [
+          "More than one of these means.",
+          "أكتر من وسيلة من دول."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Classification: the four classes",
+      "a": "التصنيف: الطوائف الأربع",
+      "pts": [
+       [
+        "The phylum is divided into 4 classes according to the locomotory organelles: Mastigophora, Sarcodina, Sporozoa and Ciliophora.",
+        "الشعبة بتتقسم لأربع طوائف حسب عضيات الحركة: السوطيات والساركودينات والأبواغيات والهدبيات."
+       ]
+      ]
+     },
+     {
+      "t": "1. Class Mastigophora",
+      "a": "١. طائفة السوطيات",
+      "pts": [
+       [
+        "The most primitive protozoan class; combines plant and animal characters; flagellar movement; one nucleus; two subclasses.",
+        "أقدم طوائف الأوليات؛ بتجمع صفات النبات والحيوان؛ حركة سوطية؛ نواة واحدة؛ تحت طائفتين."
+       ],
+       [
+        "A. Phytomastigophorea: plant-like free-living flagellates with chromatophores, e.g. Euglena.",
+        "أ. Phytomastigophorea: سوطيات نباتية حرة المعيشة ليها أجسام لونية (chromatophores)، مثل اليوجلينا."
+       ],
+       [
+        "B. Zoomastigophorea: animal-like parasitic flagellates. Trypanosoma and Leishmania invade human blood and tissues causing severe chronic illness (Trypanosoma causes sleeping sickness in mammals); Trichomonas and Giardia inhabit the urogenital and gastrointestinal tracts and initiate disease.",
+        "ب. Zoomastigophorea: سوطيات حيوانية متطفلة. المثقبيات والليشمانيا بتغزو دم وأنسجة الإنسان مسببة أمراضاً مزمنة شديدة (المثقبيات بتسبب مرض النوم في الثدييات)؛ والمشعرات والجيارديا بتسكن الجهازين البولي التناسلي والهضمي وتبدأ المرض."
+       ]
+      ]
+     },
+     {
+      "t": "2. Class Sarcodina",
+      "a": "٢. طائفة الساركودينات",
+      "pts": [
+       [
+        "Bodies of a less definite shape; pseudopodia for movement and trapping food.",
+        "أجسام أقل تحديد الشكل؛ أرجل كاذبة للحركة والإمساك بالأكل."
+       ],
+       [
+        "Encystment under unfavorable conditions: the cyst protects from death and spreads by wind; under favorable conditions it bursts, the protoplasm flows out and reforms the animal, resuming normal life as a trophozoite.",
+        "التكيّس في الظروف غير المواتية: الكيس بيحمي من الموت وبينتشر بالريح؛ وفي الظروف المواتية بيتفتح والبروتوبلازم بيخرج ويعيد تكوين الحيوان راجعاً لحياته الطبيعية كطور تغذي (trophozoite)."
+       ],
+       [
+        "Examples: free-living genus Amoeba; pathogenic genus Entamoeba, whose infection causes amoeboid dysentery by ingesting mature cysts with contaminated food or water.",
+        "أمثلة: جنس الأميبا حر المعيشة؛ وجنس الانتاميبا الممرض، وعدواه بتسبب الزحار الأميبي بابتلاع أكياس ناضجة مع أكل أو مية ملوثة."
+       ]
+      ]
+     },
+     {
+      "t": "3. Class Sporozoa",
+      "a": "٣. طائفة الأبواغيات",
+      "pts": [
+       [
+        "All are parasites; no distinct locomotory organelles; reproduce by spores; complex life cycle with sexual and asexual reproduction and more than one host.",
+        "كلها طفيليات؛ بلا عضيات حركة مميزة؛ بتتكاثر بالأبواغ؛ دورة حياة معقدة بتكاثر جنسي ولا جنسي وأكتر من عائل."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Disease (route)",
+         "المرض (طريق العدوى)"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Plasmodium spp.",
+          "البلازموديوم"
+         ],
+         [
+          "Malaria (mosquitoes).",
+          "الملاريا (البعوض)."
+         ]
+        ],
+        [
+         [
+          "Toxoplasma gondii",
+          "التوكسوبلازما جوندي"
+         ],
+         [
+          "Toxoplasmosis (undercooked meat or cat faeces).",
+          "داء المقوسات (لحم نيئ أو براز القطط)."
+         ]
+        ],
+        [
+         [
+          "Cryptosporidium spp.",
+          "الكريبتوسبوريديوم"
+         ],
+         [
+          "Cryptosporidiosis (waterborne infection).",
+          "داء الكريبتو (عدوى منقولة بالمية)."
+         ]
+        ],
+        [
+         [
+          "Eimeria spp.",
+          "الإيميريا"
+         ],
+         [
+          "Coccidiosis in poultry and livestock.",
+          "الكوكسيديا في الدواجن والماشية."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "4. Class Ciliophora",
+      "a": "٤. طائفة الهدبيات",
+      "pts": [
+       [
+        "Cilia as locomotory organelles; two types of nuclei: macronucleus (metabolic activities) and micronucleus (reproductive activities). Reproduction: asexual by binary fission, sexual by conjugation.",
+        "الأهداب هي عضيات الحركة؛ نوعان من الأنوية: الكبرى للأنشطة الأيضية والصغرى للتكاثرية. التكاثر: لا جنسي بالانشطار الثنائي وجنسي بالاقتران."
+       ],
+       [
+        "Examples: Paramecium (free-living, holozoic, feeds on bacteria and algae) and Balantidium (parasitic, nourishment from the host; infection by ingesting cysts in contaminated food or water).",
+        "أمثلة: البراميسيوم (حر المعيشة، تغذية حيوانية، بياكل بكتيريا وطحالب) والبالانتيديوم (متطفل بييتغذى من العائل؛ العدوى بابتلاع الأكياس في أكل أو مية ملوثة)."
+       ]
+      ]
+     },
+     {
+      "t": "Classification cards",
+      "a": "بطاقات التصنيف",
+      "pts": [
+       [
+        "Euglena: Kingdom Animalia - Phylum Protozoa - Class Mastigophora - Subclass Phytomastigophora - Genus Euglena.",
+        "اليوجلينا: مملكة الحيوان - شعبة الأوليات - طائفة السوطيات - تحت طائفة Phytomastigophora - جنس اليوجلينا."
+       ],
+       [
+        "Trypanosoma: Kingdom Animalia - Phylum Protozoa - Class Mastigophora - Subclass Zoomastigophora - Genus Trypanosoma.",
+        "المثقبيات: مملكة الحيوان - شعبة الأوليات - طائفة السوطيات - تحت طائفة Zoomastigophora - جنس المثقبيات."
+       ]
+      ]
      }
     ]
    }
