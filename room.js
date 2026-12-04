@@ -4,6 +4,7 @@ var TM=null,SP=null,ov=null,els=null;
 var L='ar';try{L=localStorage.getItem('briefy-lang')||'ar'}catch(e){}
 function T(ar,en){return L==='ar'?ar:en}
 var KEY='mojez-room-v1';
+var rtype='public',cfg={songs:1,reqs:1,chat:1,mic:1,rec:1,img:1};
 var peer=null,conns=[],isMain=false,code='',joined=false,busy=false,lastSend=0,retryT=null,gone=false,tries=0;
 var mic='off',mStream=null,outCalls={},remoteEl=null,ac=null,spkT=null,peerSpk=false,micBusy=false;
 var reqs=[],link='off',lastRx=0,lastT='',lastS='',lastKick=0,rehosting=false,wdT=null;
@@ -24,6 +25,26 @@ function pillMic(){var b=$('tm-room');if(!b)return;var m=$('tm-room-m');
  if(peerSpk)g+='<i class="tm-room-spk"></i>';
  if(m.innerHTML!==g)m.innerHTML=g;
  m.className='tm-room-m'+(mic==='muted'?' muted':'')+(peerSpk?' spk':'')}
+function cfgOn(k){return rtype!=='private'||!cfg||cfg[k]!==0}
+function show(id,on){var e=$(id);if(e)e.hidden=!on}
+function applyCfg(){
+ var priv=rtype==='private',admin=priv&&isMain;
+ var t=$('rmType');
+ if(t)t.textContent=priv?(admin?T('غرفة خاصة · انت المدير','Private · you are the admin'):T('غرفة خاصة','Private room')):T('غرفة عامة','Public room');
+ show('rmSw',admin);
+ show('rmReq',cfgOn('reqs'));
+ show('rmChat',cfgOn('chat'));
+ show('rmVoice',cfgOn('mic')||cfgOn('rec'));
+ show('rmMic',cfgOn('mic'));
+ show('rmRec',cfgOn('rec'));
+ show('rmImg',cfgOn('img'));
+ if(admin)renderSw()}
+function renderSw(){
+ var w=$('rmSwRow');if(!w)return;w.innerHTML='';
+ [['songs',T('الأغاني','Songs')],['reqs',T('الطلبات','Requests')],['chat',T('الشات','Chat')],['mic',T('المايك','Mic')],['rec',T('التسجيل','Recording')],['img',T('الصور','Photos')]].forEach(function(x){
+  var b=document.createElement('button');b.type='button';b.className=cfg[x[0]]?'':'off';b.textContent=x[1];
+  b.onclick=function(){cfg[x[0]]=cfg[x[0]]?0:1;renderSw();applyCfg();broadcast({t:'cfg',cfg:cfg,type:rtype});pushState()};
+  w.appendChild(b)})}
 function dot(){pillMic();var b=$('tm-room');if(b){b.classList.toggle('on',!!joined&&link==='ok');b.classList.toggle('re',!!joined&&link==='re')}var n=$('tm-room-n');if(n){n.hidden=!(isMain&&reqs.length)}}
 
 /* room state lives on a public MQTT relay, so neither phone has to stay awake for the room to exist */
@@ -64,7 +85,7 @@ function busJoin(cb){
   c.on('error',function(){});
   setTimeout(function(){if(!done){done=true;cb('timeout')}},13000)})}
 function hello(){pub({t:'here',from:me,main:isMain?1:0,mic:micId()})}
-function stateMsg(){return{t:'st',timer:TM?TM.snapshot():null,song:SP?SP.now():null,reqs:reqs,from:me}}
+function stateMsg(){return{t:'st',timer:TM?TM.snapshot():null,song:SP?SP.now():null,reqs:reqs,type:rtype,cfg:rtype==='private'?cfg:null,from:me}}
 function pushState(){if(!isMain||!mqUp)return;var now=Date.now();if(now-lastSend<350)return;lastSend=now;pub(stateMsg(),true)}
 
 function tKey(t){if(!t||!t.run)return'';var r=t.run;return [r.phase,r.endAt,r.dur,r.endAt?0:r.remain,t.min].join('|')}
@@ -80,6 +101,8 @@ function applyState(m){
   else if(s.file&&s.playing&&cur.file===s.file&&cur.playing&&Math.abs((cur.pos||0)-(s.pos||0))>4&&s.pos>1)SP.playFile(s.file,s.pos,true)}
  if(m.song&&m.song.yt&&SP&&SP.ytApply){var y=m.song.yt,ky=(y.id||'')+(y.playing?1:0);
   if(ky&&ky!==applyState._y){applyState._y=ky;SP.ytApply({id:y.id,title:y.title,pos:y.pos,playing:y.playing,at:Date.now()})}}
+ if(m.type&&m.type!==rtype){rtype=m.type;if(rtype==='public')cfg={songs:1,reqs:1,chat:1,mic:1,rec:1,img:1};applyCfg()}
+ if(m.type==='private'&&m.cfg){cfg=m.cfg;applyCfg()}
  if(m.reqs)renderReqs(m.reqs)}
 
 function renderReqs(list){
@@ -151,6 +174,8 @@ function sendBlob(blob,title,kind,done){
  return id}
 function onFx(m){
  if(m.from===me)return;
+ if(m.k==='b'&&m.kind==='img'&&!cfgOn('img'))return;
+ if(m.k==='b'&&m.kind==='clip'&&!cfgOn('rec'))return;
  if(m.k==='b'&&m.size>10485760){if(!isMain)msg(T('الملف كبير، أقصى حجم ١٠ ميجا','That file is too big, the limit is 10 MB'),1);return}
  var c=clips[m.id]||(clips[m.id]={parts:[],got:0});
  if(m.k==='b'){c.title=m.title;c.size=m.size;c.chunks=m.chunks;c.mime=m.mime;c.kind=m.kind;c.got=0;c.parts=[];
@@ -237,12 +262,13 @@ function onData(c,m){
   if(!isMain)setLink(mainSeen()?'ok':'re');
   status(T('متصل · ','Connected · ')+peerCount()+' '+T('جهاز','device(s)'),'ok');return}
  if(m.t==='st'){if(m.from!==me)applyState(m);if(!isMain)setLink('ok');return}
- if(m.t==='req'){if(isMain&&m.from!==me){reqs.push(m);renderReqs(reqs);pub(stateMsg(),true)}return}
+ if(m.t==='cfg'){if(m.from!==me&&m.cfg){cfg=m.cfg;rtype=m.type||rtype;applyCfg()}return}
+ if(m.t==='req'){if(!cfgOn('reqs'))return;if(isMain&&m.from!==me){reqs.push(m);renderReqs(reqs);pub(stateMsg(),true)}return}
  if(m.t==='reqs'){renderReqs(m.list||[]);return}
  if(m.t==='fx'){onFx(m);return}
- if(m.t==='song'){if(m.from!==me&&SP){if(m.act&&m.act.a==='clip')tryClip(m.act.id);else if(SP.remote)SP.remote(m.act)}
+ if(m.t==='song'){if(!cfgOn('songs'))return;if(m.from!==me&&SP){if(m.act&&m.act.a==='clip')tryClip(m.act.id);else if(SP.remote)SP.remote(m.act)}
   if(isMain)pub(stateMsg(),true);return}
- if(m.t==='chat'){if(m.x&&m.from!==me)chatLine(m.w==='main'?'main':'guest',String(m.x).slice(0,400),m.clip);return}}
+ if(m.t==='chat'){if(!cfgOn('chat'))return;if(m.x&&m.from!==me)chatLine(m.w==='main'?'main':'guest',String(m.x).slice(0,400),m.clip);return}}
 
 function busWatch(){
  if(!joined||gone)return;
@@ -264,17 +290,20 @@ function view(){
  var idle=$('rmIdle'),live=$('rmLive');if(!idle||!live)return;
  idle.hidden=joined;live.hidden=!joined;
  if(joined){$('rmCode').textContent=String(code||'').replace(/[^A-Z0-9]/g,'');$('rmReq').hidden=isMain;
-  status(isMain?T('انت الأساسي · الكود ده لصاحبك','You are the main phone · share the code'):T('متصل','Connected'),isMain?'ok':'');renderReqs(reqs);keepAwake()}
+  status(isMain?T('انت الأساسي · الكود ده لصاحبك','You are the main phone · share the code'):T('متصل','Connected'),isMain?'ok':'');renderReqs(reqs);applyCfg();keepAwake()}
  else dropAwake();
  srvRow();notifyUI();dot()}
 
 function unlockAudio(){try{if(SP&&SP.unlock)SP.unlock()}catch(e){}}
 
-function host(n){
+function host(t,n){
+ if(typeof t!=='string')t='public';
  if(typeof n!=='number')n=0;
+ rtype=(t==='private')?'private':'public';
+ cfg={songs:1,reqs:1,chat:1,mic:1,rec:1,img:1};
  if(!n&&busy)return;unlockAudio();
  if(!navigator.onLine){busy=false;msg(T('مفيش نت دلوقتي','No connection right now'),1);return}
- busy=true;gone=false;joined=false;isMain=true;lastN=-1;
+ busy=true;gone=false;joined=false;isMain=true;lastN=-1;applyCfg();
  if(!n){code=code4();msg(T('بجهز الغرفة…','Setting up…'));setReg('wait')}else msg(T('بجرب تاني…','Trying again…'));
  busJoin(function(res){
   if(res!=='ok'){busy=false;isMain=false;setReg('down');msg(T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'),1);return}
@@ -413,6 +442,7 @@ function style(){
  '#rmChat{display:flex;flex-direction:column;gap:6px}'+
  '#rmChatList{display:flex;flex-direction:column;gap:5px;max-height:146px;overflow-y:auto;-webkit-overflow-scrolling:touch}'+
  '#rmChatList:empty{display:none}'+
+ '.rm-sw{display:flex;flex-wrap:wrap;gap:6px}.rm-sw button{min-height:34px;border-radius:999px;border:1px solid rgba(23,59,54,.22);background:#F6EDD5;color:#173B36;font:800 .74rem Cairo,sans-serif;padding:0 11px}.rm-sw button.off{opacity:.45;text-decoration:line-through}'+
  '.rm-img{display:block;max-width:190px;max-height:190px;border-radius:10px;margin-top:4px;object-fit:cover}'+
  '.rm-play{margin-inline-start:8px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(23,59,54,.25);background:#F6EDD5;color:#173B36;font:900 .7rem Cairo,sans-serif;padding:0}'+
  '.rm-cl{align-self:flex-start;max-width:84%;background:#F6EDD5;border:1px solid rgba(23,59,54,.12);border-radius:11px;padding:6px 10px;font:700 .8rem Cairo,sans-serif;line-height:1.45;word-break:break-word}'+
@@ -429,10 +459,11 @@ function build(){
  ov=document.createElement('div');ov.id='rmOv';ov.hidden=true;
  ov.innerHTML='<div id="rmScrim"></div><div id="rmSheet"><div id="rmHead"><b>'+T('الغرفة','Room')+'</b><button type="button" id="rmX" aria-label="'+T('اقفل','Close')+'">&times;</button></div><div id="rmBody">'+
  '<div id="rmIdle"><p class="rm-p">'+T('موبايلين على نفس المؤقت والأغنية. كله اختياري.','Two phones on one timer and song. Fully optional.')+'</p>'+
- '<button type="button" id="rmNew" class="rm-b">'+T('اعمل غرفة','Create a room')+'</button>'+
+ '<div class="rm-sw" style="display:flex;gap:6px"><button type="button" id="rmNewPub" class="rm-b">🌐 '+T('غرفة عامة','Public room')+'</button><button type="button" id="rmNewPriv" class="rm-b alt">🔒 '+T('غرفة خاصة','Private room')+'</button></div>'+
+ '<p class="rm-hint">'+T('العامة: كلكم تعملوا أي حاجة. الخاصة: اللي يعملها هو المدير وهو اللي يحدد اللي موجود.','Public: everyone can do everything. Private: the creator is the admin and decides what exists.')+'</p>'+
  '<div class="rm-join"><input id="rmIn" maxlength="4" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
- '<div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
+ '<div id="rmType" class="rm-hint"></div><div id="rmSw" hidden><div class="rm-sw" id="rmSwRow"></div></div><div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
  '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
  '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmRec" class="rm-b alt">🎤 '+T('سجل رسالة','Record a message')+'</button><button type="button" id="rmImg" class="rm-b alt">🖼 '+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
  '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div></div>'+
@@ -444,7 +475,7 @@ function build(){
  $('rmMic').onclick=micTap;$('rmRec').onclick=recTap;
  $('rmImg').onclick=function(){var i=$('rmImgIn');if(i)i.click()};
  $('rmImgIn').addEventListener('change',function(){var i=this;if(i.files&&i.files[0])sendImg(i.files[0]);i.value=''});$('rmMicOff').onclick=function(){stopMic();vtxt('')};
- $('rmNew').onclick=host;$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
+ $('rmNewPub').onclick=function(){host('public')};$('rmNewPriv').onclick=function(){host('private')};$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
  $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
  $('rmIn').addEventListener('keydown',function(e){if(e.key==='Enter')join()});
