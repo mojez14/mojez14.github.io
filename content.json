@@ -6346,6 +6346,115 @@
       }
      ]
     }
+   },
+   {
+    "title": "خريطة المحاضرة الأولى",
+    "title_en": "Lecture 1 map",
+    "type": "map",
+    "subject": "terminology",
+    "id": "lecture-1",
+    "tree": {
+     "t": "Terminology: Lecture 1 (Parts of the medical term and prefixes)",
+     "a": "مصطلحات: المحاضرة الأولى (أجزاء المصطلح الطبي والبادئات)",
+     "c": [
+      {
+       "t": "What is veterinary terminology",
+       "a": "إيه هي المصطلحات البيطرية",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "Veterinary terminology is the specialized language used in veterinary medicine to describe animal anatomy and physiology, diseases and medical conditions, diagnostic procedures, and treatments and surgeries.",
+         "da": "المصطلحات البيطرية هي اللغة المتخصصة المستخدمة في الطب البيطري عشان توصف: تركيب ووظايف جسم الحيوان، الأمراض والحالات الطبية، إجراءات التشخيص، والعلاجات والعمليات."
+        },
+        {
+         "t": "Origin",
+         "a": "الأصل",
+         "d": "It is based largely on Greek and Latin roots, prefixes, and suffixes.",
+         "da": "مبنية في معظمها على جذور وبادئات ولواحق يونانية ولاتينية."
+        }
+       ]
+      },
+      {
+       "t": "Parts of the medical term",
+       "a": "أجزاء المصطلح الطبي",
+       "c": [
+        {
+         "t": "Prefix",
+         "a": "البادئة (Prefix)",
+         "d": "Found at the beginning of a word. Usually indicates number, location, time, or status.",
+         "da": "بتتوجد في أول الكلمة. غالباً بتدل على عدد أو مكان أو وقت أو حالة."
+        },
+        {
+         "t": "Root",
+         "a": "الجذر (Root)",
+         "d": "Gives the essential meaning of the word.",
+         "da": "بيدي المعنى الأساسي للكلمة."
+        },
+        {
+         "t": "Combining vowel",
+         "a": "حرف الربط (Combining vowel)",
+         "d": "A single vowel, usually an (o), added to the end of a root to make the word easier to pronounce.",
+         "da": "حرف متحرك واحد، غالباً (o)، بيتضاف لآخر الجذر عشان يخلي الكلمة أسهل في النطق."
+        },
+        {
+         "t": "Suffix",
+         "a": "اللاحقة (Suffix)",
+         "d": "Found at the end of a word. Usually indicates a procedure, condition, or disease.",
+         "da": "بتتوجد في آخر الكلمة. غالباً بتدل على إجراء أو حالة أو مرض."
+        },
+        {
+         "t": "Combining form and examples",
+         "a": "الصيغة المركبة وأمثلة",
+         "d": "Combining form = root + combining vowel. Examples on the slide: Monocyte (a type of white blood cells), Pan/leuk/o/penia (deficiency of all types of white blood cells), Hepatitis (inflammation of the liver).",
+         "da": "الصيغة المركبة = الجذر + حرف الربط. أمثلة الشريحة: Monocyte (نوع من كرات الدم البيضاء)، Pan/leuk/o/penia (نقص في كل أنواع كرات الدم البيضاء)، Hepatitis (التهاب الكبد)."
+        }
+       ]
+      },
+      {
+       "t": "How prefixes modify a word",
+       "a": "إزاي البادئات بتغير معنى الكلمة",
+       "d": "Prefixes are added to the beginning of a word or root to modify its meaning. The term operative can be modified: pre- (before) gives preoperative (before an operation); post- (after) gives postoperative (after an operation); peri- (around) gives perioperative (pertaining to the period around an operation or the period before, during, and after an operation).",
+       "da": "البادئات بتتضاف لأول الكلمة أو الجذر عشان تعدل معناه. كلمة operative ممكن تتعدل: pre- (قبل) تدينا preoperative (قبل العملية)؛، post- (بعد) تدينا postoperative (بعد العملية)؛، peri- (حوالين) تدينا perioperative (الفترة حوالين العملية أو قبلها وأثناءها وبعدها)."
+      },
+      {
+       "t": "Types of prefixes",
+       "a": "أنواع البادئات",
+       "c": [
+        {
+         "t": "Number or quantity",
+         "a": "العدد أو الكمية",
+         "d": "mono- one/single (monocyte), uni- one (unilateral), bi- two (bilateral), tri- three (tricuspid), quadri- four (quadriplegia), multi- many (multinucleated), poly- many/excessive (polyuria), oligo- scant/little (oliguria), pan- all (panleukopenia).",
+         "da": "mono- واحد (monocyte)، uni- واحد (unilateral)، bi- اتنين (bilateral)، tri- تلاتة (tricuspid)، quadri- أربعة (quadriplegia)، multi- كتير (multinucleated)، poly- كتير/زيادة (polyuria)، oligo- قليل (oliguria)، pan- الكل (panleukopenia)."
+        },
+        {
+         "t": "Position or direction",
+         "a": "المكان أو الاتجاه",
+         "d": "ab- away from (abduction), ad- toward (adduction), circum- around (circumduction), inter- between (intercostal), intra- within (intramuscular), endo- inside (endocrine, endoparasite), ex-/exo- out of (exocrine), ecto- outside (ectoparasite), extra- outside (extrathoracic), infra- below (infraspinatus), meta- beyond (metacarpus); per- through (peroral), peri- surrounding (pericardium), sub- under (subcutaneous), super-/supra-/ultra- above or more than normal (superficial, suprascapular, ultrasound), epi- upon (epidermis), trans- across (transdermal).",
+         "da": "ab- بعيد عن (abduction)، ad- نحو (adduction)، circum- حوالين (circumduction)، inter- بين (intercostal)، intra- جوه (intramuscular)، endo- داخل (endocrine، endoparasite)، ex-/exo- خارج (exocrine)، ecto- على السطح الخارجي (ectoparasite)، extra- خارج (extrathoracic)، infra- تحت (infraspinatus)، meta- بعد/ورا (metacarpus)؛، per- خلال (peroral)، peri- محيط (pericardium)، sub- تحت (subcutaneous)، super-/supra-/ultra- فوق أو أكتر من الطبيعي (superficial، suprascapular، ultrasound)، epi- على (epidermis)، trans- عبر (transdermal)."
+        },
+        {
+         "t": "Time or speed",
+         "a": "الوقت أو السرعة",
+         "d": "ante- before (antepartum), pre- before (prenatal), post- after (postoperative), brady- slow (bradycardia), tachy- fast (tachypnea).",
+         "da": "ante- قبل (antepartum)، pre- قبل (prenatal)، post- بعد (postoperative)، brady- بطيء (bradycardia)، tachy- سريع (tachypnea)."
+        },
+        {
+         "t": "Negation or absence",
+         "a": "النفي أو الغياب",
+         "d": "a- without (atraumatic), an- without (anuria, anemia), in- not (infertile), im- not (immature), non- not (noninfectious), anti- against (antiemetics).",
+         "da": "a- بدون (atraumatic)، an- بدون (anuria، anemia)، in- ليس (infertile)، im- غير (immature)، non- غير (noninfectious)، anti- ضد (antiemetics)."
+        },
+        {
+         "t": "Other common prefixes",
+         "a": "بادئات شائعة تانية",
+         "d": "eu- good/well (euthanasia), dys- difficult/painful/bad (dysphagia), mal- bad/poor (malnutrition), hyper- elevated/more than normal (hyperglycemia), hypo- depressed/less than normal (hypoglycemia).",
+         "da": "eu- جيد (euthanasia)، dys- صعب/مؤلم/سيء (dysphagia)، mal- سيء (malnutrition)، hyper- مرتفع/أكتر من الطبيعي (hyperglycemia)، hypo- منخفض/أقل من الطبيعي (hypoglycemia)."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -13538,6 +13647,1062 @@
        [
         "Orientation: an activating group makes the ring more reactive than benzene and directs ortho, para; a deactivating group makes it less reactive and directs meta.",
         "التوجيه: المجموعة المنشطة بتخلي الحلقة أنشط من البنزين وبتوجه أورثو، بارا؛، المعطلة بتخليها أقل نشاطاً وبتوجه ميتا."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "subject": "terminology",
+    "id": "lecture-1-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الأولى",
+    "title_en": "Lecture 1 Summary",
+    "terms": [
+     [
+      "Prefix",
+      "بادئة"
+     ],
+     [
+      "Root",
+      "جذر"
+     ],
+     [
+      "Combining vowel",
+      "حرف الربط"
+     ],
+     [
+      "Suffix",
+      "لاحقة"
+     ],
+     [
+      "Combining form",
+      "الصيغة المركبة"
+     ],
+     [
+      "Panleukopenia",
+      "نقص كل كرات الدم البيضاء"
+     ],
+     [
+      "Abduction",
+      "الإبعاد عن خط الوسط"
+     ],
+     [
+      "Adduction",
+      "التقريب لخط الوسط"
+     ],
+     [
+      "Endoparasite",
+      "طفيلي داخلي"
+     ],
+     [
+      "Ectoparasite",
+      "طفيلي خارجي"
+     ],
+     [
+      "Bradycardia",
+      "بطء ضربات القلب"
+     ],
+     [
+      "Euthanasia",
+      "القتل الرحيم"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "What veterinary terminology is",
+      "a": "إيه هي المصطلحات البيطرية",
+      "pts": [
+       [
+        "Veterinary terminology is the specialized language of veterinary medicine, used to describe animal anatomy and physiology, diseases and medical conditions, diagnostic procedures, and treatments and surgeries. It is based largely on Greek and Latin roots, prefixes and suffixes.",
+        "المصطلحات البيطرية هي اللغة المتخصصة بتاعة الطب البيطري، بتتوصف بيها تركيب ووظايف جسم الحيوان والأمراض والحالات الطبية وإجراءات التشخيص والعلاجات والعمليات. وهي مبنية في معظمها على جذور وبادئات ولواحق يونانية ولاتينية."
+       ]
+      ]
+     },
+     {
+      "t": "Parts of the medical term",
+      "a": "أجزاء المصطلح الطبي",
+      "pts": [
+       [
+        "Prefix: at the beginning, usually indicates number, location, time or status. Root: the essential meaning. Combining vowel: a single vowel, usually (o), added to the end of a root for easier pronunciation. Suffix: at the end, usually indicates a procedure, condition or disease.",
+        "البادئة: في الأول وبتدل غالباً على عدد أو مكان أو وقت أو حالة. الجذر: المعنى الأساسي. حرف الربط: حرف متحرك واحد غالباً (o) بيتضاف لآخر الجذر عشان يسهّل النطق. اللاحقة: في الآخر وبتدل غالباً على إجراء أو حالة أو مرض."
+       ],
+       [
+        "Combining form = root + combining vowel. Slide examples: Monocyte (a type of white blood cells), Pan/leuk/o/penia (deficiency of all types of white blood cells), Hepatitis (inflammation of the liver).",
+        "الصيغة المركبة = الجذر + حرف الربط. أمثلة الشريحة: Monocyte (نوع من كرات الدم البيضاء)، Pan/leuk/o/penia (نقص في كل أنواع كرات الدم البيضاء)، Hepatitis (التهاب الكبد)."
+       ],
+       [
+        "Prefixes modify a word: operative becomes preoperative (before an operation), postoperative (after an operation), perioperative (the period around an operation, before, during and after).",
+        "البادئات بتعدل الكلمة: operative بتبقى preoperative (قبل العملية)، postoperative (بعد العملية)، perioperative (الفترة حوالين العملية قبلها وأثناءها وبعدها)."
+       ]
+      ]
+     },
+     {
+      "t": "Prefixes of number or quantity",
+      "a": "بادئات العدد والكمية",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Prefix",
+         "البادئة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "mono-",
+          "mono-"
+         ],
+         [
+          "One, single",
+          "واحد، مفرد"
+         ],
+         [
+          "monocyte",
+          "monocyte"
+         ],
+         [
+          "one type of white blood cell",
+          "نوع من كرات الدم البيضاء"
+         ]
+        ],
+        [
+         [
+          "uni-",
+          "uni-"
+         ],
+         [
+          "one",
+          "واحد"
+         ],
+         [
+          "unilateral",
+          "unilateral"
+         ],
+         [
+          "one side",
+          "جهة واحدة"
+         ]
+        ],
+        [
+         [
+          "bi-",
+          "bi-"
+         ],
+         [
+          "two",
+          "اتنين"
+         ],
+         [
+          "bilateral",
+          "bilateral"
+         ],
+         [
+          "two sides",
+          "جهتين"
+         ]
+        ],
+        [
+         [
+          "tri-",
+          "tri-"
+         ],
+         [
+          "three",
+          "تلاتة"
+         ],
+         [
+          "tricuspid",
+          "tricuspid"
+         ],
+         [
+          "having three cusps (valve)",
+          "له تلات شرفات (صمام)"
+         ]
+        ],
+        [
+         [
+          "quadri-",
+          "quadri-"
+         ],
+         [
+          "four",
+          "أربعة"
+         ],
+         [
+          "quadriplegia",
+          "quadriplegia"
+         ],
+         [
+          "paralysis of all four limbs",
+          "شلل الأطراف الأربعة"
+         ]
+        ],
+        [
+         [
+          "multi-",
+          "multi-"
+         ],
+         [
+          "Many, multiple",
+          "كتير، متعدد"
+         ],
+         [
+          "Multinucleated",
+          "Multinucleated"
+         ],
+         [
+          "A cell with multiple nuclei",
+          "خلية بعدة نواة"
+         ]
+        ],
+        [
+         [
+          "Poly-",
+          "Poly-"
+         ],
+         [
+          "many or excessive",
+          "كتير أو بزيادة"
+         ],
+         [
+          "Polyuria",
+          "Polyuria"
+         ],
+         [
+          "Excessive amount or frequency of urination",
+          "كمية أو تكرار تبول زيادة"
+         ]
+        ],
+        [
+         [
+          "Oligo-",
+          "Oligo-"
+         ],
+         [
+          "Scant or little",
+          "قليل"
+         ],
+         [
+          "Oliguria",
+          "Oliguria"
+         ],
+         [
+          "Scant amount or frequency of urination",
+          "كمية أو تكرار تبول قليل"
+         ]
+        ],
+        [
+         [
+          "Pan-",
+          "Pan-"
+         ],
+         [
+          "All",
+          "الكل"
+         ],
+         [
+          "Panleukopenia",
+          "Panleukopenia"
+         ],
+         [
+          "deficiency of all types of white blood cells",
+          "نقص في كل أنواع كرات الدم البيضاء"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Prefixes of position or direction (1)",
+      "a": "بادئات المكان والاتجاه (1)",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Prefix",
+         "البادئة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Ab-",
+          "Ab-"
+         ],
+         [
+          "away from",
+          "بعيد عن"
+         ],
+         [
+          "Abduction",
+          "Abduction"
+         ],
+         [
+          "to take away from the midline",
+          "البعد عن خط الوسط"
+         ]
+        ],
+        [
+         [
+          "Ad-",
+          "Ad-"
+         ],
+         [
+          "toward",
+          "نحو"
+         ],
+         [
+          "Adduction",
+          "Adduction"
+         ],
+         [
+          "move toward the midline",
+          "الحركة نحو خط الوسط"
+         ]
+        ],
+        [
+         [
+          "circum-",
+          "circum-"
+         ],
+         [
+          "around",
+          "حوالين"
+         ],
+         [
+          "Circumduction",
+          "Circumduction"
+         ],
+         [
+          "movement around",
+          "حركة دائرية حوالين"
+         ]
+        ],
+        [
+         [
+          "Inter-",
+          "Inter-"
+         ],
+         [
+          "between",
+          "بين"
+         ],
+         [
+          "Intercostal",
+          "Intercostal"
+         ],
+         [
+          "Between the ribs",
+          "بين الضلوع"
+         ]
+        ],
+        [
+         [
+          "Intra-",
+          "Intra-"
+         ],
+         [
+          "within",
+          "جوه"
+         ],
+         [
+          "Intramuscular",
+          "Intramuscular"
+         ],
+         [
+          "Within the muscle",
+          "داخل العضلة"
+         ]
+        ],
+        [
+         [
+          "Endo-",
+          "Endo-"
+         ],
+         [
+          "within or inside",
+          "داخل"
+         ],
+         [
+          "Endocrine / Endoparasite",
+          "Endocrine / Endoparasite"
+         ],
+         [
+          "to secrete internally / an organism that lives within the body of the host",
+          "إفراز داخلي / كائن بيعيش جوه جسم العائل"
+         ]
+        ],
+        [
+         [
+          "Ex- or exo-",
+          "Ex- or exo-"
+         ],
+         [
+          "without, out of, outside, or away from",
+          "خارج"
+         ],
+         [
+          "Exocrine",
+          "Exocrine"
+         ],
+         [
+          "to secrete externally (via a duct)",
+          "إفراز خارجي (عن طريق قناة)"
+         ]
+        ],
+        [
+         [
+          "Ecto-",
+          "Ecto-"
+         ],
+         [
+          "outside",
+          "على السطح الخارجي"
+         ],
+         [
+          "Ectoparasite",
+          "Ectoparasite"
+         ],
+         [
+          "an organism that lives on the outer surface of the host",
+          "كائن بيعيش على السطح الخارجي للعائل"
+         ]
+        ],
+        [
+         [
+          "extra-",
+          "extra-"
+         ],
+         [
+          "outside",
+          "خارج"
+         ],
+         [
+          "Extrathoracic",
+          "Extrathoracic"
+         ],
+         [
+          "Outside the thoracic (chest) cavity",
+          "خارج التجويف الصدري"
+         ]
+        ],
+        [
+         [
+          "infra-",
+          "infra-"
+         ],
+         [
+          "below or beneath",
+          "تحت"
+         ],
+         [
+          "Infraspinatus",
+          "Infraspinatus"
+         ],
+         [
+          "Located below the spine of the scapula",
+          "تحت شوكة لوح الكتف"
+         ]
+        ],
+        [
+         [
+          "meta-",
+          "meta-"
+         ],
+         [
+          "beyond",
+          "بعد، ورا"
+         ],
+         [
+          "Metacarpus",
+          "Metacarpus"
+         ],
+         [
+          "The part of the limb beyond the carpus",
+          "جزء الطرف اللي بعد الرسغ"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Prefixes of position or direction (2)",
+      "a": "بادئات المكان والاتجاه (2)",
+      "pts": [
+       [
+        "The slide also shows a position diagram: per/peri pass through or around a body, ultra/super/supra/hyper point above it, epi and meta at its edge, inter between two bodies, intra inside, extra outside, trans crossing from one to the other, and infra/sub/hypo below.",
+        "الشريحة فيها كمان رسمة توضيحية للمواضع: per/peri بتعدي خلال الجسم أو حواليه، ultra/super/supra/hyper فوقه، epi، meta على طرفه، inter بين جسمين، intra جواه، extra براه، trans بتخترق من واحد للتاني، و infra/sub/hypo تحته."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Prefix",
+         "البادئة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "per-",
+          "per-"
+         ],
+         [
+          "Through, throughout",
+          "خلال"
+         ],
+         [
+          "Peroral (Peros)",
+          "Peroral (Peros)"
+         ],
+         [
+          "through the mouth",
+          "عن طريق الفم"
+         ]
+        ],
+        [
+         [
+          "peri-",
+          "peri-"
+         ],
+         [
+          "surrounding",
+          "محيط"
+         ],
+         [
+          "pericardium",
+          "pericardium"
+         ],
+         [
+          "membrane surrounding the heart",
+          "الغشاء المحيط بالقلب"
+         ]
+        ],
+        [
+         [
+          "sub-",
+          "sub-"
+         ],
+         [
+          "under, below",
+          "تحت"
+         ],
+         [
+          "subcutaneous",
+          "subcutaneous"
+         ],
+         [
+          "under the skin",
+          "تحت الجلد"
+         ]
+        ],
+        [
+         [
+          "super-",
+          "super-"
+         ],
+         [
+          "above, increased, or more than normal",
+          "فوق أو أكتر من الطبيعي"
+         ],
+         [
+          "Superficial",
+          "Superficial"
+         ],
+         [
+          "Near the surface",
+          "قريب من السطح"
+         ]
+        ],
+        [
+         [
+          "supra-",
+          "supra-"
+         ],
+         [
+          "above, increased, or more than normal",
+          "فوق أو أكتر من الطبيعي"
+         ],
+         [
+          "Suprascapular",
+          "Suprascapular"
+         ],
+         [
+          "means above the shoulder blade",
+          "فوق لوح الكتف"
+         ]
+        ],
+        [
+         [
+          "Ultra-",
+          "Ultra-"
+         ],
+         [
+          "above, increased, or more than normal",
+          "فوق أو أكتر من الطبيعي"
+         ],
+         [
+          "Ultrasound",
+          "Ultrasound"
+         ],
+         [
+          "Sound waves beyond human hearing range",
+          "موجات صوتية فوق مدى سمع الإنسان"
+         ]
+        ],
+        [
+         [
+          "epi-",
+          "epi-"
+         ],
+         [
+          "upon, above",
+          "على، فوق"
+         ],
+         [
+          "epidermis",
+          "epidermis"
+         ],
+         [
+          "outer layer of skin",
+          "الطبقة الخارجية للجلد"
+         ]
+        ],
+        [
+         [
+          "trans-",
+          "trans-"
+         ],
+         [
+          "across, through",
+          "عبر"
+         ],
+         [
+          "transdermal",
+          "transdermal"
+         ],
+         [
+          "through the skin",
+          "عبر الجلد"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Prefixes of time or speed",
+      "a": "بادئات الوقت والسرعة",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Prefix",
+         "البادئة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "ante-",
+          "ante-"
+         ],
+         [
+          "before",
+          "قبل"
+         ],
+         [
+          "antepartum",
+          "antepartum"
+         ],
+         [
+          "before birth",
+          "قبل الولادة"
+         ]
+        ],
+        [
+         [
+          "pre-",
+          "pre-"
+         ],
+         [
+          "before",
+          "قبل"
+         ],
+         [
+          "prenatal",
+          "prenatal"
+         ],
+         [
+          "before birth",
+          "قبل الولادة"
+         ]
+        ],
+        [
+         [
+          "post-",
+          "post-"
+         ],
+         [
+          "after",
+          "بعد"
+         ],
+         [
+          "postoperative",
+          "postoperative"
+         ],
+         [
+          "after surgery",
+          "بعد العملية"
+         ]
+        ],
+        [
+         [
+          "brady-",
+          "brady-"
+         ],
+         [
+          "slow",
+          "بطيء"
+         ],
+         [
+          "bradycardia",
+          "bradycardia"
+         ],
+         [
+          "slow heart rate",
+          "بطء ضربات القلب"
+         ]
+        ],
+        [
+         [
+          "tachy-",
+          "tachy-"
+         ],
+         [
+          "fast",
+          "سريع"
+         ],
+         [
+          "tachypnea",
+          "tachypnea"
+         ],
+         [
+          "rapid breathing",
+          "تنفس سريع"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Prefixes of negation or absence",
+      "a": "بادئات النفي والغياب",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Prefix",
+         "البادئة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "A-",
+          "A-"
+         ],
+         [
+          "without or no",
+          "بدون"
+         ],
+         [
+          "Atraumatic",
+          "Atraumatic"
+         ],
+         [
+          "without injury",
+          "بدون إصابة"
+         ]
+        ],
+        [
+         [
+          "An-",
+          "An-"
+         ],
+         [
+          "without or no",
+          "بدون"
+         ],
+         [
+          "Anuria / Anemia",
+          "Anuria / Anemia"
+         ],
+         [
+          "absence of urine / low red blood cells",
+          "غياب البول / نقص كرات الدم الحمراء"
+         ]
+        ],
+        [
+         [
+          "in-",
+          "in-"
+         ],
+         [
+          "not",
+          "ليس"
+         ],
+         [
+          "Infertile",
+          "Infertile"
+         ],
+         [
+          "not fertile",
+          "غير مخصب"
+         ]
+        ],
+        [
+         [
+          "im-",
+          "im-"
+         ],
+         [
+          "not",
+          "غير"
+         ],
+         [
+          "Immature",
+          "Immature"
+         ],
+         [
+          "Not fully developed (young animals)",
+          "غير مكتمل النمو (حيوانات صغيرة)"
+         ]
+        ],
+        [
+         [
+          "non-",
+          "non-"
+         ],
+         [
+          "not",
+          "غير"
+         ],
+         [
+          "noninfectious",
+          "noninfectious"
+         ],
+         [
+          "not infectious",
+          "غير معدي"
+         ]
+        ],
+        [
+         [
+          "Anti-",
+          "Anti-"
+         ],
+         [
+          "against",
+          "ضد"
+         ],
+         [
+          "Antiemetics",
+          "Antiemetics"
+         ],
+         [
+          "work against or prevent vomiting",
+          "بتمنع القيء"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Other common prefixes",
+      "a": "بادئات شائعة تانية",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Prefix",
+         "البادئة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "eu-",
+          "eu-"
+         ],
+         [
+          "Good, well",
+          "جيد"
+         ],
+         [
+          "euthanasia",
+          "euthanasia"
+         ],
+         [
+          "good or peaceful death",
+          "موت هادئ رحيم"
+         ]
+        ],
+        [
+         [
+          "Dys-",
+          "Dys-"
+         ],
+         [
+          "difficult, painful, or bad",
+          "صعب أو مؤلم أو سيء"
+         ],
+         [
+          "Dysphagia",
+          "Dysphagia"
+         ],
+         [
+          "difficulty eating or swallowing",
+          "صعوبة في الأكل أو البلع"
+         ]
+        ],
+        [
+         [
+          "mal-",
+          "mal-"
+         ],
+         [
+          "bad, poor",
+          "سيء"
+         ],
+         [
+          "malnutrition",
+          "malnutrition"
+         ],
+         [
+          "poor nutrition",
+          "سوء تغذية"
+         ]
+        ],
+        [
+         [
+          "Hyper-",
+          "Hyper-"
+         ],
+         [
+          "elevated, higher, or more than normal",
+          "مرتفع أو أكتر من الطبيعي"
+         ],
+         [
+          "Hyperglycemia",
+          "Hyperglycemia"
+         ],
+         [
+          "Elevated amounts of blood glucose",
+          "ارتفاع جلوكوز الدم"
+         ]
+        ],
+        [
+         [
+          "Hypo-",
+          "Hypo-"
+         ],
+         [
+          "depressed, lower, or less than normal",
+          "منخفض أو أقل من الطبيعي"
+         ],
+         [
+          "Hypoglycemia",
+          "Hypoglycemia"
+         ],
+         [
+          "Depressed amounts of blood glucose",
+          "انخفاض جلوكوز الدم"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Course grading scheme",
+      "a": "نظام الدرجات في المقرر",
+      "pts": [
+       [
+        "Total score 100: coursework 40 (midterm 20, activities 20 for quizzes, research, and attendance), final exam 60. Minimum to pass the final exam is 24, and the minimum to pass the course is 60.",
+        "المجموع الكلي 100 درجة: أعمال السنة 40 (ميدترم 20، أنشطة 20 عبارة عن امتحانات دورية وأبحاث وحضور والتزام)، والامتحان النهائي 60. أقل درجة للنجاح في الامتحان النهائي 24، وأقل درجة للنجاح في المقرر 60."
        ]
       ]
      }
