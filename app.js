@@ -1,9 +1,9 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261204K';
+var VER='20261204O';
 var STR={
-en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'Your name stays with us for next time.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Mind maps, summaries and quizzes for every subject, all in one place.',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',video:'Video'},
-ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'اسمك معانا للمرة الجاية',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:'خرائط ذهنية وملخصات واختبارات لكل المواد، في مكان واحد.',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],video:'فيديو'}};
+en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'Your name stays with us for next time.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',video:'Video'},
+ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'اسمك معانا للمرة الجاية',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],video:'فيديو'}};
 function getLang(){try{return localStorage.getItem('briefy-lang')||'en'}catch(x){return 'en'}}
 var L=getLang();
 var ARNAME=(L==='ar'?'مُوجز':'Mojez');
@@ -164,30 +164,50 @@ function subject(id){
   if(!s[k]||!s[k].length)return;
   h+='<section class="sec"><div class="sh"><h2 class="hbox c-white">'+t(k)+'</h2><span class="tag">'+z(s[k].length)+'</span></div>'+s[k].map(item).join('')+'</section>'});
  return h}
-function mnode(n){
- var kids=arr(n.c),has=kids.length||n.d;
- if(!has)return '<div class="mn mn-leaf"><span class="mn-t" dir="auto">'+e(n.t)+'</span></div>';
- return '<div class="mn"><button type="button" class="mn-b" aria-expanded="false"><span class="mn-c" aria-hidden="true"></span><span class="mn-t" dir="auto">'+e(n.t)+'</span></button><div class="mn-k">'+(n.d?'<p class="mn-d" dir="auto">'+e(n.d)+'</p>':'')+kids.map(mnode).join('')+'</div></div>'}
+function mbil(n,cls){return '<span class="mn-en" dir="ltr">'+e(n.t)+'</span>'+(n.a?'<span class="mn-ar" dir="rtl" lang="ar">'+e(n.a)+'</span>':'')}
+function mnode(n,dp){
+ var kids=arr(n.c),has=kids.length||n.d,lv='l'+Math.min(dp,3);
+ if(!has)return '<div class="mn mn-leaf '+lv+'"><div class="mn-lb">'+mbil(n)+'</div></div>';
+ return '<div class="mn '+lv+'"><button type="button" class="mn-b" aria-expanded="false"><span class="mn-c" aria-hidden="true"></span><span class="mn-row">'+mbil(n)+'</span></button><div class="mn-k">'+(n.d?'<div class="mn-d"><p dir="ltr">'+e(n.d)+'</p>'+(n.da?'<p class="mn-da" dir="rtl" lang="ar">'+e(n.da)+'</p>':'')+'</div>':'')+kids.map(function(x){return mnode(x,dp+1)}).join('')+'</div></div>'}
 function mmtree(m){
- var ti=(L==='en'&&m.title_en)?m.title_en:m.title;
- return '<div class="mm-map"><div class="mm-mh"><span class="mm-ic">'+MMIC+'</span><b dir="auto">'+e(ti)+'</b><span class="mm-ty">MAP</span></div><p class="mm-hint">'+t('mmHint')+'</p><div class="mm-tb"><button type="button" class="mm-all" data-o="1">'+t('mmOpen')+'</button><button type="button" class="mm-all" data-o="0">'+t('mmClose')+'</button></div><div class="mn-root">'+arr(m.tree.c).map(mnode).join('')+'</div></div>'}
+ var r=m.tree;
+ return '<div class="mm-map"><div class="mm-core"><span class="mm-ic">'+MMIC+'</span><span class="mm-core-t"><b dir="ltr">'+e(r.t)+'</b><b dir="rtl" lang="ar">'+e(r.a||'')+'</b></span></div><p class="mm-hint">'+t('mmHint')+'</p><div class="mm-tb"><button type="button" class="mm-all" data-o="1">'+t('mmOpen')+'</button><button type="button" class="mm-all" data-o="0">'+t('mmClose')+'</button></div><div class="mn-root">'+arr(r.c).map(function(x){return mnode(x,0)}).join('')+'</div></div>'}
 document.addEventListener('click',function(ev){
  var b=ev.target.closest&&ev.target.closest('.mn-b');
  if(b){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.parentNode.classList.toggle('open',o);return}
  var a=ev.target.closest&&ev.target.closest('.mm-all');
  if(a){var o2=a.getAttribute('data-o')==='1';[].forEach.call(a.closest('.mm-map').querySelectorAll('.mn-b'),function(x){x.setAttribute('aria-expanded',o2);x.parentNode.classList.toggle('open',o2)})}});
 function mmitem(m){
- if(m&&m.tree)return mmtree(m);
+ if(m&&m.tree)return mmrow(m);
  var u=m.url||m.path||'',ty=(m.type||'').toLowerCase();
  var lab=ty==='pdf'?'PDF':(ty==='image'||ty==='png'||ty==='jpg'?'PNG':'LINK');
  return '<a class="mm" href="'+e(u)+'" target="_blank" rel="noopener"><span class="mm-ic">'+MMIC+'</span><span class="mm-tx"><b>'+e(m.title||t('mindmap'))+'</b><span class="mm-ty">'+lab+'</span></span>'+EXT+'</a>'}
-function mmgroup(key){
- var list=arr((C.revision||{})[key]);
+function revcount(id){var n=0;['mindmaps','summaries','quizzes'].forEach(function(k){n+=arr((C.revision||{})[k]).filter(function(m){return m.subject===id}).length});return n}
+function revrow(s,i){
+ var n=revcount(s.id);
+ return '<a class="rowc blk" href="#/revision/'+e(s.id)+'"><span class="ric c-'+col(i)+'">'+sicn(s.id)+'</span><span class="rtt"><b>'+e(nm(s))+'</b>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'</span><span class="rmt">'+(n?n+' '+t(n===1?'revItem':'revItems'):t('mmEmpty'))+'</span><span class="rgo">'+t('openSubject')+ARR+'</span></a>'}
+function mmrow(m){
+ var ti=(L==='en'&&m.title_en)?m.title_en:m.title;
+ return '<a class="mm" href="#/revision/'+e(m.subject)+'/'+e(m.id)+'"><span class="mm-ic">'+MMIC+'</span><span class="mm-tx"><b>'+e(ti)+'</b><span class="mm-ty">MAP</span></span>'+ARR+'</a>'}
+function revmap(sid,id){
+ var s=sub(sid),m=s&&arr((C.revision||{}).mindmaps).filter(function(x){return x.subject===sid&&x.id===id})[0];
+ if(!m)return ph('404',t('notFound'),'pink')+'<a class="btn" href="#/revision">'+t('revision')+ARR+'</a>';
+ var i=C.subjects.indexOf(s),ti=(L==='en'&&m.title_en)?m.title_en:m.title;
+ return '<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revBack')+'</a><a class="tag t-'+col(i)+'" href="#/revision/'+e(sid)+'">'+e(nm(s))+'</a></nav>'+
+ '<header class="sh2 blk c-'+col(i)+'"><h1>'+e(ti)+'</h1></header>'+mmtree(m)}
+function mmgroup(key,sid){
+ var list=arr((C.revision||{})[key]).filter(function(m){return m.subject===sid});
  var head='<section class="sec mm-sec"><div class="sh"><h2 class="hbox c-white">'+t(key)+'</h2><span class="tag">'+z(list.length)+'</span></div>';
  if(!list.length)return head+'<p class="mm-empty">'+t('mmEmpty')+'</p></section>';
  return head+'<div class="mm-list">'+list.map(mmitem).join('')+'</div></section>'}
+function revsubject(id){
+ var s=sub(id);if(!s)return ph('404',t('notFound'),'pink')+'<a class="btn" href="#/revision">'+t('revision')+ARR+'</a>';
+ var i=C.subjects.indexOf(s);
+ return '<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revBack')+'</a><span class="tag t-'+col(i)+'">'+z(i+1)+'</span></nav>'+
+ '<header class="sh2 blk c-'+col(i)+'"><h1>'+e(nm(s))+'</h1>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'</header>'+
+ mmgroup('mindmaps',id)+mmgroup('summaries',id)+mmgroup('quizzes',id)}
 function revision(){
- return ph('REVISION',t('revision'),'purple',e(sv('revIntro')||t('revIntro')))+mmgroup('mindmaps')+mmgroup('summaries')+mmgroup('quizzes')}
+ return ph('REVISION · '+z(C.subjects.length),t('revision'),'purple',e(sv('revIntro')||t('revIntro')))+'<div class="rows">'+C.subjects.map(revrow).join('')+'</div>'}
 var MMIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6V5M14.4 12h4.2M9.6 12H5.4M13.8 13.8 17 17M10.2 13.8 7 17"/><circle cx="12" cy="3.6" r="1.6"/><circle cx="20.2" cy="12" r="1.6"/><circle cx="3.8" cy="12" r="1.6"/><circle cx="18.4" cy="18.4" r="1.6"/><circle cx="5.6" cy="18.4" r="1.6"/></svg>';
 function doctors(){
  var cards=C.subjects.map(function(s,i){
@@ -218,7 +238,7 @@ function route(){
  else if(r==='s')html=subject(decodeURIComponent(h[1]||''));
  else if(r==='calendar')html='<div class="calpage">'+cal()+'</div>';
  else if(r==='doctors')html=doctors();
- else if(r==='revision')html=revision();
+ else if(r==='revision')html=h[2]?revmap(decodeURIComponent(h[1]),decodeURIComponent(h[2])):h[1]?revsubject(decodeURIComponent(h[1])):revision();
  else if(r==='contact')html=contact();
  else html=home();
  app.innerHTML=html;window.scrollTo(0,0);

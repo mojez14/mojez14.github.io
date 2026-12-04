@@ -929,403 +929,649 @@
   "revision": {
     "mindmaps": [
       {
-        "title": "أناتومي: المحاضرة الأولى",
-        "title_en": "Anatomy: Lecture 1",
+        "title": "المحاضرة الأولى",
+        "title_en": "Lecture 1",
         "type": "map",
         "tree": {
           "t": "Anatomy: Lecture 1",
+          "a": "أناتومي: المحاضرة الأولى",
           "c": [
             {
               "t": "General Introduction",
+              "a": "مقدمة عامة",
               "c": [
                 {
-                  "t": "Anatomy",
-                  "d": "The study of the form and structure of the organism."
+                  "t": "Anatomy and Embryology",
+                  "a": "التشريح والأجنة",
+                  "d": "Anatomy and Embryology under the supervision of Prof. Dr. Seham Said Haddad, Faculty of Veterinary Medicine, National University of Sadat City.",
+                  "da": "عُرفت مادة التشريح والأجنة (Anatomy & Embryology) تحت إشراف الأستاذة الدكتورة سهام سعيد حداد بكلية الطب البيطري - جامعة مدينة السادات الأهلية."
                 },
                 {
-                  "t": "The word anatomy",
-                  "d": "Means to cut apart."
+                  "t": "Definition of Anatomy",
+                  "a": "تعريف التشريح",
+                  "c": [
+                    {
+                      "t": "What it is",
+                      "a": "التعريف",
+                      "d": "The study of the form and structure of the organism.",
+                      "da": "هو دراسة شكل وبنية الكائنات الحية."
+                    },
+                    {
+                      "t": "The word anatomy",
+                      "a": "كلمة تشريح",
+                      "d": "The word anatomy means to cut apart.",
+                      "da": "كلمة \"تشريح\" تعني لغةً التقطيع أو القطع (to cut apart)."
+                    },
+                    {
+                      "t": "How it is studied",
+                      "a": "طريقة الدراسة",
+                      "d": "Anatomical studies can be done on preserved carcasses and living animals, both macro- and microscopically.",
+                      "da": "ويمكن إجراء الدراسات التشريحية على الذبائح المحفوظة (preserved carcasses) أو الحيوانات الحية (living animals)، سواء بالطريقة الكبيرة/العينية (macro) أو المجهرية (microscopically)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "Vet. Anatomy Reference Books",
+              "a": "المراجع العلمية لتوثيق تشريح الحيوان",
+              "d": "Basic, well-known references used by veterinary students.",
+              "da": "يستعين طلاب الطب البيطري بعدة مراجع أساسية ومشهورة، وهي:",
+              "c": [
+                {
+                  "t": "Nickel, Schummer & Seiferle",
+                  "a": "نيكل وشومر وسيفيرل",
+                  "d": "R. Nickel, A. Schummer, E. Seiferle: The Viscera of the Domestic Mammals.",
+                  "da": "كتب \"نيكل وشومر وسيفيرل\" (R. Nickel, A. Schummer, E. Seiferle) مثل كتاب أحشاء الثدييات المنزلية (The Viscera of the Domestic Mammals)."
                 },
                 {
-                  "t": "How it is studied",
-                  "d": "On preserved carcass and living animals, both macro and microscopically."
+                  "t": "Textbook of Veterinary Anatomy",
+                  "a": "المرجع في التشريح البيطري",
+                  "d": "Textbook of Veterinary Anatomy by Dyce, Sack, Wensing.",
+                  "da": "كتاب المرجع في التشريح البيطري (Textbook of Veterinary Anatomy) تأليف دايس وساك وونزينغ (Dyce, Sack, Wensing)."
+                },
+                {
+                  "t": "Applied Veterinary Anatomy",
+                  "a": "التشريح البيطري التطبيقي",
+                  "d": "Applied Veterinary Anatomy by de Lahunta and Habel.",
+                  "da": "كتاب التشريح البيطري التطبيقي (Applied Veterinary Anatomy) تأليف دي لاهونتا وهابيل (de Lahunta and Habel)."
+                },
+                {
+                  "t": "Atlas of Veterinary Anatomy",
+                  "a": "أطلس التشريح البيطري",
+                  "d": "Atlas of Veterinary Anatomy for Veterinary Students by Ashraf Sobhy Saber.",
+                  "da": "أطلس التشريح البيطري لطلاب الطب البيطري إعداد د. أشرف صبحي صابر (Atlas of Veterinary Anatomy for Veterinary Students by Ashraf Sobhy Saber)."
+                },
+                {
+                  "t": "Comparative Veterinary Anatomy",
+                  "a": "الجداول المصورة للتشريح البيطري المقارن",
+                  "d": "Comparative Veterinary Anatomy - Illustrated Tables, by the same author, Prof. Dr. Ashraf Sobhy Mohamad Saber, Menoufia University.",
+                  "da": "كتاب الجداول المصورة للتشريح البيطري المقارن (Comparative Veterinary Anatomy - Illustrated Tables) لنفس المؤلف د. أشرف صبحي محمد صابر بجامعة المنوفية."
                 }
               ]
             },
             {
               "t": "Domestic Animal Species",
+              "a": "أنواع الحيوانات الأليفة ونطاقاتها",
+              "d": "Domestic animals are divided by diet and classification into the following groups.",
+              "da": "تنقسم الحيوانات المنزلية حسب طبيعة غذائها وتصنيفها إلى الفئات التالية:",
               "c": [
                 {
-                  "t": "Herbivores آكلات الأعشاب",
+                  "t": "Herbivores",
+                  "a": "آكلات الأعشاب",
                   "c": [
                     {
                       "t": "Equidae",
-                      "d": "Horse, donkey, mule"
+                      "a": "الخيول",
+                      "d": "Horse, donkey, mule.",
+                      "da": "مثل الحصان (Horse)، الحمار (Donkey)، البغل (Mule)."
                     },
                     {
-                      "t": "Ruminatia",
-                      "c": [
-                        {
-                          "t": "Large",
-                          "d": "ox"
-                        },
-                        {
-                          "t": "Small",
-                          "d": "sheep and goat"
-                        }
-                      ]
+                      "t": "Large Ruminants",
+                      "a": "مجترات كبيرة",
+                      "d": "Ox / Cow.",
+                      "da": "مثل الثور أو البقر (Ox / Cow)."
+                    },
+                    {
+                      "t": "Small Ruminants",
+                      "a": "مجترات صغيرة",
+                      "d": "Sheep and goat.",
+                      "da": "مثل الأغنام (Sheep) والماعز (Goat)."
                     },
                     {
                       "t": "Tylopoda",
-                      "d": "Camels, Llama etc."
+                      "a": "ذات الخف",
+                      "d": "Camels, Llama.",
+                      "da": "مثل الجمال (Camels)، اللاما (Llama)."
                     }
                   ]
                 },
                 {
-                  "t": "Carnivores آكلات اللحوم",
+                  "t": "Carnivores",
+                  "a": "آكلات اللحوم",
                   "c": [
                     {
                       "t": "Canines",
-                      "d": "dogs"
+                      "a": "الكلبيات",
+                      "d": "Dogs.",
+                      "da": "مثل الكلاب (Dogs)."
                     },
                     {
                       "t": "Felines",
-                      "d": "cats"
+                      "a": "السنوريات/قططيات",
+                      "d": "Cats.",
+                      "da": "مثل القطط (Cats)."
                     }
                   ]
                 },
                 {
-                  "t": "Omnivores آكلات الأعشاب واللحوم",
+                  "t": "Omnivores",
+                  "a": "آكلات كل شيء",
                   "c": [
                     {
-                      "t": "Swines",
-                      "d": "pigs"
+                      "t": "Swines / Pigs",
+                      "a": "الخنازير"
                     },
                     {
                       "t": "Human",
-                      "d": "الإنسان"
+                      "a": "الإنسان"
                     }
                   ]
                 },
                 {
                   "t": "Existing camel species",
-                  "d": "Camelus dromedarius & Camelus bactrianus"
+                  "a": "أنواع الجمال الحالية",
+                  "c": [
+                    {
+                      "t": "Camelus dromedarius",
+                      "a": "Camelus dromedarius",
+                      "d": "One-humped camel.",
+                      "da": "الجمل ذو السنام الواحد."
+                    },
+                    {
+                      "t": "Camelus bactrianus",
+                      "a": "Camelus bactrianus",
+                      "d": "Two-humped camel.",
+                      "da": "الجمل ذو السنامين."
+                    }
+                  ]
                 },
                 {
                   "t": "Existing Lama species",
-                  "d": "lama, guanaco, alpaca, vicuna"
-                }
-              ]
-            },
-            {
-              "t": "Two Main Types",
-              "c": [
-                {
-                  "t": "I- Macroscopic (or gross) anatomy",
-                  "d": "Describes simple dissection using scalpels, forceps and scissors, either by the naked eye or with hand lenses or low power magnification systems."
-                },
-                {
-                  "t": "II- Microscopical anatomy",
-                  "d": "The study of the minute structure of cells (Cytology) and the tissues (Histology) with the aid of different types of microscope."
-                }
-              ]
-            },
-            {
-              "t": "How to Study Gross Anatomy",
-              "c": [
-                {
-                  "t": "A- Topographical anatomy",
-                  "d": "The anatomy of a particular region of the body, dealing with its different structures and their relative interrelation."
-                },
-                {
-                  "t": "B- Systematic anatomy",
-                  "d": "The body is regarded as consisting of systems which are similar in origin and are associated in the performance of functions.",
+                  "a": "أنواع عائلة اللاما الحالية",
                   "c": [
                     {
-                      "t": "1- Osteology",
-                      "d": "The description of the skeleton (bones & cartilages)."
+                      "t": "Llama",
+                      "a": "لاما"
                     },
                     {
-                      "t": "2- Syndesmology (Arthrology)",
-                      "d": "The description of the joints."
+                      "t": "Guanaco",
+                      "a": "جواناكو"
                     },
                     {
-                      "t": "3- Myology",
-                      "d": "The description of the muscles and the accessory structures."
+                      "t": "Alpaca",
+                      "a": "ألباكا"
                     },
                     {
-                      "t": "4- Splanchnology",
-                      "d": "The description of the viscera, which includes: digestive, respiratory, urogenital and endocrine system."
-                    },
-                    {
-                      "t": "5- Angelology",
-                      "d": "The description of the organ of circulation (heart, arteries, veins, lymphatics and spleen)."
-                    },
-                    {
-                      "t": "6- Neuroanatomy",
-                      "d": "Description of the nervous system."
-                    },
-                    {
-                      "t": "7- Esthesiology (sense organs)",
-                      "d": "Description of the eye and ear."
-                    },
-                    {
-                      "t": "8- Common integument",
-                      "d": "The study of the skin and its structures."
+                      "t": "Vicuna",
+                      "a": "فيكونا"
                     }
                   ]
                 }
               ]
             },
             {
-              "t": "Other Fields of Anatomical Study",
+              "t": "Branches of Anatomical Study",
+              "a": "فروع علم التشريح",
               "c": [
                 {
-                  "t": "1- Applied (or clinical) anatomy",
-                  "d": "Application of all anatomical facts on living subject to be able to examine different organs."
+                  "t": "I. Macroscopic or Gross Anatomy",
+                  "a": "التشريح العيني/الكبير",
+                  "d": "It describes simple dissection using scalpels, forceps, and scissors, either by the naked eye or with the help of hand lenses or low-power magnification systems.",
+                  "da": "يصف عمليات التشريح البسيطة باستخدام المشارط، والملاقط، والمقصات، إما بالعين المجردة أو بمساعدة العدسات اليدوية أو أنظمة التكبير الضعيفة."
                 },
                 {
-                  "t": "2- Surgical anatomy",
-                  "d": "A subdivision of clinical anatomy which deals with surgical procedures based on anatomical facts such as planning of incisions, approach to deep structures, punctures etc."
+                  "t": "II. Microscopical Anatomy",
+                  "a": "التشريح المجهري",
+                  "d": "It describes the study of the minute structure of cells (Cytology) and tissues (Histology) with the aid of different types of microscopes.",
+                  "da": "يختص بدراسة التراكيب الدقيقة للخلايا ويسمى علم الخلايا (Cytology)، وللأنسجة ويسمى علم الأنسجة (Histology) باستخدام أنواع مختلفة من المجاهر."
+                }
+              ]
+            },
+            {
+              "t": "How to Study Macroscopic Anatomy",
+              "a": "طرق دراسة التشريح العيني",
+              "d": "Macroscopic anatomy is divided into two main parts.",
+              "da": "ينقسم التشريح العيني إلى قسمين رئيسيين:",
+              "c": [
+                {
+                  "t": "A. Topographical Anatomy",
+                  "a": "التشريح الطبوغرافي",
+                  "d": "It covers the anatomy of a particular region of the body, dealing with its different structures and their relative interrelation.",
+                  "da": "يغطي تشريح منطقة معينة من الجسم متعاملاً مع تراكيبها المختلفة وعلاقاتها المتبادلة."
                 },
                 {
-                  "t": "3- Surface anatomy",
-                  "d": "Deals with projections (land marks) of internal structures on the surface for the purpose of clinical examination."
-                },
-                {
-                  "t": "4- Comparative anatomy",
-                  "d": "Comparison of the structure of animal and forms the basis for their classification (structural evolution)."
-                },
-                {
-                  "t": "5- Special anatomy",
-                  "d": "Description of the structure of a single type or species e.g. birds anatomy and fish anatomy."
-                },
-                {
-                  "t": "6- Instrumental anatomy",
-                  "d": "The use of helpful instruments to visualize deeply seated living structures in action, or hollowed organs prior to any treatment.",
+                  "t": "B. Systematic Anatomy",
+                  "a": "التشريح الجهازى أو النظامي",
+                  "d": "The body is regarded as consisting of systems which are similar in origin and are associated in the performance of functions. It includes:",
+                  "da": "يُنظر إلى الجسم على أنه يتكون من أجهزة تشترك في الأصل وتترابط في أداء الوظائف، وتشمل:",
                   "c": [
                     {
-                      "t": "a) Endoscope",
-                      "d": "Using special optical instruments such as gastro scope, bronchoscope, laparoscope, cystoscope etc."
+                      "t": "Osteology",
+                      "a": "علم العظام",
+                      "d": "The description of the skeleton (bones & cartilages).",
+                      "da": "وصف الهيكل العظمي (العظام والغضاريف)."
                     },
                     {
-                      "t": "b) Radiography",
-                      "d": "By x-ray for recording anatomical structures in the region. Can be done simply (plan radiography) or by the use of contrast media (salt or heavy metals) either by injection or swallowing."
+                      "t": "Syndesmology (Arthrology)",
+                      "a": "علم المفاصل",
+                      "d": "The description of the joints.",
+                      "da": "وصف المفاصل."
                     },
                     {
-                      "t": "c) Computerized Aid Tomography (CAT)",
-                      "d": "Scanning which shows the interior of transverse section of living part."
+                      "t": "Myology",
+                      "a": "علم العضلات",
+                      "d": "The description of the muscles and the accessory structures.",
+                      "da": "وصف العضلات والهياكل المساعدة لها."
                     },
                     {
-                      "t": "d) Ultrasonography (Sonar)",
-                      "d": "The study of different anatomical facts and relations especially in moving organs like the heart or the fetus during pregnancy."
+                      "t": "Splanchnology",
+                      "a": "علم الأحشاء",
+                      "d": "The description of the viscera, which includes: digestive, respiratory, urogenital and endocrine system.",
+                      "da": "وصف الأحشاء والتي تشمل: الجهاز الهضمي، الجهاز التنفسي، الجهاز البولي التناسلي، وجهاز الغدد الصماء."
                     },
                     {
-                      "t": "e) Nuclear Magnetic resonance (NMR)",
-                      "d": "Records the resonance of the protons against the nuclei of the cells when they are exposed to a strong magnetic field. The latest method of recording not only anatomical information, but even the physiological and biochemical changes occurring in the tissue before they become evident pathologically. Gives minute details more than those recorded by x-rays or CAT scanning."
+                      "t": "Angiology",
+                      "a": "علم الأوعية",
+                      "d": "The description of the organ of circulation (heart, arteries, veins, lymphatics and spleen).",
+                      "da": "وصف أجهزة الدوران (القلب، الشرايين، الأوردة، الجهاز اللمفاوي، والطحال)."
+                    },
+                    {
+                      "t": "Neuroanatomy",
+                      "a": "علم الأعصاب",
+                      "d": "Description of the nervous system.",
+                      "da": "وصف الجهاز العصبي."
+                    },
+                    {
+                      "t": "Esthesiology",
+                      "a": "علم الحواس",
+                      "d": "Esthesiology (sense organs): description of the eye and ear.",
+                      "da": "وصف العين والأذن."
+                    },
+                    {
+                      "t": "Common integument",
+                      "a": "الغلاف المشترك",
+                      "d": "The study of the skin and its structures.",
+                      "da": "دراسة الجلد وملحقاته."
                     }
                   ]
                 },
                 {
-                  "t": "7- Developmental anatomy (embryology)",
-                  "d": "The study of the developmental changes which occur from the time of fertilization of ovum till birth."
+                  "t": "C. Other Fields",
+                  "a": "مجالات أخرى لدراسة التشريح",
+                  "c": [
+                    {
+                      "t": "Applied / Clinical Anatomy",
+                      "a": "التشريح التطبيقي أو السريري",
+                      "d": "Application of all anatomical facts on living subject to be able to examine different organs.",
+                      "da": "تطبيق الحقائق التشريحية على الكائن الحي لفحص الأعضاء المختلفة."
+                    },
+                    {
+                      "t": "Surgical Anatomy",
+                      "a": "التشريح الجراحي",
+                      "d": "A subdivision of clinical anatomy which deals with surgical procedures based on anatomical facts such as planning of incisions, approach to deep structures, punctures etc.",
+                      "da": "فرع من التشريح السريري يتعامل مع الإجراءات الجراحية المبنية على حقائق تشريحية (مثل تخطيط الشقوق، الوصول للتراكيب العميقة، الحقن... إلخ)."
+                    },
+                    {
+                      "t": "Surface Anatomy",
+                      "a": "التشريح السطحي",
+                      "d": "Deals with projections (land marks) of internal structures on the surface for the purpose of clinical examination.",
+                      "da": "يتعامل مع إسقاطات وتضاريس التراكيب الداخلية على سطح الجسم لغرض الفحص السريري."
+                    },
+                    {
+                      "t": "Comparative Anatomy",
+                      "a": "التشريح المقارن",
+                      "d": "Comparison of the structure of animal and forms the basis for their classification (structural evolution).",
+                      "da": "مقارنة تراكيب الحيوانات ويمثل أساس تصنيفها (التطور التركيبي)."
+                    },
+                    {
+                      "t": "Special Anatomy",
+                      "a": "التشريح الخاص",
+                      "d": "Description of the structure of a single type or species e.g. birds anatomy and fish anatomy.",
+                      "da": "وصف تركيب نوع واحد أو صنف منفرد (مثل تشريح الطيور والأسماك)."
+                    },
+                    {
+                      "t": "Instrumental Anatomy",
+                      "a": "التشريح الآلي أو بالأجهزة",
+                      "d": "The use of helpful instruments to visualize deeply seated living structures in action, or hollowed organs prior to any treatment. Many methods are included:",
+                      "da": "استخدام أدوات مساعدة لرؤية التراكيب الحية العميقة أو الأعضاء المجوفة، ويشمل:",
+                      "c": [
+                        {
+                          "t": "Endoscope",
+                          "a": "المنظار",
+                          "d": "By using special optical instruments such as gastro scope, bronchoscope, laparoscope, cystoscope etc.",
+                          "da": "كمنظار المعدة، الشعب الهوائية، البطن، والمثانة."
+                        },
+                        {
+                          "t": "Radiography",
+                          "a": "التصوير بالأشعة",
+                          "d": "By x-ray for recording anatomical structures in the region. Radiography can be done simply (plan radiography) or by the use of contrast media (salt or heavy metals) either by injection or swallowing.",
+                          "da": "باستخدام الأشعة السينية (إما بسيطة أو باستخدام مواد ظليلة للتباين مثل الأملاح أو المعادن الثقيلة)."
+                        },
+                        {
+                          "t": "CAT",
+                          "a": "التصوير المقطعي المحوسب",
+                          "d": "Computerized Aid Tomography (CAT): it is scanning which shows the interior of transverse section of living part.",
+                          "da": "مسح يظهر القطاع العرضي الداخلي للحيوان الحي."
+                        },
+                        {
+                          "t": "Ultrasonography / Sonar",
+                          "a": "الموجات فوق الصوتية",
+                          "d": "It is the study of different anatomical facts and relations especially in moving organs like the heart or the fetus during pregnancy.",
+                          "da": "دراسة الحقائق والعلاقات التشريحية بالأخص للأعضاء المتحركة كقلب الجنين أثناء الحمل."
+                        },
+                        {
+                          "t": "NMR",
+                          "a": "التصوير بالرنين المغناطيسي النووي",
+                          "d": "Nuclear Magnetic resonance (NMR): this technique records the resonance of the protons against the nuclei of the cells when they are exposed to a strong magnetic field. It is the latest method of recording not only anatomical information, but even the physiological and biochemical changes occurring in the tissue before they become evident pathologically. NMR gives minute details more than those recorded by x-rays or CAT scanning.",
+                          "da": "أحدث تقنية تسجل صدى البروتونات داخل نوى الخلايا عند تعرضها لمجال مغناطيسي قوي، وتعطي تفاصيل دقيقة تتجاوز الأشعة السينية أو المقطعية وتشمل التغيرات الفسيولوجية والكيميائية."
+                        }
+                      ]
+                    },
+                    {
+                      "t": "Developmental Anatomy / Embryology",
+                      "a": "تشريح التطور أو الأجنة",
+                      "d": "The study of the developmental changes which occur from the time of fertilization of ovum till birth.",
+                      "da": "دراسة التغيرات التطورية التي تحدث منذ تلقيح البويضة وحتى الولادة."
+                    }
+                  ]
                 }
               ]
             },
             {
               "t": "Anatomical Directions",
-              "d": "Directional terms come in opposing pairs (like East/West & North/South) and describe relative position.",
+              "a": "الاتجاهات والمصطلحات التشريحية",
+              "d": "Directional terms come in opposing pairs (like East/West & North/South) and describe relative position, so that the different parts of the body can be described easily.",
+              "da": "لتسهيل وصف أجزاء الجسم المختلفة، تُستخدم مصطلحات اتجاهية متقابلة (مثل شرق/غرب، شمال/جنوب) لوصف المواقع النسبية.",
               "c": [
                 {
-                  "t": "Dorsal X Ventral",
+                  "t": "Note: -al and -ad",
+                  "a": "ملحوظة: النهاية al و ad",
+                  "d": "Note: -al = adjective, e.g., dorsal; -ad = adverb (toward), e.g., dorsad.",
+                  "da": "ملحوظة: النهاية al تدل على صفة مثل Dorsal، والنهاية ad تدل على ظرف بمعنى \"نحو\" مثل Dorsad."
+                },
+                {
+                  "t": "Dorsal / Ventral",
+                  "a": "ظهرى / بطنى",
                   "c": [
                     {
                       "t": "Dorsal",
-                      "d": "Directed toward the back [head, neck, trunk & tail]; also applied to manus & pes."
+                      "a": "ظهرى",
+                      "d": "Directed toward the back [head, neck, trunk & tail]; also applied to manus & pes.",
+                      "da": "متجه نحو الظهر (الرأس، العنق، الجذع، الذيل) ويُطبق أيضاً على اليد والقدم (Manus & Pes)."
                     },
                     {
                       "t": "Ventral",
-                      "d": "Directed toward the belly [head, neck, trunk & tail]."
+                      "a": "بطنى",
+                      "d": "Directed toward the belly [head, neck, trunk & tail].",
+                      "da": "متجه نحو البطن (الرأس، العنق، الجذع، الذيل)."
                     }
                   ]
                 },
                 {
-                  "t": "Cranial X Caudal",
-                  "c": [
-                    {
-                      "t": "Cranial",
-                      "d": "Directed toward the cranium (brain case) [neck, trunk, tail, limbs]."
-                    },
-                    {
-                      "t": "Caudal",
-                      "d": "Directed toward the tail (& beyond) [head, neck, trunk, tail, limbs]."
-                    }
-                  ]
-                },
-                {
-                  "t": "Rostral X Caudal",
-                  "c": [
-                    {
-                      "t": "Rostral",
-                      "d": "Directed toward the nose (beak) [head]."
-                    }
-                  ]
-                },
-                {
-                  "t": "Medial X Lateral",
+                  "t": "Medial / Lateral",
+                  "a": "إنسي / وحشي",
                   "c": [
                     {
                       "t": "Medial",
-                      "d": "Directed toward the midline (median plane) [head, neck, trunk, tail, & limbs]."
+                      "a": "إنسي / قريباً من الخط المنصف",
+                      "d": "Directed toward the midline (median plane) [head, neck, trunk, tail, & limbs].",
+                      "da": "متجه نحو خط المنتصف (الخط المنصف للجسم median plane)."
                     },
                     {
                       "t": "Lateral",
-                      "d": "Directed away from the midline, toward the side [head, neck, trunk, tail, & limbs]."
+                      "a": "وحشي / جانبي",
+                      "d": "Directed away from the midline, toward the side [head, neck, trunk, tail, & limbs].",
+                      "da": "متجه بعيداً عن خط المنتصف نحو الجانب."
                     }
                   ]
                 },
                 {
-                  "t": "Proximal X Distal",
+                  "t": "Cranial / Caudal / Rostral",
+                  "a": "جمجمي / ذيلي / منقاري",
+                  "c": [
+                    {
+                      "t": "Cranial",
+                      "a": "جمجمي / أمامي",
+                      "d": "Directed toward the cranium (brain case) [neck, trunk, tail, limbs].",
+                      "da": "متجه نحو الجمجمة (أو الرأس/العلبة الدماغية) في العنق والجذع والذيل والأطراف."
+                    },
+                    {
+                      "t": "Caudal",
+                      "a": "ذيلي / خلفي",
+                      "d": "Directed toward the tail (& beyond) [head, neck, trunk, tail, limbs].",
+                      "da": "متجه نحو الذيل (وما بعده) في الرأس والعنق والجذع والأطراف."
+                    },
+                    {
+                      "t": "Rostral",
+                      "a": "منقاري / خطمي",
+                      "d": "Directed toward the nose (beak) [head].",
+                      "da": "متجه نحو الأنف (أو المنقار) ويُستخدم في منطقة الرأس فقط."
+                    }
+                  ]
+                },
+                {
+                  "t": "Proximal / Distal",
+                  "a": "قريب / بعيد",
                   "c": [
                     {
                       "t": "Proximal",
-                      "d": "Directed toward the torso (trunk) [limbs, useful for the tail]."
+                      "a": "قريب / داني",
+                      "d": "Directed toward the torso (trunk) [limbs, useful for the tail].",
+                      "da": "متجه نحو الجذع (الجزء القريب من اتصال الطرف بالجذع) في الأطراف أو الذيل."
                     },
                     {
                       "t": "Distal",
-                      "d": "Directed away from the torso (trunk) [limbs, useful for the tail]."
+                      "a": "بعيد / قاصي",
+                      "d": "Directed away from the torso (trunk) [limbs, useful for the tail].",
+                      "da": "متجه بعيداً عن الجذع في الأطراف أو الذيل."
                     }
                   ]
                 },
                 {
-                  "t": "Adaxial X Abaxial",
-                  "c": [
-                    {
-                      "t": "Axial",
-                      "d": "Towards the central line of body or any body part"
-                    },
-                    {
-                      "t": "Abaxial",
-                      "d": "Away from the central line of body or any body part"
-                    }
-                  ]
-                },
-                {
-                  "t": "Manus & pes",
+                  "t": "Manus & Pes",
+                  "a": "القدم اليدوية والقدم الخلفية",
                   "c": [
                     {
                       "t": "Dorsal",
-                      "d": "Directed toward the anti-ground (upper) surface of the manus or pes."
+                      "a": "Dorsal",
+                      "d": "Directed toward the anti-ground (upper) surface of the manus or pes.",
+                      "da": "السطح العلوي (المخالف للأرض) لليد أو القدم."
                     },
                     {
                       "t": "Palmar",
-                      "d": "Directed toward the ground surface of the manus."
+                      "a": "راحي",
+                      "d": "Directed toward the ground surface of the manus.",
+                      "da": "السطح الملامس للأرض لليد (Manus)."
                     },
                     {
                       "t": "Plantar",
-                      "d": "Directed toward the ground surface of the pes."
+                      "a": "اخمصي",
+                      "d": "Directed toward the ground surface of the pes.",
+                      "da": "السطح الملامس للأرض للقدم (Pes)."
+                    }
+                  ]
+                },
+                {
+                  "t": "Other commonly used terms",
+                  "a": "مصطلحات إضافية شائعة",
+                  "c": [
+                    {
+                      "t": "Supra / Inferior (infra)",
+                      "a": "Supra",
+                      "d": "(supra): Above. Inferior (infra): Below.",
+                      "da": "أعلى (أو فوق) / أسفل (أو تحت)."
+                    },
+                    {
+                      "t": "Superficial / Deep (Profundus)",
+                      "a": "Superficial / Deep",
+                      "d": "Superficial: close to surface. Deep (profundus): beneath surface.",
+                      "da": "سطحي (قريب من السطح) / عميق (تحت السطح)."
+                    },
+                    {
+                      "t": "Peripheral",
+                      "a": "Peripheral",
+                      "d": "Peripheral (Peri): the part nearest to the surface.",
+                      "da": "الجزء الأقرب للسطح المحيطي."
+                    },
+                    {
+                      "t": "Parietal / Visceral",
+                      "a": "Parietal / Visceral",
+                      "d": "Parietal: the body wall or the wall of the cavity. Visceral: the viscera or organ in the cavity.",
+                      "da": "جداري (يخص جدار الجسم أو التجويف) / حشوي (يخص الأحشاء أو العضو داخل التجويف)."
+                    },
+                    {
+                      "t": "Somatic",
+                      "a": "Somatic",
+                      "d": "The part of the body other than viscera.",
+                      "da": "الجزء من الجسم غير الأحشاء (الجسمي)."
+                    },
+                    {
+                      "t": "Axial / Abaxial",
+                      "a": "Axial / Abaxial",
+                      "d": "Axial: towards the central line of body or any body part. Abaxial: away from the central line of body or any body part.",
+                      "da": "محوري (نحو الخط المركزي للجسم أو العضو) / جانبى محوري (بعيد عن الخط المركزي)."
+                    },
+                    {
+                      "t": "Dexter / Sinister",
+                      "a": "Dexter / Sinister",
+                      "d": "Dexter means right. Sinister means left.",
+                      "da": "الأيمن (Right) / الأيسر (Left)."
+                    },
+                    {
+                      "t": "Intra / Inter / Sub",
+                      "a": "Intra / Inter / Sub",
+                      "d": "Intra: inside. Inter: between. Sub: under.",
+                      "da": "داخل (Intra) / بين (Inter) / تحت (Sub)."
                     }
                   ]
                 }
               ]
             },
             {
-              "t": "Other Commonly Used Terms",
+              "t": "Anatomical Planes",
+              "a": "المستويات التشريحية",
               "c": [
                 {
-                  "t": "Inferior (infra)",
-                  "d": "Below"
+                  "t": "A. Planes of the Trunk",
+                  "a": "مستويات الجذع",
+                  "c": [
+                    {
+                      "t": "The Median Plane",
+                      "a": "المستوى المنصف",
+                      "d": "Divides the trunk into equal right and left halves.",
+                      "da": "يقسم الجذع إلى نصفين متساويين أيمن وأيسر."
+                    },
+                    {
+                      "t": "The Paramedian (Sagittal) Plane",
+                      "a": "المستوى المجاور للوسط أو السهمي",
+                      "d": "Is parallel to the median plane.",
+                      "da": "يوازي المستوى المنصف."
+                    },
+                    {
+                      "t": "The Transverse Plane",
+                      "a": "المستوى المستعرض",
+                      "d": "Is at right angles to the long axis of the trunk and divides the trunk into cranial and caudal segments.",
+                      "da": "يعامد المحور الطولي للجذع ويقسّمه إلى قطاعين جمجمي (أمامي) وذيلي (خلفي)."
+                    },
+                    {
+                      "t": "The Dorsal (Horizontal) Plane",
+                      "a": "المستوى الظهري أو الأفقي",
+                      "d": "Is at right angles to the median and transverse plane of the trunk (the term frontal plane is not recommended) and divides the trunk into dorsal and ventral segments. NB: the same planes of the trunk can be applied to the head.",
+                      "da": "يعامد المستوى المنصف والمستعرض (لا يُفضل استخدام مصطلح المستوى الجبهي frontal plane)، ويقسم الجذع إلى جزأين ظهري وبطني. (ملاحظة: تنطبق نفس المستويات على الرأس)."
+                    }
+                  ]
                 },
                 {
-                  "t": "Superficial",
-                  "d": "Close to surface"
-                },
-                {
-                  "t": "Deep (profundus)",
-                  "d": "Beneath surface"
-                },
-                {
-                  "t": "Peripheral (Peri)",
-                  "d": "The part nearest to the surface"
-                },
-                {
-                  "t": "Parietal",
-                  "d": "The body wall or the wall of the cavity"
-                },
-                {
-                  "t": "Visceral",
-                  "d": "The viscera or organ in the cavity"
-                },
-                {
-                  "t": "Somatic",
-                  "d": "The part of the body other than viscera"
-                },
-                {
-                  "t": "Axial",
-                  "d": "Towards the central line of body or any body part"
-                },
-                {
-                  "t": "Abaxial",
-                  "d": "Away from the central line of body or any body part"
-                },
-                {
-                  "t": "Dexter",
-                  "d": "Means right"
-                },
-                {
-                  "t": "Sinister",
-                  "d": "Means left"
-                },
-                {
-                  "t": "Intra",
-                  "d": "Inside"
-                },
-                {
-                  "t": "Inter",
-                  "d": "Between"
-                },
-                {
-                  "t": "Sub",
-                  "d": "Under"
+                  "t": "B. Planes of the Limbs",
+                  "a": "مستويات الأطراف",
+                  "c": [
+                    {
+                      "t": "Median & Paramedian planes",
+                      "a": "المستويان المنصف والمجاور للوسط",
+                      "d": "As in the trunk.",
+                      "da": "نفس مستويات الجذع."
+                    },
+                    {
+                      "t": "Transverse plane",
+                      "a": "المستوى المستعرض",
+                      "d": "Is at right angles to the long axis of the limb and divides the limb into proximal and distal segments.",
+                      "da": "يعامد المحور الطولي للطرف ويقسّمه إلى جزء داني (proximal) وجزء قاصي (distal)."
+                    },
+                    {
+                      "t": "Dorsal plane",
+                      "a": "المستوى الظهري",
+                      "d": "Is perpendicular to the paramedian and transverse planes and divides the limb into cranial (dorsal) and caudal (palmar/plantar) segments.",
+                      "da": "عمودي على المستويين السهمي والمستعرض، ويقسّم الطرف إلى قطاع جمجمي/ظهري (cranial/dorsal) وقطاع راحي/أخمصي (palmar/plantar)."
+                    }
+                  ]
                 }
               ]
             },
             {
               "t": "Common Animal Terms",
-              "d": "Animal: male / female / young / family",
+              "a": "مصطلحات الحيوانات الشائعة حسب الجنس والعمر",
+              "d": "Animal, male, female, young and family.",
+              "da": "جدول يوضح المسميات الخاصة بكل حيوان حسب جنسه وعمره وفصيلته:",
               "c": [
                 {
                   "t": "Dog",
-                  "d": "dog / bitch / puppy / Carnivores, Canine"
+                  "a": "كلبيات / آكلات لحوم",
+                  "d": "Male: dog. Female: bitch. Young: puppy. Family: Carnivores / Canine.",
+                  "da": "الذكر: Dog (كلب). الأنثى: Bitch (كلبة). الصغير: Puppy (جرو)."
                 },
                 {
                   "t": "Cat",
-                  "d": "tom / queen / kitten / Carnivores, Canine"
+                  "a": "سنوريات / آكلات لحوم",
+                  "d": "Male: tom. Female: queen. Young: kitten. Family: Carnivores / Canine.",
+                  "da": "الذكر: Tom (قط ذكر). الأنثى: Queen (قطة أنثى). الصغير: Kitten (هريرة)."
                 },
                 {
                   "t": "Pig",
-                  "d": "boar / sow / pig / Omnivores, Swine"
+                  "a": "خنازير / آكلات لحوم وأعشاب",
+                  "d": "Male: boar. Female: sow. Young: pig. Family: Omnivores / Swine.",
+                  "da": "الذكر: Boar (خنزير بري/ذكر). الأنثى: Sow (خنزيرة). الصغير: Pig (خنزير صغير)."
                 },
                 {
                   "t": "Horse",
-                  "d": "stallion / mare / foal / Herbivores, Equine"
+                  "a": "خيول / آكلات أعشاب",
+                  "d": "Male: stallion. Female: mare. Young: foal. Family: Herbivores / Equine.",
+                  "da": "الذكر: Stallion (حصان فحل). الأنثى: Mare (فرس). الصغير: Foal (مهر)."
                 },
                 {
                   "t": "Cattle",
-                  "d": "ox (bull) / cow / calf / Herbivores, Large ruminant"
+                  "a": "مجترات كبيرة / آكلات أعشاب",
+                  "d": "Male: ox (bull). Female: cow. Young: calf. Family: Herbivores / Large ruminant.",
+                  "da": "الذكر: Ox / Bull (ثور). الأنثى: Cow (بقرة). الصغير: Calf (عجل)."
                 },
                 {
                   "t": "Sheep",
-                  "d": "ram / ewe / lamb / Herbivores, Small ruminant"
+                  "a": "مجترات صغيرة / آكلات أعشاب",
+                  "d": "Male: ram. Female: ewe. Young: lamb. Family: Herbivores / Small ruminant.",
+                  "da": "الذكر: Ram (كبش). الأنثى: Ewe (نعجة). الصغير: Lamb (حمل)."
                 },
                 {
                   "t": "Goat",
-                  "d": "buck / doe / kid / Herbivores, Small ruminant"
+                  "a": "مجترات صغيرة / آكلات أعشاب (كبش/ماعز)",
+                  "d": "Male: buck. Female: doe. Young: kid. Family: Herbivores / Small ruminant.",
+                  "da": "الذكر: Buck (تيس). الأنثى: Doe (عنزة). الصغير: Kid (جدي)."
                 }
               ]
             }
           ]
-        }
+        },
+        "subject": "anatomy",
+        "id": "lecture-1"
       }
     ],
     "summaries": [],
