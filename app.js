@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261204p';
+var VER='20261204q';
 var STR={
 en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',video:'Video'},
 ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],video:'فيديو'}};
@@ -21,7 +21,7 @@ function evP(x){return L==='ar'?x.place:(x.place_en||x.place)}
 
 var KIND={books:1,lectures:1,sections:1,banks:1};
 var KINDL={exam:1,important:1,deadline:1};
-var COL=['pink','yellow','lime','purple','blue','pink'];
+var COL=['t1','t2','t3','t4','t5','t6','t7'];
 function col(i){return COL[i%COL.length]}
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function z(n){n=Number(n);return n<10?'0'+n:String(n)}
@@ -121,7 +121,7 @@ function visitorGender(){try{return localStorage.getItem('briefy-gender')||'b'}c
 window.askName=function(edit){
  var ov=document.createElement('div');ov.className='ng-ov';
  var g=visitorGender();
- ov.innerHTML='<form class="ng-card blk" id="ngf"><span class="wm">Briefy</span><p>'+(edit?t('ngEdit'):t('ngAsk'))+'</p><input id="ngi" type="text" autocomplete="name" maxlength="40" placeholder="'+t('ngPh')+'" value="'+e(visitorName())+'"><div class="ng-opts"><button type="button" class="ng-opt'+(g==='b'?' on':'')+'" data-g="b">'+t('ngBoy')+'</button><button type="button" class="ng-opt'+(g==='g'?' on':'')+'" data-g="g">'+t('ngGirl')+'</button></div><button class="btn" type="submit">'+t('ngGo')+ARR+'</button></form>';
+ ov.innerHTML='<form class="ng-card blk" id="ngf"><span class="wm">Mojez</span><p>'+(edit?t('ngEdit'):t('ngAsk'))+'</p><input id="ngi" type="text" autocomplete="name" maxlength="40" placeholder="'+t('ngPh')+'" value="'+e(visitorName())+'"><div class="ng-opts"><button type="button" class="ng-opt'+(g==='b'?' on':'')+'" data-g="b">'+t('ngBoy')+'</button><button type="button" class="ng-opt'+(g==='g'?' on':'')+'" data-g="g">'+t('ngGirl')+'</button></div><button class="btn" type="submit">'+t('ngGo')+ARR+'</button></form>';
  document.body.appendChild(ov);var i=document.getElementById('ngi');i.focus();
  [].forEach.call(ov.querySelectorAll('.ng-opt'),function(b){b.onclick=function(){var g0=b.getAttribute('data-g');try{localStorage.setItem('briefy-gender',g0)}catch(x){}[].forEach.call(ov.querySelectorAll('.ng-opt'),function(o){o.classList.toggle('on',o===b)})}});
  document.getElementById('ngf').onsubmit=function(ev){ev.preventDefault();var v=i.value.replace(/^\s+|\s+$/g,'');
@@ -157,9 +157,9 @@ function lseg(){var A=(L==='ar'?' on':''),E=(L==='en'?' on':'');return '<span cl
 function shell(){
  var old=document.querySelector('header.top');
  var hd=document.createElement('header');hd.className='hd';
- hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">Briefy</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/subjects" data-r="subjects">'+IC.b+'<span>'+t('subjects')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a></nav><span class="hd-side">'+lseg()+'<a class="hd-cta icn" href="#/contact" data-r="contact" aria-label="'+t('openMail')+'" title="'+t('contact')+'">'+IC.m+'</a></span>';
+ hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">Mojez</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/subjects" data-r="subjects">'+IC.b+'<span>'+t('subjects')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a></nav><span class="hd-side">'+lseg()+'<a class="hd-cta icn" href="#/contact" data-r="contact" aria-label="'+t('openMail')+'" title="'+t('contact')+'">'+IC.m+'</a></span>';
  old.parentNode.replaceChild(hd,old);
- var f=document.getElementById('foot');f.className='ft';f.innerHTML='<span class="tag t-lime">BRIEFY</span>'}
+ var f=document.getElementById('foot');f.className='ft';f.innerHTML='<span class="tag t-lime">MOJEZ</span>'}
 function route(){
  var h=(location.hash||'#/').slice(2).split('/'),r=h[0]||'home',html;
  if(r==='home')html=home();
@@ -173,7 +173,7 @@ function route(){
  var act=r==='s'?'subjects':r;
  [].forEach.call(document.querySelectorAll('[data-r]'),function(a){a.classList.toggle('on',a.getAttribute('data-r')===act)});
  var s0=sub(h[1]);
- document.title=(r==='s'&&s0?nm(s0)+' | ':'')+((C.site&&C.site.name)||'Briefy')}
+ document.title=(r==='s'&&s0?nm(s0)+' | ':'')+((C.site&&C.site.name)||'Mojez')}
 /* keep the site working whatever the panel saves: every field is filled with a safe value first */
 function str(v){return v==null?'':String(v)}
 function arr(v){return Array.isArray(v)?v:[]}
@@ -189,7 +189,7 @@ function nsub(s){s=obj(s);s.id=str(s.id);s.name=str(s.name);s.english=str(s.engl
  KINDS.forEach(function(k){s[k]=arr(s[k]).map(nitem).filter(function(it){return it.title||it.e||it.files.length||it.video})});return s}
 function N(j){j=obj(j);
  j.site=obj(j.site);['name','tagline','tagline_en','hero','hero_f','hero_en','about','about_en','disclaimer','disclaimer_en','subjectsIntro','subjectsIntro_en'].forEach(function(k){j.site[k]=str(j.site[k])});
- if(!j.site.name)j.site.name='Briefy';
+ if(!j.site.name)j.site.name='Mojez';
  j.doctorsPage=obj(j.doctorsPage);['title','title_en','heading','heading_f','heading_en','note','note_en'].forEach(function(k){j.doctorsPage[k]=str(j.doctorsPage[k])});
  j.contact=obj(j.contact);j.contact.email=str(j.contact.email);
  j.subjects=arr(j.subjects).map(nsub);
