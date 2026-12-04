@@ -5888,6 +5888,133 @@
       }
      ]
     }
+   },
+   {
+    "title": "كيمياء: المحاضرة التالتة",
+    "title_en": "Chemistry: Lecture 3",
+    "type": "map",
+    "subject": "general-chemistry",
+    "id": "lecture-3",
+    "tree": {
+     "t": "Chemistry: Lecture 3 (Bond cleavage, functional groups and organic reactions)",
+     "a": "كيمياء: المحاضرة التالتة (كسر الروابط والمجموعات الوظيفية والتفاعلات العضوية)",
+     "c": [
+      {
+       "t": "Breaking covalent bonds",
+       "a": "كسر الروابط التساهمية",
+       "c": [
+        {
+         "t": "Two ways",
+         "a": "طريقتان",
+         "d": "Reactions of organic compounds always involve the making and breaking of covalent bonds. A covalent bond may break in two fundamentally different ways: homolysis and heterolysis.",
+         "da": "تفاعلات المركبات العضوية دايماً فيها تكوين وكسر لروابط تساهمية. الرابطة التساهمية ممكن تتكسر بطريقتين مختلفتين تماماً: التحلل المتجانس وغير المتجانس."
+        },
+        {
+         "t": "Homolysis",
+         "a": "التحلل المتجانس (Homolysis)",
+         "d": "When a bond breaks so that each fragment takes away one of the electrons of the bond, this process is called homolysis (Greek: homo, the same, + lysis). Homolysis produces fragments with unpaired electrons called radicals. On the slide: A:B breaks into A and B radicals (homolytic bond cleavage).",
+         "da": "لما الرابطة تتكسر بحيث كل قطعة تاخد إلكترون واحد من إلكترونات الرابطة، العملية دي اسمها التحلل المتجانس (يوناني: homo يعني نفس + lysis يعني كسر). وبينتج قطع فيها إلكترونات غير متزاوجة اسمها الجذور الحرة (radicals). في الشريحة: A:B بتتكسر لجذرين A و B (كسر متجانس للرابطة)."
+        },
+        {
+         "t": "Heterolysis",
+         "a": "التحلل غير المتجانس (Heterolysis)",
+         "d": "When a bond breaks such that one fragment takes away both electrons of the bond, leaving the other fragment with an empty orbital, this kind of cleavage is called heterolysis. Heterolysis produces charged fragments or ions and is termed an ionic reaction. The broke bond is said to have cleaved heterolytically (as written on the slide). On the slide: A:B breaks into A+ and :B- ions (heterolytic bond cleavage).",
+         "da": "لما الرابطة تتكسر بحيث قطعة واحدة تاخد إلكتروني الرابطة الاتنين، سايبة القطعة التانية بأوربيتال فاضي، الكسر ده اسمه التحلل غير المتجانس. وبينتج قطع مشحونة أو أيونات، وبيتسمى تفاعل أيوني. في الشريحة: A:B بتتكسر لأيونين A+، :B- (كسر غير متجانس)."
+        }
+       ]
+      },
+      {
+       "t": "Bond dissociation energy",
+       "a": "طاقة تفكك الرابطة (D)",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "Energy is liberated when atoms combine to form a molecule, so for a molecule to break into atoms an equivalent amount of energy must be consumed. The amount of energy consumed or liberated when a bond is broken or formed is the bond dissociation energy, D. It is characteristic of the particular bond.",
+         "da": "طاقة بتتحرر لما الذرات تتحد وتكوّن جزيء، فعشان الجزيء يتكسر لذرات لازم يتستهلك نفس القدر من الطاقة. كمية الطاقة المستهلكة أو المتحررة عند كسر أو تكوين رابطة هي طاقة تفكك الرابطة D. وهي مميزة لكل رابطة معينة."
+        },
+        {
+         "t": "Range of values",
+         "a": "مدى القيم",
+         "d": "The slide refers to Table 1.2 listing measured bond dissociation energies (the table itself is not shown on the slide). They vary widely, from weak bonds like (36 kcal/mole, the bond name is missing on the slide) to very strong bonds like H F (136 kcal/mole). Accepted values may change as experimental methods improve, but certain trends are clear.",
+         "da": "الشريحة بتشير لجدول 1.2 فيه قيم مقاسة لطاقات تفكك الروابط (الجدول نفسه مش معروض في الشريحة). القيم بتتفاوت جداً، من روابط ضعيفة زي (36 كيلو كالوري/مول، اسم الرابطة ناقص في الشريحة) لروابط قوية جداً زي H F بـ 136 كيلو كالوري/مول. القيم المقبولة ممكن تتغير مع تحسن طرق القياس، لكن فيه اتجاهات واضحة."
+        },
+        {
+         "t": "D versus E",
+         "a": "الفرق بين D و E",
+         "d": "We must not confuse bond dissociation energy (D) with another measure of bond strength called bond energy (E). If one begins with methane and breaks, successively, four carbonhydrogen bonds (as written), one finds four different bond dissociation energies.",
+         "da": "مينفعش نخلط بين طاقة تفكك الرابطة D ومقياس تاني لقوة الرابطة اسمه طاقة الرابطة E. لو بدأنا بالميثان وكسرنا روابط الكربون-هيدروجين الأربعة واحدة ورا التانية، هنلاقي أربع طاقات تفكك مختلفة."
+        }
+       ]
+      },
+      {
+       "t": "Functional groups",
+       "a": "المجموعات الوظيفية",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "A functional group is an atom or group of atoms that defines the structure of a particular family of organic compounds and at the same time determines their properties.",
+         "da": "المجموعة الوظيفية هي ذرة أو مجموعة ذرات بتحدد تركيب عائلة معينة من المركبات العضوية وفي نفس الوقت بتحدد خواصها."
+        },
+        {
+         "t": "The slide table",
+         "a": "جدول الشريحة",
+         "d": "C-C double bond: H2C=CH2 (ethene or ethylene). C-triple bond: HC=CH (ethyne or acetylene). -OH alcoholic: H3C-OH (methanol or methylalcohol). -CHO aldehyde: H-CHO (methanal or formaldehyde). -F fluoride: H3C-F (fluoromethane or methyl flouride, as written). -Cl chloride: H3C-Cl (chloromethane or methyl chloride). -Br bromide: the example given is H3C-I (iodomethane or methyl iodide), as written on the slide. C=O ketone: H3C-CO-CH3 (propanone or acetone).",
+         "da": "رابطة C-C المزدوجة: H2C=CH2 (إيثين أو إيثيلين). الرابطة الثلاثية: HC=CH (إيثاين أو أسيتيلين). -OH كحولية: H3C-OH (ميثانول). -CHO ألدهيد: H-CHO (ميثانال أو فورمالدهيد). -F فلوريد: H3C-F (فلوروميثان). -Cl كلوريد: H3C-Cl (كلوروميثان). -Br بروميد: المثال المكتوب في الشريحة هو H3C-I (يودوميثان) زي ما هو مكتوب. C=O كيتون: H3C-CO-CH3 (بروبانون أو أسيتون)."
+        },
+        {
+         "t": "R-X transformations figure",
+         "a": "رسمة تحولات R-X",
+         "d": "The slide shows R-X (R = Me, 1 degree, or 2 degree; X = Cl, Br, or I) reacting to give: R-OH alcohol (with OH-), R-OR ether (with RO-), R-SH thiol (with SH-), R-SR thioether (with RS-), R-C≡N nitrile (with CN-), R-C≡C-R alkyne (with an alkynide), an ester (with RCOO-), a quaternary ammonium halide (with R3N), and an alkyl azide R-N3 (with N3-).",
+         "da": "الشريحة بتوري R-X (R يعني ميثيل أو أولي أو ثانوي؛، X يعني Cl أو Br أو I) بيتفاعل ويدي: كحول R-OH (مع OH-)، إيثر R-OR (مع RO-)، ثيول R-SH (مع SH-)، ثيوإيثر R-SR (مع RS-)، نيتريل R-C≡N (مع CN-)، ألكاين R-C≡C-R، إستر (مع RCOO-)، هاليد أمونيوم رباعي (مع R3N)، وأزيد ألكيل R-N3 (مع N3-)."
+        }
+       ]
+      },
+      {
+       "t": "Organic reactions",
+       "a": "التفاعلات العضوية",
+       "c": [
+        {
+         "t": "Reaction mechanism",
+         "a": "ميكانيكية التفاعل",
+         "d": "One of our goals is to understand how this chemical magic takes place: to explain how the products of the reaction are formed. This explanation takes the form of a reaction mechanism, a description of the events that take place on a molecular level as reactants become products. If the reaction takes place in more than one step, chemical species called intermediates intervene between each step along the way.",
+         "da": "من أهدافنا نفهم السحر الكيميائي ده بيحصل إزاي: نفسر إزاي نواتج التفاعل بتتكون. التفسير ده بياخد شكل ميكانيكية التفاعل، وصف للأحداث اللي بتحصل على المستوى الجزيئي لما المتفاعلات بتتحول لنواتج. ولو التفاعل بيحصل على أكتر من خطوة، فيه أنواع كيميائية اسمها المواد الوسيطة (intermediates) بتتدخل بين كل خطوة والتانية."
+        },
+        {
+         "t": "Four categories",
+         "a": "أربع فئات",
+         "d": "Virtually all organic reactions fall into one of four categories: substitutions, additions, eliminations, or rearrangements.",
+         "da": "تقريباً كل التفاعلات العضوية بتقع في واحدة من أربع فئات: الاستبدال، الإضافة، الحذف، أو إعادة الترتيب."
+        },
+        {
+         "t": "Substitution",
+         "a": "الاستبدال (Substitution)",
+         "d": "Substitutions reaction (as written) are the characteristic reactions of saturated compounds such as alkanes and alkyl halides and of aromatic compounds (even though they are unsaturated). In a substitution, one group replaces another. Example: chloromethane reacts with sodium hydroxide (in water) to produce methyl alcohol and sodium chloride: H3C-Cl + NaOH gives H3C-OH + NaCl.",
+         "da": "تفاعلات الاستبدال هي التفاعلات المميزة للمركبات المشبعة زي الألكانات وهاليدات الألكيل وللمركبات الأروماتية (رغم إنها غير مشبعة). في الاستبدال، مجموعة بتحل محل مجموعة تانية. مثال: كلوروميثان بيتفاعل مع هيدروكسيد الصوديوم (في المية) ويدي كحول الميثيل وكلوريد الصوديوم: H3C-Cl + NaOH يدوا H3C-OH + NaCl."
+        },
+        {
+         "t": "Addition",
+         "a": "الإضافة (Addition)",
+         "d": "Additions reaction are characteristic of compounds with multiple bonds. Ethene reacts with bromine (in CCl4) by an addition. In an addition all parts of the adding reagent appear in the product; two molecules become one. The slide shows ethene plus Br-Br giving the dibromide.",
+         "da": "تفاعلات الإضافة مميزة للمركبات اللي فيها روابط متعددة. الإيثين بيتفاعل مع البروم (في CCl4) بالإضافة. في الإضافة كل أجزاء الكاشف المضاف بتظهر في الناتج؛، جزيئين بيبقوا جزيء واحد. الشريحة بتوري الإيثين مع Br-Br بيدوا ثنائي البروميد."
+        },
+        {
+         "t": "Elimination",
+         "a": "الحذف (Elimination)",
+         "d": "Eliminations reaction are the opposite of additions (written with a question mark on the slide). In elimination one molecule loses the elements of another small molecule. Elimination reactions give us a method for preparing compounds with double and triple bonds. The slide shows a bromide with KOH losing HBr to give an alkene.",
+         "da": "تفاعلات الحذف هي عكس الإضافة. في الحذف جزيء واحد بيفقد عناصر جزيء صغير تاني. تفاعلات الحذف بتدينا طريقة لتحضير مركبات فيها روابط مزدوجة وثلاثية. الشريحة بتوري بروميد مع KOH بيفقد HBr ويدي ألكين."
+        },
+        {
+         "t": "Rearrangement",
+         "a": "إعادة الترتيب (Rearrangement)",
+         "d": "A molecule undergoes a reorganization of its constituent parts. Example: heating an alkene with a strong acid causes the formation of another isomeric alkene. In this rearrangement not only have the positions of the double bond and a hydrogen atom changed, but a methyl group has moved from one carbon to another.",
+         "da": "الجزيء بيمر بإعادة تنظيم لأجزائه المكونة. مثال: تسخين ألكين مع حمض قوي بيكوّن ألكين تاني متماكب (isomer). في إعادة الترتيب دي مش بس مواضع الرابطة المزدوجة وذرة هيدروجين اتغيرت، لكن مجموعة ميثيل كمان اتنقلت من كربون لكربون."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -12570,6 +12697,267 @@
         ]
        ]
       }
+     }
+    ]
+   },
+   {
+    "subject": "general-chemistry",
+    "id": "lecture-3-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة التالتة",
+    "title_en": "Lecture 3 Summary",
+    "terms": [
+     [
+      "Homolysis",
+      "التحلل المتجانس"
+     ],
+     [
+      "Heterolysis",
+      "التحلل غير المتجانس"
+     ],
+     [
+      "Radical",
+      "جذر حر"
+     ],
+     [
+      "Bond dissociation energy",
+      "طاقة تفكك الرابطة"
+     ],
+     [
+      "Functional group",
+      "المجموعة الوظيفية"
+     ],
+     [
+      "Reaction mechanism",
+      "ميكانيكية التفاعل"
+     ],
+     [
+      "Intermediate",
+      "مادة وسيطة"
+     ],
+     [
+      "Substitution",
+      "الاستبدال"
+     ],
+     [
+      "Addition",
+      "الإضافة"
+     ],
+     [
+      "Elimination",
+      "الحذف"
+     ],
+     [
+      "Rearrangement",
+      "إعادة الترتيب"
+     ],
+     [
+      "Alkyl halide",
+      "هاليد الألكيل"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Homolysis and heterolysis",
+      "a": "التحلل المتجانس وغير المتجانس",
+      "pts": [
+       [
+        "Reactions of organic compounds always involve making and breaking covalent bonds, and a covalent bond can break in two fundamentally different ways.",
+        "تفاعلات المركبات العضوية دايماً فيها تكوين وكسر لروابط تساهمية، والرابطة التساهمية بتتكسر بطريقتين مختلفتين تماماً."
+       ],
+       [
+        "Homolysis (Greek: homo, the same, + lysis): each fragment takes one electron of the bond, producing fragments with unpaired electrons called radicals.",
+        "التحلل المتجانس (يوناني: homo يعني نفس + lysis): كل قطعة بتاخد إلكترون واحد من الرابطة، فتنتج قطع فيها إلكترونات غير متزاوجة اسمها الجذور الحرة."
+       ],
+       [
+        "Heterolysis: one fragment takes both electrons, leaving the other with an empty orbital. This produces charged fragments (ions) and is termed an ionic reaction.",
+        "التحلل غير المتجانس: قطعة واحدة بتاخد الإلكترونين، سايبة التانية بأوربيتال فاضي. وده بينتج قطع مشحونة (أيونات) وبيتسمى تفاعل أيوني."
+       ]
+      ]
+     },
+     {
+      "t": "Bond dissociation energy",
+      "a": "طاقة تفكك الرابطة",
+      "pts": [
+       [
+        "The energy consumed or liberated when a bond is broken or formed is the bond dissociation energy D, characteristic of the particular bond. The slide cites Table 1.2 of measured values (not shown): from weak bonds like (36 kcal/mole, bond name missing) up to very strong H F at 136 kcal/mole.",
+        "الطاقة المستهلكة أو المتحررة عند كسر أو تكوين رابطة هي طاقة تفكك الرابطة D، مميزة لكل رابطة. الشريحة بتشير لجدول 1.2 للقيم المقاسة (مش معروض): من روابط ضعيفة زي (36 كيلو كالوري/مول، اسم الرابطة ناقص) لحد H F القوية جداً بـ 136 كيلو كالوري/مول."
+       ],
+       [
+        "Do not confuse D with bond energy E. Breaking the four C-H bonds of methane successively gives four different bond dissociation energies.",
+        "مينفعش نخلط بين D وطاقة الرابطة E. كسر روابط C-H الأربعة بتاعة الميثان واحدة ورا التانية بيدي أربع طاقات تفكك مختلفة."
+       ]
+      ]
+     },
+     {
+      "t": "Functional groups",
+      "a": "المجموعات الوظيفية",
+      "pts": [
+       [
+        "A functional group is an atom or group of atoms that defines the structure of a family of organic compounds and determines their properties.",
+        "المجموعة الوظيفية ذرة أو مجموعة ذرات بتحدد تركيب عائلة من المركبات العضوية وبتحدد خواصها."
+       ],
+       [
+        "A second figure shows R-X (R = Me, 1 or 2 degree; X = Cl, Br, I) converting into alcohol, ether, thiol, thioether, nitrile, alkyne, ester, quaternary ammonium halide and alkyl azide depending on the reagent.",
+        "رسمة تانية بتوري R-X (R يعني ميثيل أو أولي أو ثانوي؛، X يعني Cl أو Br أو I) بيتحول لكحول أو إيثر أو ثيول أو ثيوإيثر أو نيتريل أو ألكاين أو إستر أو هاليد أمونيوم رباعي أو أزيد ألكيل حسب الكاشف."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Group",
+         "المجموعة"
+        ],
+        [
+         "Name",
+         "الاسم"
+        ],
+        [
+         "Example",
+         "المثال"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "C=C double bond",
+          "رابطة C=C مزدوجة"
+         ],
+         [
+          "-",
+          "-"
+         ],
+         [
+          "H2C=CH2 (ethene/ethylene)",
+          "H2C=CH2 (إيثين/إيثيلين)"
+         ]
+        ],
+        [
+         [
+          "C≡C triple bond",
+          "رابطة C≡C ثلاثية"
+         ],
+         [
+          "-",
+          "-"
+         ],
+         [
+          "HC≡CH (ethyne/acetylene)",
+          "HC≡CH (إيثاين/أسيتيلين)"
+         ]
+        ],
+        [
+         [
+          "-OH",
+          "-OH"
+         ],
+         [
+          "Alcoholic",
+          "كحولية"
+         ],
+         [
+          "H3C-OH (methanol)",
+          "H3C-OH (ميثانول)"
+         ]
+        ],
+        [
+         [
+          "-CHO",
+          "-CHO"
+         ],
+         [
+          "Aldehyde",
+          "ألدهيد"
+         ],
+         [
+          "H-CHO (methanal/formaldehyde)",
+          "H-CHO (ميثانال/فورمالدهيد)"
+         ]
+        ],
+        [
+         [
+          "-F",
+          "-F"
+         ],
+         [
+          "Fluoride",
+          "فلوريد"
+         ],
+         [
+          "H3C-F (fluoromethane)",
+          "H3C-F (فلوروميثان)"
+         ]
+        ],
+        [
+         [
+          "-Cl",
+          "-Cl"
+         ],
+         [
+          "Chloride",
+          "كلوريد"
+         ],
+         [
+          "H3C-Cl (chloromethane)",
+          "H3C-Cl (كلوروميثان)"
+         ]
+        ],
+        [
+         [
+          "-Br",
+          "-Br"
+         ],
+         [
+          "Bromide",
+          "بروميد"
+         ],
+         [
+          "H3C-I (iodomethane, as written)",
+          "H3C-I (يودوميثان، زي ما هو مكتوب)"
+         ]
+        ],
+        [
+         [
+          "C=O",
+          "C=O"
+         ],
+         [
+          "Ketone",
+          "كيتون"
+         ],
+         [
+          "H3C-CO-CH3 (propanone/acetone)",
+          "H3C-CO-CH3 (بروبانون/أسيتون)"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "The four reaction categories",
+      "a": "فئات التفاعلات الأربع",
+      "pts": [
+       [
+        "A reaction mechanism describes the molecular-level events as reactants become products; multi-step reactions have intermediates between the steps. Virtually all organic reactions are substitutions, additions, eliminations or rearrangements.",
+        "ميكانيكية التفاعل بتوصف الأحداث على المستوى الجزيئي لما المتفاعلات بتتحول لنواتج؛، والتفاعلات متعددة الخطوات فيها مواد وسيطة بين الخطوات. تقريباً كل التفاعلات العضوية استبدال أو إضافة أو حذف أو إعادة ترتيب."
+       ],
+       [
+        "Substitution: one group replaces another; characteristic of saturated compounds (alkanes, alkyl halides) and aromatics. Example: H3C-Cl + NaOH (in water) gives H3C-OH + NaCl.",
+        "الاستبدال: مجموعة بتحل محل تانية؛، مميز للمركبات المشبعة (الألكانات وهاليدات الألكيل) والأروماتية. مثال: H3C-Cl + NaOH (في المية) يدوا H3C-OH + NaCl."
+       ],
+       [
+        "Addition: all parts of the adding reagent appear in the product and two molecules become one; characteristic of multiple bonds. Example: ethene + Br-Br (in CCl4) gives the dibromide.",
+        "الإضافة: كل أجزاء الكاشف المضاف بتظهر في الناتج وجزيئين بيبقوا واحد؛، مميزة للروابط المتعددة. مثال: الإيثين + Br-Br (في CCl4) بيدي ثنائي البروميد."
+       ],
+       [
+        "Elimination: the opposite of addition; one molecule loses the elements of a small molecule, a method for preparing double and triple bonds. Example on the slide: a bromide + KOH loses HBr to give an alkene.",
+        "الحذف: عكس الإضافة؛، جزيء بيفقد عناصر جزيء صغير، وهي طريقة لتحضير الروابط المزدوجة والثلاثية. مثال الشريحة: بروميد + KOH بيفقد HBr ويدي ألكين."
+       ],
+       [
+        "Rearrangement: reorganization of a molecule into an isomer. Example: heating an alkene with strong acid gives an isomeric alkene; the double bond and a hydrogen change position and a methyl group moves between carbons.",
+        "إعادة الترتيب: إعادة تنظيم الجزيء لمتماكب. مثال: تسخين ألكين مع حمض قوي بيدي ألكين متماكب؛، الرابطة المزدوجة وهيدروجين بيغيروا مكانهم ومجموعة ميثيل بتتنقل بين الكربونات."
+       ]
+      ]
      }
     ]
    }
