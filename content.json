@@ -1653,24 +1653,54 @@
        ],
        "r": [
         [
-         "The Viscera of the Domestic Mammals",
-         "Nickel, Schummer, Seiferle"
+         [
+          "The Viscera of the Domestic Mammals",
+          "أحشاء الثدييات المنزلية"
+         ],
+         [
+          "Nickel, Schummer, Seiferle",
+          "نيكل وشومر وسيفيرل"
+         ]
         ],
         [
-         "Textbook of Veterinary Anatomy",
-         "Dyce, Sack, Wensing"
+         [
+          "Textbook of Veterinary Anatomy",
+          "المرجع في التشريح البيطري"
+         ],
+         [
+          "Dyce, Sack, Wensing",
+          "دايس وساك وونزينغ"
+         ]
         ],
         [
-         "Applied Veterinary Anatomy",
-         "de Lahunta, Habel"
+         [
+          "Applied Veterinary Anatomy",
+          "التشريح البيطري التطبيقي"
+         ],
+         [
+          "de Lahunta, Habel",
+          "دي لاهونتا وهابيل"
+         ]
         ],
         [
-         "Atlas of Veterinary Anatomy for Veterinary Students",
-         "Ashraf Sobhy Saber"
+         [
+          "Atlas of Veterinary Anatomy for Veterinary Students",
+          "أطلس التشريح البيطري لطلاب الطب البيطري"
+         ],
+         [
+          "Ashraf Sobhy Saber",
+          "أشرف صبحي صابر"
+         ]
         ],
         [
-         "Comparative Veterinary Anatomy: Illustrated Tables",
-         "Ashraf Sobhy Saber, Menoufia University"
+         [
+          "Comparative Veterinary Anatomy: Illustrated Tables",
+          "الجداول المصورة للتشريح البيطري المقارن"
+         ],
+         [
+          "Ashraf Sobhy Saber, Menoufia University",
+          "أشرف صبحي صابر، جامعة المنوفية"
+         ]
         ]
        ]
       }
@@ -1696,63 +1726,90 @@
           "Herbivores · Equidae",
           "آكلات أعشاب · الخيول"
          ],
-         "Horse, donkey, mule"
+         [
+          "Horse, donkey, mule",
+          "الحصان والحمار والبغل"
+         ]
         ],
         [
          [
           "Herbivores · Large ruminants",
           "مجترات كبيرة"
          ],
-         "Ox / Cow"
+         [
+          "Ox / Cow",
+          "الثور / البقرة"
+         ]
         ],
         [
          [
           "Herbivores · Small ruminants",
           "مجترات صغيرة"
          ],
-         "Sheep, goat"
+         [
+          "Sheep, goat",
+          "الأغنام والماعز"
+         ]
         ],
         [
          [
           "Herbivores · Tylopoda",
           "ذات الخف"
          ],
-         "Camels, Llama"
+         [
+          "Camels, Llama",
+          "الجمال واللاما"
+         ]
         ],
         [
          [
           "Carnivores · Canines",
           "آكلات لحوم · الكلبيات"
          ],
-         "Dogs"
+         [
+          "Dogs",
+          "الكلاب"
+         ]
         ],
         [
          [
           "Carnivores · Felines",
           "السنوريات"
          ],
-         "Cats"
+         [
+          "Cats",
+          "القطط"
+         ]
         ],
         [
          [
           "Omnivores",
           "آكلات كل شيء"
          ],
-         "Swine / Pigs, Human"
+         [
+          "Swine / Pigs, Human",
+          "الخنازير والإنسان"
+         ]
         ],
         [
          [
           "Camel species",
           "أنواع الجمال"
          ],
-         "Camelus dromedarius: one hump. Camelus bactrianus: two humps"
+         [
+          "Camelus dromedarius: one hump. Camelus bactrianus: two humps",
+          "Camelus dromedarius: سنام واحد. Camelus bactrianus: سنامان"
+         ]
         ],
         [
          [
           "Lama species",
           "أنواع اللاما"
          ],
-         "Llama, Guanaco, Alpaca, Vicuna"
+         [
+          "Llama, Guanaco, Alpaca, Vicuna",
+          "لاما، جواناكو، ألباكا، فيكونا"
+         ]
         ]
        ]
       }
@@ -1805,56 +1862,80 @@
           "Osteology",
           "علم العظام"
          ],
-         "Skeleton (bones & cartilages)"
+         [
+          "Skeleton (bones & cartilages)",
+          "الهيكل العظمي (العظام والغضاريف)"
+         ]
         ],
         [
          [
           "Syndesmology (Arthrology)",
           "علم المفاصل"
          ],
-         "Joints"
+         [
+          "Joints",
+          "المفاصل"
+         ]
         ],
         [
          [
           "Myology",
           "علم العضلات"
          ],
-         "Muscles and accessory structures"
+         [
+          "Muscles and accessory structures",
+          "العضلات والهياكل المساعدة"
+         ]
         ],
         [
          [
           "Splanchnology",
           "علم الأحشاء"
          ],
-         "Viscera: digestive, respiratory, urogenital, endocrine"
+         [
+          "Viscera: digestive, respiratory, urogenital, endocrine",
+          "الأحشاء: الهضمي والتنفسي والبولي التناسلي والصماء"
+         ]
         ],
         [
          [
           "Angiology",
           "علم الأوعية"
          ],
-         "Heart, arteries, veins, lymphatics, spleen"
+         [
+          "Heart, arteries, veins, lymphatics, spleen",
+          "القلب والشرايين والأوردة والجهاز اللمفاوي والطحال"
+         ]
         ],
         [
          [
           "Neuroanatomy",
           "علم الأعصاب"
          ],
-         "Nervous system"
+         [
+          "Nervous system",
+          "الجهاز العصبي"
+         ]
         ],
         [
          [
           "Esthesiology",
           "علم الحواس"
          ],
-         "Eye and ear"
+         [
+          "Eye and ear",
+          "العين والأذن"
+         ]
         ],
         [
          [
           "Common integument",
           "الغلاف المشترك"
          ],
-         "Skin and its structures"
+         [
+          "Skin and its structures",
+          "الجلد وملحقاته"
+         ]
         ]
        ]
       }
@@ -1889,49 +1970,70 @@
           "Dorsal / Ventral",
           "ظهري / بطني"
          ],
-         "Toward the back / toward the belly"
+         [
+          "Toward the back / toward the belly",
+          "نحو الظهر / نحو البطن"
+         ]
         ],
         [
          [
           "Medial / Lateral",
           "إنسي / وحشي"
          ],
-         "Toward the midline / away from it, to the side"
+         [
+          "Toward the midline / away from it, to the side",
+          "نحو خط المنتصف / بعيداً عنه للجانب"
+         ]
         ],
         [
          [
           "Cranial / Caudal",
           "جمجمي / ذيلي"
          ],
-         "Toward the cranium / toward the tail"
+         [
+          "Toward the cranium / toward the tail",
+          "نحو الجمجمة / نحو الذيل"
+         ]
         ],
         [
          [
           "Rostral",
           "منقاري / خطمي"
          ],
-         "Toward the nose (head only)"
+         [
+          "Toward the nose (head only)",
+          "نحو الأنف (الرأس فقط)"
+         ]
         ],
         [
          [
           "Proximal / Distal",
           "قريب / بعيد"
          ],
-         "Toward the trunk / away from it (limbs, tail)"
+         [
+          "Toward the trunk / away from it (limbs, tail)",
+          "نحو الجذع / بعيداً عنه (الأطراف والذيل)"
+         ]
         ],
         [
          [
           "Palmar / Plantar",
           "راحي / أخمصي"
          ],
-         "Ground surface of the manus / of the pes"
+         [
+          "Ground surface of the manus / of the pes",
+          "السطح الملامس للأرض لليد / للقدم"
+         ]
         ],
         [
          [
           "Dexter / Sinister",
           "أيمن / أيسر"
          ],
-         "Right / left"
+         [
+          "Right / left",
+          "يمين / يسار"
+         ]
         ]
        ]
       }
@@ -1966,28 +2068,40 @@
           "Median",
           "المنصف"
          ],
-         "Trunk into equal right and left halves"
+         [
+          "Trunk into equal right and left halves",
+          "يقسم الجذع نصفين متساويين أيمن وأيسر"
+         ]
         ],
         [
          [
           "Paramedian (Sagittal)",
           "المجاور للوسط / السهمي"
          ],
-         "Parallel to the median plane"
+         [
+          "Parallel to the median plane",
+          "يوازي المستوى المنصف"
+         ]
         ],
         [
          [
           "Transverse",
           "المستعرض"
          ],
-         "Right angles to the long axis: cranial and caudal parts"
+         [
+          "Right angles to the long axis: cranial and caudal parts",
+          "يعامد المحور الطولي: جزء جمجمي وجزء ذيلي"
+         ]
         ],
         [
          [
           "Dorsal (Horizontal)",
           "الظهري / الأفقي"
          ],
-         "Right angles to median and transverse: dorsal and ventral parts"
+         [
+          "Right angles to median and transverse: dorsal and ventral parts",
+          "يعامد المنصف والمستعرض: جزء ظهري وجزء بطني"
+         ]
         ]
        ]
       }
@@ -2021,63 +2135,126 @@
           "Dog",
           "كلبيات / آكلات لحوم"
          ],
-         "dog",
-         "bitch",
-         "puppy"
+         [
+          "dog",
+          "كلب"
+         ],
+         [
+          "bitch",
+          "كلبة"
+         ],
+         [
+          "puppy",
+          "جرو"
+         ]
         ],
         [
          [
           "Cat",
           "سنوريات / آكلات لحوم"
          ],
-         "tom",
-         "queen",
-         "kitten"
+         [
+          "tom",
+          "قط ذكر"
+         ],
+         [
+          "queen",
+          "قطة"
+         ],
+         [
+          "kitten",
+          "هريرة"
+         ]
         ],
         [
          [
           "Pig",
           "خنازير / آكلات لحوم وأعشاب"
          ],
-         "boar",
-         "sow",
-         "pig"
+         [
+          "boar",
+          "خنزير بري"
+         ],
+         [
+          "sow",
+          "خنزيرة"
+         ],
+         [
+          "pig",
+          "خنزير صغير"
+         ]
         ],
         [
          [
           "Horse",
           "خيول / آكلات أعشاب"
          ],
-         "stallion",
-         "mare",
-         "foal"
+         [
+          "stallion",
+          "حصان فحل"
+         ],
+         [
+          "mare",
+          "فرس"
+         ],
+         [
+          "foal",
+          "مهر"
+         ]
         ],
         [
          [
           "Cattle",
           "مجترات كبيرة / آكلات أعشاب"
          ],
-         "ox (bull)",
-         "cow",
-         "calf"
+         [
+          "ox (bull)",
+          "ثور"
+         ],
+         [
+          "cow",
+          "بقرة"
+         ],
+         [
+          "calf",
+          "عجل"
+         ]
         ],
         [
          [
           "Sheep",
           "مجترات صغيرة / آكلات أعشاب"
          ],
-         "ram",
-         "ewe",
-         "lamb"
+         [
+          "ram",
+          "كبش"
+         ],
+         [
+          "ewe",
+          "نعجة"
+         ],
+         [
+          "lamb",
+          "حمل"
+         ]
         ],
         [
          [
           "Goat",
           "مجترات صغيرة / آكلات أعشاب (كبش/ماعز)"
          ],
-         "buck",
-         "doe",
-         "kid"
+         [
+          "buck",
+          "تيس"
+         ],
+         [
+          "doe",
+          "عنزة"
+         ],
+         [
+          "kid",
+          "جدي"
+         ]
         ]
        ]
       }
