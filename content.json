@@ -6455,6 +6455,115 @@
       }
      ]
     }
+   },
+   {
+    "title": "خريطة المحاضرة التانية",
+    "title_en": "Lecture 2 map",
+    "type": "map",
+    "subject": "terminology",
+    "id": "lecture-2",
+    "tree": {
+     "t": "Terminology: Lecture 2 (Combining vowels, forms and suffixes)",
+     "a": "مصطلحات: المحاضرة التانية (حروف الربط والصيغ المركبة واللواحق)",
+     "c": [
+      {
+       "t": "Combining vowels",
+       "a": "حروف الربط (Combining vowels)",
+       "c": [
+        {
+         "t": "Purpose",
+         "a": "الغرض",
+         "d": "Used to make the medical term easier to pronounce. (o) is the most commonly used; however, (i) and (e) may be used as well.",
+         "da": "بتخلي المصطلح الطبي أسهل في النطق. الأكثر استخداماً (o)، لكن ممكن كمان (i)، (e)."
+        },
+        {
+         "t": "When it is used",
+         "a": "إمتى بنستخدمها",
+         "d": "Used when the suffix begins with a consonant, as in the suffix -scope: an ophthalmoscope is an instrument used to visually examine the eye. Also used when two or more root words are joined: gastr/o (stomach) + enter/o (small intestine) gives gastroenterology (study of the stomach and intestine).",
+         "da": "بتتستخدم لما اللاحقة تبدأ بحرف ساكن، زي -scope: الأوفثالموسكوب أداة للفحص البصري للعين. وكمان لما جذرين أو أكتر يتربطوا: gastr/o (معدة) + enter/o (أمعاء دقيقة) يدينا gastroenterology (دراسة المعدة والأمعاء)."
+        },
+        {
+         "t": "When it is NOT used",
+         "a": "إمتى منستخدمهاش",
+         "d": "Not used when the suffix begins with a vowel (A, E, I, O, U, with the letter Y), as in -itis: gastritis is inflammation of the stomach. Also not used between a prefix and the root word (subcutaneous).",
+         "da": "مبتتستخدمش لما اللاحقة تبدأ بحرف متحرك (A، E، I، O، U وحرف Y)، زي -itis: الـ gastritis التهاب المعدة. وكمان مبتتستخدمش بين البادئة والجذر (subcutaneous)."
+        }
+       ]
+      },
+      {
+       "t": "Combining forms",
+       "a": "الصيغ المركبة (Combining forms)",
+       "d": "Combining form = word root + a combining vowel. Combining forms usually describe a part of the body (organ, tissue). Examples: stomach = gastr/o, intestine = enter/o, liver = hepat/o, muscles = my/o.",
+       "da": "الصيغة المركبة = جذر الكلمة + حرف ربط. غالباً بتوصف جزء من الجسم (عضو، نسيج). أمثلة: المعدة gastr/o، الأمعاء enter/o، الكبد hepat/o، العضلات my/o."
+      },
+      {
+       "t": "Suffixes on gastr/o",
+       "a": "اللواحق على gastr/o",
+       "d": "Suffixes are attached to the end of a word part to modify its meaning. With gastr/o (stomach): -tomy (cutting into/incision) gives gastrotomy (incision into the stomach); -stomy (surgically created opening) gives gastrostomy (an opening between the stomach and the body surface); -ectomy (surgical removal/excision) gives gastrectomy (surgical removal of the stomach).",
+       "da": "اللواحق بتتثبت في آخر جزء الكلمة عشان تعدل معناه. مع gastr/o (معدة): -tomy (شق جراحي) تدينا gastrotomy (شق المعدة)؛، -stomy (فتحة منشأة جراحياً) تدينا gastrostomy (فتحة بين المعدة وسطح الجسم)؛، -ectomy (استئصال جراحي) تدينا gastrectomy (استئصال المعدة)."
+      },
+      {
+       "t": "Types of suffixes",
+       "a": "أنواع اللواحق",
+       "c": [
+        {
+         "t": "Pertaining to",
+         "a": "خاص بـ",
+         "d": "-ic hepatic (pertaining to the liver, hepatic vein), -ac cardiac (heart), -al renal (kidney), -an ovarian (ovary), -ar lumbar (loin, lower back), -ary alimentary (GIT), -eal laryngeal (larynx), -ine uterine (uterus), -ous cutaneous (skin), -tic nephrotic (kidneys).",
+         "da": "-ic hepatic (كبدي، الوريد الكبدي)، -ac cardiac (قلبي)، -al renal (كلوي)، -an ovarian (خاص بالمبيض)، -ar lumbar (خاص بالظهر)، -ary alimentary (هضمي)، -eal laryngeal (حنجري)، -ine uterine (رحمي)، -ous cutaneous (جلدي)، -tic nephrotic (كلوي)."
+        },
+        {
+         "t": "Surgical",
+         "a": "جراحية",
+         "d": "-tomy laparotomy (incision into the abdomen), -ectomy mastectomy (removal of the mammary glands), -stomy colostomy (opening between colon and body surface), -pexy gastropexy (stabilizing the stomach to the abdominal wall), -plasty rhinoplasty (surgical repair of the nose).",
+         "da": "-tomy laparotomy (فتح البطن جراحياً)، -ectomy mastectomy (استئصال الغدد اللبنية)، -stomy colostomy (فتحة جراحية بين القولون وسطح الجسم)، -pexy gastropexy (تثبيت المعدة في جدار البطن)، -plasty rhinoplasty (تجميل الأنف)."
+        },
+        {
+         "t": "Procedural",
+         "a": "فحص أو تشخيص",
+         "d": "-centesis abdominocentesis (surgical puncture of the abdomen with a needle to remove fluid), -graph electrocardiograph (machine recording heart electrical activity), -graphy electrocardiography ECG (the procedure), -gram electrocardiogram (the hard copy record); -lysis urinalysis (separation of urine into its constituents), -scope endoscope (instrument to visually examine inside the body), -scopy endoscopy (the procedure), -therapy chemotherapy (treatment with chemical substances or drugs).",
+         "da": "-centesis abdominocentesis (بزل البطن بإبرة لسحب السوائل)، -graph electrocardiograph (جهاز تخطيط كهرباء القلب)، -graphy electrocardiography ECG (عملية التسجيل)، -gram electrocardiogram (التسجيل الورقي الناتج)؛، -lysis urinalysis (تحليل البول لمكوناته)، -scope endoscope (منظار داخلي)، -scopy endoscopy (عملية الفحص بالمنظار)، -therapy chemotherapy (العلاج الكيميائي)."
+        },
+        {
+         "t": "Double (R)",
+         "a": "الحرف المزدوج R",
+         "d": "-rrhagia or -rrhage hemorrhage (bursting forth of blood from the vessels), -rrhaphy enterorrhaphy (suturing of the intestines), -rrhea diarrhea (complete discharge of the bowels), -rrhexis myorrhexis (rupture of the muscle).",
+         "da": "-rrhagia أو -rrhage النزيف (تدفق أو خروج شديد للدم من الأوعية)، -rrhaphy enterorrhaphy (خياطة الأمعاء جراحياً)، -rrhea الإسهال (تدفق أو سيلان)، -rrhexis myorrhexis (تمزق عضلي)."
+        },
+        {
+         "t": "Conditional and structural",
+         "a": "مرض وتركيب",
+         "d": "-itis hepatitis (inflammation of the liver), -malacia osteomalacia (abnormal softening of bone), -megaly hepatomegaly (enlargement of the liver), -osis cardiosis (abnormal condition of the heart, heart disease), -pathy enteropathy (a disease of the small intestine), -um pericardium (the structure surrounding the heart).",
+         "da": "-itis hepatitis (الالتهاب الكبدي)، -malacia osteomalacia (لين العظام)، -megaly hepatomegaly (تضخم الكبد)، -osis cardiosis (اعتلال أو مرض القلب)، -pathy enteropathy (مرض الأمعاء الدقيقة)، -um pericardium (غشاء القلب)."
+        },
+        {
+         "t": "The suffix -logy",
+         "a": "لاحقة -logy",
+         "d": "-logy means the study of: physiology (body functions), pathology (diseases), etiology (disease causes), cytology (cells), histology (tissues), toxicology (toxins and their effects), hematology (blood).",
+         "da": "-logy يعني دراسة: physiology علم وظائف الأعضاء، pathology علم الأمراض، etiology علم مسببات الأمراض، cytology علم الخلايا، histology علم الأنسجة، toxicology علم السموم، hematology علم الدم."
+        }
+       ]
+      },
+      {
+       "t": "Analyzing medical terms",
+       "a": "تحليل المصطلحات الطبية",
+       "c": [
+        {
+         "t": "Two steps",
+         "a": "خطوتين",
+         "d": "a) Dissect: analyze the word structurally by dividing it into its basic components. b) Begin at the end: define the suffix first, the prefix second, and then the root. If there are two roots, divide each one and read them from left to right.",
+         "da": "أ) التشريح: حلل الكلمة بتقسيمها لمكوناتها الأساسية. ب) ابدأ من الآخر: عرّف اللاحقة الأول، بعدين البادئة، بعدين الجذر. لو فيه جذرين، قسم كل واحد واقراهم من الشمال لليمين."
+        },
+        {
+         "t": "Examples",
+         "a": "أمثلة",
+         "d": "1. Pan/leuko/penia is a deficiency of all types of white blood cells. 2. Osteomalacia is abnormal softening of bone. 3. Subcutaneous means under the skin. 4. Gastr/o/enter/itis is the inflammation of the stomach and small intestine.",
+         "da": "1. Pan/leuko/penia نقص في كل أنواع كرات الدم البيضاء. 2. Osteomalacia لين غير طبيعي في العظام. 3. Subcutaneous يعني تحت الجلد. 4. Gastr/o/enter/itis التهاب المعدة والأمعاء الدقيقة."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -14439,6 +14548,652 @@
        [
         "Total score 100: coursework 40 (midterm 20, activities 20 for quizzes, research, and attendance), final exam 60. Minimum to pass the final exam is 24, and the minimum to pass the course is 60.",
         "المجموع الكلي 100 درجة: أعمال السنة 40 (ميدترم 20، أنشطة 20 عبارة عن امتحانات دورية وأبحاث وحضور والتزام)، والامتحان النهائي 60. أقل درجة للنجاح في الامتحان النهائي 24، وأقل درجة للنجاح في المقرر 60."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "subject": "terminology",
+    "id": "lecture-2-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة التانية",
+    "title_en": "Lecture 2 Summary",
+    "terms": [
+     [
+      "Combining vowel",
+      "حرف الربط"
+     ],
+     [
+      "Combining form",
+      "الصيغة المركبة"
+     ],
+     [
+      "Gastrotomy",
+      "شق المعدة"
+     ],
+     [
+      "Gastrectomy",
+      "استئصال المعدة"
+     ],
+     [
+      "Colostomy",
+      "فتحة قولون جراحية"
+     ],
+     [
+      "Rhinoplasty",
+      "تجميل الأنف"
+     ],
+     [
+      "Hemorrhage",
+      "نزيف"
+     ],
+     [
+      "Diarrhea",
+      "إسهال"
+     ],
+     [
+      "Osteomalacia",
+      "لين العظام"
+     ],
+     [
+      "Hepatomegaly",
+      "تضخم الكبد"
+     ],
+     [
+      "Endoscope",
+      "منظار داخلي"
+     ],
+     [
+      "Chemotherapy",
+      "العلاج الكيميائي"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Combining vowels",
+      "a": "حروف الربط",
+      "pts": [
+       [
+        "A combining vowel makes the medical term easier to pronounce; (o) is most common, but (i) and (e) may be used.",
+        "حرف الربط بيسهّل نطق المصطلح الطبي؛، الأكثر استخداماً (o) لكن ممكن (i)، (e)."
+       ],
+       [
+        "Used when the suffix begins with a consonant (-scope, ophthalmoscope, an instrument to visually examine the eye) and when two roots join (gastr/o + enter/o gives gastroenterology).",
+        "بتتستخدم لما اللاحقة تبدأ بحرف ساكن (-scope، الأوفثالموسكوب أداة فحص بصري للعين) ولما جذرين يتربطوا (gastr/o + enter/o يدينا gastroenterology)."
+       ],
+       [
+        "Not used when the suffix begins with a vowel (A, E, I, O, U, with Y), as in -itis (gastritis, inflammation of the stomach), and not between a prefix and a root (subcutaneous).",
+        "مبتتستخدمش لما اللاحقة تبدأ بحرف متحرك (A، E، I، O، U وحرف Y) زي -itis (gastritis التهاب المعدة)، ومش بين البادئة والجذر (subcutaneous)."
+       ]
+      ]
+     },
+     {
+      "t": "Combining forms and suffixes on gastr/o",
+      "a": "الصيغ المركبة واللواحق على gastr/o",
+      "pts": [
+       [
+        "Combining form = word root + combining vowel; it usually describes a body part (organ, tissue): stomach gastr/o, intestine enter/o, liver hepat/o, muscles my/o.",
+        "الصيغة المركبة = جذر + حرف ربط؛، وغالباً بتوصف جزء من الجسم: المعدة gastr/o، الأمعاء enter/o، الكبد hepat/o، العضلات my/o."
+       ],
+       [
+        "Suffixes attach to the end of a word part: -tomy incision (gastrotomy, incision into the stomach), -stomy a surgically created opening (gastrostomy, between stomach and body surface), -ectomy surgical removal (gastrectomy, removal of the stomach).",
+        "اللواحق بتتثبت في آخر جزء الكلمة: -tomy شق جراحي (gastrotomy شق المعدة)، -stomy فتحة منشأة جراحياً (gastrostomy بين المعدة وسطح الجسم)، -ectomy استئصال (gastrectomy استئصال المعدة)."
+       ]
+      ]
+     },
+     {
+      "t": "\"Pertaining to\" suffixes",
+      "a": "لواحق \"خاص بـ\"",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Suffix",
+         "اللاحقة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         "-ic",
+         [
+          "pertaining to",
+          "خاص بـ"
+         ],
+         "hepatic",
+         [
+          "pertaining to the liver (hepatic vein)",
+          "كبدي (الوريد الكبدي)"
+         ]
+        ],
+        [
+         "-ac",
+         [
+          "pertaining to",
+          "خاص بـ"
+         ],
+         "cardiac",
+         [
+          "pertaining to the heart",
+          "قلبي"
+         ]
+        ],
+        [
+         "-al",
+         [
+          "pertaining to",
+          "خاص بـ"
+         ],
+         "renal",
+         [
+          "pertaining to the kidney",
+          "كلوي"
+         ]
+        ],
+        [
+         "-an",
+         [
+          "pertaining to",
+          "خاص بـ"
+         ],
+         "ovarian",
+         [
+          "pertaining to the ovary",
+          "خاص بالمبيض"
+         ]
+        ],
+        [
+         "-ar",
+         [
+          "pertaining to",
+          "خاص بـ"
+         ],
+         "lumbar",
+         [
+          "pertaining to the loin, lower back",
+          "خاص بالظهر"
+         ]
+        ],
+        [
+         "-ary",
+         [
+          "pertaining to",
+          "خاص بـ"
+         ],
+         "alimentary",
+         [
+          "pertaining to the GIT",
+          "هضمي"
+         ]
+        ],
+        [
+         "-eal",
+         [
+          "pertaining to",
+          "خاص بـ"
+         ],
+         "laryngeal",
+         [
+          "pertaining to the larynx",
+          "حنجري"
+         ]
+        ],
+        [
+         "-ine",
+         [
+          "pertaining to",
+          "خاص بـ"
+         ],
+         "uterine",
+         [
+          "pertaining to the uterus",
+          "رحمي"
+         ]
+        ],
+        [
+         "-ous",
+         [
+          "pertaining to",
+          "خاص بـ"
+         ],
+         "cutaneous",
+         [
+          "pertaining to the skin",
+          "جلدي"
+         ]
+        ],
+        [
+         "-tic",
+         [
+          "pertaining to",
+          "خاص بـ"
+         ],
+         "nephrotic",
+         [
+          "pertaining to the kidneys",
+          "كلوي"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Surgical suffixes",
+      "a": "اللواحق الجراحية",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Suffix",
+         "اللاحقة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         "-tomy",
+         [
+          "cutting into / incision",
+          "فتح أو شق جراحي"
+         ],
+         "Laparotomy",
+         [
+          "an incision into the abdomen",
+          "فتح البطن جراحياً"
+         ]
+        ],
+        [
+         "-ectomy",
+         [
+          "surgical removal",
+          "استئصال جراحي"
+         ],
+         "Mastectomy",
+         [
+          "surgical removal of the mammary glands",
+          "استئصال الغدد اللبنية"
+         ]
+        ],
+        [
+         "-stomy",
+         [
+          "surgically created opening",
+          "فتحة جراحية منشأة"
+         ],
+         "Colostomy",
+         [
+          "surgically created opening between the colon and body surface",
+          "فتحة جراحية بين القولون وسطح الجسم"
+         ]
+        ],
+        [
+         "-pexy",
+         [
+          "suture to stabilize",
+          "تثبيت جراحي"
+         ],
+         "Gastropexy",
+         [
+          "surgically stabilizing the stomach to the abdominal wall",
+          "تثبيت المعدة في جدار البطن"
+         ]
+        ],
+        [
+         "-plasty",
+         [
+          "surgical repair",
+          "إصلاح أو تجميل جراحي"
+         ],
+         "Rhinoplasty",
+         [
+          "surgical repair of the nose",
+          "تجميل الأنف"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Procedural suffixes",
+      "a": "لواحق الفحص والتشخيص",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Suffix",
+         "اللاحقة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         "-centesis",
+         [
+          "surgical puncture to remove fluid or gas",
+          "بزل أو ثقب جراحي لسحب السوائل"
+         ],
+         "Abdominocentesis",
+         [
+          "a surgical puncture of the abdomen with a needle to remove fluid",
+          "بزل البطن بإبرة لسحب السوائل"
+         ]
+        ],
+        [
+         "-graph",
+         [
+          "instrument that records",
+          "جهاز للتسجيل"
+         ],
+         "Electrocardiograph",
+         [
+          "machine that records the electrical activity of the heart",
+          "جهاز تخطيط كهرباء القلب"
+         ]
+        ],
+        [
+         "-graphy",
+         [
+          "procedure that records",
+          "عملية التسجيل أو التصوير"
+         ],
+         "Electrocardiography (ECG)",
+         [
+          "the procedure used to record the electrical activity of the heart",
+          "عملية تسجيل النشاط الكهربائي للقلب (رسم القلب)"
+         ]
+        ],
+        [
+         "-gram",
+         [
+          "Record",
+          "التسجيل الناتج"
+         ],
+         "Electrocardiogram",
+         [
+          "the electrocardiographic hard copy record",
+          "التسجيل الورقي الناتج عن قياس النشاط الكهربائي"
+         ]
+        ],
+        [
+         "-lysis",
+         [
+          "separation or breakdown",
+          "تحليل أو تفكيك وفحص"
+         ],
+         "Urinalysis",
+         [
+          "separation of the urine into its constituents",
+          "تحليل البول لمكوناته"
+         ]
+        ],
+        [
+         "-scope",
+         [
+          "instrument to visually examine",
+          "أداة للفحص أو الرؤية"
+         ],
+         "Endoscope",
+         [
+          "instrument used to visually examine inside the body",
+          "منظار داخلي للفحص داخل الجسم"
+         ]
+        ],
+        [
+         "-scopy",
+         [
+          "procedure to visually examine",
+          "عملية الفحص بالمنظار"
+         ],
+         "Endoscopy",
+         [
+          "procedure of visually examining inside the body",
+          "عملية الفحص بالمنظار داخل الجسم"
+         ]
+        ],
+        [
+         "-therapy",
+         [
+          "Treatment",
+          "علاج"
+         ],
+         "Chemotherapy",
+         [
+          "treatment with chemical substances or drugs",
+          "العلاج الكيميائي"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Double (R) suffixes",
+      "a": "لواحق الحرف المزدوج R",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Suffix",
+         "اللاحقة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         "-rrhagia or -rrhage",
+         [
+          "bursting forth",
+          "تدفق أو خروج شديد"
+         ],
+         "Hemorrhage",
+         [
+          "bursting forth of blood from the vessels",
+          "نزيف من الأوعية الدموية"
+         ]
+        ],
+        [
+         "-rrhaphy",
+         [
+          "to suture",
+          "خياطة جراحية"
+         ],
+         "Enterorrhaphy",
+         [
+          "suturing of the intestines",
+          "خياطة الأمعاء جراحياً"
+         ]
+        ],
+        [
+         "-rrhea",
+         [
+          "flow, discharge",
+          "تدفق أو سيلان"
+         ],
+         "Diarrhea",
+         [
+          "complete discharge of the bowels",
+          "إسهال"
+         ]
+        ],
+        [
+         "-rrhexis",
+         [
+          "Rupture",
+          "تمزق"
+         ],
+         "Myorrhexis",
+         [
+          "rupture of the muscle",
+          "تمزق عضلي"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Conditional and structural suffixes",
+      "a": "لواحق المرض والتركيب",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Suffix",
+         "اللاحقة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ],
+        [
+         "Example",
+         "المثال"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         "-itis",
+         [
+          "Inflammation",
+          "التهاب"
+         ],
+         "Hepatitis",
+         [
+          "inflammation of the liver",
+          "الالتهاب الكبدي"
+         ]
+        ],
+        [
+         "-malacia",
+         [
+          "abnormal softening",
+          "لينونة غير طبيعية"
+         ],
+         "Osteomalacia",
+         [
+          "abnormal softening of bone",
+          "لين العظام"
+         ]
+        ],
+        [
+         "-megaly",
+         [
+          "Enlargement",
+          "تضخم"
+         ],
+         "Hepatomegaly",
+         [
+          "enlargement of the liver",
+          "تضخم الكبد"
+         ]
+        ],
+        [
+         "-osis",
+         [
+          "abnormal condition",
+          "اعتلال أو مرض بسبب"
+         ],
+         "Cardiosis",
+         [
+          "abnormal condition of the heart (heart disease)",
+          "اعتلال أو مرض القلب"
+         ]
+        ],
+        [
+         "-pathy",
+         [
+          "Disease",
+          "مرض"
+         ],
+         "Enteropathy",
+         [
+          "a disease of the small intestine",
+          "مرض الأمعاء الدقيقة"
+         ]
+        ],
+        [
+         "-um",
+         [
+          "Structure",
+          "تركيب أو جزء تشريحي"
+         ],
+         "Pericardium",
+         [
+          "the structure surrounding the heart",
+          "غشاء القلب"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "The suffix -logy",
+      "a": "لاحقة -logy",
+      "pts": [
+       [
+        "-logy means the study of. Physiology: body functions. Pathology: diseases. Etiology: disease causes. Cytology: cells. Histology: tissues. Toxicology: toxins and their effects. Hematology: blood.",
+        "-logy يعني دراسة. physiology علم وظائف الأعضاء. pathology علم الأمراض. etiology علم مسببات الأمراض. cytology علم الخلايا. histology علم الأنسجة. toxicology علم السموم. hematology علم الدم."
+       ]
+      ]
+     },
+     {
+      "t": "Analyzing medical terms",
+      "a": "تحليل المصطلحات الطبية",
+      "pts": [
+       [
+        "Dissect the word into its basic components, and begin at the end: define the suffix first, the prefix second, then the root; two roots are read left to right.",
+        "شرّح الكلمة لمكوناتها الأساسية، وابدأ من الآخر: عرّف اللاحقة الأول، بعدين البادئة، بعدين الجذر؛، والجذرين بيتقروا من الشمال لليمين."
+       ],
+       [
+        "Examples: Pan/leuko/penia = deficiency of all types of white blood cells. Osteomalacia = abnormal softening of bone. Subcutaneous = under the skin. Gastr/o/enter/itis = inflammation of the stomach and small intestine.",
+        "أمثلة: Pan/leuko/penia = نقص كل أنواع كرات الدم البيضاء. Osteomalacia = لين غير طبيعي في العظام. Subcutaneous = تحت الجلد. Gastr/o/enter/itis = التهاب المعدة والأمعاء الدقيقة."
        ]
       ]
      }
