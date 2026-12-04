@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://mojez14.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mojez14.github.io/">
-<link rel="preload" href="assets/cairo.woff?v=20261207B" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style-v2.css?v=20261207B" id="css">
-<link rel="stylesheet" href="pond.css?v=20261207B">
+<link rel="preload" href="assets/cairo.woff?v=20261207C" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style-v2.css?v=20261207C" id="css">
+<link rel="stylesheet" href="pond.css?v=20261207C">
 </head>
 <body>
 <header class="top">
@@ -39,10 +39,10 @@
 </div>
 <main id="app"><p class="loading">جاري التحميل…</p></main>
 <footer class="foot" id="foot"></footer>
-<script src="app.js?v=20261207B" defer onerror="document.getElementById('app').innerHTML='<p class=loading>الصفحة ماتحملتش صح، جرب تحديث الصفحة.</p>'"></script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=20261207B")</script>
-<script src="pond.js?v=20261207B" defer></script>
-<script src="songs.js?v=20261207B" defer></script>
+<script src="app.js?v=20261207C" defer onerror="document.getElementById('app').innerHTML='<p class=loading>الصفحة ماتحملتش صح، جرب تحديث الصفحة.</p>'"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=20261207C")</script>
+<script src="pond.js?v=20261207C" defer></script>
+<script src="songs.js?v=20261207C" defer></script>
 <script>(function(){var p=document.getElementById('panel'),b=document.getElementById('menuTog'),so=document.getElementById('songs');
 if(so&&window.MutationObserver){new MutationObserver(function(){p.classList.toggle('wide',so.classList.contains('open'))}).observe(so,{attributes:true,attributeFilter:['class']})}
 if(b)b.onclick=function(){var hide=!p.classList.contains('sunk');p.classList.toggle('sunk',hide);var r=p.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,P=window.__pond;if(P&&P.ripple){[0,90,180].forEach(function(d,i){setTimeout(function(){P.ripple(x+(i-1)*28,y+(hide?i*10:-i*10),.55-i*.1)},d)})}};})();</script>

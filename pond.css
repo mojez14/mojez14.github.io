@@ -61,6 +61,15 @@ body.pond-on .tm-card::after{content:"";position:absolute;left:7%;right:7%;top:1
 body.pond-on .tm-preset,body.pond-on .tm-rs{background:rgba(255,255,255,.55)}
 body.pond-on #pondLayer #dock{align-items:flex-end;padding:0 14px calc(14px + env(safe-area-inset-bottom,0px)) 14px;gap:0}
 body.pond-on #pondLayer #menuTog{display:none}
+body.pond-on #tm-dock{display:block;margin-top:8px;padding-top:8px;border-top:2px dashed rgba(24,78,78,.25)}
+body.pond-on #tm-dock #panel{width:100%;max-width:none;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.pond-on #tm-dock #panel.wide{width:100%;padding:0}
+body.pond-on #tm-dock .chip{background:rgba(24,78,78,.12);border-color:rgba(24,78,78,.3);color:var(--ink);text-shadow:none;box-shadow:none}
+body.pond-on #tm-dock #songs{background:rgba(24,78,78,.08);color:var(--ink)}
+body.pond-on #tm-dock #songs .np b{color:var(--ink)}
+body.pond-on #tm-dock #plist button{background:rgba(24,78,78,.1);color:var(--ink)}
+body.pond-on #tm-dock #plist button.cur{background:var(--ink);color:var(--bg)}
+body.pond-on #tm-dock .addbtn{border-color:rgba(24,78,78,.35);color:var(--ink);background:rgba(255,255,255,.4)}
 body.pond-on #pondLayer #panel{max-width:min(100%,360px)}
 body.pond-on #pondLayer #songs{max-height:52vh;overflow:auto}
 body.pond-on .tm-modesw .tm-mbtn{border:1px solid rgba(255,255,255,.55);background:rgba(242,229,195,.28);color:#fff;text-shadow:0 1px 2px rgba(6,60,84,.45)}
