@@ -4388,6 +4388,181 @@
       }
      ]
     }
+   },
+   {
+    "title": "المحاضرة الثالثة",
+    "title_en": "Lecture 3",
+    "type": "map",
+    "subject": "biology",
+    "id": "lecture-3",
+    "tree": {
+     "t": "Biology: Lecture 3 (Phylum Porifera)",
+     "a": "بيولوجي: المحاضرة التالتة (شعبة الإسفنجيات)",
+     "c": [
+      {
+       "t": "Phylum Porifera",
+       "a": "شعبة الإسفنجيات (Porifera)",
+       "d": "The sponges. They are in subkingdom Parazoa.",
+       "da": "الإسفنجيات. وهي من المملكة الفرعية Parazoa."
+      },
+      {
+       "t": "General characters: body plan",
+       "a": "الصفات العامة: تركيب الجسم",
+       "c": [
+        {
+         "t": "Grade of organization",
+         "a": "درجة التنظيم",
+         "d": "Cellular.",
+         "da": "خلوية (cellular)."
+        },
+        {
+         "t": "Symmetry",
+         "a": "التماثل",
+         "d": "Mostly asymmetrical. Some are radial.",
+         "da": "غالباً غير متماثلة. وبعضها شعاعي التماثل."
+        },
+        {
+         "t": "Germ layers",
+         "a": "الطبقات الجنينية",
+         "d": "None (shown as \"-\" in the slide).",
+         "da": "مفيش (مكتوبة \"-\" في الشريحة)."
+        },
+        {
+         "t": "Coelom",
+         "a": "التجويف الجسمي",
+         "d": "Acoelomate.",
+         "da": "عديمة التجويف (acoelomate)."
+        }
+       ]
+      },
+      {
+       "t": "General characters: habit and habitat",
+       "a": "الصفات العامة: العادات والموطن",
+       "d": "Aquatic (mostly marine). Sedentary (attached) or sessile. Solitary or colonial.",
+       "da": "مائية (غالباً بحرية). ثابتة (متصلة بالقاع) أو جالسة (sessile). منفردة أو مستعمرية."
+      },
+      {
+       "t": "General characters: body systems",
+       "a": "الصفات العامة: الأجهزة",
+       "c": [
+        {
+         "t": "Digestive system",
+         "a": "الجهاز الهضمي",
+         "d": "Absent. Intracellular digestion (digestion inside cells).",
+         "da": "غير موجود. هضم داخل الخلايا (intracellular)."
+        },
+        {
+         "t": "Respiratory system",
+         "a": "الجهاز التنفسي",
+         "d": "Absent.",
+         "da": "غير موجود."
+        },
+        {
+         "t": "Circulatory system",
+         "a": "الجهاز الدوري",
+         "d": "Absent.",
+         "da": "غير موجود."
+        }
+       ]
+      },
+      {
+       "t": "General characters: reproduction",
+       "a": "الصفات العامة: التكاثر",
+       "c": [
+        {
+         "t": "Types",
+         "a": "الأنواع",
+         "d": "Asexual (fragmentation) and sexual.",
+         "da": "لاجنسي (بالتجزؤ fragmentation) وجنسي."
+        },
+        {
+         "t": "Hermaphrodite",
+         "a": "خنثى",
+         "d": "Male and female sex organs are present in a single individual.",
+         "da": "الأعضاء التناسلية الذكرية والأنثوية موجودة في الفرد نفسه."
+        },
+        {
+         "t": "Fertilization and development",
+         "a": "الإخصاب والنمو",
+         "d": "Internal fertilization. Development is indirect (a larval stage is present).",
+         "da": "إخصاب داخلي. النمو غير مباشر (فيه طور يرقة)."
+        },
+        {
+         "t": "Sexual reproduction cycle",
+         "a": "دورة التكاثر الجنسي",
+         "d": "1. An adult sponge releases sperm cells. 2. The sperm enter another sponge and a sperm cell fertilizes an egg cell. 3. A larva develops. 4. Water currents carry the larva away. 5. The larva settles on a hard surface and develops into an adult sponge.",
+         "da": "١. الإسفنجة البالغة تطلق الحيوانات المنوية. ٢. بتدخل إسفنجة تانية وحيوان منوي بيخصب البويضة. ٣. بتتكون يرقة. ٤. التيارات المائية بتشيل اليرقة بعيد. ٥. اليرقة بتستقر على سطح صلب وتتطور لإسفنجة بالغة."
+        }
+       ]
+      },
+      {
+       "t": "Unique features: water canal system",
+       "a": "الميزات الفريدة: نظام القنوات المائية",
+       "c": [
+        {
+         "t": "Water path",
+         "a": "مسار المية",
+         "d": "Water enters through millions of minute pores (ostia) in the body wall into a central cavity (spongocoel), from where it goes out through the osculum.",
+         "da": "المية بتدخل من ملايين الثقوب الصغيرة (ostia) في جدار الجسم لتجويف مركزي (spongocoel)، ومنه بتخرج من الفتحة الكبيرة (osculum)."
+        },
+        {
+         "t": "Sequence",
+         "a": "التسلسل",
+         "d": "Water, ostia, spongocoel, osculum, water out.",
+         "da": "مية، ostia، spongocoel، osculum، المية بتخرج."
+        },
+        {
+         "t": "Functions",
+         "a": "الوظائف",
+         "d": "The canal system is used for food gathering, gas exchange and removal of wastes.",
+         "da": "نظام القنوات بيُستخدم في جمع الغذاء وتبادل الغازات وإخراج الفضلات."
+        }
+       ]
+      },
+      {
+       "t": "Unique features: choanocytes",
+       "a": "الميزات الفريدة: الخلايا المطوقة",
+       "d": "The spongocoel and canals are lined with choanocytes (collar cells). Each has a collar and a flagellum; food particles caught in mucus are taken in by phagocytosis.",
+       "da": "التجويف المركزي والقنوات مبطنة بالـ choanocytes (الخلايا المطوقة). كل خلية ليها طوق وسوط؛ وجزيئات الأكل اللي بتتعلق في المخاط بتتبلع بالبلعمة (phagocytosis)."
+      },
+      {
+       "t": "Unique features: support",
+       "a": "الميزات الفريدة: الدعامة",
+       "d": "The body is supported by spicules and spongin fibres. Spicules come in various shapes (A to J on the slide); K is spongin fibres.",
+       "da": "الجسم مدعوم بالأشواك (spicules) وألياف السبونجين (spongin). الأشواك بأشكال مختلفة (A إلى J في الشريحة)، وK هي ألياف السبونجين."
+      },
+      {
+       "t": "Structure parts shown in the diagram",
+       "a": "أجزاء التركيب في الرسمة",
+       "d": "Osculum, mesohyl, porocytes, spongocoel, choanocyte, amoebocyte, spicules, epidermis, central cavity, glasslike spicules, semifluid matrix, flattened surface cells, collar cells.",
+       "da": "osculum، mesohyl، porocytes، spongocoel، choanocyte، amoebocyte، spicules، epidermis، التجويف المركزي، أشواك زجاجية، مادة شبه سائلة، خلايا سطحية مفلطحة، خلايا مطوقة."
+      },
+      {
+       "t": "Examples",
+       "a": "أمثلة",
+       "c": [
+        {
+         "t": "Sycon",
+         "a": "Sycon",
+         "d": "Scypha.",
+         "da": "Scypha."
+        },
+        {
+         "t": "Spongilla",
+         "a": "Spongilla",
+         "d": "Freshwater sponge.",
+         "da": "إسفنجة المية العذبة."
+        },
+        {
+         "t": "Euspongia",
+         "a": "Euspongia",
+         "d": "Bath sponge.",
+         "da": "إسفنجة الاستحمام."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -9124,6 +9299,299 @@
         "المثقبيات: مملكة الحيوان - شعبة الأوليات - طائفة السوطيات - تحت طائفة Zoomastigophora - جنس المثقبيات."
        ]
       ]
+     }
+    ]
+   },
+   {
+    "subject": "biology",
+    "id": "lecture-3-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الثالثة",
+    "title_en": "Lecture 3 summary",
+    "terms": [
+     [
+      "Porifera / Parazoa",
+      "الإسفنجيات / البارازوا"
+     ],
+     [
+      "Sessile",
+      "جالسة (sessile)"
+     ],
+     [
+      "Acoelomate",
+      "عديمة التجويف"
+     ],
+     [
+      "Ostia",
+      "الثقوب (ostia)"
+     ],
+     [
+      "Spongocoel",
+      "التجويف المركزي (spongocoel)"
+     ],
+     [
+      "Osculum",
+      "الفتحة الكبيرة (osculum)"
+     ],
+     [
+      "Choanocytes",
+      "الخلايا المطوقة"
+     ],
+     [
+      "Spicules",
+      "الأشواك (spicules)"
+     ],
+     [
+      "Spongin fibres",
+      "ألياف السبونجين"
+     ],
+     [
+      "Hermaphrodite",
+      "خنثى"
+     ],
+     [
+      "Fragmentation",
+      "التجزؤ"
+     ],
+     [
+      "Intracellular digestion",
+      "هضم داخل الخلايا"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Phylum Porifera: body plan",
+      "a": "شعبة الإسفنجيات: تركيب الجسم",
+      "pts": [
+       [
+        "Sponges: grade of organization is cellular; germ layers are absent; the body is acoelomate.",
+        "الإسفنجيات: درجة التنظيم خلوية، مفيش طبقات جنينية، والجسم عديم التجويف."
+       ],
+       [
+        "Symmetry: mostly asymmetrical, some are radial.",
+        "التماثل: غالباً غير متماثلة وبعضها شعاعي."
+       ],
+       [
+        "Habit and habitat: aquatic (mostly marine), sedentary (attached) or sessile, solitary or colonial.",
+        "العادات والموطن: مائية (غالباً بحرية)، ثابتة أو جالسة، منفردة أو مستعمرية."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Character",
+         "الصفة"
+        ],
+        [
+         "Porifera",
+         "الإسفنجيات"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Grade of organization",
+          "درجة التنظيم"
+         ],
+         [
+          "Cellular",
+          "خلوية"
+         ]
+        ],
+        [
+         [
+          "Symmetry",
+          "التماثل"
+         ],
+         [
+          "Mostly asymmetrical, some radial",
+          "غالباً غير متماثلة وبعضها شعاعي"
+         ]
+        ],
+        [
+         [
+          "Germ layers",
+          "الطبقات الجنينية"
+         ],
+         [
+          "None",
+          "مفيش"
+         ]
+        ],
+        [
+         [
+          "Coelom",
+          "التجويف"
+         ],
+         [
+          "Acoelomate",
+          "عديمة التجويف"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Body systems",
+      "a": "الأجهزة",
+      "pts": [
+       [
+        "Digestive system: absent. Digestion is intracellular, inside the cells.",
+        "الجهاز الهضمي: غير موجود. الهضم داخل الخلايا."
+       ],
+       [
+        "Respiratory and circulatory systems: absent.",
+        "الجهازان التنفسي والدوري: غير موجودين."
+       ]
+      ]
+     },
+     {
+      "t": "Reproduction",
+      "a": "التكاثر",
+      "pts": [
+       [
+        "Asexual (fragmentation) and sexual.",
+        "لاجنسي (بالتجزؤ) وجنسي."
+       ],
+       [
+        "Hermaphrodite: male and female sex organs in a single individual.",
+        "خنثى: الأعضاء الذكرية والأنثوية في فرد واحد."
+       ],
+       [
+        "Internal fertilization. Development is indirect, with a larval stage.",
+        "إخصاب داخلي. النمو غير مباشر وفيه طور يرقة."
+       ],
+       [
+        "Cycle: adult releases sperm, sperm enter another sponge and fertilize an egg, a larva develops, water currents carry it away, then it settles on a hard surface and grows into an adult sponge.",
+        "الدورة: البالغة تطلق الحيوانات المنوية، بتدخل إسفنجة تانية وتخصب بويضة، بتتكون يرقة، التيارات بتشيلها بعيد، بعدين بتستقر على سطح صلب وتكبر لإسفنجة بالغة."
+       ]
+      ]
+     },
+     {
+      "t": "Unique feature: water canal system",
+      "a": "الميزة الفريدة: نظام القنوات المائية",
+      "pts": [
+       [
+        "Water enters through millions of minute pores (ostia) in the body wall into a central cavity (spongocoel), then goes out through the osculum.",
+        "المية بتدخل من ملايين الثقوب الصغيرة (ostia) في جدار الجسم لتجويف مركزي (spongocoel) وبعدين بتخرج من الـ osculum."
+       ],
+       [
+        "Path: water, ostia, spongocoel, osculum, water out.",
+        "المسار: مية، ostia، spongocoel، osculum، المية بتخرج."
+       ],
+       [
+        "The canal system is used for food gathering, gas exchange and removal of wastes.",
+        "نظام القنوات بيُستخدم في جمع الغذاء وتبادل الغازات وإخراج الفضلات."
+       ]
+      ]
+     },
+     {
+      "t": "Choanocytes and support",
+      "a": "الخلايا المطوقة والدعامة",
+      "pts": [
+       [
+        "The spongocoel and canals are lined with choanocytes (collar cells). Each has a collar and a flagellum; food particles in mucus are taken in by phagocytosis.",
+        "التجويف المركزي والقنوات مبطنة بالخلايا المطوقة (choanocytes). كل خلية ليها طوق وسوط؛ وجزيئات الأكل في المخاط بتتبلع بالبلعمة."
+       ],
+       [
+        "The body is supported by spicules and spongin fibres.",
+        "الجسم مدعوم بالأشواك (spicules) وألياف السبونجين."
+       ]
+      ]
+     },
+     {
+      "t": "Examples",
+      "a": "أمثلة",
+      "pts": [
+       [
+        "Sycon (Scypha), Spongilla (freshwater sponge) and Euspongia (bath sponge).",
+        "Sycon (Scypha)، وSpongilla (إسفنجة المية العذبة)، وEuspongia (إسفنجة الاستحمام)."
+       ]
+      ]
+     },
+     {
+      "t": "Characters at a glance",
+      "a": "الصفات في لمحة",
+      "pts": [
+       [
+        "The last slide repeats everything above in one table.",
+        "آخر شريحة بتكرر كل اللي فات في جدول واحد."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Character",
+         "الصفة"
+        ],
+        [
+         "Porifera",
+         "الإسفنجيات"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Habit & habitat",
+          "العادات والموطن"
+         ],
+         [
+          "Aquatic (mostly marine), sedentary, solitary or colonial",
+          "مائية (غالباً بحرية)، ثابتة، منفردة أو مستعمرية"
+         ]
+        ],
+        [
+         [
+          "Digestive system",
+          "الجهاز الهضمي"
+         ],
+         [
+          "Absent, intracellular digestion",
+          "غير موجود، هضم داخل الخلايا"
+         ]
+        ],
+        [
+         [
+          "Respiratory / circulatory",
+          "التنفسي / الدوري"
+         ],
+         [
+          "Absent",
+          "غير موجودين"
+         ]
+        ],
+        [
+         [
+          "Reproduction",
+          "التكاثر"
+         ],
+         [
+          "Asexual (fragmentation) and sexual; hermaphrodite; internal fertilization; indirect development",
+          "لاجنسي (تجزؤ) وجنسي؛ خنثى؛ إخصاب داخلي؛ نمو غير مباشر"
+         ]
+        ],
+        [
+         [
+          "Unique features",
+          "الميزات الفريدة"
+         ],
+         [
+          "Water canal system with millions of ostia; choanocytes line the spongocoel and canals; spicules and spongin fibres",
+          "نظام قنوات مائية بملايين الـ ostia؛ الخلايا المطوقة تبطن التجويف والقنوات؛ أشواك وألياف سبونجين"
+         ]
+        ],
+        [
+         [
+          "Examples",
+          "أمثلة"
+         ],
+         [
+          "Sycon, Spongilla, Euspongia",
+          "Sycon, Spongilla, Euspongia"
+         ]
+        ]
+       ]
+      }
      }
     ]
    }
