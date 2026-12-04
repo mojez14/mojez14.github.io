@@ -37,7 +37,7 @@ function startPeer(id,cb){
  peer.on('error',function(e){
   var t=e&&e.type||'';
   if(!done){done=true;clearTimeout(watch);cb(t==='unavailable-id'?'taken':'fail');return}
-  if(t==='peer-unavailable'){status(T('مفيش غرفة بالكود ده','No room with that code'),'bad')}
+  if(t==='peer-unavailable'){if(!isMain&&!joined)status(T('مفيش غرفة بالكود ده','No room with that code'),'bad')}
   else if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'){status(T('الاتصال قطع، بجرب تاني…','Connection lost, retrying…'),'bad')}});
  peer.on('call',onCall);
  peer.on('open',function(){if(joined&&isMain)setLink('ok')});
@@ -76,6 +76,21 @@ function renderReqs(list){
    d.appendChild(ok);d.appendChild(no)}
   w.appendChild(d)})}
 
+function canNotify(){return typeof Notification!=='undefined'&&Notification.permission==='granted'}
+function notify(title,body){
+ if(!canNotify())return;
+ try{
+  if(navigator.serviceWorker&&navigator.serviceWorker.ready){
+   navigator.serviceWorker.ready.then(function(r){try{r.showNotification(title,{body:body,tag:'mojez-room',badge:'favicon.png',icon:'favicon.png'})}catch(e){}}).catch(function(){});
+   return}
+ }catch(e){}
+ try{new Notification(title,{body:body,tag:'mojez-room'})}catch(e){}}
+function notifyUI(){
+ var b=$('rmNotif');if(!b)return;
+ var ok=typeof Notification!=='undefined';
+ b.hidden=!ok||Notification.permission!=='default';
+ if(!b.hidden)b.textContent=T('فعّل الإشعارات عشان تعرف لو حد دخل أو الاتصال قطع','Turn on notifications so you know when someone joins or the link drops')}
+
 function chatLine(w,tx){
  var l=$('rmChatList');if(!l)return;
  var d=document.createElement('div');d.className='rm-cl'+(w===(isMain?'main':'guest')?' me':'');
@@ -94,7 +109,7 @@ function chatClear(){var l=$('rmChatList');if(l)l.innerHTML='';var i=$('rmChatIn
 function onData(c,m){
  if(!m||!m.t)return;
  lastRx=Date.now();if(!isMain&&joined&&link!=='ok'){setLink('ok');status(T('متصل بالغرفة','In the room'),'ok')}
- if(m.t==='hi'){if(isMain){send(c,stateMsg());send(c,{t:'reqs',list:reqs})}status(T('متصل · ','Connected · ')+conns.length+' '+T('جهاز','device(s)'),'ok');return}
+ if(m.t==='hi'){if(isMain){send(c,stateMsg());send(c,{t:'reqs',list:reqs});notify(T('حد دخل الغرفة','Someone joined the room'),T('الكود ','Code ')+code)}status(T('متصل · ','Connected · ')+conns.length+' '+T('جهاز','device(s)'),'ok');return}
  if(m.t==='st'){applyState(m);return}
  if(m.t==='req'){if(isMain){reqs.push(m);renderReqs(reqs);broadcast({t:'reqs',list:reqs})}return}
  if(m.t==='reqs'){renderReqs(m.list||[]);return}
@@ -105,7 +120,7 @@ function wireConn(c){
  c.on('data',function(m){onData(c,m)});
  c.on('close',function(){conns=conns.filter(function(x){return x!==c});
   if(isMain){status(T('جهاز خرج · ','Device left · ')+conns.length,'');return}
-  if(joined&&!gone){setLink('re');status(T('الاتصال قطع، بجرب أرجع…','Connection lost, reconnecting…'),'bad');scheduleRejoin()}});
+  if(joined&&!gone){setLink('re');status(T('الاتصال قطع، بجرب أرجع…','Connection lost, reconnecting…'),'bad');notify(T('الاتصال قطع','The connection dropped'),T('بجرب أرجع للغرفة ','Rejoining room ')+code);scheduleRejoin()}});
  c.on('error',function(){});
  c.on('open',function(){if(isMain){send(c,stateMsg());if(mic!=='off')setTimeout(callAll,400)}})}
 
@@ -144,36 +159,56 @@ function view(){
  idle.hidden=joined;live.hidden=!joined;
  if(joined){$('rmCode').textContent=code;$('rmReq').hidden=isMain;
   status(isMain?T('انت الأساسي · الكود ده لصاحبك','You are the main phone · share the code'):T('متصل','Connected'),isMain?'ok':'');renderReqs(reqs)}
- dot()}
+ notifyUI();dot()}
 
 function unlockAudio(){try{if(SP&&SP.unlock)SP.unlock()}catch(e){}}
 
-function host(){
- if(busy)return;unlockAudio();
- if(!navigator.onLine){msg(T('مفيش نت دلوقتي','No connection right now'),1);return}
- busy=true;gone=false;msg(T('بجهز الغرفة…','Setting up…'));
- code=code4();joined=false;isMain=true;
+function host(n){
+ if(typeof n!=='number')n=0; /* the click event is passed in: never treat it as a retry count */
+ if(!n&&busy)return;unlockAudio();
+ if(!navigator.onLine){busy=false;msg(T('مفيش نت دلوقتي','No connection right now'),1);return}
+ busy=true;gone=false;joined=false;isMain=true;
+ if(!n){code=code4();msg(T('بجهز الغرفة…','Setting up…'))}else msg(T('بجرب تاني…','Trying again…'));
  ensureLib(function(err){
-  if(err){busy=false;msg(T('مش قادر أحمّل مكتبة الاتصال، اتأكد من النت','Could not load the connection library, check the internet'),1);return}
+  if(err){busy=false;isMain=false;msg(T('مش قادر أحمّل مكتبة الاتصال، اتأكد من النت','Could not load the connection library, check the internet'),1);return}
   startPeer(peerId(code,true),function(res){
-   busy=false;
-   if(res!=='ok'){try{peer.destroy()}catch(e){}isMain=false;msg(res==='timeout'||res==='fail'?T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'):T('الغرفة مش اتعملت، جرّب تاني','Room was not created, try again'),1);return}
-   peer.on('connection',wireConn);
+   if(res!=='ok'){
+    try{if(peer)peer.destroy()}catch(e){}peer=null;
+    /* the id may still be held by the phone's previous session, or the server is slow: retry the same code, then take a new one */
+    if(n<2){setTimeout(function(){host(n+1)},1400);return}
+    if(n<5){code=code4();setTimeout(function(){host(n+1)},600);return}
+    busy=false;isMain=false;msg(res==='taken'?T('الكود مشغول، جرّب تاني','That code is busy, try again'):T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'),1);return}
+   busy=false;peer.on('connection',wireConn);
    joined=true;save();msg('');view();setLink('ok');status(T('مستني حد يدخل…','Waiting for a phone…'),'')})})}
 
-function connectGuest(silent){
+function connectGuest(silent,n){
+ n=n||0;
  ensureLib(function(err){
   if(err){busy=false;if(!silent)msg(T('مش قادر أحمّل مكتبة الاتصال، اتأكد من النت','Could not load the connection library, check the internet'),1);else scheduleRejoin();return}
   startPeer(peerId(code,false),function(res){
-   if(res!=='ok'){busy=false;try{peer.destroy()}catch(e){}
+   if(res!=='ok'){busy=false;try{if(peer)peer.destroy()}catch(e){}peer=null;
     if(silent){scheduleRejoin();return}
+    if(n<2){setTimeout(function(){connectGuest(false,n+1)},1500);return}
     isMain=false;msg(res==='timeout'||res==='fail'?T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'):T('مش عارف أدخل، جرّب تاني','Could not join, try again'),1);return}
-   var c0=peer.connect(peerId(code,true),{reliable:true}),opened=false;
-   c0.on('open',function(){opened=true;busy=false;joined=true;tries=0;lastT='';lastS='';lastRx=Date.now();save();msg('');wireConn(c0);send(c0,{t:'hi',n:T('موبايل تاني','Second phone')});view();setLink('ok');status(T('متصل بالغرفة','In the room'),'ok');micResume();if(!silent)setTimeout(close,1400)});
-   c0.on('error',function(){if(opened)return;busy=false;try{peer.destroy()}catch(e){}
-    if(silent)scheduleRejoin();else{msg(T('مفيش غرفة بالكود ده','No room with that code'),1)}});
-   setTimeout(function(){if(opened||gone)return;busy=false;try{peer.destroy()}catch(e){}
-    if(silent)scheduleRejoin();else if(!joined){msg(T('مفيش غرفة بالكود ده','No room with that code'),1)}},8000)})})}
+   var c0=peer.connect(peerId(code,true),{reliable:true}),opened=false,failed=false;
+   function giveUp(){
+    if(opened||failed||gone||joined)return;failed=true;
+    try{if(peer)peer.destroy()}catch(e){}peer=null;
+    if(silent){scheduleRejoin();return}
+    /* the phone that made the room may still be opening it: look again before saying the code is wrong */
+    if(n<3){msg(T('بدوّر على الغرفة…','Looking for the room…'));setTimeout(function(){connectGuest(false,n+1)},1400);return}
+    busy=false;msg(T('مفيش غرفة بالكود ده. اتأكد من الكود وخلي اللي عمل الغرفة فاتح الصفحة.','No room with that code. Check the code, and keep the phone that made the room on the page.'),1)}
+   c0.on('open',function(){if(failed)return;opened=true;busy=false;joined=true;tries=0;lastT='';lastS='';lastRx=Date.now();save();msg('');wireConn(c0);view();setLink('re');status(T('بوصل الاتصال…','Connecting…'),'');micResume();
+    /* the channel can open before the other side is listening: keep saying hi until something comes back */
+    var t0=Date.now(),tries2=0;
+    function ping(){if(gone||!joined)return;if(lastRx>t0+50)return;
+     if(++tries2>4){status(T('الاتصال مش مستقر، بجرب أرجع…','The link is not stable, reconnecting…'),'bad');setLink('re');rejoinNow();return}
+     conns.forEach(function(c){send(c,{t:'hi',n:T('موبايل تاني','Second phone')})});
+     setTimeout(ping,2200)}
+    ping();
+    if(!silent)setTimeout(close,1400)});
+   c0.on('error',giveUp);
+   setTimeout(function(){if(!opened)giveUp()},4000)})})}
 
 function join(){
  if(busy)return;unlockAudio();
@@ -181,7 +216,7 @@ function join(){
  if(c.length<4){msg(T('اكتب الكود كامل (٤ حروف)','Type the full 4-letter code'),1);return}
  if(!navigator.onLine){msg(T('مفيش نت دلوقتي','No connection right now'),1);return}
  busy=true;gone=false;tries=0;msg(T('بجرب أدخل…','Connecting…'));code=c;isMain=false;joined=false;
- connectGuest(false)}
+ connectGuest(false,0)}
 
 function leave(){
  stopMic();peerSpk=false;try{if(remoteEl){remoteEl.srcObject=null}}catch(e){}clearInterval(spkT);micUI();
@@ -289,12 +324,14 @@ function build(){
  '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
  '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
  '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div></div>'+
-  '<button type="button" id="rmLeave" class="rm-b alt">'+T('خروج من الغرفة','Leave the room')+'</button></div>'+
+  '<button type="button" id="rmNotif" class="rm-mo" hidden></button>'+
+ '<button type="button" id="rmLeave" class="rm-b alt">'+T('خروج من الغرفة','Leave the room')+'</button></div>'+
  '<p id="rmMsg" class="rm-msg" hidden></p></div></div>';
  document.body.appendChild(ov);
  $('rmScrim').onclick=close;$('rmX').onclick=close;
  $('rmMic').onclick=micTap;$('rmMicOff').onclick=function(){stopMic();vtxt('')};
  $('rmNew').onclick=host;$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
+ $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
  $('rmIn').addEventListener('keydown',function(e){if(e.key==='Enter')join()});
  $('rmCopy').onclick=function(){var b=this;try{navigator.clipboard.writeText(code);b.textContent=T('اتنسخ','Copied')}catch(e){}};
