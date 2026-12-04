@@ -532,3 +532,46 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .srch-tx b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .srch-tx span{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hit{outline:3px solid var(--ink);outline-offset:2px;border-radius:var(--rs);transition:outline-color .4s}
+/* pixel study timer */
+@font-face{font-family:"Px";src:url(assets/pixel.woff2?v=20261205V) format("woff2");font-display:swap}
+.px{font-family:"Px",var(--mono);letter-spacing:.02em}
+.tm-card{background:var(--card);border:3px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);padding:16px 14px;margin-top:14px}
+.tm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tm-today{font-size:11px}
+.tm-streakw{font-size:13px;font-weight:800;color:var(--mut)}
+.tm-time{font-size:34px;line-height:1.25;text-align:center;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.tm-time.tm-break{color:#6E9A5F}
+.tm-sub{text-align:center;font-size:13px;font-weight:700;color:var(--mut);min-height:20px}
+.tm-presets{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+.tm-preset{font-family:inherit;font-weight:800;font-size:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.tm-preset.on{background:var(--pp)}
+.tm-cw{display:inline-flex;gap:4px;align-items:center}
+.tm-cw input{width:76px;font-family:inherit;font-size:13px;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff;color:var(--ink);outline:none}
+.tm-cw button{font-family:inherit;font-size:12px;font-weight:800;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);padding:5px 8px;cursor:pointer}
+.tm-ctrls{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.tm-go{font-size:13px;border:2px solid var(--ink);background:#6E9A5F;color:#fff;border-radius:8px;padding:10px 26px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.tm-go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tm-rs{font-family:inherit;font-weight:800;font-size:13px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 16px;cursor:pointer}
+.tm-sessw{text-align:center;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:8px}
+.tm-mils{display:flex;flex-direction:column}
+.tm-m{display:flex;gap:10px;align-items:center;padding:10px 2px;border-top:2px dashed var(--line)}
+.tm-ic{flex:none}
+.tm-mid{flex:1;min-width:0}
+.tm-mt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tm-mt .px{font-size:11px}
+.tm-ta{font-size:14px;font-weight:800}
+.tm-td{font-size:11px;font-weight:700;color:var(--mut);margin:1px 0 4px}
+.tm-bar{height:8px;background:#E7DCC2;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.tm-bar span{display:block;height:100%;width:0;transition:width .3s}
+.tm-side{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tm-peek{font-size:9px;border:2px solid var(--ink);background:var(--pp);color:var(--ink);border-radius:6px;padding:5px 8px;cursor:pointer}
+.tm-in{font-size:9px;color:var(--mut)}
+.tm-rw{position:fixed;inset:0;z-index:70;background:rgba(24,78,78,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+.tm-win{width:100%;max-width:340px;background:var(--card);border:3px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.tm-win-h{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:#fff;border-bottom:3px solid var(--ink)}
+.tm-win-h .px{font-size:11px}
+.tm-win-x{background:none;border:none;color:#fff;font-size:20px;font-weight:800;cursor:pointer;line-height:1}
+.tm-win-b{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 14px;text-align:center}
+.tm-win-b p{margin:0;font-weight:800;font-size:15px;line-height:1.7}
+.tm-nice{font-size:11px;border:2px solid var(--ink);background:#6E9A5F;color:#fff;border-radius:8px;padding:10px 26px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tm-nice span{font-family:var(--mono);font-size:9px;opacity:.85}
