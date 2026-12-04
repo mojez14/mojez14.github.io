@@ -10,7 +10,7 @@ function lastFile(){try{return localStorage.getItem(KTRK)||''}catch(e){return ''
 function saveLast(f){try{localStorage.setItem(KTRK,f||'')}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
-var bl={},loaded=false,chg=null;
+var bl={},loaded=false,chg=null,dragging=false;
 var MT={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',opus:'audio/ogg',flac:'audio/flac',webm:'audio/webm',mp4:'audio/mp4',caf:'audio/x-caf',weba:'audio/webm'};
 function extOf(n){var m=/\.([A-Za-z0-9]+)$/.exec(n||'');return m?m[1].toLowerCase():''}
 function okFile(f){if(!f||!(f.size>0))return false;var ty=(f.type||'').toLowerCase();if(/^audio\//.test(ty))return true;if(MT[extOf(f.name)])return true;
@@ -33,6 +33,9 @@ function ensure(){
  if(au)return au;
  au=new Audio();au.preload='auto';au.playsInline=true;au.setAttribute('playsinline','');au.volume=vol();
  au.addEventListener('ended',function(){next();act('next')});
+ au.addEventListener('timeupdate',function(){if(dragging)return;var d=au.duration||0;
+  if(els&&els.dur)els.dur.textContent=fmt(d);if(els&&els.cur)els.cur.textContent=fmt(au.currentTime);
+  if(els&&els.sk&&isFinite(d)&&d>0)els.sk.value=Math.round((au.currentTime/d)*1000)});
  au.addEventListener('play',function(){note('');paint();ping()});
  au.addEventListener('pause',function(){paint();ping()});
  au.addEventListener('playing',function(){note('');paint()});
@@ -51,7 +54,7 @@ function startUrl(t,u){au.src=u;au.volume=vol();var p;try{p=au.play()}catch(e){f
 function play(t){
  if(!t)return;ensure();var my=++seq;cur=t;t.bad=false;note('');
  if(t.kind==='u'){if(t.id!=null)saveLast('u:'+t.id)}else saveLast(t.file);
- setName(t.title,t.artist);render();ping();
+ setName(t.title,t.kind==='u'?T('من تليفونك · التليفون التاني مش هيسمعها','From your phone · the other phone will not hear it'):t.artist);render();ping();
  if(t.kind==='u'){
   var b=t.blob||bl[t.id];
   if(b){freeUrl();curUrl=URL.createObjectURL(b);startUrl(t,curUrl);return}
@@ -59,6 +62,7 @@ function play(t){
   .catch(function(){if(my!==seq)return;t.bad=true;note(T('تعذّر فتح الملف من الجهاز، ضيفه تاني','Could not open the file, add it again'));render()});return}
  freeUrl();startUrl(t,t.file)}
 function next(){var l=all();if(!l.length)return;var i=l.indexOf(cur),n=l.length;for(var k=1;k<=n;k++){var t=l[(i+k+n)%n];if(!t.bad){play(t);return}}}
+function fmt(x){x=Math.max(0,Math.floor(x||0));var m=Math.floor(x/60),ss=x%60;return m+':'+(ss<10?'0':'')+ss}
 function prev(){var l=all();if(!l.length)return;var i=l.indexOf(cur),n=l.length;for(var k=1;k<=n;k++){var t=l[(i-k+n)%n];if(!t.bad){play(t);return}}}
 /* every device can drive the player: a tap here is published to the room */
 var actCb=null,remote=false;
@@ -68,6 +72,8 @@ function doAct(x){
  if(a==='track'){var f=x.file,t=null;built.forEach(function(y){if(y.file===f)t=y});if(!t)return;
   if(!cur||cur.file!==f)play(t);
   else if(au&&au.paused){var pp=au.play();if(pp&&pp.catch)pp.catch(function(){})}return}
+ if(a==='seek'){ensure();var d=au.duration||0;if(!isFinite(d)||!d)return;
+  var q=Math.max(0,Math.min(1,(x.pos||0)/d))*d;try{au.currentTime=q}catch(e){}return}
  if(a==='next'){next();return}
  if(a==='prev'){prev();return}
  if(a==='pause'){if(au&&!au.paused)au.pause();return}
@@ -96,6 +102,11 @@ function style(){
  '#spTtl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}'+
  '#spTtl b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
  '#spTtl span{font-size:.72rem;opacity:.66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+ '#spSeek{display:flex;align-items:center;gap:8px;padding:0 14px 6px;font:700 .68rem Cairo,sans-serif;opacity:.8}'+
+ '#spSeek span{min-width:34px;text-align:center;direction:ltr}'+
+ '#spSeek input{flex:1;accent-color:#173B36;direction:ltr}'+
+ '#spVol{display:flex;align-items:center;gap:8px;padding:0 14px 8px;font-size:.72rem;opacity:.8}'+
+ '#spVol input{flex:1;accent-color:#173B36;direction:ltr}'+
  '#spCtl{display:flex;align-items:center;justify-content:center;gap:10px;padding:2px 14px 10px}'+
  '#spCtl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(23,59,54,.22);background:#F6EDD5;color:#173B36;font:900 1rem Cairo,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}'+
  '#spCtl #spPp{width:54px;height:54px;background:#173B36;color:#F2E5C3;border-color:#173B36;font-size:1.05rem}'+
@@ -117,15 +128,25 @@ function build(){
  ov=document.createElement('div');ov.id='spOv';ov.hidden=true;
  ov.innerHTML='<div id="spScrim"></div><div id="spSheet"><div id="spHead"><b>'+T('الأغاني','Songs')+'</b><button type="button" id="spX" aria-label="'+T('اقفل','Close')+'">&times;</button></div>'+
  '<div id="spNow"><span id="spTtl"><b></b><span></span></span></div>'+
+ '<div id="spSeek"><span id="spCur">0:00</span><input id="spSk" type="range" min="0" max="1000" value="0" step="1" aria-label="'+T('مكان الأغنية','Track position')+'"><span id="spDur">0:00</span></div>'+
  '<div id="spCtl"><button type="button" id="spPv" aria-label="'+T('اللي فاتت','Previous')+'">&#9198;</button><button type="button" id="spPp" aria-label="'+T('تشغيل','Play')+'">&#9654;</button><button type="button" id="spNx" aria-label="'+T('اللي بعدها','Next')+'">&#9197;</button></div>'+
+ '<label id="spVol"><span>'+T('الصوت','Vol')+'</span><input id="spVr" type="range" min="0" max="100" step="1"></label>'+
  '<div id="spErr" hidden></div><div id="spList"></div><button type="button" id="spAdd">+ '+T('من جهازك','From your device')+'</button></div>';
  document.body.appendChild(ov);
- els={ttl:ov.querySelector('#spTtl b'),art:ov.querySelector('#spTtl span'),pp:ov.querySelector('#spPp'),list:ov.querySelector('#spList')};
+ els={ttl:ov.querySelector('#spTtl b'),art:ov.querySelector('#spTtl span'),pp:ov.querySelector('#spPp'),list:ov.querySelector('#spList'),sk:ov.querySelector('#spSk'),cur:ov.querySelector('#spCur'),dur:ov.querySelector('#spDur'),vr:ov.querySelector('#spVr')};
  ov.querySelector('#spScrim').addEventListener('click',close);
  ov.querySelector('#spX').addEventListener('click',close);
  ov.querySelector('#spPp').addEventListener('click',function(){var on=!!(au&&!au.paused&&cur);tap(on?'pause':'play')});
  ov.querySelector('#spNx').addEventListener('click',function(){tap('next')});
  ov.querySelector('#spPv').addEventListener('click',function(){tap('prev')});
+ els.vr.value=Math.round(vol()*100);
+ els.vr.addEventListener('input',function(){var v=Math.max(0,Math.min(100,+els.vr.value))/100;saveVol(v);if(au)au.volume=v});
+ var dragging=false;
+ els.sk.addEventListener('input',function(){dragging=true;if(els.cur&&au)els.cur.textContent=fmt((+els.sk.value/1000)*(au.duration||0))});
+ els.sk.addEventListener('change',function(){dragging=false;if(!au)return;var d=au.duration||0;if(!isFinite(d)||!d)return;
+  var pos=Math.max(0,Math.min(1,+els.sk.value/1000))*d;try{au.currentTime=pos}catch(e){}
+  act({a:'seek',pos:pos})});
+
  var inp=document.createElement('input');inp.type='file';inp.accept='audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac,.webm,.mp4,.caf';inp.multiple=true;inp.hidden=true;
  ov.appendChild(inp);
  ov.querySelector('#spAdd').addEventListener('click',function(){inp.click()});
@@ -133,6 +154,7 @@ function build(){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)close()});
 }
 function setName(t,a){if(!els)return;els.ttl.textContent=t||T('اختار أغنية','Pick a song');els.art.textContent=a||''}
+function noteLocal(){if(!els)return;els.art.textContent=cur&&cur.kind==='u'?T('الأغنية دي من تليفونك، التليفون التاني مش هيسمعها','This track is from your phone; the other phone will not hear it'):(cur&&cur.artist||'')}
 function paint(){if(!els)return;var on=!!(au&&!au.paused&&cur);els.pp.innerHTML=on?'&#10074;&#10074;':'&#9654;';els.pp.setAttribute('aria-label',on?T('وقفة','Pause'):T('تشغيل','Play'))}
 function render(){
  if(!els)return;var l=els.list;l.innerHTML='';
