@@ -5689,6 +5689,205 @@
       }
      ]
     }
+   },
+   {
+    "title": "كيمياء: المحاضرة التانية",
+    "title_en": "Chemistry: Lecture 2",
+    "type": "map",
+    "subject": "general-chemistry",
+    "id": "lecture-2",
+    "tree": {
+     "t": "Chemistry: Lecture 2 (Electron configurations and hybridization)",
+     "a": "كيمياء: المحاضرة التانية (التوزيع الإلكتروني والتهجين)",
+     "c": [
+      {
+       "t": "Electron configurations",
+       "a": "التوزيع الإلكتروني",
+       "c": [
+        {
+         "t": "Relative orbital energies",
+         "a": "الطاقات النسبية للأوربيتالات",
+         "c": [
+          {
+           "t": "1s",
+           "a": "أوربيتال 1s",
+           "d": "Electrons in 1s orbitals have the lowest energy because they are closest to th positive nucleus (as written on the slide).",
+           "da": "إلكترونات أوربيتال 1s عندها أقل طاقة لأنها أقرب حاجة للنواة الموجبة."
+          },
+          {
+           "t": "2s",
+           "a": "أوربيتال 2s",
+           "d": "Electrons in 2S orbitals are next lowest in energy.",
+           "da": "إلكترونات 2s تاني أقل طاقة."
+          },
+          {
+           "t": "2p",
+           "a": "أوربيتالات 2p",
+           "d": "Electrons of the three 2P orbitals have equal but higher energy than the 2S orbital.",
+           "da": "إلكترونات أوربيتالات 2p التلاتة عندها طاقة متساوية لكن أعلى من 2s."
+          },
+          {
+           "t": "Degenerate orbitals",
+           "a": "الأوربيتالات المتساوية الطاقة",
+           "d": "Orbitals of equal energy (such as the three 2p orbitals) are called degenerate orbitals.",
+           "da": "الأوربيتالات اللي ليها نفس الطاقة (زي أوربيتالات 2p التلاتة) اسمها أوربيتالات متساوية الطاقة (degenerate)."
+          }
+         ]
+        },
+        {
+         "t": "Aufbau principle",
+         "a": "مبدأ أوفباو (Aufbau)",
+         "d": "Orbitals are filled so that those of lowest energy are filled first. Aufbau is German for \"building up\".",
+         "da": "الأوربيتالات بتتمتلئ بحيث إن الأقل طاقة يتملى الأول. كلمة Aufbau ألماني معناها \"البناء\"."
+        },
+        {
+         "t": "Pauli exclusion principle",
+         "a": "مبدأ استبعاد باولي",
+         "d": "A maximum of two electrons may be placed in each orbital, but only when their spins are paired. An electron spins about its own axis with one of two possible orientations, shown by arrows up or down. Two spin-paired electrons are designated with opposite arrows; unpaired electrons are not permitted in the same orbital.",
+         "da": "أقصى عدد إلكترونين في الأوربيتال الواحد، وبشرط تكون سبيناتهم متزاوجة. الإلكترون بيلف حوالين محوره بواحد من اتجاهين ممكنين، وبتتعبر عنهم بأسهم لفوق أو لتحت. الإلكترونين المتزاوجين بيترسموا بسهمين متعاكسين؛، إلكترونات غير متزاوجة مش مسموح بيها في نفس الأوربيتال."
+        },
+        {
+         "t": "Hund's rule",
+         "a": "قاعدة هوند",
+         "d": "When filling degenerate orbitals like the three p orbitals, add one electron to each with their spins unpaired until each contains one electron (this lets the repelling electrons be farther apart). Then begin adding a second electron to each so the spins are paired.",
+         "da": "لما نملي أوربيتالات متساوية الطاقة زي أوربيتالات p التلاتة، بنحط إلكترون واحد في كل واحد بسبينات غير متزاوجة لحد ما كل واحد يبقى فيه إلكترون (كده الإلكترونات اللي بتتنافر تبقى أبعد عن بعضها). وبعدها نبدأ نضيف إلكترون تاني لكل واحد فتتزاوج السبينات."
+        },
+        {
+         "t": "Ground state configurations",
+         "a": "التوزيعات الأرضية",
+         "d": "Applying these rules to second-row elements gives the ground state electron configurations shown on the slide for boron, carbon, nitrogen, oxygen, fluorine and neon (1s, 2s, 2p boxes with arrows).",
+         "da": "تطبيق القواعد دي على عناصر الدورة التانية بيدينا التوزيعات الإلكترونية للحالة الأرضية اللي في الشريحة للبورون والكربون والنيتروجين والأكسجين والفلور والنيون (مربعات 1s و 2s و 2p بالأسهم)."
+        }
+       ]
+      },
+      {
+       "t": "Hybridization",
+       "a": "التهجين (Hybridization)",
+       "c": [
+        {
+         "t": "The concept",
+         "a": "المفهوم",
+         "d": "The concept of mixing atomic orbitals (with different energies, shapes) etc, and overlap to form anew hybrid orbitals (as written) with equal energies, suitable for the pairing of electrons to form chemical bonds in valence bond theory. The simple s and p orbitals, based on calculations for hydrogen atoms, do not alone provide a satisfactory model for the tetravalent-tetrahedral carbon of methane (CH4); orbital hybridization gives a model that works.",
+         "da": "مفهوم خلط الأوربيتالات الذرية (المختلفة في الطاقة والشكل) وتداخلها عشان تكوّن أوربيتالات هجينة جديدة متساوية الطاقة، مناسبة لإزواج الإلكترونات لتكوين الروابط الكيميائية في نظرية رابطة التكافؤ. أوربيتالات s، p البسيطة، المبنية على حسابات ذرة الهيدروجين، لوحدها مش بتوفر نموذج كافي للكربون رباعي التكافؤ رباعي الأوجه في الميثان CH4؛، التهجين بيدي نموذج شغال."
+        },
+        {
+         "t": "SP3 hybridization",
+         "a": "تهجين SP3",
+         "c": [
+          {
+           "t": "Recipe",
+           "a": "المعادلة",
+           "d": "1 S orbital + 3 P orbital give 4 SP3 orbitals. Hybridizing three P orbitals with one S orbital yields four SP3 orbitals.",
+           "da": "أوربيتال S واحد + 3 أوربيتالات P بيدوا 4 أوربيتالات SP3. خلط تلاتة P مع واحد S بيدي أربعة SP3."
+          },
+          {
+           "t": "Promotion",
+           "a": "الترقية",
+           "d": "To provide four unpaired electrons, one of the 2S electrons is promoted to the empty P orbital; the most strongly directed orbitals are the hybrid SP3 orbitals.",
+           "da": "عشان نوفر أربع إلكترونات غير متزاوجة، واحد من إلكترونات 2s بيترقى للأوربيتال P الفاضي؛، وأقوى الأوربيتالات توجيهاً هي أوربيتالات SP3 الهجينة."
+          },
+          {
+           "t": "Shape",
+           "a": "الشكل",
+           "d": "Atoms that are SP3 hybridized direct the axes of their four SP3 orbitals toward the corners of a tetrahedron. The carbon of methane is SP3 hybridized and tetrahedral.",
+           "da": "الذرات المتهجنة SP3 بتوجّه محاور أوربيتالاتها الأربعة ناحية أركان رباعي الأوجه. كربون الميثان متهجن SP3 وشكله رباعي الأوجه."
+          },
+          {
+           "t": "C-H bond formation",
+           "a": "تكوين رابطة C-H",
+           "d": "A C-H bond forms by the overlap of a carbon SP3 hybrid orbital with a hydrogen 1s orbital, giving a carbon-hydrogen bond molecular orbital.",
+           "da": "رابطة C-H بتتكون من تداخل أوربيتال SP3 الهجين بتاع الكربون مع أوربيتال 1s بتاع الهيدروجين، فتدينا أوربيتال جزيئي لرابطة كربون-هيدروجين."
+          }
+         ]
+        },
+        {
+         "t": "SP2 hybridization",
+         "a": "تهجين SP2",
+         "c": [
+          {
+           "t": "Recipe",
+           "a": "المعادلة",
+           "d": "1 S orbital + 2 P orbital give 3 SP2 orbitals and 1 P orbital left over.",
+           "da": "أوربيتال S واحد + 2 أوربيتال P بيدوا 3 أوربيتالات SP2 ويفضل أوربيتال P واحد من غير تهجين."
+          },
+          {
+           "t": "Shape",
+           "a": "الشكل",
+           "d": "Atoms that are SP2 hybridized point the axes of their three SP2 orbitals toward the corners of an equilateral triangle, with angles of 120 degrees between them. The unhybridized carbon p orbital is perpendicular to the plane of the triangle.",
+           "da": "الذرات المتهجنة SP2 بتوجّه محاور أوربيتالاتها التلاتة ناحية أركان مثلث متساوي الأضلاع، بزوايا 120 درجة بينهم. أوربيتال p غير المتهجن بيكون عمودي على مستوى المثلث."
+          },
+          {
+           "t": "Ethene",
+           "a": "الإيثين",
+           "d": "The carbon atoms of ethene are SP2 hybridized and trigonal planar. One electron is placed in each SP2 hybrid orbital and one electron remains in the 2P orbital.",
+           "da": "ذرات كربون الإيثين متهجنة SP2 وشكلها مثلث مستوٍ (trigonal planar). بيتحط إلكترون في كل أوربيتال SP2 هجين ويفضل إلكترون في أوربيتال 2p."
+          }
+         ]
+        },
+        {
+         "t": "SP hybridization",
+         "a": "تهجين SP",
+         "c": [
+          {
+           "t": "Recipe",
+           "a": "المعادلة",
+           "d": "Hybridizing one P orbital with one S orbital yields two SP orbitals.",
+           "da": "خلط أوربيتال P واحد مع أوربيتال S واحد بيدي أوربيتالين SP."
+          },
+          {
+           "t": "Shape",
+           "a": "الشكل",
+           "d": "Atoms that are SP hybridized orient the axes of their two SP orbitals in opposite directions, at an angle of 180 degrees.",
+           "da": "الذرات المتهجنة SP بتوجّه محاور أوربيتاليها في اتجاهين متعاكسين بزاوية 180 درجة."
+          },
+          {
+           "t": "Ethyne",
+           "a": "الإيثاين",
+           "d": "The triple bond is found in a class of compounds called alkynes. The carbon atoms of ethyne are SP hybridized and ethyne is a linear molecule.",
+           "da": "الرابطة الثلاثية موجودة في فئة مركبات اسمها الألكاينات (alkynes). ذرات كربون الإيثاين متهجنة SP والإيثاين جزيء خطي."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Bond lengths",
+       "a": "أطوال الروابط",
+       "c": [
+        {
+         "t": "The trend",
+         "a": "الاتجاه",
+         "d": "The carbon-carbon triple bond of ethyne is shorter than the carbon-carbon double bond of ethene, which in turn is shorter than the carbon-carbon single bond of ethane. Bond lengths are affected by the hybridization states of the carbon atoms involved.",
+         "da": "الرابطة الثلاثية كربون-كربون في الإيثاين أقصر من الرابطة المزدوجة في الإيثين، واللي هي أقصر من الرابطة الأحادية في الإيثان. أطوال الروابط بتتأثر بحالة التهجين بتاعة ذرات الكربون."
+        },
+        {
+         "t": "Why: s character",
+         "a": "السبب: نسبة الـ s",
+         "d": "The greater the S orbital character in one or both atoms, the shorter the bond, because S orbitals are spherical and have more electron density closer to the nucleus than P orbitals. The greater the P character, the longer the bond, because P orbitals are lobe-shaped with electron density extending away from the nucleus.",
+         "da": "كل ما تزيد نسبة خواص أوربيتال S في ذرة أو الاتنين، تقصر الرابطة، لأن أوربيتالات S كروية وكثافتها الإلكترونية أقرب للنواة من P. وكل ما تزيد نسبة P، تطول الرابطة، لأن أوربيتالات P فصوصية الشكل وكثافتها ممتدة بعيد عن النواة."
+        },
+        {
+         "t": "s character percentages",
+         "a": "نسب الـ s في كل هجين",
+         "d": "An SP hybrid orbital has 50% s character and 50% P character. An SP2 hybrid orbital has 33% s character and 67% P character. An SP3 hybrid orbital has 25% s character and 75% P character.",
+         "da": "الهجين SP فيه 50% خواص s و 50% خواص P. الهجين SP2 فيه 33% s و 67% P. الهجين SP3 فيه 25% s و 75% P."
+        },
+        {
+         "t": "Overall rule",
+         "a": "القاعدة العامة",
+         "d": "Bonds involving SP hybrids are shorter than those involving SP2 hybrids, which are shorter than those involving SP3 hybrids. This trend holds true for both C-C and C-H bonds.",
+         "da": "الروابط اللي فيها هجين SP أقصر من اللي فيها SP2، واللي هي أقصر من اللي فيها SP3. القاعدة دي شغالة لروابط C-C و C-H الاتنين."
+        },
+        {
+         "t": "Values from the slide figure",
+         "a": "القيم من رسمة الشريحة",
+         "d": "Ethyne: C-C triple bond 1.20 angstroms, C-H 1.06 angstroms, 180 degrees. Ethene: C-C double bond 1.34 angstroms, C-H 1.09 angstroms, angles 118 and 121 degrees. Ethane: C-C single bond 1.54 angstroms, C-H 1.10 angstroms, 109.5 degrees.",
+         "da": "الإيثاين: الرابطة الثلاثية 1.20 أنجستروم، C-H بـ 1.06 أنجستروم، 180 درجة. الإيثين: الرابطة المزدوجة 1.34 أنجستروم، C-H بـ 1.09 أنجستروم، الزوايا 118، 121 درجة. الإيثان: الرابطة الأحادية 1.54 أنجستروم، C-H بـ 1.10 أنجستروم، 109.5 درجة."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -12132,6 +12331,245 @@
         "هجين الرنين طاقته أقل من أي تركيب مساهم: الرنين بيثبت الجزيء أو الأيون، خصوصاً لو التراكيب مكافئة (تثبيت الرنين). مثال: تركيبا كيكوليه للبنزين وهجين رنينه."
        ]
       ]
+     }
+    ]
+   },
+   {
+    "subject": "general-chemistry",
+    "id": "lecture-2-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة التانية",
+    "title_en": "Lecture 2 Summary",
+    "terms": [
+     [
+      "Electron configuration",
+      "التوزيع الإلكتروني"
+     ],
+     [
+      "Degenerate orbitals",
+      "أوربيتالات متساوية الطاقة"
+     ],
+     [
+      "Aufbau principle",
+      "مبدأ أوفباو"
+     ],
+     [
+      "Pauli exclusion principle",
+      "مبدأ استبعاد باولي"
+     ],
+     [
+      "Hund's rule",
+      "قاعدة هوند"
+     ],
+     [
+      "Ground state",
+      "الحالة الأرضية"
+     ],
+     [
+      "Hybridization",
+      "التهجين"
+     ],
+     [
+      "SP3 hybridization",
+      "تهجين SP3"
+     ],
+     [
+      "SP2 hybridization",
+      "تهجين SP2"
+     ],
+     [
+      "SP hybridization",
+      "تهجين SP"
+     ],
+     [
+      "Trigonal planar",
+      "مثلث مستوٍ"
+     ],
+     [
+      "Bond length",
+      "طول الرابطة"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Relative orbital energies",
+      "a": "الطاقات النسبية للأوربيتالات",
+      "pts": [
+       [
+        "Electrons in 1s orbitals have the lowest energy because they are closest to the positive nucleus; 2s electrons are next lowest; the three 2p orbitals have equal but higher energy than 2s.",
+        "إلكترونات 1s عندها أقل طاقة لأنها أقرب للنواة الموجبة؛، 2s تاني أقل؛، أوربيتالات 2p التلاتة طاقتها متساوية لكن أعلى من 2s."
+       ],
+       [
+        "Orbitals of equal energy, like the three 2p orbitals, are called degenerate orbitals. With these relative energies plus a few rules we can write the electron configuration of any atom in the first two rows of the periodic table.",
+        "الأوربيتالات المتساوية في الطاقة، زي 2p التلاتة، اسمها أوربيتالات متساوية الطاقة (degenerate). بالطاقات النسبية دي مع شوية قواعد نقدر نكتب التوزيع الإلكتروني لأي ذرة في أول صفين من الجدول الدوري."
+       ]
+      ]
+     },
+     {
+      "t": "The three filling rules",
+      "a": "قواعد الملء التلاتة",
+      "pts": [
+       [
+        "Aufbau principle: orbitals are filled so the lowest energy ones fill first (Aufbau is German for \"building up\").",
+        "مبدأ أوفباو: الأوربيتالات بتتملى بحيث الأقل طاقة يتملى الأول (Aufbau ألماني معناها \"البناء\")."
+       ],
+       [
+        "Pauli exclusion principle: a maximum of two electrons per orbital, and only with paired spins; spins are shown as up or down arrows.",
+        "مبدأ استبعاد باولي: أقصى حاجة إلكترونين في الأوربيتال، وبشرط سبينات متزاوجة؛، السبينات بتترسم بأسهم لفوق أو لتحت."
+       ],
+       [
+        "Hund's rule: in degenerate orbitals, place one unpaired electron in each first so the repelling electrons stay farther apart, then pair them up.",
+        "قاعدة هوند: في الأوربيتالات المتساوية، حط إلكترون غير متزاوج في كل واحد الأول عشان الإلكترونات المتنافرة تفضل أبعد عن بعضها، وبعدين زاوجهم."
+       ]
+      ]
+     },
+     {
+      "t": "Ground state configurations",
+      "a": "التوزيعات الأرضية لعناصر الدورة التانية",
+      "pts": [
+       [
+        "Applying the rules to second-row elements gives the ground state configurations shown on the slide for B, C, N, O, F and Ne with 1s, 2s and 2p boxes.",
+        "تطبيق القواعد على عناصر الدورة التانية بيدي التوزيعات الأرضية اللي في الشريحة لـ B، C، N، O، F، Ne بمربعات 1s، 2s، 2p."
+       ]
+      ]
+     },
+     {
+      "t": "Hybridization and SP3",
+      "a": "التهجين و SP3",
+      "pts": [
+       [
+        "Hybridization is mixing atomic orbitals of different energies and shapes so they overlap into new hybrid orbitals of equal energies, suitable for pairing electrons to form bonds in valence bond theory. Simple s and p orbitals alone cannot model the tetravalent-tetrahedral carbon of methane.",
+        "التهجين هو خلط أوربيتالات ذرية مختلفة الطاقة والشكل عشان تتداخل وتكوّن أوربيتالات هجينة جديدة متساوية الطاقة، مناسبة لإزواج الإلكترونات وتكوين الروابط في نظرية رابطة التكافؤ. أوربيتالات s، p البسيطة لوحدها مش قادرة تمثل كربون الميثان رباعي التكافؤ رباعي الأوجه."
+       ],
+       [
+        "SP3: 1 S + 3 P orbitals give 4 SP3 orbitals. One 2s electron is promoted to the empty p orbital to give four unpaired electrons. The four SP3 axes point to the corners of a tetrahedron; the carbon of methane is SP3 and tetrahedral.",
+        "تهجين SP3: أوربيتال S واحد + 3 P بيدوا 4 أوربيتالات SP3. إلكترون من 2s بيترقى للأوربيتال p الفاضي فيدينا 4 إلكترونات غير متزاوجة. محاور SP3 الأربعة بتشاور على أركان رباعي الأوجه؛، كربون الميثان SP3 ورباعي الأوجه."
+       ],
+       [
+        "A C-H bond forms by overlap of a carbon SP3 hybrid orbital with a hydrogen 1s orbital, forming a carbon-hydrogen bond molecular orbital.",
+        "رابطة C-H بتتكون من تداخل أوربيتال SP3 الهجين بتاع الكربون مع 1s بتاع الهيدروجين فتكوّن أوربيتال جزيئي للرابطة."
+       ]
+      ]
+     },
+     {
+      "t": "SP2 and SP hybridization",
+      "a": "تهجين SP2 و SP",
+      "pts": [
+       [
+        "SP2: 1 S + 2 P give 3 SP2 orbitals with 1 p orbital left over. The three SP2 axes point to the corners of an equilateral triangle (120 degree angles), and the leftover p orbital is perpendicular to the plane. The carbons of ethene are SP2 and trigonal planar.",
+        "تهجين SP2: أوربيتال S واحد + 2 P بيدوا 3 أوربيتالات SP2 ويفضل p واحد من غير تهجين. محاور SP2 التلاتة بتشاور على أركان مثلث متساوي الأضلاع (زوايا 120 درجة)، والـ p الفاضي عمودي على المستوى. كربونات الإيثين SP2 ومثلثة مستوية."
+       ],
+       [
+        "SP: 1 P + 1 S yield 2 SP orbitals oriented in opposite directions at 180 degrees. The triple bond occurs in the alkynes; the carbons of ethyne are SP hybridized and the molecule is linear.",
+        "تهجين SP: أوربيتال P واحد + S واحد بيدوا أوربيتالين SP متوجهين في اتجاهين متعاكسين بزاوية 180 درجة. الرابطة الثلاثية موجودة في الألكاينات؛، كربونات الإيثاين SP والجزيء خطي."
+       ]
+      ]
+     },
+     {
+      "t": "Bond lengths and s character",
+      "a": "أطوال الروابط ونسبة الـ s",
+      "pts": [
+       [
+        "The ethyne C-C triple bond is shorter than the ethene C-C double bond, which is shorter than the ethane C-C single bond, because bond lengths depend on the hybridization states of the carbons.",
+        "الرابطة الثلاثية في الإيثاين أقصر من المزدوجة في الإيثين، واللي أقصر من الأحادية في الإيثان، لأن أطوال الروابط بتعتمد على حالة تهجين الكربونات."
+       ],
+       [
+        "More s character means a shorter bond (s orbitals are spherical with density close to the nucleus); more p character means a longer bond. SP has 50% s, SP2 has 33% s, SP3 has 25% s. So SP bonds are shorter than SP2, which are shorter than SP3, for both C-C and C-H bonds.",
+        "كل ما نسبة الـ s تزيد الرابطة تقصر (أوربيتالات s كروية وكثافتها قريبة من النواة)؛، وكل ما الـ p تزيد الرابطة تطول. SP فيه 50% s، SP2 فيه 33% s، SP3 فيه 25% s. يعني روابط SP أقصر من SP2 أقصر من SP3، في C-C و C-H الاتنين."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Molecule",
+         "الجزيء"
+        ],
+        [
+         "Hybridization",
+         "التهجين"
+        ],
+        [
+         "C-C bond",
+         "رابطة C-C"
+        ],
+        [
+         "C-H bond",
+         "رابطة C-H"
+        ],
+        [
+         "Angle",
+         "الزاوية"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Ethyne",
+          "الإيثاين"
+         ],
+         [
+          "SP",
+          "SP"
+         ],
+         [
+          "1.20 Å (triple)",
+          "1.20 أنجستروم (ثلاثية)"
+         ],
+         [
+          "1.06 Å",
+          "1.06 أنجستروم"
+         ],
+         [
+          "180°",
+          "180 درجة"
+         ]
+        ],
+        [
+         [
+          "Ethene",
+          "الإيثين"
+         ],
+         [
+          "SP2",
+          "SP2"
+         ],
+         [
+          "1.34 Å (double)",
+          "1.34 أنجستروم (مزدوجة)"
+         ],
+         [
+          "1.09 Å",
+          "1.09 أنجستروم"
+         ],
+         [
+          "118°, 121°",
+          "118، 121 درجة"
+         ]
+        ],
+        [
+         [
+          "Ethane",
+          "الإيثان"
+         ],
+         [
+          "SP3",
+          "SP3"
+         ],
+         [
+          "1.54 Å (single)",
+          "1.54 أنجستروم (أحادية)"
+         ],
+         [
+          "1.10 Å",
+          "1.10 أنجستروم"
+         ],
+         [
+          "109.5°",
+          "109.5 درجة"
+         ]
+        ]
+       ]
+      }
      }
     ]
    }
