@@ -40,11 +40,28 @@ body.pond-on #pondLayer{display:block}
 /* ---- timer page in pond mode: card floats on the water ---- */
 body.pond-on{background:#3fb5c8}
 body.pond-on .hd{background:rgba(24,78,78,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-body.pond-on #app{position:relative;z-index:2;padding-bottom:128px}
+body.pond-on #app{position:relative;z-index:2;padding-bottom:96px}
 body.pond-on .ft{display:none}
 body.pond-on .tm-modesw{max-width:520px;margin:0 auto 10px}
-body.pond-on .tm-card{background:linear-gradient(168deg,rgba(252,247,232,.97),rgba(242,229,195,.94));border:1px solid rgba(255,255,255,.8);border-radius:24px;box-shadow:0 18px 44px rgba(6,60,84,.34),0 1px 0 rgba(255,255,255,.85) inset;max-width:520px;margin:0 auto;position:relative}
+body.pond-on .tm-card{background:linear-gradient(168deg,rgba(252,247,232,.97),rgba(242,229,195,.94));border:1px solid rgba(255,255,255,.8);border-radius:24px;box-shadow:0 18px 44px rgba(6,60,84,.34),0 1px 0 rgba(255,255,255,.85) inset;max-width:520px;margin:0 auto;position:relative;padding:10px 12px 6px}
+body.pond-on .tm-time{font-size:29px;margin:2px 0 0}
+body.pond-on .tm-presets{margin:6px 0}
+body.pond-on .tm-ctrls{margin:2px 0}
+body.pond-on .tm-go{padding:8px 22px}
+body.pond-on .tm-rs{padding:8px 14px}
+body.pond-on .tm-sessw{margin-bottom:4px}
+body.pond-on .tm-m{padding:5px 2px;gap:8px}
+body.pond-on .tm-ic svg{width:auto;height:26px}
+body.pond-on .tm-mt .px{font-size:10px}
+body.pond-on .tm-ta{font-size:12.5px}
+body.pond-on .tm-td{font-size:11px}
+body.pond-on .tm-bar{height:5px}
+body.pond-on .tm-side .tm-peek{font-size:9px;padding:3px 6px}
 body.pond-on .tm-card::after{content:"";position:absolute;left:7%;right:7%;top:100%;height:52px;border-radius:50%;background:radial-gradient(ellipse at 50% 0,rgba(8,66,90,.30),rgba(8,66,90,0) 70%);filter:blur(7px);pointer-events:none}
-body.pond-on .tm-mils .tm-m,body.pond-on .tm-preset,body.pond-on .tm-rs{background:rgba(255,255,255,.55)}
+body.pond-on .tm-preset,body.pond-on .tm-rs{background:rgba(255,255,255,.55)}
+body.pond-on #pondLayer #dock{align-items:flex-end;padding:0 14px calc(14px + env(safe-area-inset-bottom,0px)) 14px;gap:0}
+body.pond-on #pondLayer #menuTog{display:none}
+body.pond-on #pondLayer #panel{max-width:min(100%,360px)}
+body.pond-on #pondLayer #songs{max-height:52vh;overflow:auto}
 body.pond-on .tm-modesw .tm-mbtn{border:1px solid rgba(255,255,255,.55);background:rgba(242,229,195,.28);color:#fff;text-shadow:0 1px 2px rgba(6,60,84,.45)}
 body.pond-on .tm-modesw .tm-mbtn.on{background:#F2E5C3;color:#184E4E;text-shadow:none}
