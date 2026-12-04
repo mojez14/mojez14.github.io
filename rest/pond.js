@@ -135,6 +135,6 @@ function frame(t){var dt=Math.min(.05,(t-last)/1000);acc+=t-last;last=t;fcount++
  requestAnimationFrame(frame)}
 document.getElementById('forms').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.id==='songBtn')return;var m=b.getAttribute('data-m');mode=m;if(m!=='auto')cur=m;else{si=0;cur='free';modeAt=performance.now()}
  [].forEach.call(this.children,function(c){if(c.id!=='songBtn')c.classList.toggle('on',c===b)})});
-window.__pond={AU:AU,fish:fish,mode:function(){return cur},n:function(){return N},low:function(){return LOW}};
+window.__pond={sim:function(sec){var t0=performance.now();for(var i=0;i<sec*30;i++){var t=t0+i*33;fish.forEach(function(k){step(k,.033,t)})}},nolow:function(){LOW=false;acc=-1e9},AU:AU,fish:fish,mode:function(){return cur},n:function(){return N},low:function(){return LOW}};
 addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 })();
