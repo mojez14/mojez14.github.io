@@ -118,6 +118,7 @@ function style(){
 '#spSr{display:flex;gap:6px;padding:10px 14px 0}'+
 '#spSr input{flex:1;min-width:0;min-height:40px;border:1px solid rgba(23,59,54,.24);border-radius:11px;padding:0 10px;background:#F6EDD5;color:inherit;font:700 .84rem Cairo,sans-serif}'+
 '#spSr button{min-height:40px;padding:0 14px;border:0;border-radius:11px;background:#173B36;color:#F2E5C3;font:800 .82rem Cairo,sans-serif}'+
+ '#spTap{display:block;width:calc(100% - 28px);margin:2px 14px 6px;min-height:44px;border:0;border-radius:12px;background:#2f6b3a;color:#fff;font:800 .82rem Cairo,sans-serif;padding:6px 10px}#spTap[hidden]{display:none}'+
  '#spPp,#spNx{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid rgba(23,59,54,.2);background:#173B36;color:#F2E5C3;font:900 .95rem Cairo,sans-serif}'+
  '#spNx{background:#F6EDD5;color:#173B36}'+
  '#spTtl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}'+
@@ -153,12 +154,13 @@ function build(){
  '<div id="spSeek"><span id="spCur">0:00</span><input id="spSk" type="range" min="0" max="1000" value="0" step="1" aria-label="'+T('مكان الأغنية','Track position')+'"><span id="spDur">0:00</span></div>'+
  '<div id="spCtl"><button type="button" id="spPv" aria-label="'+T('اللي فاتت','Previous')+'">&#9198;</button><button type="button" id="spPp" aria-label="'+T('تشغيل','Play')+'">&#9654;</button><button type="button" id="spNx" aria-label="'+T('اللي بعدها','Next')+'">&#9197;</button></div>'+
  '<label id="spVol"><span>'+T('الصوت','Vol')+'</span><input id="spVr" type="range" min="0" max="100" step="1"></label>'+
- '<div id="spErr" hidden></div><div id="spList"></div><button type="button" id="spAdd">+ '+T('من جهازك','From your device')+'</button></div>';
+ '<button type="button" id="spTap" hidden></button><div id="spErr" hidden></div><div id="spList"></div><button type="button" id="spAdd">+ '+T('من جهازك','From your device')+'</button></div>';
  document.body.appendChild(ov);
  els={ttl:ov.querySelector('#spTtl b'),art:ov.querySelector('#spTtl span'),pp:ov.querySelector('#spPp'),list:ov.querySelector('#spList'),sk:ov.querySelector('#spSk'),cur:ov.querySelector('#spCur'),dur:ov.querySelector('#spDur'),vr:ov.querySelector('#spVr')};
  ov.querySelector('#spScrim').addEventListener('click',close);
  ov.querySelector('#spX').addEventListener('click',close);
  ov.querySelector('#spGo').addEventListener('click',ytDoSearch);
+ ov.querySelector('#spTap').addEventListener('click',ytTapGo);
  ov.querySelector('#spQ').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();ytDoSearch()}});
  ov.querySelector('#spPp').addEventListener('click',function(){var on=!!(au&&!au.paused&&cur);tap(on?'pause':'play')});
  ov.querySelector('#spNx').addEventListener('click',function(){tap('next')});
@@ -270,14 +272,19 @@ function ytBad(){note(T('الفيديو ده مش بيشتغل جوه الموق
 function ytApply(m){
  if(!m||!m.id)return;ytCur={id:m.id,title:m.title||T('أغنية من يوتيوب','YouTube song')};
  if(au){try{au.pause()}catch(e){}}
- setName(ytCur.title,'يوتيوب · شغال على التليفونين');render();paint();
+ setName(ytCur.title,'يوتيوب · شغال على التليفونين');render();paint();var tb=document.getElementById('spTap');if(tb)tb.hidden=true;
  ytMake(function(){
   var skip=(m.at&&Math.abs(Date.now()-m.at)<3000&&m.playing)?(Date.now()-m.at)/1000:0;
   var pos=Math.max(0,(m.pos||0)+skip),vid='';
   try{vid=(ytP.getVideoData&&ytP.getVideoData().video_id)||''}catch(e){}
   try{if(vid!==m.id)ytP.loadVideoById({videoId:m.id,startSeconds:pos});else ytP.seekTo(pos,true)}catch(e){}
   setTimeout(function(){try{if(m.playing===false)ytP.pauseVideo();else ytP.playVideo()}catch(e){}},450);
-  setTimeout(function(){if(ytCur&&m.playing!==false&&!ytOn())note(T('دوس ▶ مرة عشان الصوت يشتغل على التليفون ده','Tap ▶ once so the sound starts on this phone'))},2600)})}
+  setTimeout(function(){if(ytCur&&m.playing!==false&&!ytOn())ytTapShow()},2600)})}
+function ytTapShow(){var b=document.getElementById('spTap');if(!b||!ov)return;
+ b.hidden=false;b.textContent=T('دوس هنا مرة عشان الصوت يشتغل على التليفون ده','Tap here once so the sound starts on this phone')}
+function ytTapGo(){var b=document.getElementById('spTap');if(b)b.hidden=true;
+ try{ytP.playVideo()}catch(e){}
+ if(ytCur&&!remote)act({a:'yt',id:ytCur.id,title:ytCur.title,pos:ytPos(),playing:true,at:Date.now()})}
 function ytPick(id,title){
  ytCur={id:id,title:title||''};ytApply({id:id,title:title,pos:0,playing:true,at:Date.now()});
  if(!remote)act({a:'yt',id:id,title:title,pos:0,playing:true,at:Date.now()})}
