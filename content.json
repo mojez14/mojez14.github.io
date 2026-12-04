@@ -2841,6 +2841,311 @@
       }
      ]
     }
+   },
+   {
+    "title": "المحاضرة الرابعة",
+    "title_en": "Lecture 4",
+    "type": "map",
+    "subject": "anatomy",
+    "id": "lecture-4",
+    "tree": {
+     "t": "Anatomy: Lecture 4",
+     "a": "أناتومي: المحاضرة الرابعة",
+     "c": [
+      {
+       "t": "Classification of the muscles",
+       "a": "تصنيف العضلات",
+       "c": [
+        {
+         "t": "A. Cardiac muscle (striated, involuntary)",
+         "a": "أ. العضلة القلبية (مخططة، لا إرادية)",
+         "d": "Mainly forms the heart myocardium. Involuntary, capable of uninterrupted rhythmical, inherent and regular contraction. The rhythmical contraction is a myogenic property, but the rate is controlled by the autonomic nervous system (sympathetic and parasympathetic). Structurally it shows cross striations and its fibers branch and unite; the myofibrils show white and dark bands separated at regular intervals by the intercalated discs. The highly specialized cardiac muscle shows no evidence of regeneration after injury.",
+         "da": "بتكوّن أساساً عضلة القلب (myocardium). لا إرادية، قادرة على انقباض إيقاعي منتظم ذاتي من غير توقف. الإيقاع ده خاصية عضلية ذاتية (myogenic) لكن معدل الانقباض بيتحكم فيه الجهاز العصبي الذاتي (السمبثاوي والباراسمبثاوي). تركيبياً عليها خطوط عرضية (striations) وأليافها بتتفرع وتتحد، واللييفات العضلية (myofibrils) عليها حزم فاتحة وغامقة بتتفصل على مسافات منتظمة بالأقراص البينية (intercalated discs). والعضلة القلبية عالية التخصص مبيناش عليها أي تجدد بعد الإصابة."
+        },
+        {
+         "t": "B. Smooth muscles (visceral, involuntary, unstriated)",
+         "a": "ب. العضلات الملساء (حشوية، لا إرادية، غير مخططة)",
+         "d": "Like cardiac muscles they are involuntary (sustained rhythmical contractions by their inherent myogenic property). They respond slowly to nerve stimuli, being less dependent on the nervous system, but their myogenic activity is controlled by the autonomic nervous system. The cells are spindle shaped with centrally located nuclei and contain fine myofibrils giving fine longitudinal striations.",
+         "da": "زي العضلة القلبية، لا إرادية (انقباضات إيقاعية مستدامة بخاصية ذاتية). بتستجيب ببطء للمنبهات العصبية لأن اعتمادها على الجهاز العصبي أقل، لكن نشاطها الذاتي بيتحكم فيه الجهاز العصبي الذاتي. خلاياها مغزلية الشكل (spindle) نواتها في المنتصف، وفيها لييفات عضلية دقيقة بتديها خطوطاً طولية دقيقة.",
+         "c": [
+          {
+           "t": "Arrangement in viscera",
+           "a": "الترتيب في الأحشاء",
+           "d": "In the walls of the viscera they are usually arranged into circular and longitudinal layers. In certain functional areas they thicken to form sphincters that regulate the flow of visceral contents, e.g. the pylorus of the stomach and the ileocaecal valve.",
+           "da": "في جدران الأحشاء بتترتب غالباً في طبقات دائرية وطولية. وفي مناطق وظيفية معينة بتتسمك مكوّنة عاصرات (sphincters) بتنظم مرور محتويات الأحشاء، مثل البواب (pylorus) في المعدة والصمام اللفائفي الأعوري (ileocaecal valve)."
+          },
+          {
+           "t": "Functions",
+           "a": "الوظايف",
+           "d": "Visceral muscles adjust the internal environment by providing motive power in digestion, circulation, secretion and excretion, or by limiting or stopping the flow of contents. In the skin, smooth muscles regulate body temperature by controlling the activity of the sweat glands.",
+           "da": "العضلات الحشوية بتظبط البيئة الداخلية بتوفير القوة المحركة في الهضم والدورة الدموية والإفراز والإخراج، أو بتقييد أو وقف مرور المحتويات. وفي الجلد العضلات الملساء بتنظم درجة حرارة الجسم بالتحكم في نشاط الغدد العرقية."
+          }
+         ]
+        },
+        {
+         "t": "C. Skeletal muscles (somatic, striated, voluntary)",
+         "a": "ج. العضلات الهيكلية (جسمية، مخططة، إرادية)",
+         "d": "The muscles that produce the movements of the skeleton and keep the balance of the body. It is the red meat of the butcher and the muscles dissected in the anatomy hall.",
+         "da": "العضلات اللي بتنتج حركات الهيكل العظمي وبتحافظ على اتزان الجسم. وهي اللحمة الحمرا عند الجزار والعضلات اللي بتتشرح في مدرج التشريح."
+        }
+       ]
+      },
+      {
+       "t": "Comparison of the three muscle types",
+       "a": "مقارنة بين أنواع العضلات الثلاثة",
+       "d": "Smooth vs cardiac vs skeletal: cell shape, nucleus, contraction, sarcomeres, cell junctions, regeneration, nerve fibers and connective tissue (full table in the summary).",
+       "da": "ملساء مقابل قلبية مقابل هيكلية: شكل الخلية والنواة والانقباض والساركوميرات والوصلات الخلوية والتجدد والأعصاب والنسيج الضام (الجدول كامل في الملخص)."
+      },
+      {
+       "t": "Pattern of arrangement of muscle fibers",
+       "a": "نمط ترتيب الألياف العضلية",
+       "c": [
+        {
+         "t": "A. Parallel fibers",
+         "a": "أ. ألياف متوازية",
+         "d": "This arrangement gives the muscle the maximal degree of contraction, shortening by one third to one half of their resting length, so muscles with parallel fibers cause greater movement than those with oblique fibers. The contraction displaces the skeletal structure to which the muscle is attached, producing a movement.",
+         "da": "الترتيب ده بيدي العضلة أقصى درجة انقباض، بتقصر بمقدار تلت لنص طولها وقت الراحة، فالعضلات ذات الألياف المتوازية بتعمل حركة أكبر من ذات الألياف المائلة. والانقباض بيحرك التركيب الهيكلي اللي العضلة متصلة بيه منتجاً الحركة.",
+         "c": [
+          {
+           "t": "1. Strap muscle, e.g. sartorius",
+           "a": "١. عضلة شريطية (strap)، مثل الخياطية (sartorius)"
+          },
+          {
+           "t": "2. Strap with tendinous intersection, e.g. rectus abdominis",
+           "a": "٢. شريطية بها تقاطع وترى، مثل المستقيمة البطنية (rectus abdominis)"
+          },
+          {
+           "t": "3. Rhomboid muscle, e.g. rhomboideus",
+           "a": "٣. معينة الشكل (rhomboid)، مثل المعينة (rhomboideus)"
+          },
+          {
+           "t": "4. Fusiform",
+           "a": "٤. مغزلية الشكل (fusiform)"
+          }
+         ]
+        },
+        {
+         "t": "B. Oblique fibers (pennate muscles)",
+         "a": "ب. ألياف مائلة (عضلات ريشية pennate)",
+         "d": "Muscles whose fibers run obliquely to the line of pull are called pennate muscles.",
+         "da": "العضلات اللي أليافها بتميل على خط الشد اسمها العضلات الريشية (pennate).",
+         "c": [
+          {
+           "t": "1. Unipennate: fibers converge toward one side of the tendon, e.g. extensor digitorum longus",
+           "a": "١. أحادية الريش (unipennate): الألياف بتتجمع ناحية جانب واحد من الوتر، مثل الباسطة الطويلة للأصابع (extensor digitorum longus)"
+          },
+          {
+           "t": "2. Bipennate: fibers attached on both sides of the tendon, e.g. rectus femoris",
+           "a": "٢. ثنائية الريش (bipennate): الألياف متصلة بجانبي الوتر، مثل المستقيمة الفخذية (rectus femoris)"
+          },
+          {
+           "t": "3. Multipennate: a series of bipennate muscles lying alongside one another, or with the tendon in the center and fibers passing to it from all sides (centropennate)",
+           "a": "٣. متعددة الريش (multipennate): مجموعة عضلات ثنائية الريش جنب بعض، أو الوتر في المنتصف والألياف بتيجي عليه من كل الجهات (centropennate)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Shape and form of skeletal muscles",
+       "a": "شكل العضلات الهيكلية",
+       "c": [
+        {
+         "t": "Forms",
+         "a": "الأشكال",
+         "d": "Muscles may be rectangular, quadrate, rhomboid, triangular, rounded or flat. A muscle may be fusiform and its fleshy part is called a belly; when two bellies are connected by an intermediate tendon they form a digastric muscle.",
+         "da": "العضلات ممكن تبقى مستطيلة أو مربعة أو معينة أو مثلثة أو مدورة أو مفلطحة. وممكن تبقى مغزلية وجزءها اللحمي اسمه البطن (belly)؛ ولما بطنين يتصلوا بوتر وسيط بيكوّنوا العضلة ذات البطنين (digastric)."
+        },
+        {
+         "t": "Heads",
+         "a": "الرؤوس",
+         "d": "A muscle may arise by one head (unicipital), two heads (bicipital), three heads (tricipital) or four heads (quadricipital).",
+         "da": "العضلة ممكن تنشأ برأس واحد (unicipital) أو رأسين (bicipital) أو تلاتة (tricipital) أو أربعة (quadricipital)."
+        },
+        {
+         "t": "Sphincter",
+         "a": "العاصرة",
+         "d": "A muscle disposed around an opening, constricting or closing it, is called a sphincter.",
+         "da": "العضلة اللي بتحيط بفتحة بتضيقها أو بتقفلها اسمها عاصرة (sphincter)."
+        }
+       ]
+      },
+      {
+       "t": "Color of skeletal muscle",
+       "a": "لون العضلة الهيكلية",
+       "d": "The color varies according to the activity and position of the muscle; it may be red or white, but transitional forms also exist. Both may exist separately, but a single muscle may contain both together.",
+       "da": "اللون بيختلف حسب نشاط العضلة ومكانها؛ ممكن تبقى حمرا أو بيضا، وفيه أشكال وسيطة. وممكن الاتنين يوجدوا منفصلين، لكن ممكن عضلة واحدة تحتوي الاتنين معاً.",
+       "c": [
+        {
+         "t": "A. Red muscles",
+         "a": "أ. العضلات الحمرا",
+         "d": "Their red colour is due to the myoglobin pigment. More granular, less striated, contain less myofibrils than white muscles. Slowly contracting but sustain contractions for long periods. More vascular. Their myoglobin extracts oxygen from blood hemoglobin and passes it to the contractile elements, acting as an oxygen store for sustained contractions. Usually deeply seated, with slow response to stimuli, such as the postural muscles that keep the balance.",
+         "da": "لونها الأحمر بسبب صبغة الميوجلوبين (myoglobin). أكثر تحبباً وأقل تخططاً وفيها لييفات أقل من البيضا. بتنقبض ببطء لكن بتستحمل الانقباض لفترات طويلة. وأكثر إرواءً بالدم (vascular). الميوجلوبين بيسحب الأكسجين من هيموجلوبين الدم وبيعديه للعناصر المنقبضة، فبيشتغل كمخزن أكسجين للانقباضات المستدامة. غالباً عميقة المكان واستجابتها بطيئة، زي العضلات الوضعية (postural) اللي بتحافظ على الاتزان."
+        },
+        {
+         "t": "B. White muscles",
+         "a": "ب. العضلات البيضا",
+         "d": "Elaborate and superficially set. They contract strongly and briskly but get fatigued very quickly, e.g. the gastrocnemius muscle of the leg and bird muscles.",
+         "da": "متقنة وسطحية المكان. بتنقبض بقوة وسرعة لكن بتتعب بسرعة كبيرة، مثل عضلة الساق الخلفية (gastrocnemius) وعضلات الطيور."
+        }
+       ]
+      },
+      {
+       "t": "Attachments of skeletal muscles",
+       "a": "اتصالات العضلات الهيكلية",
+       "d": "Each muscle has at least two attachments: the origin (less mobile, more proximal) and the insertion (more mobile, more distal).",
+       "da": "كل عضلة ليها على الأقل اتصالين: المنشأ (origin) الأقل حركة والأقرب، والمدغم (insertion) الأكثر حركة والأبعد.",
+       "c": [
+        {
+         "t": "1. Tendons",
+         "a": "١. الأوتار (tendons)",
+         "d": "Rounded, cord or band-like collagenous tissue at the ends of muscles, by which they attach to bones. Formed by fusion of the peri- and endomysial sheaths of the muscle fibers. May be internal (inside the muscle) or external (on the surface).",
+         "da": "نسيج كولاجيني مستدير أو حبلي أو شريطي في أطراف العضلات بيتحصل بيه الاتصال بالعظام. بيتكوّن من التحام أغماد البيري- والإندوميزيوم للألياف العضلية. وممكن يكون داخلي (جوّه العضلة) أو خارجي (على السطح).",
+         "c": [
+          {
+           "t": "Change of pull direction",
+           "a": "تغيير اتجاه الشد",
+           "d": "They can change the direction of pull of the muscle by turning around a bony prominence, a pulley or a trochlea, or deep to a retinaculum.",
+           "da": "الأوتار بتقدر تغيّر اتجاه شد العضلة بالالتفاف حوالين بروز عظمي أو بكرة (trochlea) أو تحت قيد (retinaculum)."
+          },
+          {
+           "t": "Leverage and angular movement",
+           "a": "الروافع والحركة الزاوية",
+           "d": "The tendon decreases the leverage action of the muscle, but at the same time increases the angular movement produced by it.",
+           "da": "الوتر بيقلل تأثير الرافعة للعضلة، لكن في نفس الوقت بيزود الحركة الزاوية اللي بتنتجها."
+          },
+          {
+           "t": "Sesamoid elements",
+           "a": "العناصر السمسمية",
+           "d": "Tendons of some muscles may develop sesamoid elements (fibrous, cartilaginous or bony) to minimize friction and prevent occlusion of the vessels inside.",
+           "da": "أوتار بعض العضلات ممكن تكوّن عناصر سمسمية (ليفية أو غضروفية أو عظمية) تقلل الاحتكاك وتمنع انسداد الأوعية اللي جواها."
+          }
+         ]
+        },
+        {
+         "t": "2. Aponeurosis",
+         "a": "٢. السفاق (aponeurosis)",
+         "d": "A thin but strong flat sheet of fibrous tissue which represents the attachment of flattened muscles, e.g. the oblique muscles of the abdomen.",
+         "da": "صفيحة ليفية مفلطحة رفيعة لكن قوية، بتمثل اتصال العضلات المفلطحة، مثل العضلات المائلة للبطن."
+        },
+        {
+         "t": "3. Raphe",
+         "a": "٣. الرفاء (raphe)",
+         "d": "An interdigitation of the short tendinous ends of muscle fiber sheets, e.g. the pharyngeal raphe and the mylohyoid raphe; it may be an interdigitation of wide and long tendinous ends, e.g. the raphe between the abdominal muscles (linea alba).",
+         "da": "تداخل الأطراف الوترية القصيرة لصفائح ألياف العضلات، مثل رفاء البلعوم (pharyngeal) ورفاء العضلة الفكية اللامية (mylohyoid)؛ وممكن يكون تداخلاً لأطراف وترية عريضة وطويلة، مثل الرفاء بين عضلات البطن (الخط الأبيض linea alba)."
+        }
+       ]
+      },
+      {
+       "t": "Functional classification of muscles",
+       "a": "التصنيف الوظيفي للعضلات",
+       "c": [
+        {
+         "t": "A. Flexor: decreases the angle between the articulating skeletal segments",
+         "a": "أ. قابضة (flexor): بتقلل الزاوية بين القطع الهيكلية المتفصلة"
+        },
+        {
+         "t": "B. Extensor: increases the angle between the articulating skeletal segments",
+         "a": "ب. باسطة (extensor): بتزود الزاوية بين القطع الهيكلية المتفصلة"
+        },
+        {
+         "t": "C. Adductor: pulls a limb towards the median plane; mostly on the medial side of the joint",
+         "a": "ج. مقرّبة (adductor): بتشد الطرف ناحية المستوى المنصف؛ غالباً على الجانب الأنسي للمفصل"
+        },
+        {
+         "t": "D. Abductor: moves the limb away from the median plane; mostly on the lateral side of the joint",
+         "a": "د. مبعّدة (abductor): بتحرك الطرف بعيداً عن المستوى المنصف؛ غالباً على الجانب الوحشي للمفصل"
+        },
+        {
+         "t": "E. Sphincter: surrounds a natural opening (eye, mouth, anus); may be striated (orbicularis oculi) or smooth (pyloric sphincter of the stomach)",
+         "a": "هـ. عاصرة (sphincter): بتحيط بفتحة طبيعية (العين، الفم، الشرج)؛ ممكن تبقى مخططة (مثل العضلة الدائرية للعين orbicularis oculi) أو ملساء (مثل عاصرة البواب في المعدة)"
+        },
+        {
+         "t": "F. Cutaneous: developed in the superficial fascia underneath the skin; responsible for skin movement, e.g. cutaneous trunci",
+         "a": "و. جلدية (cutaneous): بتتكوّن في اللفافة السطحية تحت الجلد؛ مسؤولة عن حركة الجلد، مثل الجلدية الجذعية (cutaneous trunci)"
+        },
+        {
+         "t": "G. Articular: attached to the joint capsule and tenses it during the action of the joint (mainly flexion) to prevent its crushing between the surfaces of the articulating bones, e.g. articularis coxae and articularis humeri",
+         "a": "ز. مفصلية (articular): متصلة بمحفظة المفصل وبتشدها أثناء حركة المفصل (غالباً الثني) عشان تمنع انحشارها بين أسطح العظام المتفصلة، مثل المفصلية الوركية (articularis coxae) والمفصلية العضدية (articularis humeri)"
+        }
+       ]
+      },
+      {
+       "t": "How a skeletal muscle acts",
+       "a": "طرق عمل العضلة الهيكلية",
+       "c": [
+        {
+         "t": "1. Prime mover (agonist)",
+         "a": "١. المحرك الرئيسي (prime mover / agonist)",
+         "d": "The chief muscle (or member of a chief group) responsible for a particular movement, e.g. the quadriceps femoris is the prime mover in extending the stifle joint.",
+         "da": "العضلة الرئيسية (أو عضو في مجموعة رئيسية) المسؤولة عن حركة معينة، مثل العضلة رباعية الرؤوس الفخذية (quadriceps femoris) اللي هي المحرك الرئيسي في بسط مفصل الـ stifle."
+        },
+        {
+         "t": "2. Antagonist",
+         "a": "٢. المضاد (antagonist)",
+         "d": "Any muscle that opposes the action of the prime mover, e.g. the biceps femoris opposes the quadriceps femoris when the stifle joint is extended.",
+         "da": "أي عضلة بتعارض عمل المحرك الرئيسي، مثل ذات الرأسين الفخذية (biceps femoris) اللي بتعارض رباعية الرؤوس عند بسط مفصل الـ stifle."
+        },
+        {
+         "t": "3. Synergist",
+         "a": "٣. المتعاون (synergist)",
+         "d": "Groups of muscles that prevent unwanted movement in intermediate joints when the prime mover crosses a number of joints before reaching the joint of its main action. They contract and stabilize the intermediate joints, e.g. the flexor and extensor muscles of the carpus contract to fix the carpal joint so the long flexor and extensor muscles of the digits work efficiently.",
+         "da": "مجموعات عضلات بتمنع الحركة غير المرغوبة في المفاصل الوسيطة لما المحرك الرئيسي بيعدي على مفاصل كتير قبل ما يوصل لمفصل عمله الرئيسي. بتنقبض وبتثبت المفاصل الوسيطة، مثل قوابض وباسطات الرسغ اللي بتنقبض تثبت مفصل الرسغ عشان قوابض وباسطات الأصابع الطويلة تشتغل بكفاءة."
+        },
+        {
+         "t": "NB: one muscle, several joints",
+         "a": "ملحوظة: عضلة واحدة وأكثر من مفصل",
+         "d": "From the figure on the forelimb: the biceps brachii extends the shoulder and flexes the elbow; the triceps have the same insertion but different origins, the long head of the triceps flexes the shoulder and extends the elbow, while the other heads extend the elbow only.",
+         "da": "من شكل الطرف الأمامي في المحاضرة: العضلة ذات الرأسين العضدية (biceps brachii) بتبسط الكتف وبتثني الكوع؛ والثلاثية الرؤوس (triceps) ليها نفس المدغم لكن مناشئ مختلفة: الرأس الطويلة بتثني الكتف وبتبسط الكوع، وباقي الرؤوس بتبسط الكوع بس."
+        }
+       ]
+      },
+      {
+       "t": "Synovial structures",
+       "a": "التراكيب الزلالية",
+       "c": [
+        {
+         "t": "1. Fascia",
+         "a": "١. اللفافة (fascia)",
+         "d": "Superficial fascia (hypodermis or subcutis): loose connective tissue immediately deep to the skin; it covers the deep fascia. Deep fascia: a tough sheet of irregular dense connective tissue that often ensheathes the skeletal muscles; it dips between the muscles and continues with the connective tissue of the intramuscular septa and between the muscle fibers, and attaches in places to the skeleton. In some areas muscles have extensive attachments to the deep fascia, e.g. the biceps femoris.",
+         "da": "اللفافة السطحية (hypodermis): نسيج ضام مرخي تحت الجلد مباشرة، وبتغطي اللفافة العميقة. اللفافة العميقة: صفيحة قوية من نسيج ضام كثيف غير منتظم بتغلف العضلات الهيكلية غالباً؛ بتنزل بين العضلات ومتصلة بنسيج الحواجز داخل العضلات وبين الألياف، وبتتصل في أماكن بالهيكل. وفي أماكن معينة عضلات ليها اتصالات واسعة باللفافة العميقة، مثل ذات الرأسين الفخذية."
+        },
+        {
+         "t": "Retinaculae (annular ligaments)",
+         "a": "الأقيدة (retinaculae / الأربطة الحلقية)",
+         "d": "Fibrous structures for holding tendons and their sheaths in place; continuous at either end with the periosteum of bone. Very evident on the dorsal surface of the carpus and tarsus and on the palmar and plantar aspects of the phalangeal regions. Sometimes they connect the sides of a groove in the skeleton to make a definite tunnel or canal, as by the fascia between the accessory carpal bone and the medial side of the carpus, forming the carpal canal.",
+         "da": "تراكيب ليفية بتثبت الأوتار وأغمادها في مكانها؛ متصلة من الطرفين بسمحاق العظم. واضحة جداً على السطح الظهري للرسغ والرصغ وعلى الناحيتين الراحية والأخمصية لمناطق السلاميات. وأحياناً بتوصل جانبي أخدود في الهيكل مكوّنة نفقاً أو قناة محددة، زي اللفافة بين العظمة الرسغية الإضافية والجانب الأنسي للرسغ مكوّنة القناة الرسغية (carpal canal)."
+        },
+        {
+         "t": "2. Bursa",
+         "a": "٢. الكيس الزلالي (bursa)",
+         "d": "Simply a synovial sac located between two structures that tend to rub against each other; it contains synovial fluid for lubrication. Commonly located close to joints and may connect with the joint cavity. May be permanent (mainly subtendinous and subligamentous) or acquired (mainly subcutaneous).",
+         "da": "ببساطة كيس زلالي موجود بين تركيبين بيحتكوا ببعض؛ فيه سائل زلالي للتزليق. غالباً قريب من المفاصل وممكن يتصل بالتجويف المفصلي. وممكن يكون دائم (غالباً تحت الوترية وتحت الرباطية) أو مكتسب (غالباً تحت الجلدية).",
+         "c": [
+          {
+           "t": "a. Subcutaneous: between skin and underlying bone, e.g. between the skin and the olecranon tuberosity of the ulna",
+           "a": "أ. تحت جلدية: بين الجلد والعظم اللي تحته، مثل ما بين الجلد وحدبة الزند الزجية (olecranon)"
+          },
+          {
+           "t": "b. Subtendinous: between a muscle tendon and bone, e.g. the bicipital bursa between the tendon of biceps brachii and the humerus",
+           "a": "ب. تحت وترية: بين وتر عضلة وعظمة، مثل الكيس الزلالي لذات الرأسين (bicipital bursa) بين وتر العضدية ذات الرأسين وعظمة العضد"
+          },
+          {
+           "t": "c. Subligamentous: between a ligament and bone, e.g. the atlantal bursa between the nuchal ligament and the atlas",
+           "a": "ج. تحت رباطية: بين رباط وعظمة، مثل الكيس الأطلسي (atlantal bursa) بين الرباط القفوي والفقرة الأطلس"
+          }
+         ]
+        },
+        {
+         "t": "3. Synovial sheath",
+         "a": "٣. الغمد الزلالي (synovial sheath)",
+         "d": "A long tubular bursa that surrounds a muscle tendon. Occurs where tendons pass for a long distance under ligaments or retinacula and through osseofibrous tunnels. Its function is to reduce friction between the tendon and its surrounding structures. Common in the carpal and tarsal regions and on the palmar and plantar aspects of the fetlock and pastern joints.",
+         "da": "كيس زلالي أنبوبي طويل بيحيط بوتر العضلة. بيوجد لما الأوتار تعدي مسافة طويلة تحت أربطة أو أقيدة وعبر أنفاق عظمية ليفية. وظيفته تقليل الاحتكاك بين الوتر والتراكيب المحيطة بيه. شائع في منطقتي الرسغ والرصغ وعلى الناحيتين الراحية والأخمصية لمفصلي الـ fetlock والـ pastern."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -5294,6 +5599,560 @@
          [
           "Pastern and coffin joints.",
           "مفصلا الـ pastern والـ coffin."
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "subject": "anatomy",
+    "id": "lecture-4-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الرابعة",
+    "title_en": "Lecture 4 summary",
+    "terms": [
+     [
+      "Myology",
+      "علم العضلات"
+     ],
+     [
+      "Cardiac / Smooth / Skeletal",
+      "قلبية / ملساء / هيكلية"
+     ],
+     [
+      "Striated / Unstriated",
+      "مخططة / غير مخططة"
+     ],
+     [
+      "Voluntary / Involuntary",
+      "إرادية / لا إرادية"
+     ],
+     [
+      "Myogenic",
+      "ذاتية المنشأ (خاصية عضلية)"
+     ],
+     [
+      "Intercalated discs",
+      "الأقراص البينية (في العضلة القلبية)"
+     ],
+     [
+      "Pennate (uni/bi/multi)",
+      "ريشية (أحادية/ثنائية/متعددة)"
+     ],
+     [
+      "Belly / Digastric",
+      "البطن / ذات البطنين"
+     ],
+     [
+      "Origin / Insertion",
+      "المنشأ / المدغم"
+     ],
+     [
+      "Tendon / Aponeurosis / Raphe",
+      "الوتر / السفاق / الرفاء"
+     ],
+     [
+      "Agonist / Antagonist / Synergist",
+      "المحرك الرئيسي / المضاد / المتعاون"
+     ],
+     [
+      "Fascia / Retinaculum / Bursa / Synovial sheath",
+      "اللفافة / القيد / الكيس الزلالي / الغمد الزلالي"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Classification of the muscles",
+      "a": "تصنيف العضلات",
+      "pts": [
+       [
+        "A. Cardiac muscle (striated, involuntary): mainly forms the heart myocardium. Involuntary, capable of uninterrupted rhythmical, inherent and regular contraction. The rhythmical contraction is a myogenic property, but the rate of contraction is controlled by the autonomic nervous system (sympathetic and parasympathetic).",
+        "أ. العضلة القلبية (مخططة، لا إرادية): بتكوّن أساساً عضلة القلب (myocardium). لا إرادية، قادرة على انقباض إيقاعي منتظم ذاتي من غير توقف. الإيقاع خاصية عضلية ذاتية (myogenic)، لكن معدل الانقباض بيتحكم فيه الجهاز العصبي الذاتي (السمبثاوي والباراسمبثاوي)."
+       ],
+       [
+        "Structurally the cardiac muscle shows cross striations and its fibers branch and unite. The myofibrils show white and dark bands separated at regular intervals by the intercalated discs. The highly specialized cardiac muscle shows no evidence of regeneration after injury.",
+        "تركيبياً العضلة القلبية عليها خطوط عرضية (cross striations) وأليافها بتتفرع وتتحد. اللييفات العضلية (myofibrils) عليها حزم فاتحة وغامقة بتتفصل على مسافات منتظمة بالأقراص البينية (intercalated discs). والعضلة القلبية عالية التخصص مفيش دليل على تجددها بعد الإصابة."
+       ],
+       [
+        "B. Smooth muscles (visceral, involuntary, unstriated, plane): like the cardiac muscles they are involuntary, capable of sustained rhythmical contractions by their inherent myogenic property. They respond slowly to nerve stimuli as they are less dependent on the nervous system, but their myogenic activity is controlled by components of the autonomic nervous system.",
+        "ب. العضلات الملساء (حشوية، لا إرادية، غير مخططة): زي القلبية، لا إرادية قادرة على انقباضات إيقاعية مستدامة بخاصيتها الذاتية. بتستجيب ببطء للمنبهات العصبية لأن اعتمادها على الجهاز العصبي أقل، لكن نشاطها الذاتي بيتحكم فيه مكونات الجهاز العصبي الذاتي."
+       ],
+       [
+        "The smooth muscle cells are spindle shaped with centrally located nuclei; they contain fine myofibrils which give them fine longitudinal striations.",
+        "خلايا العضلات الملساء مغزلية الشكل (spindle) نواتها في منتصف الخلية، وفيها لييفات عضلية دقيقة بتديها خطوطاً طولية دقيقة."
+       ],
+       [
+        "In the walls of the viscera, smooth muscles are usually arranged into circular and longitudinal layers. In certain functional areas they become thickened to form sphincters that regulate the flow of visceral contents, e.g. the pylorus of the stomach and the ileocaecal valve.",
+        "في جدران الأحشاء العضلات الملساء بتترتب غالباً في طبقات دائرية وطولية. وفي مناطق وظيفية معينة بتتسمك مكوّنة عاصرات (sphincters) بتنظم مرور محتويات الأحشاء، مثل البواب (pylorus) في المعدة والصمام اللفائفي الأعوري (ileocaecal valve)."
+       ],
+       [
+        "Visceral muscles adjust the internal environment of the organism by providing the motive power in digestion, circulation, secretion and excretion, or by limiting or stopping the flow of the contents. In the skin, smooth muscles regulate body temperature by controlling the activity of the sweat glands.",
+        "العضلات الحشوية بتظبط البيئة الداخلية للجسم بتوفير القوة المحركة في الهضم والدورة الدموية والإفراز والإخراج، أو بتقييد أو وقف مرور المحتويات. وفي الجلد العضلات الملساء بتنظم درجة حرارة الجسم بالتحكم في نشاط الغدد العرقية."
+       ],
+       [
+        "C. Skeletal muscles (somatic, striated, voluntary): the muscles that produce the movements of the skeleton and keep the balance of the body. It is the red meat of the butcher and the muscles dissected in the anatomy hall.",
+        "ج. العضلات الهيكلية (جسمية، مخططة، إرادية): العضلات اللي بتنتج حركات الهيكل العظمي وبتحافظ على اتزان الجسم. وهي اللحمة الحمرا عند الجزار والعضلات اللي بتتشرح في مدرج التشريح."
+       ]
+      ]
+     },
+     {
+      "t": "Comparison between the three types of muscles",
+      "a": "مقارنة بين أنواع العضلات الثلاثة",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Feature",
+         "الصفة"
+        ],
+        [
+         "Smooth",
+         "ملساء"
+        ],
+        [
+         "Cardiac",
+         "قلبية"
+        ],
+        [
+         "Skeletal",
+         "هيكلية"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Cell shape",
+          "شكل الخلية"
+         ],
+         [
+          "Spindle; single cells overlap; no striations.",
+          "مغزلية؛ خلايا مفردة متداخلة؛ بدون تخطيط."
+         ],
+         [
+          "Striated, branched, lots of mitochondria.",
+          "مخططة، متفرعة، ميتوكوندريا كتير."
+         ],
+         [
+          "Striated.",
+          "مخططة."
+         ]
+        ],
+        [
+         [
+          "Nucleus",
+          "النواة"
+         ],
+         [
+          "In the middle of the cell; long, cigar shaped; one in every cell.",
+          "في منتصف الخلية؛ طويلة سيجارية الشكل؛ واحدة في كل خلية."
+         ],
+         [
+          "Ovoid, semi-centered; one-two per cell.",
+          "بيضاوية شبه مركزية؛ واحدة أو اتنين لكل خلية."
+         ],
+         [
+          "Multinucleated in rows, pushed to the side.",
+          "متعددة النوى في صفوف، مدفوعة للجنب."
+         ]
+        ],
+        [
+         [
+          "Contraction",
+          "الانقباض"
+         ],
+         [
+          "Involuntary, slow and forceful, all or none.",
+          "لا إرادي، بطيء وقوي، كل أو لا شيء."
+         ],
+         [
+          "Involuntary, rhythmic, spontaneous.",
+          "لا إرادي، إيقاعي، تلقائي."
+         ],
+         [
+          "Voluntary, all or none.",
+          "إرادي، كل أو لا شيء."
+         ]
+        ],
+        [
+         [
+          "Sarcomeres",
+          "الساركوميرات"
+         ],
+         [
+          "No.",
+          "لا."
+         ],
+         [
+          "Yes.",
+          "نعم."
+         ],
+         [
+          "Yes.",
+          "نعم."
+         ]
+        ],
+        [
+         [
+          "Cell junctions",
+          "الوصلات الخلوية"
+         ],
+         [
+          "Gap junctions.",
+          "وصلات فجوية (gap junctions)."
+         ],
+         [
+          "Intercalated disks.",
+          "أقراص بينية (intercalated disks)."
+         ],
+         [
+          "No.",
+          "لا."
+         ]
+        ],
+        [
+         [
+          "Regeneration",
+          "التجدد"
+         ],
+         [
+          "Yes.",
+          "نعم."
+         ],
+         [
+          "No.",
+          "لا."
+         ],
+         [
+          "Yes, via satellite cells.",
+          "نعم، عن طريق الخلايا الساتلية (satellite cells)."
+         ]
+        ],
+        [
+         [
+          "Nerve fibers",
+          "الألياف العصبية"
+         ],
+         [
+          "Autonomic.",
+          "ذاتية (autonomic)."
+         ],
+         [
+          "Autonomic.",
+          "ذاتية."
+         ],
+         [
+          "Somatic motor.",
+          "جسمية حركية (somatic motor)."
+         ]
+        ],
+        [
+         [
+          "Connective tissue",
+          "النسيج الضام"
+         ],
+         [
+          "Connective tissue sheaths and endomysium.",
+          "أغماد نسيج ضام وإندوميزيوم (endomysium)."
+         ],
+         [
+          "Connective tissue sheaths and endomysium.",
+          "أغماد نسيج ضام وإندوميزيوم."
+         ],
+         [
+          "Epimysium, perimysium, endomysium.",
+          "إبيميزيوم وبيريميزيوم وإندوميزيوم."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Pattern of arrangement of muscle fibers",
+      "a": "نمط ترتيب الألياف العضلية",
+      "pts": [
+       [
+        "A. Parallel fibers: this arrangement gives the muscle the maximal degree of contraction, shortening by one third to one half of their resting length. Accordingly, muscles with parallel fibers cause greater movement than those with oblique fibers. The contraction induces displacement of the skeletal structure to which the muscle is attached, producing a movement.",
+        "أ. ألياف متوازية: الترتيب ده بيدي العضلة أقصى درجة انقباض، بتقصر بمقدار تلت لنص طولها وقت الراحة. وعليه، العضلات ذات الألياف المتوازية بتعمل حركة أكبر من ذات الألياف المائلة. والانقباض بيحرك التركيب الهيكلي اللي العضلة متصلة بيه منتجاً الحركة."
+       ],
+       [
+        "The parallel pattern is classified into: (1) strap muscle, e.g. sartorius; (2) strap with tendinous intersection, e.g. rectus abdominis; (3) rhomboid muscle, e.g. rhomboideus; (4) fusiform.",
+        "النمط المتوازي بيتقسم إلى: (١) عضلة شريطية (strap) مثل الخياطية (sartorius)؛ (٢) شريطية بها تقاطع وترى مثل المستقيمة البطنية (rectus abdominis)؛ (٣) معينة الشكل (rhomboid) مثل المعينة (rhomboideus)؛ (٤) مغزلية (fusiform)."
+       ],
+       [
+        "B. Oblique fibers: muscles whose fibers run obliquely to the line of pull are referred to as pennate muscles, classified into: 1. Unipennate (fibers converge toward one side of the tendon, e.g. extensor digitorum longus), 2. Bipennate (fibers attached on both sides of the tendon, e.g. rectus femoris), 3. Multipennate (a series of bipennate muscles lying alongside one another, or the tendon lying within its center with fibers passing to it from all sides = centropennate muscle).",
+        "ب. ألياف مائلة: العضلات اللي أليافها بتميل على خط الشد اسمها العضلات الريشية (pennate)، وبتتقسم إلى: ١. أحادية الريش (unipennate) الألياف بتتجمع ناحية جانب واحد من الوتر مثل الباسطة الطويلة للأصابع؛ ٢. ثنائية الريش (bipennate) الألياف متصلة بجانبي الوتر مثل المستقيمة الفخذية (rectus femoris)؛ ٣. متعددة الريش (multipennate) مجموعة عضلات ثنائية الريش جنب بعض، أو الوتر في المنتصف والألياف بتيجي عليه من كل الجهات (centropennate)."
+       ]
+      ]
+     },
+     {
+      "t": "Shape and form of skeletal muscles",
+      "a": "شكل العضلات الهيكلية",
+      "pts": [
+       [
+        "Muscles may be rectangular, quadrate, rhomboid, triangular, rounded or flat.",
+        "العضلات ممكن تبقى مستطيلة أو مربعة أو معينة أو مثلثة أو مدورة أو مفلطحة."
+       ],
+       [
+        "A muscle may be fusiform and its fleshy part is called a belly. When two bellies are connected by an intermediate tendon they form a digastric muscle.",
+        "العضلة ممكن تبقى مغزلية (fusiform) وجزءها اللحمي اسمه البطن (belly). ولما بطنين يتصلوا بوتر وسيط بيكوّنوا العضلة ذات البطنين (digastric)."
+       ],
+       [
+        "A muscle may arise by one head (unicipital), two heads (bicipital), three heads (tricipital) or four heads (quadricipital).",
+        "العضلة ممكن تنشأ برأس واحد (unicipital) أو رأسين (bicipital) أو تلاتة (tricipital) أو أربعة (quadricipital)."
+       ],
+       [
+        "A muscle disposed around an opening, constricting or closing it, is called a sphincter.",
+        "العضلة اللي بتحيط بفتحة بتضيقها أو بتقفلها اسمها عاصرة (sphincter)."
+       ]
+      ]
+     },
+     {
+      "t": "Color of skeletal muscle",
+      "a": "لون العضلة الهيكلية",
+      "pts": [
+       [
+        "The color varies according to the activity and position of the muscle; it may be red or white, but transitional forms also exist. NB: both red and white muscles may exist separately, but a single muscle may contain both together.",
+        "اللون بيختلف حسب نشاط العضلة ومكانها؛ ممكن تبقى حمرا أو بيضا، وفيه أشكال وسيطة. ملحوظة: ممكن النوعين يوجدوا منفصلين، لكن ممكن عضلة واحدة تحتوي الاتنين معاً."
+       ],
+       [
+        "A. Red muscles: their red colour is due to the presence of myoglobin pigment. They are more granular, less striated and contain less myofibrils than white muscles. They contract slowly but sustain their contractions for long periods, and they are more vascular. Their myoglobin extracts oxygen from the blood hemoglobin and passes it to the contractile elements, acting as a store of oxygen for sustained contractions. They are usually deeply seated and their response to stimuli is slow, such as the postural muscles which keep the balance.",
+        "أ. العضلات الحمرا: لونها الأحمر بسبب وجود صبغة الميوجلوبين (myoglobin). أكثر تحبباً وأقل تخططاً وفيها لييفات أقل من البيضا. بتنقبض ببطء لكن بتستحمل الانقباض فترات طويلة، وأكثر إرواءً بالدم (vascular). الميوجلوبين بيسحب الأكسجين من هيموجلوبين الدم وبيعديه للعناصر المنقبضة، فبيشتغل كمخزن أكسجين وقت الانقباضات المستدامة. غالباً عميقة المكان واستجابتها للمنبهات بطيئة، زي العضلات الوضعية (postural) اللي بتحافظ على الاتزان."
+       ],
+       [
+        "B. White muscles: elaborate and superficially set. They contract strongly and briskly but get fatigued very quickly, like the gastrocnemius muscle of the leg and bird muscles.",
+        "ب. العضلات البيضا: متقنة وسطحية المكان. بتنقبض بقوة وسرعة لكن بتتعب بسرعة كبيرة، مثل عضلة الساق الخلفية (gastrocnemius) وعضلات الطيور."
+       ]
+      ]
+     },
+     {
+      "t": "Attachments of skeletal muscles",
+      "a": "اتصالات العضلات الهيكلية",
+      "pts": [
+       [
+        "Each muscle has at least two attachments: (1) the origin, less mobile and more proximal; (2) the insertion, more mobile and more distal.",
+        "كل عضلة ليها على الأقل اتصالين: (١) المنشأ (origin) الأقل حركة والأقرب؛ (٢) المدغم (insertion) الأكثر حركة والأبعد."
+       ],
+       [
+        "1. Tendons: rounded, cord or band-like collagenous tissue present at the ends of the muscles, by which the muscles attach to the bones. They are formed by fusion of the peri- and endomysial sheaths of the muscle fibers. Tendons may be internal (inside the muscle) or external (on the surface).",
+        "١. الأوتار (tendons): نسيج كولاجيني مستدير أو حبلي أو شريطي في أطراف العضلات بيتحصل بيه اتصالها بالعظام. بتتكوّن من التحام أغماد البيري- والإندوميزيوم للألياف العضلية. وممكن تكون داخلية (جوّه العضلة) أو خارجية (على السطح)."
+       ],
+       [
+        "Tendons can allow change in the direction of pull of the muscle by turning around a bony prominence, a pulley or a trochlea, or deep to a retinaculum. The tendon decreases the leverage action of the muscle, but at the same time increases the angular movement produced by it. Tendons of some muscles may develop sesamoid elements (fibrous, cartilaginous or bony) to minimize friction and prevent occlusion of the vessels inside.",
+        "الأوتار بتقدر تغيّر اتجاه شد العضلة بالالتفاف حوالين بروز عظمي أو بكرة (pulley / trochlea) أو تحت قيد (retinaculum). الوتر بيقلل تأثير الرافعة (leverage) للعضلة لكن في نفس الوقت بيزود الحركة الزاوية اللي بتنتجها. وأوتار بعض العضلات ممكن تكوّن عناصر سمسمية (ليفية أو غضروفية أو عظمية) تقلل الاحتكاك وتمنع انسداد الأوعية اللي جواها."
+       ],
+       [
+        "2. Aponeurosis: a thin but strong flat sheet of fibrous tissue which represents the attachment of flattened muscles, e.g. the oblique muscles of the abdomen.",
+        "٢. السفاق (aponeurosis): صفيحة ليفية مفلطحة رفيعة لكن قوية، بتمثل اتصال العضلات المفلطحة، مثل العضلات المائلة للبطن."
+       ],
+       [
+        "3. Raphe: an interdigitation of the short tendinous ends of muscle fiber sheets, e.g. the pharyngeal raphe and the mylohyoid raphe. It may be an interdigitation of wide and long tendinous ends of muscles, e.g. the raphe between the abdominal muscles (linea alba).",
+        "٣. الرفاء (raphe): تداخل الأطراف الوترية القصيرة لصفائح ألياف العضلات، مثل رفاء البلعوم (pharyngeal) ورفاء العضلة الفكية اللامية (mylohyoid). وممكن يكون تداخلاً لأطراف وترية عريضة وطويلة، مثل الرفاء بين عضلات البطن (الخط الأبيض linea alba)."
+       ]
+      ]
+     },
+     {
+      "t": "Functional classification of muscles",
+      "a": "التصنيف الوظيفي للعضلات",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Type",
+         "النوع"
+        ],
+        [
+         "Action",
+         "العمل"
+        ],
+        [
+         "Notes",
+         "ملاحظات"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Flexor",
+          "قابضة"
+         ],
+         [
+          "Decreases the angle between the articulating skeletal segments.",
+          "بتقلل الزاوية بين القطع الهيكلية المتفصلة."
+         ],
+         ""
+        ],
+        [
+         [
+          "Extensor",
+          "باسطة"
+         ],
+         [
+          "Increases the angle between the articulating skeletal segments.",
+          "بتزود الزاوية بين القطع الهيكلية المتفصلة."
+         ],
+         ""
+        ],
+        [
+         [
+          "Adductor",
+          "مقرّبة"
+         ],
+         [
+          "Pulls a limb towards the median plane.",
+          "بتشد الطرف ناحية المستوى المنصف."
+         ],
+         [
+          "Mostly found on the medial side of the joint.",
+          "غالباً على الجانب الأنسي (medial) للمفصل."
+         ]
+        ],
+        [
+         [
+          "Abductor",
+          "مبعّدة"
+         ],
+         [
+          "Moves the limb away from the median plane.",
+          "بتحرك الطرف بعيداً عن المستوى المنصف."
+         ],
+         [
+          "Mostly found on the lateral side of the joint.",
+          "غالباً على الجانب الوحشي (lateral) للمفصل."
+         ]
+        ],
+        [
+         [
+          "Sphincter",
+          "عاصرة"
+         ],
+         [
+          "Surrounds a natural opening (eye, mouth, anus).",
+          "بتحيط بفتحة طبيعية (العين، الفم، الشرج)."
+         ],
+         [
+          "May be striated (orbicularis oculi) or smooth (pyloric sphincter of the stomach).",
+          "ممكن تبقى مخططة (الدائرية للعين) أو ملساء (عاصرة البواب)."
+         ]
+        ],
+        [
+         [
+          "Cutaneous",
+          "جلدية"
+         ],
+         [
+          "Developed in the superficial fascia underneath the skin; responsible for skin movement.",
+          "بتتكوّن في اللفافة السطحية تحت الجلد؛ مسؤولة عن حركة الجلد."
+         ],
+         [
+          "e.g. cutaneous trunci.",
+          "مثل الجلدية الجذعية (cutaneous trunci)."
+         ]
+        ],
+        [
+         [
+          "Articular",
+          "مفصلية"
+         ],
+         [
+          "Attached to the joint capsule and tenses it during the action of the joint (mainly flexion) to prevent its crushing between the surfaces of the articulating bones.",
+          "متصلة بمحفظة المفصل وبتشدها أثناء حركته (غالباً الثني) عشان تمنع انحشارها بين أسطح العظام المتفصلة."
+         ],
+         [
+          "e.g. articularis coxae and articularis humeri.",
+          "مثل المفصلية الوركية والمفصلية العضدية."
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "How a skeletal muscle acts",
+      "a": "طرق عمل العضلة الهيكلية",
+      "pts": [
+       [
+        "1. Prime mover (agonist): the chief muscle, or member of a chief group of muscles, responsible for a particular movement, e.g. the quadriceps femoris is the prime mover in extending the stifle joint.",
+        "١. المحرك الرئيسي (prime mover / agonist): العضلة الرئيسية، أو عضو في مجموعة رئيسية، المسؤولة عن حركة معينة، مثل رباعية الرؤوس الفخذية (quadriceps femoris) المحرك الرئيسي في بسط مفصل الـ stifle."
+       ],
+       [
+        "2. Antagonist: any muscle that opposes the action of the prime mover, e.g. the biceps femoris opposes the quadriceps femoris when the stifle joint is extended.",
+        "٢. المضاد (antagonist): أي عضلة بتعارض عمل المحرك الرئيسي، مثل ذات الرأسين الفخذية (biceps femoris) اللي بتعارض رباعية الرؤوس عند بسط مفصل الـ stifle."
+       ],
+       [
+        "3. Synergist: groups of muscles that prevent unwanted movement in intermediate joints when the prime mover crosses a number of joints before reaching the joint of its main action. The synergists contract and stabilize the intermediate joints, e.g. the flexor and extensor muscles of the carpus contract to fix the carpal joint so the long flexor and extensor muscles of the digits work efficiently.",
+        "٣. المتعاون (synergist): مجموعات عضلات بتمنع الحركة غير المرغوبة في المفاصل الوسيطة لما المحرك الرئيسي بيعدي على مفاصل كتير قبل مفصل عمله الرئيسي. المتعاونات بتنقبض وبتثبت المفاصل الوسيطة، مثل قوابض وباسطات الرسغ اللي بتثبت مفصل الرسغ عشان قوابض وباسطات الأصابع الطويلة تشتغل بكفاءة."
+       ],
+       [
+        "NB (from the lecture figure): the biceps brachii extends the shoulder and flexes the elbow. The triceps heads have the same insertion but different origins: the long head of the triceps flexes the shoulder and extends the elbow, while the other heads extend the elbow only.",
+        "ملحوظة (من شكل المحاضرة): العضلة ذات الرأسين العضدية (biceps brachii) بتبسط الكتف وبتثني الكوع. ورؤوس الثلاثية (triceps) ليها نفس المدغم لكن مناشئ مختلفة: الرأس الطويلة بتثني الكتف وبتبسط الكوع، وباقي الرؤوس بتبسط الكوع بس."
+       ]
+      ]
+     },
+     {
+      "t": "Synovial structures",
+      "a": "التراكيب الزلالية",
+      "pts": [
+       [
+        "1. Fascia - Superficial fascia (hypodermis or subcutis): a loose connective tissue immediately deep to the skin; it covers the deep fascia.",
+        "١. اللفافة - السطحية (hypodermis): نسيج ضام مرخي تحت الجلد مباشرة، وبتغطي اللفافة العميقة."
+       ],
+       [
+        "Deep fascia: a tough sheet of irregular dense connective tissue that often ensheathes the skeletal muscles. It dips down between the muscles and continues with the connective tissue of the intramuscular septa and between the muscle fibers, and attaches in places to the skeleton. In some areas the muscles have extensive attachments to the deep fascia, e.g. the biceps femoris muscle.",
+        "اللفافة العميقة: صفيحة قوية من نسيج ضام كثيف غير منتظم بتغلف العضلات الهيكلية غالباً. بتنزل بين العضلات ومتصلة بنسيج الحواجز داخل العضلات وبين الألياف العضلية، وبتتصل في أماكن بالهيكل. وفي أماكن معينة عضلات ليها اتصالات واسعة باللفافة العميقة، مثل ذات الرأسين الفخذية."
+       ],
+       [
+        "Retinaculae (annular ligaments): fibrous structures for holding tendons and their sheaths in place; they are continuous at either end with the periosteum of bone. They are very evident on the dorsal surface of the carpus and tarsus and on the palmar and plantar aspects of the phalangeal regions. In some cases they connect the sides of a groove in the skeleton to make a definite tunnel or canal, as shown by the fascia between the accessory carpal bone and the medial side of the carpus, forming the carpal canal.",
+        "الأقيدة (retinaculae / الأربطة الحلقية): تراكيب ليفية بتثبت الأوتار وأغمادها في مكانها؛ متصلة من الطرفين بسمحاق العظم. واضحة جداً على السطح الظهري للرسغ والرصغ وعلى الناحيتين الراحية (palmar) والأخمصية (plantar) لمناطق السلاميات. وأحياناً بتوصل جانبي أخدود في الهيكل مكوّنة نفقاً أو قناة محددة، زي اللفافة بين العظمة الرسغية الإضافية (accessory carpal) والجانب الأنسي للرسغ مكوّنة القناة الرسغية (carpal canal)."
+       ]
+      ]
+     },
+     {
+      "t": "Synovial structures - Bursa and synovial sheath",
+      "a": "التراكيب الزلالية - الكيس والغمد الزلالي",
+      "pts": [],
+      "table": {
+       "h": [
+        [
+         "Structure",
+         "التركيب"
+        ],
+        [
+         "What it is",
+         "تعريفه"
+        ],
+        [
+         "Types / notes",
+         "الأنواع والملاحظات"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Bursa",
+          "الكيس الزلالي (bursa)"
+         ],
+         [
+          "A synovial sac located between two structures which tend to rub against each other; it contains synovial fluid for lubrication. Commonly located close to joints and may connect with the joint cavity.",
+          "كيس زلالي بين تركيبين بيحتكوا ببعض؛ فيه سائل زلالي للتزليق. غالباً قريب من المفاصل وممكن يتصل بالتجويف المفصلي."
+         ],
+         [
+          "a. Subcutaneous: between skin and bone, e.g. between the skin and the olecranon tuberosity of the ulna. b. Subtendinous: between a muscle tendon and bone, e.g. the bicipital bursa (between the tendon of biceps brachii and the humerus). c. Subligamentous: between a ligament and bone, e.g. the atlantal bursa (between the nuchal ligament and the atlas). May be permanent (mainly subtendinous and subligamentous) or acquired (mainly subcutaneous).",
+          "أ. تحت جلدية: بين الجلد والعظم، مثل ما بين الجلد وحدبة الزند الزجية. ب. تحت وترية: بين وتر وعظمة، مثل كيس ذات الرأسين (بين وتر العضدية ذات الرأسين والعضد). ج. تحت رباطية: بين رباط وعظمة، مثل الكيس الأطلسي (بين الرباط القفوي والأطلس). وممكن تكون دائمة (غالباً تحت الوترية وتحت الرباطية) أو مكتسبة (غالباً تحت الجلدية)."
+         ]
+        ],
+        [
+         [
+          "Synovial sheath",
+          "الغمد الزلالي (synovial sheath)"
+         ],
+         [
+          "A long tubular bursa that surrounds a muscle tendon. Occurs where tendons pass for a long distance under ligaments or retinacula and through osseofibrous tunnels.",
+          "كيس زلالي أنبوبي طويل بيحيط بوتر العضلة. بيوجد لما الأوتار تعدي مسافة طويلة تحت أربطة أو أقيدة وعبر أنفاق عظمية ليفية."
+         ],
+         [
+          "Function: reduce friction between the tendon and its surrounding structures. Common in the carpal and tarsal regions and on the palmar and plantar aspects of the fetlock and pastern joints.",
+          "الوظيفة: تقليل الاحتكاك بين الوتر والتراكيب المحيطة بيه. شائع في منطقتي الرسغ والرصغ وعلى الناحيتين الراحية والأخمصية لمفصلي الـ fetlock والـ pastern."
          ]
         ]
        ]
