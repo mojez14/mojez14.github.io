@@ -269,8 +269,8 @@ function ytTapGo(){var b=document.getElementById('spTap');if(b)b.hidden=true;
  try{var p=au.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
  if(ytCur&&!remote)act({a:'yt',id:ytCur.id,title:ytCur.title,pos:ytPos(),playing:true,at:Date.now()})}
 function ytBad(){note(T('الأغنية دي مش متاحة، اختار واحدة تانية','That song is not available, pick another one'))}
-function ytResolve(id,cb){
- if(YAUR[id])return cb(YAUR[id]);
+var YWK='';
+function ytPiped(id,cb){
  var i=0;
  (function next(){
   if(i>=YAUD.length){cb(null);return}
@@ -283,6 +283,14 @@ function ytResolve(id,cb){
    a2.sort(function(p2,q2){return (q2.bitrate||0)-(p2.bitrate||0)});
    if(a2.length){YAUR[id]=a2[0].url;cb(a2[0].url)}else next()}).catch(function(){
    if(done)return;done=true;clearTimeout(to);next()})})()}
+function ytResolve(id,cb){
+ if(YAUR[id])return cb(YAUR[id]);
+ if(!YWK)return ytPiped(id,cb);
+ var d0=false,to0=setTimeout(function(){if(!d0){d0=true;ytPiped(id,cb)}},9000);
+ fetch(YWK+'?json=1&id='+encodeURIComponent(id),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  if(d0)return;d0=true;clearTimeout(to0);
+  if(j&&j.ok){var u=YWK+'?id='+encodeURIComponent(id);YAUR[id]=u;cb(u)}else ytPiped(id,cb)
+ }).catch(function(){if(d0)return;d0=true;clearTimeout(to0);ytPiped(id,cb)})}
 function ytApply(m){
  if(!m||!m.id)return;
  var same=!!(ytCur&&ytCur.id===m.id);
