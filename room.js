@@ -162,14 +162,19 @@ function sendBlob(blob,title,kind,done){
  if(!joined||!blob||!blob.size)return '';
  var id=me+Math.random().toString(36).slice(2,6),n=Math.ceil(blob.size/CH),i=0;
  sentBlobs[id]={blob:blob,n:n,round:0};
+ var last=Date.now(),dead=false;
+ var g=setInterval(function(){
+  if(gone||i>=n){clearInterval(g);return}
+  if(Date.now()-last>6000){clearInterval(g);dead=true;
+   msg(T('الاتصال وقف قبل ما الملف يوصل. جرّب ملف أصغر أو أغنية من الموقع.','The connection stopped before the file arrived. Try a smaller file, or a song from the site.'),1)}},3000);
  pubC({t:'fx',k:'b',id:id,title:title||'',size:blob.size,chunks:n,mime:blob.type||'audio/mpeg',kind:kind||'track',from:me});
  (function step(){
-  if(gone||!mqUp)return;
+  if(gone||!mqUp||dead)return;
   if(i>=n){pubC({t:'fx',k:'e',id:id,from:me});if(done)done(id);return}
   var fr=new FileReader();
   fr.onload=function(){var d=String(fr.result);
    pubC({t:'fx',k:'c',id:id,i:i,d:d.slice(d.indexOf(',')+1),from:me},function(){
-    i++;msg(T('بتبعت الأغنية… ','Sending… ')+Math.round(i/n*100)+'%');setTimeout(step,45)});};
+    i++;last=Date.now();msg(T('بتبعت الأغنية… ','Sending… ')+Math.round(i/n*100)+'%');setTimeout(step,45)});};
   fr.onerror=function(){i++;setTimeout(step,45)};
   fr.readAsDataURL(blob.slice(i*CH,(i+1)*CH))})();
  return id}
@@ -179,9 +184,14 @@ function onFx(m){
  if(m.k==='b'&&m.kind==='clip'&&!cfgOn('rec'))return;
  if(m.k==='b'&&m.size>10485760){if(!isMain)msg(T('الملف كبير، أقصى حجم ١٠ ميجا','That file is too big, the limit is 10 MB'),1);return}
  var c=clips[m.id]||(clips[m.id]={parts:[],got:0});
- if(m.k==='b'){c.title=m.title;c.size=m.size;c.chunks=m.chunks;c.mime=m.mime;c.kind=m.kind;c.got=0;c.parts=[];
+ if(m.k==='b'){c.title=m.title;c.size=m.size;c.chunks=m.chunks;c.mime=m.mime;c.kind=m.kind;c.got=0;c.parts=[];c.lastAt=Date.now();c.done=0;
+  if(c.wd)clearInterval(c.wd);
+  var mid=m.id;
+  c.wd=setInterval(function(){var cc=clips[mid];if(!cc||cc.done){clearInterval(cc&&cc.wd);return}
+   if(Date.now()-(cc.lastAt||0)>12000){clearInterval(cc.wd);cc.done=1;
+    msg(T('الملف مش بيوصل كامل. جرّب ملف أصغر.','The file is not arriving. Try a smaller one.'),1)}},4000);
   if(m.kind!=='clip'&&m.kind!=='img')msg(T('بستقبل الأغنية… 0%','Receiving… 0%'));return}
- if(m.k==='c'){if(c.parts[m.i]==null){c.parts[m.i]=unb64(m.d||'');c.got++}
+ if(m.k==='c'){c.lastAt=Date.now();if(c.parts[m.i]==null){c.parts[m.i]=unb64(m.d||'');c.got++}
   if(c.kind!=='clip'&&c.kind!=='img'&&c.chunks)msg(T('بستقبل الأغنية… ','Receiving… ')+Math.round(c.got/c.chunks*100)+'%');return}
  if(m.k==='r'){var s2=sentBlobs[m.id];if(!s2||s2.round>3)return;s2.round++;
   var have={};(m.have||[]).forEach(function(i2){have[i2]=1});var j=0;
@@ -190,6 +200,7 @@ function onFx(m){
     pubC({t:'fx',k:'c',id:m.id,i:j,d:d2.slice(d2.indexOf(',')+1),from:me},function(){j++;setTimeout(again,45)})};
    f2.readAsDataURL(s2.blob.slice(j*CH,(j+1)*CH))})();return}
  if(m.k==='e'){
+  c.done=1;if(c.wd)clearInterval(c.wd);
   if(c.chunks&&c.got<c.chunks){
    if(!c.asks)c.asks=0;
    if(c.asks<6){c.asks++;var have2=[];for(var q=0;q<c.chunks;q++)if(c.parts[q]!=null)have2.push(q);
