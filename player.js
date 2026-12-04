@@ -2,7 +2,7 @@
 (function(){
 var au=null,cur=null,built=[],mine=[],seq=0,curUrl=null,ov=null,els=null;
 var KVOL='mojez-vol',KTRK='mojez-song';
-function lang(){try{return localStorage.getItem('briefy-lang')||'ar'}catch(e){return 'ar'}}
+function lang(){return 'ar'}
 function T(a,e){return lang()==='ar'?a:e}
 function vol(){var v=1;try{var x=localStorage.getItem(KVOL);if(x!==null&&x!=='')v=+x}catch(e){}return isNaN(v)?1:Math.max(0,Math.min(1,v))}
 function saveVol(v){try{localStorage.setItem(KVOL,v)}catch(e){}}

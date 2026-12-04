@@ -510,7 +510,7 @@ function build(){
  if(ov)return;style();
  ov=document.createElement('div');ov.id='rmOv';ov.hidden=true;
  ov.innerHTML='<div id="rmScrim"></div><div id="rmSheet"><div id="rmHead"><b>'+T('الغرفة','Room')+'</b><button type="button" id="rmX" aria-label="'+T('اقفل','Close')+'">&times;</button></div><div id="rmBody">'+
- '<div id="rmIdle"><p class="rm-p">'+T('موبايلين على نفس المؤقت والأغنية. كله اختياري.','Two phones on one timer and song. Fully optional.')+'</p>'+
+ '<div id="rmIdle"><p class="rm-p">'+T('كل موبايلاتك على نفس المؤقت والأغنية. كله اختياري.','All your phones on one timer and song. Fully optional.')+'</p>'+
  '<button type="button" id="rmNew" class="rm-b">'+T('اعمل غرفة','Create a room')+'</button>'+
  '<div class="rm-join"><input id="rmIn" maxlength="4" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
