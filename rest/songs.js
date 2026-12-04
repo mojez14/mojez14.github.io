@@ -19,5 +19,5 @@ pp.onclick=function(){ensure();if(cur<0){play(0);return}if(au.paused)au.play();e
 nx.onclick=function(){play(cur<0?0:cur+1)};
 seek.oninput=function(){if(au&&au.duration)au.currentTime=au.duration*seek.value/1000};
 document.getElementById('songBtn').onclick=function(){box.classList.toggle('open');this.classList.toggle('on',box.classList.contains('open'));var h=document.getElementById('hint');if(h)h.style.display='none'};
-fetch('songs.json').then(function(r){return r.json()}).then(function(j){list=j;render()}).catch(function(){});
+fetch('songs.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){list=j;render()}).catch(function(){});
 })();
