@@ -11,7 +11,7 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({code:code,main:isMain?1:0}))}catch(e){}}
 function loadSaved(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
-function code4(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+function code4(){var a='ABCDEF23456789',s='';for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 function peerId(c,host){return 'mojezpnd-'+c+(host?'-h':'-g'+Math.random().toString(36).slice(2,7))}
 function msg(t,bad){var m=$('rmMsg');if(!m)return;m.textContent=t||'';m.hidden=!t;m.className='rm-msg'+(bad?' bad':'')}
 function status(t,kind){var s=$('rmStat');if(s){s.textContent=t||'';s.className='rm-stat'+(kind?' '+kind:'')}}
@@ -157,7 +157,7 @@ function watchdog(){
 function view(){
  var idle=$('rmIdle'),live=$('rmLive');if(!idle||!live)return;
  idle.hidden=joined;live.hidden=!joined;
- if(joined){$('rmCode').textContent=code;$('rmReq').hidden=isMain;
+ if(joined){$('rmCode').textContent=String(code||'').replace(/[^A-Z0-9]/g,'');$('rmReq').hidden=isMain;
   status(isMain?T('انت الأساسي · الكود ده لصاحبك','You are the main phone · share the code'):T('متصل','Connected'),isMain?'ok':'');renderReqs(reqs)}
  notifyUI();dot()}
 
@@ -212,7 +212,9 @@ function connectGuest(silent,n){
 
 function join(){
  if(busy)return;unlockAudio();
- var c=($('rmIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ var raw=String($('rmIn').value||'');
+ if(/[\uFFFD\u25A0-\u25FF]/.test(raw)){msg(T('الكود فيه حروف مش واضحة. اكتبه تاني أو خلي صاحبك يبعتهولك تاني.','That code looks damaged. Retype it, or ask your friend to send it again.'),1);return}
+ var c=raw.toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(c.length<4){msg(T('اكتب الكود كامل (٤ حروف)','Type the full 4-letter code'),1);return}
  if(!navigator.onLine){msg(T('مفيش نت دلوقتي','No connection right now'),1);return}
  busy=true;gone=false;tries=0;msg(T('بجرب أدخل…','Connecting…'));code=c;isMain=false;joined=false;
@@ -289,10 +291,10 @@ function style(){
  '.rm-p{font-size:.78rem;opacity:.72;margin:0}'+
  '.rm-b{min-height:44px;border:0;border-radius:12px;background:#173B36;color:#F2E5C3;font:800 .88rem Cairo,sans-serif;padding:0 14px}.rm-b:active{transform:scale(.98)}'+
  '.rm-b.alt{background:#F6EDD5;color:#173B36;border:1px solid rgba(23,59,54,.2)}'+
- '.rm-join{display:flex;gap:8px}.rm-join input{flex:1;min-width:0;min-height:44px;border:1px solid rgba(23,59,54,.28);border-radius:12px;padding:0 12px;background:#F6EDD5;color:#173B36;font:800 1.05rem "Space Mono",Cairo,monospace;letter-spacing:.2em;text-align:center;text-transform:uppercase;direction:ltr}'+
+ '.rm-join{display:flex;gap:8px}.rm-join input{flex:1;min-width:0;min-height:44px;border:1px solid rgba(23,59,54,.28);border-radius:12px;padding:0 12px;background:#F6EDD5;color:#173B36;font:900 1.05rem Cairo,system-ui,sans-serif;letter-spacing:.2em;text-align:center;text-transform:uppercase;direction:ltr}'+
  '.rm-join input::placeholder{letter-spacing:0;font:600 .8rem Cairo,sans-serif;text-transform:none;opacity:.6}'+
  '.rm-msg{margin:0;padding:8px 10px;border-radius:10px;background:#F6EDD5;font:700 .78rem Cairo,sans-serif}.rm-msg.bad{background:#F6E0D6;color:#7a3a2a}.rm-msg[hidden]{display:none}'+
- '.rm-code{display:flex;align-items:center;justify-content:space-between;gap:8px}.rm-code b{font-family:"Space Mono",monospace;font-size:1.5rem;letter-spacing:.24em;direction:ltr}'+
+ '.rm-code{display:flex;align-items:center;justify-content:space-between;gap:8px}.rm-code b{font-family:Cairo,system-ui,sans-serif;font-weight:900;font-size:1.45rem;letter-spacing:.22em;direction:ltr;unicode-bidi:isolate;user-select:all}'+
  '.rm-stat{font:700 .78rem Cairo,sans-serif;opacity:.85}.rm-stat.ok{color:#2f6b3a;opacity:1}.rm-stat.bad{color:#9a4a32;opacity:1}'+
  '.rm-hint{font-size:.76rem;opacity:.6;margin:0}'+
  '#rmReqs{display:flex;flex-direction:column;gap:6px}'+
@@ -334,7 +336,10 @@ function build(){
  $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
  $('rmIn').addEventListener('keydown',function(e){if(e.key==='Enter')join()});
- $('rmCopy').onclick=function(){var b=this;try{navigator.clipboard.writeText(code);b.textContent=T('اتنسخ','Copied')}catch(e){}};
+ $('rmCopy').onclick=function(){var b=this,txt=String(code||'').replace(/[^A-Z0-9]/g,'');
+  function done(){b.textContent=T('اتنسخ','Copied');setTimeout(function(){b.textContent=T('نسخ','Copy')},1400)}
+  function fb(){try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){msg(T('انسخ الكود من فوق بإيدك','Copy the code above by hand'),1)}}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb()}catch(e){fb()}};
  $('rmReq').onclick=function(){
   var l=SP?SP.list():[],w=$('rmPick');
   if(!l.length){msg(T('الأغاني لسه بتحمّل، جرّب كمان شوية','Songs are still loading, try again in a moment'),1);if(SP)SP.init();return}
@@ -346,7 +351,7 @@ function build(){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)close()});
  micUI();view()}
 
-function open(){build();ov.hidden=false;var w=$('rmPick');if(w)w.innerHTML='';view()}
+function open(){if(ov&&ov._lang&&ov._lang!==L){try{ov.parentNode.removeChild(ov)}catch(e){}ov=null}build();ov._lang=L;ov.hidden=false;var w=$('rmPick');if(w)w.innerHTML='';view()}
 function close(){if(ov)ov.hidden=true}
 function isOpen(){return !!(ov&&!ov.hidden)}
 
