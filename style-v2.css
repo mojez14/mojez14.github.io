@@ -577,7 +577,7 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .tm-nice span{font-family:var(--mono);font-size:9px;opacity:.85}
 
 /* timer: game */
-.tm-game{font-family:inherit;font-weight:800;font-size:13px;border:2px solid var(--ink);background:var(--pl);color:var(--ink);border-radius:8px;padding:10px 14px;cursor:pointer}
+.tm-game{font-family:inherit;font-weight:800;font-size:13px;border:2px solid var(--ink);background:#6E9A5F;color:#fff;border-radius:8px;padding:10px 14px;cursor:pointer}
 #tm-offer{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8000;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px;box-shadow:0 14px 30px rgba(6,40,60,.35);font:700 .86rem Cairo,sans-serif}
 #tm-offer span{flex:1}
 .tm-offer-go{border:0;border-radius:10px;background:#F2E5C3;color:#184E4E;font:900 .82rem Cairo,sans-serif;padding:8px 14px}
@@ -650,3 +650,6 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 #app .hp-head{padding:0 2px 10px}
 #app .hp-head h1.pgchip{display:inline-flex;align-items:center;margin:0;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.06em;line-height:1.7;padding:4px 15px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
 #app .hp-head .intro{margin-top:10px}
+
+/* break icons: real emoji instead of the pixel figures */
+.tm-ic{display:flex;align-items:center;justify-content:center;width:36px;height:42px}
