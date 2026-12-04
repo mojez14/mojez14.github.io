@@ -4089,7 +4089,7 @@
          "t": "Author's name",
          "a": "اسم العالم",
          "d": "The author's name (abbreviated) appears at the end, e.g. Mangifera indica Linn. means Linnaeus first described this species. Slide examples: Gallus domestics (sic, chicken) and Apis indica (bee).",
-         "da": "اسم العالم (مختصراً) بييجي في الآخر، مثل Mangifera indica Linn. يعني لينيوس أول من وصف النوع ده. أمثلة الشريحة: Gallus domestics (زي ما هي مكتوبة، الفرخة) وApis indica (النحلة)."
+         "da": "اسم العالم (مختصراً) بييجي في الآخر، مثل Mangifera indica Linn. يعني لينيوس أول من وصف النوع ده. أمثلة الشريحة: Gallus domestics (زي ما هي مكتوبة، الفرخة) و Apis indica (النحلة)."
         }
        ]
       },
@@ -4176,7 +4176,7 @@
        "t": "Phylum Protozoa (Protista)",
        "a": "شعبة الأوليات (Protista)",
        "d": "From the Greek protos (first) and zoan (animals).",
-       "da": "من اليونانية protos (الأول) وzoan (حيوانات)."
+       "da": "من اليونانية protos (الأول) و zoan (حيوانات)."
       },
       {
        "t": "General characters: body",
@@ -4529,7 +4529,7 @@
        "t": "Unique features: support",
        "a": "الميزات الفريدة: الدعامة",
        "d": "The body is supported by spicules and spongin fibres. Spicules come in various shapes (A to J on the slide); K is spongin fibres.",
-       "da": "الجسم مدعوم بالأشواك (spicules) وألياف السبونجين (spongin). الأشواك بأشكال مختلفة (A إلى J في الشريحة)، وK هي ألياف السبونجين."
+       "da": "الجسم مدعوم بالأشواك (spicules) وألياف السبونجين (spongin). الأشواك بأشكال مختلفة (A إلى J في الشريحة)، و K هي ألياف السبونجين."
       },
       {
        "t": "Structure parts shown in the diagram",
@@ -4558,6 +4558,265 @@
          "a": "Euspongia",
          "d": "Bath sponge.",
          "da": "إسفنجة الاستحمام."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "title": "المحاضرة الرابعة",
+    "title_en": "Lecture 4",
+    "type": "map",
+    "subject": "biology",
+    "id": "lecture-4",
+    "tree": {
+     "t": "Biology: Lecture 4 (Metazoa and Phylum Cnidaria)",
+     "a": "بيولوجي: المحاضرة الرابعة (الميتازوا وشعبة اللاسعات)",
+     "c": [
+      {
+       "t": "Classification of the animal kingdom",
+       "a": "تصنيف المملكة الحيوانية",
+       "c": [
+        {
+         "t": "Protozoa (phylum Protista)",
+         "a": "الأوليات (شعبة Protista)",
+         "d": "Unicellular eukaryotic motile animals. A single protoplasmic mass performs all life activities. Replicate by binary fission.",
+         "da": "حيوانات وحيدة الخلية حقيقية النواة ومتحركة. كتلة بروتوبلازمية واحدة بتعمل كل أنشطة الحياة. بتتكاثر بالانشطار الثنائي."
+        },
+        {
+         "t": "Parazoa (phylum Porifera)",
+         "a": "البارازوا (شعبة Porifera)",
+         "d": "Simple multicellular animals known as sponges. The body is formed of many cells that are not much differentiated.",
+         "da": "حيوانات بسيطة عديدة الخلايا معروفة بالإسفنجيات. الجسم من خلايا كتير مش متميزة قوي."
+        },
+        {
+         "t": "Metazoa (rest of the animal phyla)",
+         "a": "الميتازوا (باقي شعب المملكة الحيوانية)",
+         "d": "Body composed of many cells well differentiated into definite tissues. Graded from simple structural organization to complicated organ systems.",
+         "da": "الجسم من خلايا كتير متميزة لأنسجة محددة. وبيتدرج من تركيب بسيط لأجهزة أعضاء معقدة."
+        }
+       ]
+      },
+      {
+       "t": "Subkingdom Metazoa",
+       "a": "المملكة الفرعية Metazoa",
+       "c": [
+        {
+         "t": "I. Diploblastica",
+         "a": "١. ثنائية الطبقات (Diploblastica)",
+         "c": [
+          {
+           "t": "Body layers",
+           "a": "طبقات الجسم",
+           "d": "Built up of 2 layers: outer ectoderm and inner endoderm. Mesoglea lies between them.",
+           "da": "الجسم من طبقتين: إكتوديرم خارجي وإندوديرم داخلي. والميزوجليا بينهم."
+          },
+          {
+           "t": "Body cavity",
+           "a": "تجويف الجسم",
+           "d": "No internal body cavity or coelom (acoelomate).",
+           "da": "مفيش تجويف داخلي أو coelom (acoelomate)."
+          },
+          {
+           "t": "Phyla",
+           "a": "الشعب",
+           "d": "Phylum Coelenterata (Cnidaria) and phylum Ctenophora.",
+           "da": "شعبة Coelenterata (Cnidaria) وشعبة Ctenophora."
+          }
+         ]
+        },
+        {
+         "t": "II. Triploblastica",
+         "a": "٢. ثلاثية الطبقات (Triploblastica)",
+         "c": [
+          {
+           "t": "Body layers",
+           "a": "طبقات الجسم",
+           "d": "Built up of 3 layers: ectoderm, mesoderm and endoderm.",
+           "da": "الجسم من تلات طبقات: إكتوديرم وميزوديرم وإندوديرم."
+          },
+          {
+           "t": "Acoelomata",
+           "a": "عديمة التجويف (Acoelomata)",
+           "d": "No internal body cavity. Phylum Platyhelminthes. Phylum Aschelminthes (known as pseudocoelomate).",
+           "da": "مفيش تجويف داخلي. شعبة Platyhelminthes. وشعبة Aschelminthes (معروفة بإنها pseudocoelomate)."
+          },
+          {
+           "t": "Coelomata",
+           "a": "ذات تجويف (Coelomata)",
+           "d": "With a true body cavity. Phylum Annelida, Arthropoda, Mollusca, Echinodermata and Chordata.",
+           "da": "فيها تجويف جسم حقيقي. شعب Annelida و Arthropoda و Mollusca و Echinodermata و Chordata."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Phylum Cnidaria: general characters (body)",
+       "a": "شعبة اللاسعات (Cnidaria): الصفات العامة (الجسم)",
+       "c": [
+        {
+         "t": "Grade of organization",
+         "a": "درجة التنظيم",
+         "d": "Tissue.",
+         "da": "نسيجية (tissue)."
+        },
+        {
+         "t": "Symmetry",
+         "a": "التماثل",
+         "d": "Radial.",
+         "da": "شعاعي."
+        },
+        {
+         "t": "Germ layers",
+         "a": "الطبقات الجنينية",
+         "d": "Diploblastic.",
+         "da": "ثنائية الطبقات (diploblastic)."
+        },
+        {
+         "t": "Coelom",
+         "a": "التجويف",
+         "d": "Acoelomate.",
+         "da": "عديمة التجويف."
+        },
+        {
+         "t": "Habit and habitat",
+         "a": "العادات والموطن",
+         "d": "Aquatic (mostly marine). Sessile or free swimming. Solitary or colonial.",
+         "da": "مائية (غالباً بحرية). جالسة أو حرة السباحة. منفردة أو مستعمرية."
+        }
+       ]
+      },
+      {
+       "t": "Phylum Cnidaria: body systems",
+       "a": "شعبة اللاسعات: الأجهزة",
+       "c": [
+        {
+         "t": "Digestive system",
+         "a": "الجهاز الهضمي",
+         "d": "Incomplete. Intracellular and extracellular digestion. In Hydra, enzymes from gland cells digest soft tissues, then the food particle is engulfed and digested in a food vacuole.",
+         "da": "غير كامل. هضم داخل الخلايا وخارجها. في الهيدرا إنزيمات من الخلايا الغدية بتهضم الأنسجة الرخوة، وبعدين الجزيء بيتبلع ويتهضم في فجوة غذائية."
+        },
+        {
+         "t": "Respiratory system",
+         "a": "الجهاز التنفسي",
+         "d": "Absent.",
+         "da": "غير موجود."
+        },
+        {
+         "t": "Circulatory system",
+         "a": "الجهاز الدوري",
+         "d": "Absent.",
+         "da": "غير موجود."
+        }
+       ]
+      },
+      {
+       "t": "Unique feature: polyp and medusa",
+       "a": "الميزة الفريدة: البوليب والميدوزا",
+       "c": [
+        {
+         "t": "Two body forms",
+         "a": "شكلان للجسم",
+         "d": "Polyp and medusa are the 2 types of body forms in cnidarians.",
+         "da": "البوليب والميدوزا هما شكلا الجسم في اللاسعات."
+        },
+        {
+         "t": "Polyp",
+         "a": "البوليب (Polyp)",
+         "d": "Tubular, attached, asexual form with an upwardly directed mouth and tentacles. E.g. Hydra, Adamsia.",
+         "da": "شكل أنبوبي ثابت لاجنسي، الفم والمجسات متجهين لفوق. زي Hydra و Adamsia."
+        },
+        {
+         "t": "Medusa",
+         "a": "الميدوزا (Medusa)",
+         "d": "Umbrella-like, free-swimming, sexual form with a downwardly directed mouth and tentacles. E.g. Aurelia (jellyfish).",
+         "da": "شكل زي المظلة حر السباحة جنسي، الفم والمجسات متجهين لتحت. زي Aurelia (قنديل البحر)."
+        }
+       ]
+      },
+      {
+       "t": "Unique feature: gastrovascular cavity",
+       "a": "الميزة الفريدة: التجويف المعدي الوعائي",
+       "d": "A gastro-vascular cavity (coelenteron) with an opening (mouth) on the hypostome. Diagram labels: mouth/anus, tentacle, hypostome, gastrovascular cavity, gastrodermis, mesoglea, epidermis, body stalk.",
+       "da": "تجويف معدي وعائي (coelenteron) له فتحة (الفم) على الـ hypostome. أجزاء الرسمة: الفم/الشرج، المجس، hypostome، التجويف، gastrodermis، mesoglea، epidermis، ساق الجسم."
+      },
+      {
+       "t": "Unique feature: tentacles with cnidoblasts",
+       "a": "الميزة الفريدة: المجسات والخلايا اللاسعة",
+       "c": [
+        {
+         "t": "Tentacles",
+         "a": "المجسات",
+         "d": "Finger-like structures surrounding the mouth of coelenterates. Used for food capture and defense.",
+         "da": "تراكيب إصبعية حوالين فم الجوفمعويات. بتُستخدم في صيد الأكل والدفاع."
+        },
+        {
+         "t": "Cnidoblasts (cnidocytes)",
+         "a": "الخلايا اللاسعة (cnidocytes)",
+         "d": "Stinging cells on the tentacles and the body, with a poison-filled capsule called nematocyst. Used for anchorage, defense and to capture prey. Parts: thread and nematocyst.",
+         "da": "خلايا لاسعة على المجسات والجسم فيها كبسولة مليانة سم اسمها nematocyst. بتُستخدم للتثبيت والدفاع وصيد الفريسة. الأجزاء: الخيط والـ nematocyst."
+        }
+       ]
+      },
+      {
+       "t": "Reproduction",
+       "a": "التكاثر",
+       "c": [
+        {
+         "t": "Asexual and sexual",
+         "a": "لاجنسي وجنسي",
+         "d": "Polyp reproduces asexually (budding) and medusa sexually.",
+         "da": "البوليب بيتكاثر لاجنسياً (بالتبرعم) والميدوزا جنسياً."
+        },
+        {
+         "t": "Sexes and fertilization",
+         "a": "الجنس والإخصاب",
+         "d": "Most are separate sexes. External fertilization.",
+         "da": "معظمها منفصلة الجنس. إخصاب خارجي."
+        },
+        {
+         "t": "Development",
+         "a": "النمو",
+         "d": "Indirect. Medusa makes sperm and egg, giving a zygote, then a planula larva.",
+         "da": "غير مباشر. الميدوزا بتنتج حيوان منوي وبويضة فبتتكون زيجوت، وبعدين يرقة planula."
+        }
+       ]
+      },
+      {
+       "t": "Alternation of generation (metagenesis)",
+       "a": "تعاقب الأجيال (Metagenesis)",
+       "d": "The phenomenon shown by some cnidarians in which polyps produce medusae asexually and medusae form the polyps sexually. E.g. Obelia.",
+       "da": "ظاهرة بتظهر في بعض اللاسعات: البوليبات بتنتج ميدوزات لاجنسياً والميدوزات بتكوّن البوليبات جنسياً. زي Obelia."
+      },
+      {
+       "t": "Corals",
+       "a": "المرجان",
+       "d": "Corals have a skeleton made up of CaCO3. Examples shown: mushroom coral, brain coral, Madrepora, Tubipora.",
+       "da": "المرجان له هيكل من كربونات الكالسيوم CaCO3. أمثلة في الشريحة: mushroom coral و brain coral و Madrepora و Tubipora."
+      },
+      {
+       "t": "Examples",
+       "a": "أمثلة",
+       "c": [
+        {
+         "t": "Hydra",
+         "a": "Hydra",
+         "d": "Polyp form.",
+         "da": "شكل بوليب."
+        },
+        {
+         "t": "Obelia",
+         "a": "Obelia",
+         "d": "Shows alternation of generation.",
+         "da": "بتظهر فيها ظاهرة تعاقب الأجيال."
+        },
+        {
+         "t": "Aurelia",
+         "a": "Aurelia",
+         "d": "Jellyfish, medusa form.",
+         "da": "قنديل البحر، شكل ميدوزا."
         }
        ]
       }
@@ -8823,7 +9082,7 @@
        ],
        [
         "The author's name appears abbreviated at the end, e.g. Mangifera indica Linn. (first described by Linnaeus). Slide examples: Gallus domestics (sic) for the chicken, Apis indica for the bee.",
-        "اسم العالم بييجي مختصراً في الآخر، مثل Mangifera indica Linn. (أول وصف كان للينيوس). أمثلة الشريحة: Gallus domestics (زي ما هي مكتوبة) للفرخة وApis indica للنحلة."
+        "اسم العالم بييجي مختصراً في الآخر، مثل Mangifera indica Linn. (أول وصف كان للينيوس). أمثلة الشريحة: Gallus domestics (زي ما هي مكتوبة) للفرخة و Apis indica للنحلة."
        ]
       ]
      },
@@ -9505,7 +9764,7 @@
       "pts": [
        [
         "Sycon (Scypha), Spongilla (freshwater sponge) and Euspongia (bath sponge).",
-        "Sycon (Scypha)، وSpongilla (إسفنجة المية العذبة)، وEuspongia (إسفنجة الاستحمام)."
+        "Sycon (Scypha)، و Spongilla (إسفنجة المية العذبة)، و Euspongia (إسفنجة الاستحمام)."
        ]
       ]
      },
@@ -9588,6 +9847,377 @@
          [
           "Sycon, Spongilla, Euspongia",
           "Sycon, Spongilla, Euspongia"
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "subject": "biology",
+    "id": "lecture-4-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الرابعة",
+    "title_en": "Lecture 4 summary",
+    "terms": [
+     [
+      "Diploblastic / Triploblastic",
+      "ثنائية / ثلاثية الطبقات"
+     ],
+     [
+      "Acoelomata / Coelomata",
+      "عديمة / ذات تجويف"
+     ],
+     [
+      "Pseudocoelomate",
+      "كاذبة التجويف"
+     ],
+     [
+      "Cnidaria (Coelenterata)",
+      "اللاسعات (الجوفمعويات)"
+     ],
+     [
+      "Polyp / Medusa",
+      "بوليب / ميدوزا"
+     ],
+     [
+      "Hypostome",
+      "hypostome"
+     ],
+     [
+      "Gastrovascular cavity",
+      "التجويف المعدي الوعائي"
+     ],
+     [
+      "Cnidoblast",
+      "الخلية اللاسعة"
+     ],
+     [
+      "Nematocyst",
+      "nematocyst"
+     ],
+     [
+      "Metagenesis",
+      "تعاقب الأجيال"
+     ],
+     [
+      "Planula larva",
+      "يرقة planula"
+     ],
+     [
+      "Budding",
+      "التبرعم"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Classification of the animal kingdom",
+      "a": "تصنيف المملكة الحيوانية",
+      "pts": [
+       [
+        "Three subkingdoms: Protozoa (phylum Protista), Parazoa (phylum Porifera) and Metazoa (the rest of the phyla).",
+        "تلات ممالك فرعية: الأوليات (شعبة Protista) والبارازوا (شعبة Porifera) والميتازوا (باقي الشعب)."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Subkingdom",
+         "المملكة الفرعية"
+        ],
+        [
+         "Key points",
+         "أهم النقط"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Protozoa (Protista)",
+          "الأوليات"
+         ],
+         [
+          "Unicellular eukaryotic motile animals; single protoplasmic mass does all life activities; replicate by binary fission",
+          "حيوانات وحيدة الخلية حقيقية النواة ومتحركة؛ كتلة بروتوبلازمية واحدة بتعمل كل الأنشطة؛ بتتكاثر بالانشطار الثنائي"
+         ]
+        ],
+        [
+         [
+          "Parazoa (Porifera)",
+          "البارازوا"
+         ],
+         [
+          "Simple multicellular sponges; many cells not much differentiated",
+          "إسفنجيات بسيطة عديدة الخلايا؛ خلايا مش متميزة قوي"
+         ]
+        ],
+        [
+         [
+          "Metazoa (rest of phyla)",
+          "الميتازوا"
+         ],
+         [
+          "Many cells well differentiated into definite tissues; graded from simple to complicated organ systems",
+          "خلايا كتير متميزة لأنسجة محددة؛ بتتدرج من البسيط للمعقد"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Subkingdom Metazoa",
+      "a": "المملكة الفرعية Metazoa",
+      "pts": [
+       [
+        "Diploblastica: body of 2 layers (outer ectoderm, inner endoderm); no coelom (acoelomate). Phyla: Coelenterata (Cnidaria) and Ctenophora.",
+        "ثنائية الطبقات: جسم من طبقتين (إكتوديرم خارجي وإندوديرم داخلي)؛ بلا coelom. الشعب: Coelenterata (Cnidaria) و Ctenophora."
+       ],
+       [
+        "Triploblastica: body of 3 layers (ectoderm, mesoderm, endoderm).",
+        "ثلاثية الطبقات: جسم من تلات طبقات (إكتوديرم وميزوديرم وإندوديرم)."
+       ],
+       [
+        "Acoelomata (no body cavity): Platyhelminthes and Aschelminthes (known as pseudocoelomate).",
+        "عديمة التجويف: Platyhelminthes و Aschelminthes (معروفة بـ pseudocoelomate)."
+       ],
+       [
+        "Coelomata (true body cavity): Annelida, Arthropoda, Mollusca, Echinodermata, Chordata.",
+        "ذات تجويف حقيقي: Annelida و Arthropoda و Mollusca و Echinodermata و Chordata."
+       ]
+      ]
+     },
+     {
+      "t": "Phylum Cnidaria: body and systems",
+      "a": "شعبة اللاسعات: الجسم والأجهزة",
+      "pts": [
+       [
+        "Grade of organization: tissue. Symmetry: radial. Germ layers: diploblastic. Coelom: acoelomate.",
+        "درجة التنظيم: نسيجية. التماثل: شعاعي. الطبقات: ثنائية. التجويف: عديمة التجويف."
+       ],
+       [
+        "Habit and habitat: aquatic (mostly marine), sessile or free swimming, solitary or colonial.",
+        "العادات والموطن: مائية (غالباً بحرية)، جالسة أو حرة السباحة، منفردة أو مستعمرية."
+       ],
+       [
+        "Digestive system: incomplete, intracellular and extracellular digestion (in Hydra, gland-cell enzymes digest soft tissues, then food is engulfed and digested in a food vacuole).",
+        "الجهاز الهضمي: غير كامل، هضم داخل الخلايا وخارجها (في الهيدرا إنزيمات الخلايا الغدية بتهضم الأنسجة الرخوة وبعدين الأكل بيتبلع ويتهضم في فجوة غذائية)."
+       ],
+       [
+        "Respiratory and circulatory systems: absent.",
+        "الجهازان التنفسي والدوري: غير موجودين."
+       ]
+      ]
+     },
+     {
+      "t": "Polyp and medusa",
+      "a": "البوليب والميدوزا",
+      "pts": [
+       [
+        "Cnidarians have 2 body forms.",
+        "اللاسعات ليها شكلين للجسم."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Form",
+         "الشكل"
+        ],
+        [
+         "Polyp",
+         "Polyp / البوليب"
+        ],
+        [
+         "Medusa",
+         "Medusa / الميدوزا"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Shape",
+          "الشكل"
+         ],
+         [
+          "Tubular, attached",
+          "أنبوبي ثابت"
+         ],
+         [
+          "Umbrella-like, free-swimming",
+          "زي المظلة حر السباحة"
+         ]
+        ],
+        [
+         [
+          "Reproduction",
+          "التكاثر"
+         ],
+         [
+          "Asexual",
+          "لاجنسي"
+         ],
+         [
+          "Sexual",
+          "جنسي"
+         ]
+        ],
+        [
+         [
+          "Mouth and tentacles",
+          "الفم والمجسات"
+         ],
+         [
+          "Directed upward",
+          "لفوق"
+         ],
+         [
+          "Directed downward",
+          "لتحت"
+         ]
+        ],
+        [
+         [
+          "Example",
+          "مثال"
+         ],
+         [
+          "Hydra, Adamsia",
+          "Hydra, Adamsia"
+         ],
+         [
+          "Aurelia (jellyfish)",
+          "Aurelia (قنديل البحر)"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Gastrovascular cavity and cnidoblasts",
+      "a": "التجويف المعدي الوعائي والخلايا اللاسعة",
+      "pts": [
+       [
+        "A gastro-vascular cavity (coelenteron) with an opening (mouth) on the hypostome.",
+        "تجويف معدي وعائي (coelenteron) له فتحة (الفم) على الـ hypostome."
+       ],
+       [
+        "Tentacles: finger-like, surround the mouth, used for food capture and defense.",
+        "المجسات: إصبعية وحوالين الفم وبتُستخدم لصيد الأكل والدفاع."
+       ],
+       [
+        "Cnidoblasts (cnidocytes): stinging cells with a poison-filled capsule called nematocyst; used for anchorage, defense and to capture prey.",
+        "الخلايا اللاسعة (cnidocytes): خلايا لاسعة فيها كبسولة سم اسمها nematocyst؛ للتثبيت والدفاع وصيد الفريسة."
+       ]
+      ]
+     },
+     {
+      "t": "Reproduction and alternation of generation",
+      "a": "التكاثر وتعاقب الأجيال",
+      "pts": [
+       [
+        "Polyp reproduces asexually (budding) and medusa sexually. Most are separate sexes. External fertilization. Development is indirect (zygote, then planula larva).",
+        "البوليب بيتكاثر لاجنسياً (تبرعم) والميدوزا جنسياً. معظمها منفصلة الجنس. إخصاب خارجي. النمو غير مباشر (زيجوت ثم يرقة planula)."
+       ],
+       [
+        "Alternation of generation (metagenesis): polyps produce medusae asexually and medusae form the polyps sexually. E.g. Obelia.",
+        "تعاقب الأجيال (metagenesis): البوليبات بتنتج ميدوزات لاجنسياً والميدوزات بتكوّن البوليبات جنسياً. زي Obelia."
+       ]
+      ]
+     },
+     {
+      "t": "Corals and examples",
+      "a": "المرجان وأمثلة",
+      "pts": [
+       [
+        "Corals have a skeleton made up of CaCO3. Slide examples: mushroom coral, brain coral, Madrepora, Tubipora.",
+        "المرجان له هيكل من CaCO3. أمثلة الشريحة: mushroom coral و brain coral و Madrepora و Tubipora."
+       ],
+       [
+        "Examples of the phylum: Hydra, Obelia, Aurelia.",
+        "أمثلة الشعبة: Hydra و Obelia و Aurelia."
+       ]
+      ]
+     },
+     {
+      "t": "Characters at a glance",
+      "a": "الصفات في لمحة",
+      "pts": [
+       [
+        "The last slide summarizes the phylum in one table.",
+        "آخر شريحة بتلخص الشعبة في جدول واحد."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Character",
+         "الصفة"
+        ],
+        [
+         "Cnidaria",
+         "اللاسعات"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Organization / symmetry",
+          "التنظيم / التماثل"
+         ],
+         [
+          "Tissue / radial",
+          "نسيجية / شعاعي"
+         ]
+        ],
+        [
+         [
+          "Germ layers / coelom",
+          "الطبقات / التجويف"
+         ],
+         [
+          "Diploblastic / acoelomate",
+          "ثنائية / عديمة التجويف"
+         ]
+        ],
+        [
+         [
+          "Digestive / respiratory / circulatory",
+          "الهضمي / التنفسي / الدوري"
+         ],
+         [
+          "Incomplete (intra- and extracellular) / absent / absent",
+          "غير كامل (داخل وخارج الخلايا) / غير موجود / غير موجود"
+         ]
+        ],
+        [
+         [
+          "Reproduction",
+          "التكاثر"
+         ],
+         [
+          "Polyp asexual (budding), medusa sexual; separate sexes; external fertilization; indirect development",
+          "البوليب لاجنسي (تبرعم) والميدوزا جنسي؛ منفصلة الجنس؛ إخصاب خارجي؛ نمو غير مباشر"
+         ]
+        ],
+        [
+         [
+          "Unique features",
+          "الميزات الفريدة"
+         ],
+         [
+          "Tentacles with cnidoblasts; gastro-vascular cavity with mouth on hypostome; polyp and medusa; alternation of generation in some; corals have a CaCO3 skeleton",
+          "مجسات بخلايا لاسعة؛ تجويف معدي وعائي بفم على hypostome؛ بوليب وميدوزا؛ تعاقب أجيال في بعضها؛ المرجان له هيكل CaCO3"
+         ]
+        ],
+        [
+         [
+          "Examples",
+          "أمثلة"
+         ],
+         [
+          "Hydra, Obelia, Aurelia",
+          "Hydra, Obelia, Aurelia"
          ]
         ]
        ]
