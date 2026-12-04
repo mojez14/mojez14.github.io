@@ -134,7 +134,14 @@
     {
      "title": "السكشن الثاني",
      "files": [],
-     "e": "Section 2"
+     "e": "Section 2",
+     "video": {
+      "id": "H4CgGiWVMAc",
+      "url": "https://youtu.be/H4CgGiWVMAc",
+      "title": "Scapula and its comparative",
+      "channel": "Fatima Alkhouly",
+      "channel_url": "https://www.youtube.com/@FatimaAlkhouly-e8q"
+     }
     },
     {
      "title": "السكشن الثالث",
@@ -151,7 +158,14 @@
     {
      "title": "السكشن الرابع",
      "files": [],
-     "e": "Section 4"
+     "e": "Section 4",
+     "video": {
+      "id": "2mKeQpirjiI",
+      "url": "https://youtu.be/2mKeQpirjiI",
+      "title": "Radius and ulna+comparative",
+      "channel": "Fatima Alkhouly",
+      "channel_url": "https://www.youtube.com/@FatimaAlkhouly-e8q"
+     }
     },
     {
      "title": "السكشن الخامس",
@@ -554,12 +568,26 @@
     {
      "title": "السكشن الاول",
      "files": [],
-     "e": "Section 1"
+     "e": "Section 1",
+     "video": {
+      "id": "bnHaqK0GQZ8",
+      "url": "https://youtu.be/bnHaqK0GQZ8",
+      "title": "البندول البسيط",
+      "channel": "Ahmed ELnagar",
+      "channel_url": "https://www.youtube.com/@ahmedelnagar333"
+     }
     },
     {
      "title": "السكشن الثاني",
      "files": [],
-     "e": "Section 2"
+     "e": "Section 2",
+     "video": {
+      "id": "l7UqmP9SSiU",
+      "url": "https://youtu.be/l7UqmP9SSiU",
+      "title": "تعيين معامل اللزوجة",
+      "channel": "Ahmed ELnagar",
+      "channel_url": "https://www.youtube.com/@ahmedelnagar333"
+     }
     },
     {
      "title": "السكشن الثالث",

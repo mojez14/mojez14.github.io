@@ -409,3 +409,12 @@ html,body{overflow-x:clip}
 .home-grid>*{min-width:0}
 .tops{min-width:0}
 .sline{white-space:normal}
+
+/* video pill: real YouTube links carried over from the old site, one per section */
+.vd{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:5px 16px;background:var(--dark);border:1px solid transparent;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;max-width:100%;color:#fff;transition:opacity .12s}
+.vd:hover,.vd:focus-visible{opacity:.88;outline:none}
+.vd .ty{background:#fff;color:var(--dark);font-family:var(--mono);font-size:11px;padding:1px 8px;line-height:20px;border-radius:999px;flex:none}
+.vd .nm{font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext;text-align:start;max-width:38vw}
+.vd .ch{font-size:11.5px;font-weight:700;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:20vw}
+.vd .ar{flex:none}
+@media(max-width:620px){.vd{width:100%;max-width:100%}.vd .nm{max-width:none;flex:1;min-width:0}.vd .ch{display:none}}
