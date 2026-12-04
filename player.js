@@ -311,7 +311,6 @@ function ytApply(m){
  }catch(e){}
  paint()}
 function ytPick(id,title){
- ytCur={id:id,title:title||''};
  ytApply({id:id,title:title,pos:0,playing:true,at:Date.now()});
  if(!remote)act({a:'yt',id:id,title:title,pos:0,playing:true,at:Date.now()})}
 function ytSearch(q,cb){
