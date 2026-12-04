@@ -53,8 +53,10 @@ var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare
  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}]};
 var mq=null,mqUp=false,me=(function(){try{var v=localStorage.getItem('mojez-dev');if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem('mojez-dev',v)}return v}catch(e){return Math.random().toString(36).slice(2,8)}})(),seen={},topic='',reg='',lastN=-1;
-function pub(m,retain){try{if(mq&&mqUp)mq.publish(topic+'/'+(m.t==='st'?'st':'p'),JSON.stringify(m),{qos:0,retain:!!retain})}catch(e){}}
-function broadcast(m){if(m&&typeof m==='object'&&!m.from)m.from=me;pub(m)}
+var mqs=[],msgSeq=0,dup={};
+function pub(m,retain){var p=topic+'/'+(m.t==='st'?'st':'p'),s=JSON.stringify(m);
+ for(var i=0;i<mqs.length;i++){try{if(mqs[i].up)mqs[i].c.publish(p,s,{qos:0,retain:!!retain})}catch(e){}}}
+function broadcast(m){if(m&&typeof m==='object'){if(!m.from)m.from=me;m.n=++msgSeq}pub(m)}
 function send(c,m){broadcast(m)}
 function peerCount(){var n=0,now=Date.now();Object.keys(seen).forEach(function(k){if(k!==me&&now-seen[k].t<15000)n++});return n}
 function mainSeen(){var n=0;Object.keys(seen).forEach(function(k){if(k!==me&&seen[k].main&&Date.now()-seen[k].t<15000)n++});return n}
@@ -70,19 +72,25 @@ function ensureLib(cb){
 function ensurePeer(cb){
  if(window.Peer)return cb();
  var s=document.createElement('script');s.src='vendor/peerjs.min.js?v='+(window.__VER||'1');s.onload=function(){cb()};s.onerror=function(){cb('lib')};document.head.appendChild(s)}
+/* stay on both public brokers at once: a phone whose network blocks one of them still meets the other phone */
 function busJoin(cb){
- topic='mojez/v2/'+code;mqUp=false;seen={};
+ topic='mojez/v2/'+code;mqUp=false;seen={};dup={};
+ mqs.forEach(function(x){try{x.c.end(true)}catch(e){}});mqs=[];mq=null;
  ensureLib(function(err){
   if(err)return cb('lib');
-  var c;
-  try{c=mqtt.connect(BROKERS[bi],{clientId:'mojez'+me+Math.random().toString(36).slice(2,6),clean:true,keepalive:30,connectTimeout:9000,reconnectPeriod:4000,protocolVersion:4})}catch(e){return cb('fail')}
-  mq=c;var done=false;
-  c.on('connect',function(){mqUp=true;setReg('up');
-   c.subscribe(topic+'/+',{qos:0},function(){if(!done){done=true;cb('ok')}});
-   if(joined)hello()});
-  c.on('message',function(t,pl){var m=null;try{m=JSON.parse(pl.toString())}catch(e){return}onData(null,m)});
-  c.on('close',function(){mqUp=false;if(joined)setReg('down')});
-  c.on('error',function(){});
+  var done=false;
+  BROKERS.forEach(function(url){
+   var c;
+   try{c=mqtt.connect(url,{clientId:'mojez'+me+Math.random().toString(36).slice(2,6),clean:true,keepalive:30,connectTimeout:9000,reconnectPeriod:4000,protocolVersion:4})}catch(e){return}
+   var o={c:c,up:false};mqs.push(o);if(!mq)mq=c;
+   c.on('connect',function(){o.up=true;mqUp=true;setReg('up');
+    c.subscribe(topic+'/+',{qos:0},function(){if(!done){done=true;cb('ok')}});
+    if(joined)hello()});
+   c.on('message',function(t,pl){var m=null;try{m=JSON.parse(pl.toString())}catch(e){return}
+    if(m&&m.n){var k=m.from+'|'+m.n;if(dup[k])return;dup[k]=1;if(msgSeq>0&&Object.keys(dup).length>600)dup={}}
+    onData(null,m)});
+   c.on('close',function(){o.up=false;mqUp=mqs.some(function(x){return x.up});if(joined&&!mqUp)setReg('down')});
+   c.on('error',function(){})});
   setTimeout(function(){if(!done){done=true;cb('timeout')}},13000)})}
 function hello(){pub({t:'here',from:me,main:isMain?1:0,mic:micId()})}
 function stateMsg(){return{t:'st',timer:TM?TM.snapshot():null,song:SP?SP.now():null,reqs:reqs,type:rtype,cfg:rtype==='private'?cfg:null,from:me}}
@@ -370,7 +378,7 @@ function leave(){
  stopMic();peerSpk=false;try{if(remoteEl){remoteEl.srcObject=null}}catch(e){}clearInterval(spkT);micUI();
  gone=true;dropAwake();
  try{if(isMain&&mq&&mqUp)mq.publish(topic+'/st','',{qos:0,retain:true})}catch(e){}
- try{if(mq)mq.end(true)}catch(e){}
+ mqs.forEach(function(x){try{x.c.end(true)}catch(e){}});mqs=[];
  mq=null;mqUp=false;topic='';seen={};reg='';lastN=-1;
  try{if(peer)peer.destroy()}catch(e){}
  peer=null;conns=[];joined=false;isMain=false;code='';reqs=[];busy=false;link='off';dot();
