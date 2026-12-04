@@ -5,7 +5,8 @@ var L='ar';try{L=localStorage.getItem('briefy-lang')||'ar'}catch(e){}
 function T(ar,en){return L==='ar'?ar:en}
 var KEY='mojez-room-v1';
 var peer=null,conns=[],isMain=false,code='',joined=false,busy=false,lastSend=0,retryT=null,gone=false,tries=0;
-var reqs=[];
+var mic='off',mStream=null,outCalls={},remoteEl=null,ac=null,spkT=null,peerSpk=false,micBusy=false;
+var reqs=[],link='off',lastRx=0,lastT='',lastS='',lastKick=0,rehosting=false,wdT=null;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({code:code,main:isMain?1:0}))}catch(e){}}
@@ -14,7 +15,16 @@ function code4(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<4;i
 function peerId(c,host){return 'mojezpnd-'+c+(host?'-h':'-g'+Math.random().toString(36).slice(2,7))}
 function msg(t,bad){var m=$('rmMsg');if(!m)return;m.textContent=t||'';m.hidden=!t;m.className='rm-msg'+(bad?' bad':'')}
 function status(t,kind){var s=$('rmStat');if(s){s.textContent=t||'';s.className='rm-stat'+(kind?' '+kind:'')}}
-function dot(){var b=$('tm-room');if(b)b.classList.toggle('on',!!joined);var n=$('tm-room-n');if(n){n.hidden=!(isMain&&reqs.length)}}
+function setLink(v){link=v;dot()}
+function pillMic(){var b=$('tm-room');if(!b)return;var m=$('tm-room-m');
+ if(mic==='off'&&!peerSpk){if(m&&m.parentNode)m.parentNode.removeChild(m);return}
+ if(!m){m=document.createElement('span');m.id='tm-room-m';m.className='tm-room-m';b.appendChild(m)}
+ var g='<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 3.2a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z" fill="currentColor"/><path d="M7 11a5 5 0 0 0 10 0M12 16.2v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+ if(mic==='muted')g+='<svg viewBox="0 0 24 24" width="11" height="11" style="margin-inline-start:-7px" aria-hidden="true"><path d="M5 19L19 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+ if(peerSpk)g+='<i class="tm-room-spk"></i>';
+ if(m.innerHTML!==g)m.innerHTML=g;
+ m.className='tm-room-m'+(mic==='muted'?' muted':'')+(peerSpk?' spk':'')}
+function dot(){pillMic();var b=$('tm-room');if(b){b.classList.toggle('on',!!joined&&link==='ok');b.classList.toggle('re',!!joined&&link==='re')}var n=$('tm-room-n');if(n){n.hidden=!(isMain&&reqs.length)}}
 
 function ensureLib(cb){
  if(window.Peer)return cb();
@@ -29,7 +39,9 @@ function startPeer(id,cb){
   if(!done){done=true;clearTimeout(watch);cb(t==='unavailable-id'?'taken':'fail');return}
   if(t==='peer-unavailable'){status(T('مفيش غرفة بالكود ده','No room with that code'),'bad')}
   else if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'){status(T('الاتصال قطع، بجرب تاني…','Connection lost, retrying…'),'bad')}});
- peer.on('disconnected',function(){try{peer.reconnect()}catch(e){}});
+ peer.on('call',onCall);
+ peer.on('open',function(){if(joined&&isMain)setLink('ok')});
+ peer.on('disconnected',function(){if(joined&&isMain){setLink('re');status(T('الاتصال قطع، بجرب أرجع…','Connection lost, reconnecting…'),'bad')}try{peer.reconnect()}catch(e){}});
  watch=setTimeout(function(){if(done)return;done=true;try{peer.destroy()}catch(e){}cb('timeout')},7000)}
 
 function send(c,m){try{if(c&&c.open)c.send(m)}catch(e){}}
@@ -37,14 +49,17 @@ function broadcast(m){conns.forEach(function(c){send(c,m)})}
 function stateMsg(){return{t:'st',timer:TM?TM.snapshot():null,song:SP?SP.now():null}}
 function pushState(){if(!isMain||!conns.length)return;var now=Date.now();if(now-lastSend<350)return;lastSend=now;broadcast(stateMsg())}
 
+function tKey(t){if(!t||!t.run)return'';var r=t.run;return [r.phase,r.endAt,r.dur,r.endAt?0:r.remain,t.min].join('|')}
 function applyState(m){
  if(!m)return;
- if(m.timer&&TM)TM.apply(m.timer);
+ /* follow the main phone only when it changes something; the guest can still use the page on his own in between */
+ if(m.timer&&TM){var k=tKey(m.timer);if(k!==lastT){lastT=k;TM.apply(m.timer)}}
  if(m.song&&SP){
-  var s=m.song,cur=SP.now();
-  var drift=Math.abs((cur.pos||0)-(s.pos||0));
-  if(s.file&&(s.file!==cur.file||(s.playing&&!cur.playing)||(drift>4&&s.pos>1)))SP.playFile(s.file,s.pos,s.playing);
-  else if(!s.playing&&cur.playing&&s.file)SP.pause()}
+  var s=m.song,cur=SP.now(),k2=(s.file||'')+'|'+(s.playing?1:0);
+  if(k2!==lastS){lastS=k2;
+   if(s.file){if(s.playing||s.file!==cur.file)SP.playFile(s.file,s.pos,s.playing)}
+   else if(!s.playing&&cur.playing&&s.file)SP.pause()}
+  else if(s.file&&s.playing&&cur.file===s.file&&cur.playing&&Math.abs((cur.pos||0)-(s.pos||0))>4&&s.pos>1)SP.playFile(s.file,s.pos,true)}
  if(m.reqs)renderReqs(m.reqs)}
 
 function renderReqs(list){
@@ -61,28 +76,68 @@ function renderReqs(list){
    d.appendChild(ok);d.appendChild(no)}
   w.appendChild(d)})}
 
+function chatLine(w,tx){
+ var l=$('rmChatList');if(!l)return;
+ var d=document.createElement('div');d.className='rm-cl'+(w===(isMain?'main':'guest')?' me':'');
+ var b=document.createElement('b');b.textContent=w==='main'?T('الأساسي','Main'):T('التاني','Second');
+ d.appendChild(b);d.appendChild(document.createTextNode(tx));
+ l.appendChild(d);l.scrollTop=l.scrollHeight;
+ while(l.children.length>60)l.removeChild(l.firstChild)}
+function chatSend(){
+ if(!joined)return;
+ var i=$('rmChatIn');if(!i)return;var tx=(i.value||'').replace(/\s+$/,'');if(!tx.trim())return;
+ i.value='';var m={t:'chat',w:isMain?'main':'guest',x:tx.slice(0,400)};
+ chatLine(m.w,m.x);
+ conns.forEach(function(c){send(c,m)})}
+function chatClear(){var l=$('rmChatList');if(l)l.innerHTML='';var i=$('rmChatIn');if(i)i.value=''}
+
 function onData(c,m){
  if(!m||!m.t)return;
+ lastRx=Date.now();if(!isMain&&joined&&link!=='ok'){setLink('ok');status(T('متصل بالغرفة','In the room'),'ok')}
  if(m.t==='hi'){if(isMain){send(c,stateMsg());send(c,{t:'reqs',list:reqs})}status(T('متصل · ','Connected · ')+conns.length+' '+T('جهاز','device(s)'),'ok');return}
  if(m.t==='st'){applyState(m);return}
  if(m.t==='req'){if(isMain){reqs.push(m);renderReqs(reqs);broadcast({t:'reqs',list:reqs})}return}
- if(m.t==='reqs'){renderReqs(m.list||[]);return}}
+ if(m.t==='reqs'){renderReqs(m.list||[]);return}
+ if(m.t==='chat'){if(m.x)chatLine(m.w==='main'?'main':'guest',String(m.x).slice(0,400));if(isMain)conns.forEach(function(x){if(x!==c)send(x,m)});return}}
 
 function wireConn(c){
  conns.push(c);
  c.on('data',function(m){onData(c,m)});
  c.on('close',function(){conns=conns.filter(function(x){return x!==c});
   if(isMain){status(T('جهاز خرج · ','Device left · ')+conns.length,'');return}
-  if(joined&&!gone){status(T('الاتصال قطع، بجرب أرجع…','Connection lost, reconnecting…'),'bad');scheduleRejoin()}});
+  if(joined&&!gone){setLink('re');status(T('الاتصال قطع، بجرب أرجع…','Connection lost, reconnecting…'),'bad');scheduleRejoin()}});
  c.on('error',function(){});
- c.on('open',function(){if(isMain)send(c,stateMsg())})}
+ c.on('open',function(){if(isMain){send(c,stateMsg());if(mic!=='off')setTimeout(callAll,400)}})}
 
 function scheduleRejoin(){
  if(retryT||gone||isMain)return;
  retryT=setTimeout(function(){retryT=null;if(gone||!joined||isMain)return;
-  if(++tries>8){status(T('مش قادر أرجع للغرفة. اخرج وادخل تاني.','Could not get back in. Leave and join again.'),'bad');return}
+  if(++tries>60){status(T('مش قادر أرجع للغرفة. اخرج وادخل تاني.','Could not get back in. Leave and join again.'),'bad');return}
   try{if(peer)peer.destroy()}catch(e){}peer=null;conns=[];
-  connectGuest(true)},3000)}
+  lastKick=Date.now();connectGuest(true)},Math.min(2500+tries*400,9000))}
+function rejoinNow(){
+ if(gone||!joined||isMain)return;if(Date.now()-lastKick<5000)return;
+ clearTimeout(retryT);retryT=null;tries=0;lastKick=Date.now();setLink('re');status(T('بجرب أرجع للغرفة…','Reconnecting…'),'bad');
+ try{if(peer)peer.destroy()}catch(e){}peer=null;conns=[];connectGuest(true)}
+function rehost(n){
+ if(gone||!joined||!isMain)return;if(rehosting&&!n)return;rehosting=true;n=n||0;setLink('re');status(T('الاتصال قطع، بجرب أرجع…','Connection lost, reconnecting…'),'bad');
+ try{if(peer)peer.destroy()}catch(e){}peer=null;conns=[];
+ ensureLib(function(err){
+  if(err){if(n<30)setTimeout(function(){rehost(n+1)},3000);else rehosting=false;return}
+  startPeer(peerId(code,true),function(res){
+   if(res!=='ok'){try{peer.destroy()}catch(e){}peer=null;if(n<30&&!gone)setTimeout(function(){rehost(n+1)},3000);else rehosting=false;return}
+   rehosting=false;peer.on('connection',wireConn);setLink('ok');micResume();status(T('رجعنا للغرفة ','Back in room ')+code,'ok')})})}
+/* the phone froze the page (WhatsApp, lock screen): check the link as soon as we are back */
+function wake(){
+ if(!joined||gone)return;
+ if(isMain){if(!peer||peer.destroyed)rehost();else if(peer.disconnected){setLink('re');try{peer.reconnect()}catch(e){}setTimeout(function(){if(joined&&isMain&&peer&&peer.disconnected)rehost()},2500)}}
+ else{var open=conns.some(function(c){return c.open});
+  if(!open)rejoinNow();
+  else{var t0=lastRx;conns.forEach(function(c){send(c,{t:'hi',n:T('موبايل تاني','Second phone')})});setTimeout(function(){if(joined&&!isMain&&lastRx===t0)rejoinNow()},3000)}}}
+function watchdog(){
+ if(!joined||gone)return;
+ if(isMain){if(peer&&!peer.destroyed&&peer.disconnected&&link==='ok'){setLink('re')}if(!peer||peer.destroyed)rehost();return}
+ if(Date.now()-lastRx>12000&&!retryT){rejoinNow()}}
 
 function view(){
  var idle=$('rmIdle'),live=$('rmLive');if(!idle||!live)return;
@@ -104,7 +159,7 @@ function host(){
    busy=false;
    if(res!=='ok'){try{peer.destroy()}catch(e){}isMain=false;msg(res==='timeout'||res==='fail'?T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'):T('الغرفة مش اتعملت، جرّب تاني','Room was not created, try again'),1);return}
    peer.on('connection',wireConn);
-   joined=true;save();msg('');view();status(T('مستني حد يدخل…','Waiting for a phone…'),'')})})}
+   joined=true;save();msg('');view();setLink('ok');status(T('مستني حد يدخل…','Waiting for a phone…'),'')})})}
 
 function connectGuest(silent){
  ensureLib(function(err){
@@ -114,7 +169,7 @@ function connectGuest(silent){
     if(silent){scheduleRejoin();return}
     isMain=false;msg(res==='timeout'||res==='fail'?T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'):T('مش عارف أدخل، جرّب تاني','Could not join, try again'),1);return}
    var c0=peer.connect(peerId(code,true),{reliable:true}),opened=false;
-   c0.on('open',function(){opened=true;busy=false;joined=true;tries=0;save();msg('');wireConn(c0);send(c0,{t:'hi',n:T('موبايل تاني','Second phone')});view();status(T('متصل بالغرفة','In the room'),'ok')});
+   c0.on('open',function(){opened=true;busy=false;joined=true;tries=0;lastT='';lastS='';lastRx=Date.now();save();msg('');wireConn(c0);send(c0,{t:'hi',n:T('موبايل تاني','Second phone')});view();setLink('ok');status(T('متصل بالغرفة','In the room'),'ok');micResume();if(!silent)setTimeout(close,1400)});
    c0.on('error',function(){if(opened)return;busy=false;try{peer.destroy()}catch(e){}
     if(silent)scheduleRejoin();else{msg(T('مفيش غرفة بالكود ده','No room with that code'),1)}});
    setTimeout(function(){if(opened||gone)return;busy=false;try{peer.destroy()}catch(e){}
@@ -129,11 +184,62 @@ function join(){
  connectGuest(false)}
 
 function leave(){
+ stopMic();peerSpk=false;try{if(remoteEl){remoteEl.srcObject=null}}catch(e){}clearInterval(spkT);micUI();
  gone=true;clearTimeout(retryT);retryT=null;
  try{if(peer)peer.destroy()}catch(e){}
- peer=null;conns=[];joined=false;isMain=false;code='';reqs=[];busy=false;
+ peer=null;conns=[];joined=false;isMain=false;code='';reqs=[];busy=false;rehosting=false;link='off';dot();
  try{localStorage.removeItem(KEY)}catch(e){}
- msg('');view()}
+ chatClear();msg('');view()}
+
+/* ---------- voice (optional, off by default) ---------- */
+function vtxt(t){var e=$('rmVoiceSt');if(e)e.textContent=t||''}
+function micUI(){var b=$('rmMic'),o=$('rmMicOff');if(!b)return;
+ b.textContent=mic==='off'?T('🎙 افتح المايك','🎙 Turn on mic'):mic==='on'?T('🎙 المايك شغال · اكتم','🎙 Mic on · Mute'):T('🔇 مكتوم · افتح الصوت','🔇 Muted · Unmute');
+ b.classList.toggle('live',mic==='on');o.hidden=mic==='off';
+ vtxt(peerSpk?T('التاني بيتكلم','The other phone is talking'):mic==='off'?T('بتسمع التاني لو فتح مايكه. مايكك مقفول.','You hear the other phone if its mic is on. Yours is off.'):'');pillMic()}
+function stopCalls(){Object.keys(outCalls).forEach(function(k){try{outCalls[k].close()}catch(e){}});outCalls={}}
+function stopMic(keepState){stopCalls();if(mStream){try{mStream.getTracks().forEach(function(t){t.stop()})}catch(e){}mStream=null}
+ if(!keepState){mic='off'}micUI()}
+function micErr(e){var n=e&&e.name||'';
+ return n==='NotAllowedError'||n==='SecurityError'?T('المايك مش مسموح. فعّله من إعدادات المتصفح وجرّب تاني.','Mic is blocked. Allow it in the browser settings and try again.'):
+  n==='NotFoundError'||n==='OverconstrainedError'?T('مفيش مايك على الجهاز ده.','No microphone found on this device.'):
+  n==='NotReadableError'?T('المايك مشغول في تطبيق تاني.','The microphone is in use by another app.'):T('مقدرتش أفتح المايك.','Could not open the microphone.')}
+function callAll(){
+ if(!mStream||!peer||peer.destroyed||!joined)return;
+ var targets=isMain?conns.filter(function(c){return c.open}).map(function(c){return c.peer}):[peerId(code,true)];
+ targets.forEach(function(t){try{if(outCalls[t])outCalls[t].close()}catch(e){}
+  var c;try{c=peer.call(t,mStream)}catch(e){return}
+  if(!c)return;outCalls[t]=c;c.on('close',function(){if(outCalls[t]===c)delete outCalls[t]});c.on('error',function(){})})}
+function playRemote(st){
+ if(!remoteEl){remoteEl=document.createElement('audio');remoteEl.id='rmRemote';remoteEl.autoplay=true;remoteEl.setAttribute('playsinline','');remoteEl.hidden=true;document.body.appendChild(remoteEl)}
+ remoteEl.srcObject=st;
+ var p=remoteEl.play();if(p&&p.catch)p.catch(function(){vtxt(T('دوس في أي مكان عشان تسمع التاني','Tap anywhere to hear the other phone'));document.addEventListener('click',function f(){document.removeEventListener('click',f);try{remoteEl.play()}catch(e){}vtxt('')},{once:true})});
+ watchSpeak(st)}
+function watchSpeak(st){
+ try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ac)ac=new AC();if(ac.state==='suspended')ac.resume();
+  var an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(st).connect(an);var d=new Uint8Array(an.fftSize);
+  clearInterval(spkT);spkT=setInterval(function(){an.getByteTimeDomainData(d);var m=0;for(var i=0;i<d.length;i++){var v=Math.abs(d[i]-128);if(v>m)m=v}
+   var on=m>9;if(on!==peerSpk){peerSpk=on;micUI()}},250)}catch(e){}}
+function onCall(call){
+ try{call.answer()}catch(e){return}
+ call.on('stream',playRemote);call.on('close',function(){if(peerSpk){peerSpk=false;micUI()}});call.on('error',function(){})}
+function micTap(){
+ if(micBusy)return;
+ if(mic==='on'){mic='muted';if(mStream)mStream.getAudioTracks().forEach(function(t){t.enabled=false});micUI();return}
+ if(mic==='muted'){if(mStream&&mStream.getAudioTracks().some(function(t){return t.readyState==='live'})){mic='on';mStream.getAudioTracks().forEach(function(t){t.enabled=true});micUI();return}mic='off'}
+ /* off: ask for the mic right here, inside the tap */
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){vtxt(T('المتصفح ده مش بيدعم المايك هنا.','This browser cannot use the mic here.'));return}
+ micBusy=true;vtxt(T('بفتح المايك…','Opening the mic…'));
+ try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(function(st){
+  micBusy=false;if(!joined){st.getTracks().forEach(function(t){t.stop()});return}
+  mStream=st;mic='on';st.getAudioTracks().forEach(function(t){t.onended=function(){if(mStream===st){mStream=null;mic='off';stopCalls();micUI();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}});
+  micUI();callAll()}).catch(function(e){micBusy=false;mic='off';micUI();vtxt(micErr(e))})}
+function micResume(){
+ /* after a reconnect: reuse the live stream, never prompt outside a tap */
+ if(mic==='off')return;
+ if(mStream&&mStream.getAudioTracks().some(function(t){return t.readyState==='live'})){stopCalls();setTimeout(callAll,400)}
+ else{stopMic();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}
 
 function style(){
  if($('rmStyle'))return;var s=document.createElement('style');s.id='rmStyle';s.textContent=
@@ -157,7 +263,18 @@ function style(){
  '#rmReqs{display:flex;flex-direction:column;gap:6px}'+
  '.rm-req{display:flex;align-items:center;gap:8px;background:#F6EDD5;border-radius:12px;padding:8px 10px;font-size:.8rem}.rm-req b{font-size:.74rem;opacity:.75}.rm-req span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}'+
  '.rm-ok{border:0;border-radius:9px;background:#173B36;color:#F2E5C3;font:800 .76rem Cairo,sans-serif;padding:7px 12px}.rm-no{border:0;border-radius:9px;background:rgba(23,59,54,.1);color:#173B36;font:900 .95rem Cairo,sans-serif;padding:5px 11px}'+
- '.rm-pick{text-align:start;font-weight:700;min-height:42px}';
+ '.rm-pick{text-align:start;font-weight:700;min-height:42px}'+
+ '.rm-b.live{background:#2f6b3a;color:#fff}.rm-mo{background:transparent;border:0;color:#173B36;opacity:.7;font:700 .78rem Cairo,sans-serif;min-height:34px;text-decoration:underline}.rm-mo[hidden]{display:none}'+
+ '#rmChat{display:flex;flex-direction:column;gap:6px}'+
+ '#rmChatList{display:flex;flex-direction:column;gap:5px;max-height:146px;overflow-y:auto;-webkit-overflow-scrolling:touch}'+
+ '#rmChatList:empty{display:none}'+
+ '.rm-cl{align-self:flex-start;max-width:84%;background:#F6EDD5;border:1px solid rgba(23,59,54,.12);border-radius:11px;padding:6px 10px;font:700 .8rem Cairo,sans-serif;line-height:1.45;word-break:break-word}'+
+ '.rm-cl b{display:block;font:800 .62rem Cairo,sans-serif;opacity:.6;margin-bottom:1px}'+
+ '.rm-cl.me{align-self:flex-end;background:#173B36;color:#F2E5C3;border-color:#173B36}'+
+ '.rm-chat-in{display:flex;gap:6px}'+
+ '#rmChatIn{flex:1;min-width:0;min-height:42px;border:1px solid rgba(23,59,54,.24);border-radius:11px;padding:0 10px;background:#F6EDD5;color:#173B36;font:700 .84rem Cairo,sans-serif}'+
+ '#rmChatIn::placeholder{font-weight:600;opacity:.55}'+
+ '#rmChatSend{min-height:42px;padding:0 16px}';
  document.head.appendChild(s)}
 
 function build(){
@@ -168,13 +285,17 @@ function build(){
  '<button type="button" id="rmNew" class="rm-b">'+T('اعمل غرفة','Create a room')+'</button>'+
  '<div class="rm-join"><input id="rmIn" maxlength="4" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
- '<div id="rmStat" class="rm-stat"></div><div id="rmReqs"></div><div id="rmPick"></div>'+
+ '<div id="rmStat" class="rm-stat"></div><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
  '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
- '<button type="button" id="rmLeave" class="rm-b alt">'+T('خروج من الغرفة','Leave the room')+'</button></div>'+
+ '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
+ '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div></div>'+
+  '<button type="button" id="rmLeave" class="rm-b alt">'+T('خروج من الغرفة','Leave the room')+'</button></div>'+
  '<p id="rmMsg" class="rm-msg" hidden></p></div></div>';
  document.body.appendChild(ov);
  $('rmScrim').onclick=close;$('rmX').onclick=close;
- $('rmNew').onclick=host;$('rmJoin').onclick=join;$('rmLeave').onclick=leave;
+ $('rmMic').onclick=micTap;$('rmMicOff').onclick=function(){stopMic();vtxt('')};
+ $('rmNew').onclick=host;$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
+ $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
  $('rmIn').addEventListener('keydown',function(e){if(e.key==='Enter')join()});
  $('rmCopy').onclick=function(){var b=this;try{navigator.clipboard.writeText(code);b.textContent=T('اتنسخ','Copied')}catch(e){}};
  $('rmReq').onclick=function(){
@@ -186,7 +307,7 @@ function build(){
     conns.forEach(function(c){send(c,r)});w.innerHTML='<p class="rm-hint">'+T('اتبعت الطلب للأساسي','Request sent to the main phone')+'</p>'};
    w.appendChild(b)})};
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)close()});
- view()}
+ micUI();view()}
 
 function open(){build();ov.hidden=false;var w=$('rmPick');if(w)w.innerHTML='';view()}
 function close(){if(ov)ov.hidden=true}
@@ -197,15 +318,19 @@ function init(o){
  if(SP&&SP.init)SP.init();
  if(TM&&TM.onchange)TM.onchange(pushState);
  if(SP&&SP.onchange)SP.onchange(pushState);
- if(!init.t){init.t=setInterval(pushState,4000);
-  window.addEventListener('online',function(){if(joined)status(T('النت رجع','Back online'),'')});
-  window.addEventListener('offline',function(){if(joined)status(T('مفيش نت','No connection'),'bad')})}}
+ if(!init.t){init.t=setInterval(pushState,4000);wdT=setInterval(watchdog,3000);
+  document.addEventListener('visibilitychange',function(){if(!SP)return;if(document.visibilityState==='hidden'){init.wp=!!SP.now().playing}else if(init.wp&&joined&&!SP.now().playing&&SP.resume){setTimeout(function(){SP.resume()},300)}});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')wake()});
+  window.addEventListener('pageshow',function(){wake()});window.addEventListener('focus',function(){wake()});
+  window.addEventListener('online',function(){if(joined){status(T('النت رجع','Back online'),'');wake()}});
+  window.addEventListener('offline',function(){if(joined){setLink('re');status(T('مفيش نت','No connection'),'bad')}})}}
 
 function restore(){
  var sv=loadSaved();if(!sv||!sv.code||joined||busy)return;
  code=sv.code;gone=false;
- if(sv.main){isMain=true;busy=true;ensureLib(function(e){if(e){busy=false;return}startPeer(peerId(code,true),function(r){busy=false;if(r!=='ok'){try{peer.destroy()}catch(x){}isMain=false;return}peer.on('connection',wireConn);joined=true;view();status(T('رجعنا للغرفة ','Back in room ')+code,'ok')})})}
+ if(sv.main){isMain=true;busy=true;ensureLib(function(e){if(e){busy=false;return}startPeer(peerId(code,true),function(r){busy=false;if(r!=='ok'){try{peer.destroy()}catch(x){}isMain=false;return}peer.on('connection',wireConn);joined=true;view();setLink('ok');status(T('رجعنا للغرفة ','Back in room ')+code,'ok')})})}
  else{isMain=false;busy=true;joined=true;connectGuest(true)}}
 
+window.addEventListener('pagehide',function(){stopMic(true)});
 window.MojezRoom={init:init,open:open,close:close,isOpen:isOpen,restore:restore,isJoined:function(){return joined}};
 })();

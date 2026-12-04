@@ -178,5 +178,5 @@ function playFile(file,pos,playing){var t=null;built.forEach(function(x){if(x.fi
  if(!cur||cur.file!==file){play(t)}else{ensure();if(au.paused&&playing!==false){var p=au.play();if(p&&p.catch)p.catch(function(){})}}
  setTimeout(function(){try{if(pos&&au&&isFinite(pos))au.currentTime=pos}catch(e){}},300);
  if(playing===false&&au)au.pause();return true}
-window.SongsPlayer={init:load,unlock:unlock,list:listB,playFile:playFile,onchange:function(f){chg=f},open:open,close:close,isOpen:isOpen,now:function(){return{file:cur&&cur.kind==='b'&&cur.file||'',title:cur&&cur.title||'',pos:au?au.currentTime:0,playing:!!(au&&!au.paused&&cur)}},pause:function(){if(au)au.pause()},isMounted:function(){return !!ov}};
+window.SongsPlayer={resume:function(){if(au&&cur&&au.paused&&au.getAttribute('src')){var p=au.play();if(p&&p.catch)p.catch(function(){})}},init:load,unlock:unlock,list:listB,playFile:playFile,onchange:function(f){chg=f},open:open,close:close,isOpen:isOpen,now:function(){return{file:cur&&cur.kind==='b'&&cur.file||'',title:cur&&cur.title||'',pos:au?au.currentTime:0,playing:!!(au&&!au.paused&&cur)}},pause:function(){if(au)au.pause()},isMounted:function(){return !!ov}};
 })();

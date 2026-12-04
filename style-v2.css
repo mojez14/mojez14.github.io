@@ -635,3 +635,13 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .tm-streakw{margin-inline-end:auto}
 .tm-mus{padding:0 14px;font-size:.9rem}
 .tm-room{margin-inline-start:0}
+
+.tm-room.re{opacity:1;border-color:#d9a441}
+.tm-room.re::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#d9a441;margin-inline-end:5px;vertical-align:1px;animation:rmPulse 1s ease-in-out infinite}
+@keyframes rmPulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+.tm-room-m{margin-inline-start:5px;font-size:.78rem}
+.tm-room-m{display:inline-flex;align-items:center;margin-inline-start:4px;color:#173B36}
+.tm-room-m svg{display:block}
+.tm-room-m.muted{opacity:.6}
+.tm-room-spk{display:inline-block;width:5px;height:5px;border-radius:50%;background:#2f6b3a;margin-inline-start:3px;animation:rmPulse 1s ease-in-out infinite}
