@@ -48,20 +48,13 @@ canvas#pond{position:fixed;inset:0;width:100%;height:100%;touch-action:none;disp
 <div id="hint">المس الميّة وسيب السمك يجيلك</div>
 <div id="dock"><div id="panel">
   <div id="songs"><div class="np"><button class="ctl" id="pp" type="button" aria-label="تشغيل">▶</button><button class="ctl" id="nx" type="button" aria-label="التالية">⏭</button><b id="ttl"></b></div><input id="seek" type="range" min="0" max="1000" value="0"><div id="plist"></div></div>
-  <div class="chips" id="forms">
-    <button class="chip on" data-m="auto" type="button">تلقائي</button>
-    <button class="chip" data-m="free" type="button">سباحة حرة</button>
-    <button class="chip" data-m="circle" type="button">دايرة</button>
-    <button class="chip" data-m="heart" type="button">قلب</button>
-    <button class="chip" data-m="flower" type="button">وردة</button>
-    <button class="chip" id="songBtn" type="button">أغاني</button>
-  </div>
+  <div class="chips" id="forms"><button class="chip" id="songBtn" type="button">أغاني</button></div>
 </div>
   <button id="menuTog" type="button" aria-label="القائمة"><i></i></button>
 </div>
-<script src="./pond.js?v=11"></script>
-<script src="./songs.js?v=11"></script>
-<script src="./i18n.js?v=11"></script>
+<script src="./pond.js?v=12"></script>
+<script src="./songs.js?v=12"></script>
+<script src="./i18n.js?v=12"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{})</script>
 <script>(function(){var p=document.getElementById('panel'),b=document.getElementById('menuTog');b.onclick=function(){var hide=!p.classList.contains('sunk');p.classList.toggle('sunk',hide);var r=p.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,P=window.__pond;if(P&&P.ripple){[0,90,180].forEach(function(d,i){setTimeout(function(){P.ripple(x+(i-1)*28,y+(hide?i*10:-i*10),.55-i*.1)},d)})}};})();</script>
 </body>
