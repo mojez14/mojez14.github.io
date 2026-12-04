@@ -1,4 +1,4 @@
-var CACHEx='mojez-20261204y';
+var CACHEx='mojez-20261204z';
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){
  e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==CACHEx)return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
