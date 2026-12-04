@@ -14,8 +14,6 @@ content:
         type: object
         fields:
           - { name: name, label: اسم الموقع, type: string }
-          - { name: tagline, label: السطر التعريفي (عربي), type: string }
-          - { name: tagline_en, label: السطر التعريفي (English), type: string }
           - { name: hero, label: جملة الترحيب (عربي), type: string }
           - { name: hero_f, label: جملة الترحيب للبنات (عربي), type: string }
           - { name: hero_en, label: جملة الترحيب (English), type: string }
