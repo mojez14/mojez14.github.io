@@ -5111,6 +5111,313 @@
       }
      ]
     }
+   },
+   {
+    "title": "المحاضرة الثانية",
+    "title_en": "Lecture 2",
+    "type": "map",
+    "subject": "biophysics",
+    "id": "lecture-2",
+    "tree": {
+     "t": "Biophysics: Lecture 2 (Heat)",
+     "a": "فيزياء حيوية: المحاضرة التانية (الحرارة)",
+     "c": [
+      {
+       "t": "Introduction",
+       "a": "مقدمة",
+       "d": "Temperature is one of the most important environmental factors for living organisms. All living systems need energy: in animals it circulates blood, obtains oxygen, repairs cells. The topic covers heat, temperature, mechanisms of heat transfer, measuring temperature and its units, how the body produces heat and how it regulates its temperature.",
+       "da": "درجة الحرارة من أهم العوامل البيئية للكائنات الحية. كل الأنظمة الحية محتاجة طاقة: في الحيوانات بتُستخدم لدفع الدم وجلب الأكسجين وإصلاح الخلايا. الموضوع بيغطي الحرارة ودرجة الحرارة وطرق انتقال الحرارة وقياس درجة الحرارة ووحداتها، وإزاي الجسم بينتج الحرارة وينظم درجة حرارته."
+      },
+      {
+       "t": "Basic concepts: energy",
+       "a": "مفاهيم أساسية: الطاقة",
+       "c": [
+        {
+         "t": "Energy (work)",
+         "a": "الطاقة (الشغل)",
+         "d": "The ability to cause changes; the product of a force F over the distance d it is applied: E = F*d. Unit: Joule (J), 1 J = 1 kg m2/s2.",
+         "da": "القدرة على إحداث تغيير؛ حاصل ضرب القوة F في المسافة d: E = F*d. الوحدة: الجول (J)، و1 J = 1 kg m²/s²."
+        },
+        {
+         "t": "Kinetic energy",
+         "a": "طاقة الحركة",
+         "d": "Energy due to the movement of an object with mass m, proportional to the square of the speed: E = 1/2 m v2.",
+         "da": "الطاقة الناتجة عن حركة جسم كتلته m، بتتناسب مع مربع السرعة: E = 1/2 m v²."
+        }
+       ]
+      },
+      {
+       "t": "Heat vs temperature",
+       "a": "الحرارة ودرجة الحرارة",
+       "c": [
+        {
+         "t": "Heat",
+         "a": "الحرارة (Heat)",
+         "d": "When a hot body and a cold body are together, the hot one cools and the cold one heats until they equalize. What was transferred from the hot to the cold body is called heat.",
+         "da": "لما جسم سخن وجسم بارد يتحطوا مع بعض، السخن يبرد والبارد يسخن لحد ما يتساووا. اللي اتنقل من السخن للبارد اسمه حرارة."
+        },
+        {
+         "t": "Temperature",
+         "a": "درجة الحرارة (Temperature)",
+         "d": "A physical state based on the molecular activity of an object. If you cut an object in half, each half has the same temperature. It measures the average kinetic energy of the atoms and molecules of the substance.",
+         "da": "حالة فيزيائية مبنية على نشاط جزيئات الجسم. لو قطعت الجسم نصين، كل نص هيبقى بنفس درجة الحرارة. وهي مقياس لمتوسط طاقة حركة ذرات وجزيئات المادة."
+        },
+        {
+         "t": "What is heat?",
+         "a": "إيه هي الحرارة؟",
+         "d": "A transfer of energy, which might change the state of temperature. Measured in calories (cal.). One Calorie is the heat needed to raise 1 gram of water by 1 Celsius. Temperature of a substance changes as heat transfers to or from it; temperature is a quantitative measure of hotness.",
+         "da": "نقل للطاقة ممكن يغير حالة درجة الحرارة. بتتقاس بالسعرات (cal.). والسعر الواحد هو الحرارة اللي بترفع جرام مية درجة سيليزية واحدة. درجة حرارة المادة بتتغير بنقل الحرارة ليها أو منها؛ ودرجة الحرارة مقياس كمي للسخونة."
+        }
+       ]
+      },
+      {
+       "t": "Thermometry and scales",
+       "a": "قياس الحرارة والمقاييس",
+       "c": [
+        {
+         "t": "Thermometry",
+         "a": "قياس درجة الحرارة",
+         "d": "Indirect measurement of temperature.",
+         "da": "قياس غير مباشر لدرجة الحرارة."
+        },
+        {
+         "t": "Celsius (°C)",
+         "a": "سيليزية (°C)",
+         "d": "Water freezes at 0°C and boils at 100°C. Normal body temperature is about 37°C.",
+         "da": "المية بتتجمد عند 0° وتغلي عند 100°. درجة حرارة الجسم الطبيعية حوالي 37°."
+        },
+        {
+         "t": "Fahrenheit (°F)",
+         "a": "فهرنهايت (°F)",
+         "d": "Water freezes at 32°F and boils at 212°F. Normal body temperature is about 98.6°F.",
+         "da": "المية بتتجمد عند 32° وتغلي عند 212°. درجة حرارة الجسم الطبيعية حوالي 98.6°."
+        },
+        {
+         "t": "Kelvin (K)",
+         "a": "كلفن (K)",
+         "d": "Water freezes at 273.15 K and boils at 373.15 K. Normal body T is about 310 K. Absolute zero (0 K) is -273.15°C.",
+         "da": "المية بتتجمد عند 273.15 وتغلي عند 373.15. درجة حرارة الجسم حوالي 310. الصفر المطلق (0 K) هو -273.15°C."
+        },
+        {
+         "t": "Conversion",
+         "a": "التحويل بين المقاييس",
+         "d": "T (°C) = 5/9 [T (°F) - 32]. T (K) = T (°C) + 273. Example: freezing 0°C = 273 K = 32°F; boiling 100°C = 373 K = 212°F.",
+         "da": "T (°C) = 5/9 [T (°F) - 32].، T (K) = T (°C) + 273. مثال: التجمد 0°C = 273 K = 32°F، والغليان 100°C = 373 K = 212°F."
+        }
+       ]
+      },
+      {
+       "t": "Specific heat",
+       "a": "الحرارة النوعية",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "The heat energy needed to raise the temperature of a substance Q is proportional to the temperature change ΔT and the mass m: Q = m c ΔT = C ΔT, where C is the heat capacity (mc) and c is the specific heat. Specific heat is the heat required to raise 1 g of a substance by 1 degree.",
+         "da": "كمية الحرارة اللازمة لرفع درجة حرارة المادة Q بتتناسب مع تغير درجة الحرارة ΔT والكتلة m: Q = m c ΔT = C ΔT، حيث C السعة الحرارية (mc)، c الحرارة النوعية. الحرارة النوعية هي الحرارة اللي بترفع جرام واحد من المادة درجة واحدة."
+        },
+        {
+         "t": "Lab example",
+         "a": "مثال المعمل",
+         "d": "Heat to raise the temperature of 3 kg of copper by 20° (c = 0.886 kJ/kg): Q = mcΔT = 3.0 x 0.886 x 20 = 53.16 kJ.",
+         "da": "الحرارة اللازمة لرفع درجة حرارة 3 كجم نحاس بمقدار 20° (c = 0.886 kJ/kg): Q = mcΔT = 3.0 × 0.886 × 20 = 53.16 kJ."
+        }
+       ]
+      },
+      {
+       "t": "Latent heat",
+       "a": "الحرارة الكامنة",
+       "c": [
+        {
+         "t": "Definition",
+         "a": "التعريف",
+         "d": "To convert solid to liquid, or liquid to gas, at the same temperature, heat energy must be added. This is latent heat. Latent heat of fusion: energy to change 1 g of solid to liquid. Latent heat of vaporization: energy to change 1 g of liquid to gas.",
+         "da": "لتحويل صلب لسائل، أو سائل لغاز، عند نفس درجة الحرارة لازم تضيف طاقة حرارية. دي الحرارة الكامنة. حرارة الانصهار الكامنة: الطاقة اللازمة لتحويل جرام صلب لسائل. حرارة التبخير الكامنة: الطاقة اللازمة لتحويل جرام سائل لغاز."
+        },
+        {
+         "t": "Formula",
+         "a": "القانون",
+         "d": "The heat to melt mass m is proportional to m with no temperature change: Qf = m Lf. Example: ice fusion.",
+         "da": "الحرارة اللازمة لصهر كتلة m بتتناسب مع m من غير تغير في درجة الحرارة: Qf = m Lf. مثال: صهر التلج."
+        }
+       ]
+      },
+      {
+       "t": "Mechanisms of heat transfer",
+       "a": "طرق انتقال الحرارة",
+       "c": [
+        {
+         "t": "Overview",
+         "a": "نظرة عامة",
+         "d": "Heat always travels from a hot object to a cold object, in three ways: conduction, convection, radiation.",
+         "da": "الحرارة دائماً بتسافر من الجسم السخن للبارد، بتلات طرق: توصيل وحمل وإشعاع."
+        },
+        {
+         "t": "Conduction",
+         "a": "التوصيل (Conduction)",
+         "d": "Heat transferred directly through a material, with no bulk motion; transmission of heat across matter by direct physical contact.",
+         "da": "انتقال الحرارة مباشرة عبر المادة من غير حركة كتلية؛ بالتلامس الفيزيائي المباشر."
+        },
+        {
+         "t": "Convection",
+         "a": "الحمل (Convection)",
+         "d": "Heat carried from place to place by the bulk movement of a fluid.",
+         "da": "الحرارة بتتنقل من مكان لمكان بالحركة الكتلية للمائع."
+        },
+        {
+         "t": "Radiation",
+         "a": "الإشعاع (Radiation)",
+         "d": "Energy transferred by electromagnetic waves. Absorption of the waves matters as much as their emission; the surface of the object decides how much radiant energy it absorbs or emits.",
+         "da": "انتقال الطاقة بالموجات الكهرومغناطيسية. الامتصاص مهم زي الإصدار؛ وسطح الجسم بيحدد كام طاقة إشعاعية بيمتصها أو يصدرها."
+        }
+       ]
+      },
+      {
+       "t": "Heat and life",
+       "a": "الحرارة والحياة",
+       "c": [
+        {
+         "t": "Metabolism and temperature",
+         "a": "الأيض ودرجة الحرارة",
+         "d": "Rates of metabolic processes (cell divisions, enzyme reactions) depend on temperature; generally they increase with temperature. Most living systems are severely limited by seasonal temperature variations. Warm-blooded animals (mammals, birds) keep their internal temperature nearly constant, so they function at an optimum level over a wide range of external temperatures.",
+         "da": "معدلات العمليات الأيضية (انقسامات الخلايا وتفاعلات الإنزيمات) بتعتمد على درجة الحرارة وغالباً بتزيد معاها. معظم الأنظمة الحية متأثرة جداً بالتغيرات الموسمية. الحيوانات الدافئة الدم (الثدييات والطيور) بتحافظ على درجة حرارتها الداخلية شبه ثابتة فبتشتغل بكفاءة على مدى واسع من درجات الحرارة الخارجية."
+        },
+        {
+         "t": "Metabolic rate",
+         "a": "معدل الأيض",
+         "d": "Energy consumed in an activity divided by body surface area is roughly the same for most people. It is quoted in Cal/m2-hr and called the metabolic rate. Metabolism is the sum of all cellular reactions, usually measured as the rate of oxygen consumption; ambient temperature affects it strongly.",
+         "da": "الطاقة المستهلكة في نشاط مقسومة على مساحة سطح الجسم تقريباً واحدة عند معظم الناس. بتتكتب Cal/m²-hr واسمها معدل الأيض. الأيض هو مجموع كل التفاعلات الخلوية وعادة بيتقاس بمعدل استهلاك الأكسجين؛ ودرجة حرارة البيئة بتأثر فيه بقوة."
+        },
+        {
+         "t": "Body surface area",
+         "a": "مساحة سطح الجسم",
+         "d": "Empirical estimate: Area (m2) = 0.202 x M^0.425 x H^0.725, with M the mass in kg and H the height in m. A 70 kg man of height 1.55 m has about 1.70 m2. His metabolic rate at rest is (40 Cal/m2-hr) x 1.70 m2 = 68 Cal/hr.",
+         "da": "تقدير تجريبي: المساحة (م²) = 0.202 × M^0.425 × H^0.725، M الكتلة بالكيلو، H الطول بالمتر. راجل 70 كجم طوله 1.55 م مساحته حوالي 1.70 م². معدل أيضه وقت الراحة: (40 Cal/m²-hr) × 1.70 م² = 68 Cal/hr."
+        }
+       ]
+      },
+      {
+       "t": "Energy from food",
+       "a": "الطاقة من الأكل",
+       "c": [
+        {
+         "t": "Oxidation of food",
+         "a": "أكسدة الأكل",
+         "d": "Chemical energy in animals comes from oxidizing food molecules. Glucose: C6H12O6 + 6 O2 gives 6 CO2 + 4 H2O + energy (equation as written on the slide). Every gram of glucose releases 3.81 Cal for metabolic use.",
+         "da": "الطاقة الكيميائية عند الحيوانات من أكسدة جزيئات الأكل. الجلوكوز: C6H12O6 + 6 O2 بيدّي 6 CO2 + 4 H2O + طاقة (المعادلة زي ما هي مكتوبة في الشريحة). كل جرام جلوكوز بيطلع 3.81 سعر للاستخدام الأيضي."
+        },
+        {
+         "t": "Enzymes and oxygen",
+         "a": "الإنزيمات والأكسجين",
+         "d": "Oxidation of food does not happen spontaneously at environmental temperatures; at body temperature it needs a catalyst. In living systems enzymes do this. Oxygen is always consumed: independent of the food type, 4.83 Cal are produced per liter of oxygen consumed.",
+         "da": "أكسدة الأكل مش بتحصل تلقائياً عند درجات الحرارة العادية؛ عند درجة حرارة الجسم محتاجة عامل مساعد. في الأنظمة الحية الإنزيمات بتعمل كده. الأكسجين دايماً بيتستهلك: أي كان نوع الأكل، كل لتر أكسجين بيطلع 4.83 سعر."
+        }
+       ]
+      },
+      {
+       "t": "Regulation of body temperature",
+       "a": "تنظيم درجة حرارة الجسم",
+       "c": [
+        {
+         "t": "Nearly constant",
+         "a": "شبه ثابتة",
+         "d": "People and other warm-blooded animals keep body temperature nearly constant: normal internal temperature is about 37°C. A deviation of one or two degrees signals abnormality. At 44-45°C the protein structures are irreversibly damaged. Below about 28°C the heart stops.",
+         "da": "الناس والحيوانات الدافئة الدم بتحافظ على درجة حرارة الجسم شبه ثابتة: الطبيعي حوالي 37°C. انحراف درجة أو اتنين علامة خلل. عند 44-45°C التراكيب البروتينية بتتتلف بشكل لا رجعة فيه. وتحت 28°C تقريباً القلب بيقف."
+        },
+        {
+         "t": "Control of skin temperature",
+         "a": "التحكم في حرارة الجلد",
+         "d": "For heat to flow out of the body, skin must be cooler than the internal temperature, so heat must be removed from the skin at a sufficient rate. The skin is cooled mainly by convection, radiation and evaporation; touching a good conductor like metal removes a lot of heat by conduction.",
+         "da": "عشان الحرارة تخرج من الجسم، الجلد لازم يكون أبرد من الحرارة الداخلية، فلازم الحرارة تتشال من الجلد بمعدل كافي. الجلد بيتبرد أساساً بالحمل والإشعاع والتبخر؛ ولمس موصل كويس زي المعدن بينقل حرارة كتير بالتوصيل."
+        }
+       ]
+      },
+      {
+       "t": "Cooling the skin",
+       "a": "تبريد الجلد",
+       "c": [
+        {
+         "t": "Convection",
+         "a": "بالحمل",
+         "d": "Heat is removed by convection currents when skin is exposed to air or a fluid. Rate is proportional to exposed area and the temperature difference: Hc = Kc Ac (Ts - Ta), with Ac the exposed area, Ts and Ta skin and air temperatures, Kc the convection coefficient (changes with air velocity).",
+         "da": "الحرارة بتتشال بتيارات الحمل لما الجلد يتعرض للهواء أو مائع. المعدل يتناسب مع المساحة المعرضة وفرق درجات الحرارة: Hc = Kc Ac (Ts - Ta)؛ Ac المساحة المعرضة، Ts، Ta درجات حرارة الجلد والهواء، Kc معامل الحمل وبيختلف مع سرعة الهواء."
+        },
+        {
+         "t": "Convection example",
+         "a": "مثال الحمل",
+         "d": "Naked person, total area 1.7 m2, exposed 1.36 m2, air 25°C, skin 33°C: Hc = Kc 1.36 (33 - 25) = 10.9 Kc Cal/hr. Heat flows out only if the air is colder than the skin; otherwise the skin is heated.",
+         "da": "شخص عاري مساحته الكلية 1.7 م² والمعرضة 1.36 م²، الهواء 25° والجلد 33°: Hc = Kc 1.36 (33 - 25) = 10.9 Kc Cal/hr. الحرارة بتخرج بس لو الهواء أبرد من الجلد، وإلا الهواء بيسخن الجلد."
+        },
+        {
+         "t": "Evaporation",
+         "a": "بالتبخر",
+         "d": "In warm climates convection and radiation cannot cool a person even in moderate activity; much of the cooling is sweat evaporation. Latent heat of vaporization of water at skin temperature is 0.580 Cal/g, so about 580 Cal are removed per liter of evaporated sweat. Only evaporated sweat cools.",
+         "da": "في المناخ الحار، الحمل والإشعاع مش بيكفوا لتبريد الشخص حتى في نشاط متوسط؛ الجزء الكبير من التبريد من تبخر العرق. حرارة التبخير الكامنة للمية عند درجة حرارة الجلد 0.580 Cal/g، فكل لتر عرق بيتبخر بيشيل حوالي 580 سعر. بس العرق المتبخر هو اللي بيبرد."
+        },
+        {
+         "t": "Breathing",
+         "a": "بالتنفس",
+         "d": "Air leaving the lungs is saturated with water vapor from the moist lining of the respiratory system. At a normal breathing rate this removes less than 9 Cal/hr.",
+         "da": "الهواء الخارج من الرئتين مشبع ببخار المية من بطانة الجهاز التنفسي الرطبة. بمعدل تنفس طبيعي ده بيشيل أقل من 9 سعر/ساعة."
+        },
+        {
+         "t": "Sweating example",
+         "a": "مثال العرق",
+         "d": "Walking nude in the sun at 3 km/h, ambient 47°C: with a skin area of 1.7 m2, walking consumes about 240 Cal/hr. (The slide starts the sweating calculation here and stops.)",
+         "da": "المشي عاري في الشمس بسرعة 3 كم/س والجو 47°C: بمساحة جلد 1.7 م²، المشي بيستهلك حوالي 240 سعر/ساعة. (الشريحة بتبدأ حساب التعرق هنا وتقف.)"
+        }
+       ]
+      },
+      {
+       "t": "Cold in medicine",
+       "a": "البرد في الطب",
+       "c": [
+        {
+         "t": "Cryogenics",
+         "a": "التجميد الشديد (Cryogenics)",
+         "d": "Science and technology of producing and using very low temperature. Cryogenic fluids: liquid helium (-269°C), liquid nitrogen (-196°C). Medical use: long-term preservation of blood, bone and tissues.",
+         "da": "علم وتكنولوجيا إنتاج واستخدام درجات الحرارة المنخفضة جداً. سوائل التجميد: الهيليوم السائل (-269°C) والنيتروجين السائل (-196°C). الاستخدام الطبي: حفظ الدم والعظام والأنسجة لفترات طويلة."
+        },
+        {
+         "t": "Cryosurgery",
+         "a": "الجراحة بالتبريد",
+         "d": "Applying extreme cold to destroy abnormal or diseased tissue: cryogenic methods to destroy cells or lesions. Advantages: less bleeding, the destroyed volume is controlled by temperature, little pain because low temperature desensitizes nerves. Used for Parkinson's disease. Liquid nitrogen freezes tissue at the cellular level (efficacy, low side effects); a cryogun sprays liquid nitrogen.",
+         "da": "تطبيق برد شديد لتدمير الأنسجة غير الطبيعية أو المريضة. مزاياها: نزيف أقل، حجم النسيج المدمر بيتحكم فيه بدرجة الحرارة، ألم قليل لأن البرد بيخدر الأعصاب. بتُستخدم في مرض باركنسون. النيتروجين السائل بيجمد الأنسجة على المستوى الخلوي (فعالية وآثار جانبية قليلة)، ومسدس التبريد (cryogun) بيرش النيتروجين السائل."
+        },
+        {
+         "t": "Safety",
+         "a": "الأمان",
+         "d": "Containers must be securely fixed. A pressure-reducing regulator must be used. Cryogenic fluid causes freeze burns. Adequate ventilation is required. Open flame and smoking are prohibited. Special care for oxygen: it is highly flammable (as written on the slide).",
+         "da": "الحاويات لازم تتثبت كويس. لازم يُستخدم منظم ضغط. سائل التجميد بيسبب حروق تجميد. لازم تهوية كافية. اللهب المكشوف والتدخين ممنوعين. حذر خاص مع الأكسجين لأنه قابل للاشتعال جداً (زي ما هو مكتوب في الشريحة)."
+        }
+       ]
+      },
+      {
+       "t": "Thermodynamics",
+       "a": "الديناميكا الحرارية",
+       "c": [
+        {
+         "t": "First law",
+         "a": "القانون الأول",
+         "d": "Thermodynamics studies the relationship between heat, work and the flow of energy. First law: energy, including heat, is conserved. One form can convert to another, but energy can neither be created nor destroyed. (The slide diagram: food gives stored energy and chemical energy in the body, then heat and work.)",
+         "da": "الديناميكا الحرارية بتدرس العلاقة بين الحرارة والشغل وتدفق الطاقة. القانون الأول: الطاقة (ومنها الحرارة) محفوظة. شكل يتحول لشكل، لكن الطاقة لا تُخلق ولا تُفنى. (رسمة الشريحة: الأكل بيدّي طاقة مخزنة وكيميائية في الجسم، وبعدين حرارة وشغل.)"
+        },
+        {
+         "t": "Second law",
+         "a": "القانون التاني",
+         "d": "A statement about probabilistic behavior (examples: coin flipping, perfume). The direction of spontaneous change in a system is from an arrangement of lesser probability to one of greater probability: from order to disorder.",
+         "da": "بيان عن السلوك الاحتمالي (أمثلة: رمي العملة، العطر). اتجاه التغير التلقائي في النظام من ترتيب أقل احتمالاً لترتيب أكثر احتمالاً: من النظام للفوضى."
+        },
+        {
+         "t": "Living systems",
+         "a": "الأنظمة الحية",
+         "d": "From the first law, the body does not consume energy, it changes it. That could wrongly suggest animals could function without external energy, or survive without food if heat outflow stopped by insulation. That supposition is wrong; the need for energy becomes clear through the second law.",
+         "da": "من القانون الأول، الجسم مش بيستهلك الطاقة، بيحولها. وده ممكن يوحي غلط إن الحيوانات تقدر تشتغل من غير طاقة خارجية، أو تعيش من غير أكل لو خرج الحرارة اتمنع بالعزل. الافتراض ده غلط؛ والحاجة للطاقة بتبان بالقانون التاني."
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "summaries": [
@@ -10928,6 +11235,333 @@
        [
         "Pipe example (last slide): two segments with areas A1 and A2 give P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². No solution is shown.",
         "مثال الأنبوب (آخر شريحة): جزئين بمساحتي A1، A2 بيدّوا P1 + ρgh1 + 1/2 ρv1² = P2 + ρgh2 + 1/2 ρv2². مفيش حل مكتوب."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "subject": "biophysics",
+    "id": "lecture-2-summary",
+    "type": "summary",
+    "title": "ملخص المحاضرة الثانية",
+    "title_en": "Lecture 2 summary",
+    "terms": [
+     [
+      "Heat / Temperature",
+      "الحرارة / درجة الحرارة"
+     ],
+     [
+      "Calorie",
+      "السعر الحراري"
+     ],
+     [
+      "Specific heat",
+      "الحرارة النوعية"
+     ],
+     [
+      "Heat capacity",
+      "السعة الحرارية"
+     ],
+     [
+      "Latent heat",
+      "الحرارة الكامنة"
+     ],
+     [
+      "Conduction",
+      "التوصيل"
+     ],
+     [
+      "Convection",
+      "الحمل"
+     ],
+     [
+      "Radiation",
+      "الإشعاع"
+     ],
+     [
+      "Metabolic rate",
+      "معدل الأيض"
+     ],
+     [
+      "Cryogenics",
+      "التجميد الشديد"
+     ],
+     [
+      "Cryosurgery",
+      "الجراحة بالتبريد"
+     ],
+     [
+      "Thermodynamics",
+      "الديناميكا الحرارية"
+     ]
+    ],
+    "sections": [
+     {
+      "t": "Heat and temperature",
+      "a": "الحرارة ودرجة الحرارة",
+      "pts": [
+       [
+        "When a hot body and a cold body are together, the hot cools and the cold heats until they equalize. What is transferred from the hot body is called heat.",
+        "لما جسم سخن وجسم بارد يتحطوا مع بعض، السخن يبرد والبارد يسخن لحد ما يتساووا. اللي اتنقل من السخن اسمه حرارة."
+       ],
+       [
+        "Temperature is a physical state based on molecular activity; cut an object in half and both halves have the same temperature. It measures the average kinetic energy of the atoms and molecules.",
+        "درجة الحرارة حالة فيزيائية مبنية على نشاط الجزيئات؛ لو قطعت الجسم نصين كل نص بنفس درجة الحرارة. وهي مقياس لمتوسط طاقة حركة الذرات والجزيئات."
+       ],
+       [
+        "Heat is a transfer of energy measured in calories (cal.). One Calorie raises 1 gram of water by 1°C. Temperature is a quantitative measure of hotness.",
+        "الحرارة نقل للطاقة بتتقاس بالسعرات. السعر الواحد بيرفع جرام مية درجة سيليزية. ودرجة الحرارة مقياس كمي للسخونة."
+       ],
+       [
+        "Energy (work): E = F*d, unit Joule (1 J = 1 kg m2/s2). Kinetic energy: E = 1/2 m v2.",
+        "الطاقة (الشغل): E = F*d والوحدة الجول (1 J = 1 kg m²/s²). طاقة الحركة: E = 1/2 m v²."
+       ]
+      ]
+     },
+     {
+      "t": "Thermometry and temperature scales",
+      "a": "قياس الحرارة والمقاييس",
+      "pts": [
+       [
+        "Thermometry is the indirect measurement of temperature.",
+        "قياس الحرارة هو القياس غير المباشر لدرجة الحرارة."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Scale",
+         "المقياس"
+        ],
+        [
+         "Freezes",
+         "التجمد"
+        ],
+        [
+         "Boils",
+         "الغليان"
+        ],
+        [
+         "Normal body",
+         "جسم الإنسان"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Celsius (°C)",
+          "سيليزية"
+         ],
+         [
+          "0°C",
+          "0°"
+         ],
+         [
+          "100°C",
+          "100°"
+         ],
+         [
+          "about 37°C",
+          "حوالي 37°"
+         ]
+        ],
+        [
+         [
+          "Fahrenheit (°F)",
+          "فهرنهايت"
+         ],
+         [
+          "32°F",
+          "32°"
+         ],
+         [
+          "212°F",
+          "212°"
+         ],
+         [
+          "about 98.6°F",
+          "حوالي 98.6°"
+         ]
+        ],
+        [
+         [
+          "Kelvin (K)",
+          "كلفن"
+         ],
+         [
+          "273.15 K",
+          "273.15"
+         ],
+         [
+          "373.15 K",
+          "373.15"
+         ],
+         [
+          "about 310 K",
+          "حوالي 310"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Conversion, specific and latent heat",
+      "a": "التحويل والحرارة النوعية والكامنة",
+      "pts": [
+       [
+        "T (°C) = 5/9 [T (°F) - 32]. T (K) = T (°C) + 273.",
+        "T (°C) = 5/9 [T (°F) - 32].، T (K) = T (°C) + 273."
+       ],
+       [
+        "Absolute zero (0 K) is -273.15°C.",
+        "الصفر المطلق (0 K) هو -273.15°C."
+       ],
+       [
+        "Specific heat: Q = m c ΔT = C ΔT, where c is specific heat (heat to raise 1 g by 1 degree) and C is heat capacity (mc).",
+        "الحرارة النوعية: Q = m c ΔT = C ΔT، c الحرارة النوعية (الحرارة اللي بترفع جرام واحد درجة واحدة)، C السعة الحرارية (mc)."
+       ],
+       [
+        "Lab example: heat to raise 3 kg of copper by 20° (c = 0.886 kJ/kg): Q = 3.0 x 0.886 x 20 = 53.16 kJ.",
+        "مثال المعمل: الحرارة لرفع 3 كجم نحاس 20° (c = 0.886 kJ/kg): Q = 3.0 × 0.886 × 20 = 53.16 kJ."
+       ],
+       [
+        "Latent heat changes the state at constant temperature: fusion (1 g solid to liquid) and vaporization (1 g liquid to gas). Melting: Qf = m Lf.",
+        "الحرارة الكامنة بتغير الحالة عند ثبات درجة الحرارة: الانصهار (جرام صلب لسائل) والتبخير (جرام سائل لغاز). الصهر: Qf = m Lf."
+       ]
+      ]
+     },
+     {
+      "t": "Mechanisms of heat transfer",
+      "a": "طرق انتقال الحرارة",
+      "pts": [
+       [
+        "Heat always travels from hot to cold, in three ways.",
+        "الحرارة دايماً بتسافر من السخن للبارد بتلات طرق."
+       ]
+      ],
+      "table": {
+       "h": [
+        [
+         "Way",
+         "الطريقة"
+        ],
+        [
+         "Meaning",
+         "المعنى"
+        ]
+       ],
+       "r": [
+        [
+         [
+          "Conduction",
+          "التوصيل"
+         ],
+         [
+          "Direct transfer through a material by physical contact, no bulk motion",
+          "انتقال مباشر عبر المادة بالتلامس الفيزيائي، من غير حركة كتلية"
+         ]
+        ],
+        [
+         [
+          "Convection",
+          "الحمل"
+         ],
+         [
+          "Heat carried by the bulk movement of a fluid",
+          "الحرارة بتتنقل بالحركة الكتلية للمائع"
+         ]
+        ],
+        [
+         [
+          "Radiation",
+          "الإشعاع"
+         ],
+         [
+          "Energy by electromagnetic waves; the surface decides absorption and emission",
+          "الطاقة بالموجات الكهرومغناطيسية؛ السطح بيحدد الامتصاص والإصدار"
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Heat, metabolism and energy from food",
+      "a": "الحرارة والأيض والطاقة من الأكل",
+      "pts": [
+       [
+        "Metabolic rates (cell division, enzyme reactions) rise with temperature. Warm-blooded animals keep their internal temperature nearly constant and function at an optimum level over a wide external range.",
+        "معدلات الأيض (انقسام الخلايا وتفاعلات الإنزيمات) بتزيد مع درجة الحرارة. الحيوانات الدافئة الدم بتحافظ على حرارتها الداخلية شبه ثابتة فبتشتغل بكفاءة على مدى خارجي واسع."
+       ],
+       [
+        "Metabolic rate: energy per activity per body surface area, in Cal/m2-hr. Metabolism is the sum of cellular reactions, measured as the rate of oxygen consumption.",
+        "معدل الأيض: الطاقة للنشاط على مساحة سطح الجسم، بالـ Cal/m²-hr. الأيض مجموع التفاعلات الخلوية ويتقاس بمعدل استهلاك الأكسجين."
+       ],
+       [
+        "Body surface: Area (m2) = 0.202 x M^0.425 x H^0.725. A 70 kg, 1.55 m person has about 1.70 m2 and a resting rate of 40 x 1.70 = 68 Cal/hr.",
+        "مساحة الجسم: Area (م²) = 0.202 × M^0.425 × H^0.725. شخص 70 كجم و1.55 م مساحته حوالي 1.70 م² ومعدله وقت الراحة 40 × 1.70 = 68 سعر/ساعة."
+       ],
+       [
+        "Food oxidation: glucose C6H12O6 + 6 O2 gives 6 CO2 + 4 H2O + energy (as written on the slide). Each gram of glucose releases 3.81 Cal. Enzymes catalyze oxidation at body temperature; each liter of oxygen consumed gives 4.83 Cal, whatever the food.",
+        "أكسدة الأكل: الجلوكوز C6H12O6 + 6 O2 بيدّي 6 CO2 + 4 H2O + طاقة (زي ما هو مكتوب في الشريحة). كل جرام جلوكوز بيطلع 3.81 سعر. الإنزيمات بتساعد الأكسدة عند حرارة الجسم؛ وكل لتر أكسجين بيطلع 4.83 سعر مهما كان نوع الأكل."
+       ]
+      ]
+     },
+     {
+      "t": "Regulation of body temperature",
+      "a": "تنظيم درجة حرارة الجسم",
+      "pts": [
+       [
+        "Warm-blooded animals keep body temperature nearly constant at about 37°C. One or two degrees of deviation signals abnormality. At 44-45°C proteins are irreversibly damaged; below about 28°C the heart stops.",
+        "الحيوانات الدافئة الدم بتحافظ على حرارتها شبه ثابتة حوالي 37°C. انحراف درجة أو اتنين علامة خلل. عند 44-45°C البروتينات بتتتلف بشكل لا رجعة فيه، وتحت 28°C القلب بيقف."
+       ],
+       [
+        "Heat leaves the body only if the skin is cooler than inside, so the skin is cooled mainly by convection, radiation and evaporation; a good conductor (metal) removes much heat by conduction.",
+        "الحرارة بتخرج من الجسم بس لو الجلد أبرد من الداخل، فالجلد بيتبرد أساساً بالحمل والإشعاع والتبخر؛ والموصل الكويس (المعدن) بيشيل حرارة كتير بالتوصيل."
+       ]
+      ]
+     },
+     {
+      "t": "Cooling the skin",
+      "a": "تبريد الجلد",
+      "pts": [
+       [
+        "Convection: Hc = Kc Ac (Ts - Ta). Example: exposed area 1.36 m2, skin 33°C, air 25°C: Hc = Kc 1.36 (33 - 25) = 10.9 Kc Cal/hr. Heat flows out only if the air is colder than the skin.",
+        "الحمل: Hc = Kc Ac (Ts - Ta). مثال: مساحة معرضة 1.36 م²، الجلد 33° والهواء 25°: Hc = Kc 1.36 (33 - 25) = 10.9 Kc Cal/hr. الحرارة بتخرج بس لو الهواء أبرد من الجلد."
+       ],
+       [
+        "Evaporation: latent heat of water at skin temperature is 0.580 Cal/g, so each liter of evaporated sweat removes about 580 Cal. Only evaporated sweat cools.",
+        "التبخر: حرارة التبخير الكامنة للمية عند حرارة الجلد 0.580 Cal/g، فكل لتر عرق متبخر بيشيل حوالي 580 سعر. بس العرق المتبخر هو اللي بيبرد."
+       ],
+       [
+        "Breathing removes less than 9 Cal/hr at a normal rate.",
+        "التنفس بيشيل أقل من 9 سعر/ساعة بمعدل طبيعي."
+       ],
+       [
+        "Example: walking nude in the sun at 3 km/h at 47°C consumes about 240 Cal/hr (skin area 1.7 m2); the slide starts the sweating calculation and stops.",
+        "مثال: المشي عاري في الشمس 3 كم/س عند 47°C بيستهلك حوالي 240 سعر/ساعة (مساحة الجلد 1.7 م²)؛ الشريحة بتبدأ حساب التعرق وتقف."
+       ]
+      ]
+     },
+     {
+      "t": "Cold in medicine and thermodynamics",
+      "a": "البرد في الطب والديناميكا الحرارية",
+      "pts": [
+       [
+        "Cryogenics: very low temperatures. Liquid helium -269°C, liquid nitrogen -196°C. Used for long-term preservation of blood, bone and tissues.",
+        "التجميد الشديد: درجات حرارة منخفضة جداً. الهيليوم السائل -269° والنيتروجين السائل -196°. بيُستخدم لحفظ الدم والعظام والأنسجة لفترات طويلة."
+       ],
+       [
+        "Cryosurgery destroys abnormal or diseased tissue with extreme cold: less bleeding, the destroyed volume is controlled by temperature, little pain (low temperature desensitizes nerves), used for Parkinson's disease. A cryogun sprays liquid nitrogen.",
+        "الجراحة بالتبريد بتدمر الأنسجة المريضة بالبرد الشديد: نزيف أقل، وحجم التدمير بيتحكم فيه بدرجة الحرارة، وألم قليل (البرد بيخدر الأعصاب)، وبتُستخدم في مرض باركنسون. مسدس التبريد بيرش النيتروجين السائل."
+       ],
+       [
+        "Safety: fix the containers, use a pressure-reducing regulator, watch for freeze burns, ventilate, no open flame or smoking, special care for oxygen (called highly flammable on the slide).",
+        "الأمان: ثبت الحاويات، استخدم منظم ضغط، انتبه لحروق التجميد، وفر تهوية، ممنوع اللهب والتدخين، وحذر خاص مع الأكسجين (مكتوب في الشريحة إنه قابل للاشتعال جداً)."
+       ],
+       [
+        "Thermodynamics studies heat, work and energy flow. First law: energy, including heat, is conserved - it converts but is neither created nor destroyed. Second law: spontaneous change goes from lesser to greater probability, from order to disorder. That is why the body still needs an external energy source, even though it only converts energy.",
+        "الديناميكا الحرارية بتدرس الحرارة والشغل وتدفق الطاقة. القانون الأول: الطاقة (ومنها الحرارة) محفوظة، بتتحول لكن لا تُخلق ولا تُفنى. القانون التاني: التغير التلقائي بيمشي من الأقل احتمالاً للأكثر احتمالاً، من النظام للفوضى. عشان كده الجسم محتاج مصدر طاقة خارجي رغم إنه بس بيحول الطاقة."
        ]
       ]
      }
