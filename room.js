@@ -443,10 +443,16 @@ function callAll(){
   return}
  /* the main phone answers; it also calls back any guest that already has its mic on */
  Object.keys(seen).forEach(function(k){if(k!==me&&seen[k].mic&&Date.now()-seen[k].t<15000&&!pcs[k])rtcCall(k)})}
+function prepRemote(){
+ if(!remoteEl){remoteEl=document.createElement('audio');remoteEl.id='rmRemote';remoteEl.autoplay=true;remoteEl.setAttribute('playsinline','');remoteEl.hidden=true;document.body.appendChild(remoteEl)}
+ try{var p=remoteEl.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function playRemote(st){
  if(!remoteEl){remoteEl=document.createElement('audio');remoteEl.id='rmRemote';remoteEl.autoplay=true;remoteEl.setAttribute('playsinline','');remoteEl.hidden=true;document.body.appendChild(remoteEl)}
  remoteEl.srcObject=st;
- var p=remoteEl.play();if(p&&p.catch)p.catch(function(){vtxt(T('دوس في أي مكان عشان تسمع التاني','Tap anywhere to hear the other phone'));document.addEventListener('click',function f(){document.removeEventListener('click',f);try{remoteEl.play()}catch(e){}vtxt('')},{once:true})});
+ var hb=$('rmHear');
+ var p=remoteEl.play();if(p&&p.catch)p.catch(function(){vtxt(T('دوس زرار الصوت تحت عشان تسمع التاني','Tap the sound button below to hear the other phone'));if(hb)hb.hidden=false;
+  document.addEventListener('click',function f(){document.removeEventListener('click',f);try{remoteEl.play()}catch(e){}},{once:true})});
+ if(p&&p.then)p.then(function(){if(hb)hb.hidden=true},function(){});
  watchSpeak(st)}
 function watchSpeak(st){
  try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ac)ac=new AC();if(ac.state==='suspended')ac.resume();
@@ -462,7 +468,7 @@ function micTap(){
  if(mic==='muted'){if(mStream&&mStream.getAudioTracks().some(function(t){return t.readyState==='live'})){mic='on';mStream.getAudioTracks().forEach(function(t){t.enabled=true});micUI();return}mic='off'}
  /* off: ask for the mic right here, inside the tap */
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){vtxt(T('المتصفح ده مش بيدعم المايك هنا.','This browser cannot use the mic here.'));return}
- micBusy=true;ensureMicPeer();vtxt(T('بفتح المايك…','Opening the mic…'));
+ micBusy=true;ensureMicPeer();prepRemote();vtxt(T('بفتح المايك…','Opening the mic…'));
  try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(function(st){
   micBusy=false;if(!joined){st.getTracks().forEach(function(t){t.stop()});return}
@@ -524,7 +530,7 @@ function build(){
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
  '<div id="rmType" class="rm-hint"></div><div id="rmSw" hidden><div class="rm-sw" id="rmSwRow"></div></div><div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
  '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
- '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmRec" class="rm-b alt">🎤 '+T('سجل رسالة','Record a message')+'</button><button type="button" id="rmImg" class="rm-b alt">🖼 '+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
+ '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmRec" class="rm-b alt">🎤 '+T('سجل رسالة','Record a message')+'</button><button type="button" id="rmImg" class="rm-b alt">🖼 '+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden><button type="button" id="rmHear" class="rm-b" hidden>🔊 '+T('اسمع التاني','Hear the other phone')+'</button><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
  '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div></div>'+
   '<button type="button" id="rmNotif" class="rm-mo" hidden></button>'+
  '<button type="button" id="rmLeave" class="rm-b alt">'+T('خروج من الغرفة','Leave the room')+'</button></div>'+
@@ -534,6 +540,7 @@ function build(){
  $('rmMic').onclick=micTap;$('rmRec').onclick=recTap;
  $('rmImg').onclick=function(){var i=$('rmImgIn');if(i)i.click()};
  $('rmImgIn').addEventListener('change',function(){var i=this;if(i.files&&i.files[0])sendImg(i.files[0]);i.value=''});$('rmMicOff').onclick=function(){stopMic();vtxt('')};
+ $('rmHear').onclick=function(){var b=this;b.hidden=true;try{remoteEl.play().then(function(){vtxt(T('الصوت شغال','Sound is on'))},function(){b.hidden=false})}catch(e){b.hidden=false}};
  $('rmNew').onclick=function(){host('public')};$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
  $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
