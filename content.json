@@ -1,17 +1,17 @@
 {
  "site": {
   "name": "Briefy",
-  "tagline": "خاص بطلاب بيطري السادات الاهلية (الفرقة الاولى)",
-  "hero": "موادك جاهزة، دوس هنا",
+  "tagline": "خاص بطلاب بيطري السادات الأهلية (الفرقة الأولى)",
+  "hero": "خاص بطلاب بيطري السادات الأهلية (الفرقة الأولى)",
   "about": "أنا محمد معاكم في الكلية، والفكرة بدأت معايا من قلب المعاناة مع زنقة السكاشن وطول المحاضرات! ليه عملت الموقع ده؟ عشان اريحك من تشتيت جروبات الواتس والتليجرام وتوفر الوقت اللي بيضيع وانت بتدور علي محاضره او سكشن ناقصك..كل حاجة مترتبة ومكانها واضح من غير تعب ومنوجعش دماغ الادمنز والدكاترة (الناس عندها التزامات بردوا).",
   "disclaimer": "الحقوق والأمانة: كل المحاضرات والمواد العلمية اللي على الموقع ده هي ملك لدكاترتنا وأساتذتنا الأفاضل. أنا بعمل إيه؟: الموقع ده عبارة عن مبادرة شخصية ومجانية للطلاب، وهدفي الأساسي هو بس اجمع وأنظم المواد عشان أسهل على زمايلنا الوصول ليها ومش أكتر. لو في أي تعديل مطلوب: لو سيادة الدكتور أو أي حد من أعضاء هيئة التدريس حب يعدل أو يشيل أي مادة تخصه، يقدر يكلمنا فوراً على الإيميل motoon144@gmail.com وهنفذ طلبه في ثواني.",
   "subjectsIntro": "الترم ده معانا ٧ مواد ، الاناتومي والهيستولوجي هما المواد الأساسية كل ماده ثلاث ساعات أما الكيمياء العامة والبيوفيزياء والبيولوجي واللغة والمصطلحات فدول مواد ترم واحد فقط كل ماده ساعتين ، وقضايا مجتمعية.",
-  "tagline_en": "For first-year vet students at Sadat City (private university)",
-  "hero_en": "Your subjects are ready, tap here",
+  "tagline_en": "For first-year vet students at Sadat City Private University",
+  "hero_en": "For first-year vet students at Sadat City Private University",
   "about_en": "I'm Muhamad, I'm with you at the faculty, and the idea started from the heart of the struggle with packed sections and long lectures! Why did I make this site? To save you from the mess of WhatsApp and Telegram groups and the time wasted hunting for a lecture or a section you're missing. Everything is organized and in a clear place, with no hassle and without pestering the admins and the doctors (people have commitments too).",
   "disclaimer_en": "Rights & honesty: all lectures and scientific materials on this site belong to our dear doctors and professors. What do I do? This site is a personal, free initiative for students; my main goal is simply to collect and organize the materials to make it easier for our colleagues to reach them, nothing more. If any change is needed: if a doctor or any faculty member would like to edit or remove any of their material, they can contact us right away at motoon144@gmail.com and the request will be carried out in seconds.",
   "subjectsIntro_en": "This term we have 7 subjects: Anatomy and Histology are the core subjects at three hours each, while General Chemistry, Biophysics, Biology and Language & Terminology are one-term subjects at two hours each, plus Community Issues.",
-  "hero_f": "موادك جاهزة، دوسي هنا"
+  "hero_f": "خاص بطلاب بيطري السادات الأهلية (الفرقة الأولى)"
  },
  "subjects": [
   {
