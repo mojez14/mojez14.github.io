@@ -53,12 +53,12 @@ function dot(){pillMic();var b=$('tm-room');if(b){b.classList.toggle('on',!!join
 var BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],bi=0;
 /* the TURN credentials are never shipped in this file: the worker hands them out only for a valid code */
 var API='https://mojez-api.vercel.app';
-var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]},accOk=false,accLeft=0,accWhy='';
+var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]},accOk=false,accLeft=0,accWhy='',accMine=false;
 function accGet(){try{return String(localStorage.getItem('mojez-acc')||'').toUpperCase()}catch(e){return ''}}
 function accSet(v){try{localStorage.setItem('mojez-acc',v)}catch(e){}}
 function accUI(){var st=$('rmAccSt');if(!st)return;var c=accGet(),m=Math.max(1,Math.round(accLeft/60000)),net=(accWhy==='net');
  var ne=$('rmNet');if(ne){ne.style.display=net?'block':'none';ne.textContent=net?T('مش قادر أوصل لسيرفر الأكواد من الشبكة دي. الكود مش هيتأكد والمكالمة مش هتشتغل. جرّب داتا الموبايل.','Cannot reach the codes server on this network. The code cannot be confirmed and calls will not work. Try mobile data.'):''}
- st.textContent=accOk?(callSess?T('الكود متأكد ✓ · فاضل '+m+' دقيقة','Code confirmed ✓ · '+m+' min left'):T('الغرفة مفتوحة ✓ · فاضل '+m+' دقيقة','Room unlocked ✓ · '+m+' min left'))
+ st.textContent=accOk?(accMine?T('الكود متأكد ✓ · فاضل '+m+' دقيقة','Code confirmed ✓ · '+m+' min left'):T('الغرفة مفتوحة ✓ · فاضل '+m+' دقيقة','Room unlocked ✓ · '+m+' min left'))
   :net?T('مش قادر أوصل للسيرفر، جرّب تاني.','Cannot reach the server. Try again.')
   :accWhy==='expired'?T('وقت الكود خلص. محتاج كود جديد من صاحب الموقع.','This code ran out of time. You need a new code from the site owner.')
   :accWhy==='locked'?T('الغرفة مقفولة. محتاجة كود من صاحب الموقع.','This room is locked. It needs a code from the site owner.')
@@ -76,7 +76,7 @@ function accCheck(cb){var c=accGet(),RC=roomCode();accOk=false;accWhy='';
   return fetch(API+'/code/check?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(k){
    if(!k||!k.ok){accWhy=(k&&k.reason)||'bad';return done()}
    if(k.iceServers&&k.iceServers.length)ICE={iceServers:k.iceServers};
-   accLeft=Math.max(0,Number(k.left_ms)||0);accOk=accLeft>30000;if(!accOk)accWhy='expired';
+   accLeft=Math.max(0,Number(k.left_ms)||0);accOk=accLeft>30000;accMine=accOk;if(!accOk)accWhy='expired';
    done()})
  }).catch(function(){accWhy='net';done()})}
 var mq=null,mqUp=false,me=(function(){try{var v=localStorage.getItem('mojez-dev');if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem('mojez-dev',v)}return v}catch(e){return Math.random().toString(36).slice(2,8)}})(),seen={},topic='',reg='',lastN=-1;
@@ -591,10 +591,10 @@ function startCall(st){var c=accGet(),RC=roomCode();
  }).then(function(r){
   if(!r)return;
   if(r.ice&&r.ice.length)ICE={iceServers:r.ice};
-  accOk=true;accWhy='';accLeft=Math.max(0,Number(r.left)||0);
+  accOk=true;accWhy='';accMine=!!(r.sess);accLeft=Math.max(0,Number(r.left)||0);
   mStream=st;mic='on';callClockStart(accLeft);callSess=r.sess||'';
   st.getAudioTracks().forEach(function(t2){t2.onended=function(){if(mStream===st){mStream=null;mic='off';stopCalls();micUI();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}});
-  micUI();callAll()
+  micUI();callAll();accUI()
  }).catch(function(){fail('net')})}
 function micResume(){
  /* after a reconnect: reuse the live stream, never prompt outside a tap */
