@@ -1,6 +1,6 @@
 /* حسين: مساعد المذاكرة. ملف مستقل: بيجاوب من كتب الموقع ويقول الكتاب والصفحة. */
 (function(){
-var API='https://mojez-hussein.mojez14.workers.dev/';
+var API='https://mojez-api.vercel.app/hussein';
 var VER=(window.__VER||'x');
 var EN=false;try{EN=localStorage.getItem('briefy-lang')==='en'}catch(e){}
 var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your question',send:'Send',

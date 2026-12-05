@@ -52,7 +52,7 @@ function dot(){pillMic();var b=$('tm-room');if(b){b.classList.toggle('on',!!join
 /* room state lives on a public MQTT relay, so neither phone has to stay awake for the room to exist */
 var BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],bi=0;
 /* the TURN credentials are never shipped in this file: the worker hands them out only for a valid code */
-var API='https://mojez-room-api.mojez14.workers.dev';
+var API='https://mojez-api.vercel.app';
 var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]},accOk=false,accLeft=0,accWhy='';
 function accGet(){try{return String(localStorage.getItem('mojez-acc')||'').toUpperCase()}catch(e){return ''}}
 function accSet(v){try{localStorage.setItem('mojez-acc',v)}catch(e){}}
