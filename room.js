@@ -418,13 +418,16 @@ function pcFor(id){
  pc.ontrack=function(e){try{playRemote(e.streams[0])}catch(x){}};
  pc.onconnectionstatechange=function(){
   var st=pc.connectionState;
-  if(st==='connected')vtxt(T('الصوت متوصل','Audio connected'));
+  if(st==='connected'){vtxt(peerSpk?T('التاني بيتكلم','The other phone is talking'):T('الصوت متوصل','Audio connected'))}
   if(st==='failed'||st==='closed'||st==='disconnected'){if(pcs[id]===pc)delete pcs[id]}};
  if(mStream)mStream.getTracks().forEach(function(t){try{pc.addTrack(t,mStream)}catch(e){}});
  return pc}
-function rtcCall(to){
+function rtcCall(to,tryN){
  if(!mStream||!joined||!to)return;
  var pc=pcFor(to);
+ if(pc.signalingState!=='stable'){/* let the current negotiation finish first */
+  if((tryN||0)<8)setTimeout(function(){if(joined&&pcs[to]===pc)rtcCall(to,(tryN||0)+1)},1000);
+  return}
  vtxt(T('بجرب أوصل الصوت…','Connecting the audio…'));
  pc.createOffer().then(function(o){return pc.setLocalDescription(o)}).then(function(){
   broadcast({t:'rtc',kind:'offer',to:to,sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})})
