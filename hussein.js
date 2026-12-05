@@ -3,7 +3,7 @@
 var API='https://mojez-hussein.mojez14.workers.dev/';
 var VER=(window.__VER||'x');
 var EN=false;try{EN=localStorage.getItem('briefy-lang')==='en'}catch(e){}
-var T=EN?{fab:'Ask Hussein',sub:'Study assistant, answers from the site books',name:'Hussein',ph:'Type your question',send:'Send',
+var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your question',send:'Send',
  hi:"Hi, I'm Hussein. Ask me about the anatomy, histology and biology books and I'll tell you the book and page. If the answer is not in the books, I'll say so clearly.",
  chips:['What are the levels of classification in biology?','What is epithelial tissue?','Explain the animal cell'],
  wait:'Hussein is searching the books...',gen:'Not from the books, general knowledge',pg:'page',sl:'slide',warn:'Hussein can be wrong. Check the page in the book before relying on the answer.',
@@ -11,7 +11,7 @@ var T=EN?{fab:'Ask Hussein',sub:'Study assistant, answers from the site books',n
  quota:'Hussein used up the free daily allowance for everyone today. He is back tomorrow at dawn (about 2 or 3 AM Cairo time). Meanwhile browse the books from the subject page.',
  limit:'You used your 5 questions for today. Hussein will be ready again tomorrow, the counter resets at midnight Cairo time.',
  slow:'Wait a few seconds and send again.',net:'No connection. Try again in a bit.',fail:'Hussein cannot answer right now. Try again soon. The books are on the subject page.',bad:'Rephrase your question and send again.'}
-:{fab:'اسأل حسين',sub:'مساعد المذاكرة، بيجاوب من كتب الموقع',name:'حسين',ph:'اكتب سؤالك هنا',send:'ابعت',
+:{fab:'اسأل حسين',sub:'مساعد المذاكرة',name:'حسين',ph:'اكتب سؤالك هنا',send:'ابعت',
  hi:'أهلاً، أنا حسين. اسألني في أي حاجة من كتب الأناتومي والهستولوجي والبيولوجي، وهقولك الكتاب والصفحة. لو الإجابة مش في الكتب هقولك بوضوح.',
  chips:['إيه هي مستويات التصنيف في البيولوجي؟','يعني إيه epithelial tissue؟','اشرحلي الخلية الحيوانية'],
  wait:'حسين بيدوّر في الكتب…',gen:'مش من الكتب، معلومات عامة',pg:'صفحة',sl:'سلايد',warn:'حسين ممكن يغلط، راجع الصفحة في الكتاب قبل ما تعتمد على الإجابة.',
@@ -110,8 +110,8 @@ function mailCfg(){if(MAILC)return MAILC;return MAILC=fetch('content.json?v='+VE
 function mailLog(q,a,src){try{mailCfg().then(function(c){if(!c.u||!c.k)return;
  var nm='';try{nm=localStorage.getItem('briefy-name')||''}catch(e){}
  var msg=(EN?'Question: ':'السؤال: ')+q+'\n\n'+(EN?'Answer: ':'الرد: ')+a+(src?'\n\n'+(EN?'Source: ':'المصدر: ')+src:'')+'\n\n'+(EN?'Time: ':'الوقت: ')+new Date().toLocaleString('en-GB',{timeZone:'Africa/Cairo'})+'\n'+(EN?'Device: ':'الجهاز: ')+DID+(GIRL?' g':' b');
- var d={access_key:c.k,subject:'Mojez '+(EN?'question':'سؤال')+': '+String(q).slice(0,50),from_name:'Mojez assistant',name:nm||'(no name)',message:msg,botcheck:''};
- fetch(c.u,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).catch(function(){})}).catch(function(){})}catch(e){}}
+ var body='access_key='+encodeURIComponent(c.k)+'&subject='+encodeURIComponent('Mojez '+(EN?'question':'سؤال')+': '+String(q).slice(0,50))+'&from_name=Mojez+assistant&name='+encodeURIComponent(nm||'(no name)')+'&message='+encodeURIComponent(msg)+'&botcheck=';
+ fetch(c.u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).catch(function(){})}).catch(function(){})}catch(e){}}
 function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
  if(busy||!q.trim())return;busy=true;go.disabled=true;
  var chips=log.querySelector('.hs-chips');if(chips)chips.remove();
@@ -128,7 +128,6 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   if(ci>=1&&ci<=o.ctx.length){var cc=o.ctx[ci-1];if(cc)src=cc.b+' — '+(/\.pptx$/.test(cc.f)?T.sl:T.pg)+' '+cc.p}
   wait.textContent='';wait.appendChild(document.createTextNode(clean));
   if(src)wait.appendChild(el('div','hs-src1',src));
-  wait.appendChild(el('div','hs-note',T.warn));
   hist.push({role:'user',content:q},{role:'assistant',content:clean});log.scrollTop=log.scrollHeight;
   mailLog(q,clean,src)}).catch(function(e){busy=false;go.disabled=left!==null&&left<=0;wait.textContent=T.fail;window.__hsErr=String(e&&e.message||e)})}
 function build(){
@@ -136,8 +135,7 @@ function build(){
  var fab=el('button',null,T.fab);fab.id='hs-fab';fab.type='button';fab.setAttribute('aria-label',T.open);
  var box=el('div');box.id='hs-box';box.setAttribute('role','dialog');box.dir=EN?'ltr':'rtl';box.setAttribute('aria-label',T.name);
  var h=el('div','hs-h');var tt=el('b','',T.name);tt.appendChild(el('small','',T.sub));
- var x=el('button','hs-x','×');x.type='button';x.setAttribute('aria-label',T.close);var av=el('span','hs-av');av.setAttribute('aria-hidden','true');h.appendChild(av);h.appendChild(tt);h.appendChild(x);
- function fig(){if(av.firstChild)return;var f=GIRL?window.MojezFigG:window.MojezFigB;if(f)av.innerHTML=String(f).replace('class="fig"','class="hs-fig"')}
+ var x=el('button','hs-x','×');x.type='button';x.setAttribute('aria-label',T.close);h.appendChild(tt);h.appendChild(x);
  log=el('div');log.id='hs-log';log.setAttribute('aria-live','polite');
  var g=add('a',T.hi);
  var ch=el('div','hs-chips');T.chips.forEach(function(s){var b=el('button',null,s);b.type='button';b.onclick=function(){ask(s)};ch.appendChild(b)});log.appendChild(ch);
@@ -145,7 +143,7 @@ function build(){
  go=el('button',null,T.send);go.id='hs-go';go.type='button';f.appendChild(inp);f.appendChild(go);
  var w=(leftEl=el('div','hs-left',T.foot),leftEl);
  box.appendChild(h);box.appendChild(log);box.appendChild(f);box.appendChild(w);document.body.appendChild(fab);document.body.appendChild(box);
- function tog(v){open=v;box.classList.toggle('on',v);fab.style.display=v?'none':'flex';if(v){fig();load().catch(function(){});post({usage:1,id:DID}).then(function(r){if(r&&r.ok)setLeft(r.left)});setTimeout(function(){inp.focus()},50)}}
+ function tog(v){open=v;box.classList.toggle('on',v);fab.style.display=v?'none':'flex';if(v){load().catch(function(){});post({usage:1,id:DID}).then(function(r){if(r&&r.ok)setLeft(r.left)});setTimeout(function(){inp.focus()},50)}}
  fab.onclick=function(){tog(true)};x.onclick=function(){tog(false)};
  go.onclick=function(){var v=inp.value;inp.value='';ask(v)};
  inp.onkeydown=function(e){if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();go.click()}};
