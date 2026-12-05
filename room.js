@@ -56,20 +56,29 @@ var API='https://mojez-api.vercel.app';
 var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]},accOk=false,accLeft=0,accWhy='';
 function accGet(){try{return String(localStorage.getItem('mojez-acc')||'').toUpperCase()}catch(e){return ''}}
 function accSet(v){try{localStorage.setItem('mojez-acc',v)}catch(e){}}
-function accUI(){var st=$('rmAccSt');if(!st)return;var c=accGet(),m=Math.max(1,Math.round(accLeft/60000));
- st.textContent=accOk?T('الكود متأكد ✓ · فاضل '+m+' دقيقة','Code confirmed ✓ · '+m+' min left')
+function accUI(){var st=$('rmAccSt');if(!st)return;var c=accGet(),m=Math.max(1,Math.round(accLeft/60000)),net=(accWhy==='net');
+ var ne=$('rmNet');if(ne){ne.style.display=net?'block':'none';ne.textContent=net?T('مش قادر أوصل لسيرفر الأكواد من الشبكة دي. الكود مش هيتأكد والمكالمة مش هتشتغل. جرّب داتا الموبايل.','Cannot reach the codes server on this network. The code cannot be confirmed and calls will not work. Try mobile data.'):''}
+ st.textContent=accOk?(callSess?T('الكود متأكد ✓ · فاضل '+m+' دقيقة','Code confirmed ✓ · '+m+' min left'):T('الغرفة مفتوحة ✓ · فاضل '+m+' دقيقة','Room unlocked ✓ · '+m+' min left'))
+  :net?T('مش قادر أوصل للسيرفر، جرّب تاني.','Cannot reach the server. Try again.')
   :accWhy==='expired'?T('وقت الكود خلص. محتاج كود جديد من صاحب الموقع.','This code ran out of time. You need a new code from the site owner.')
-  :c?T('الكود غلط أو ملغي. المكالمة محتاجة كود من صاحب الموقع.','Wrong or cancelled code. Calls need a code from the site owner.'):T('المكالمة محتاجة كود من صاحب الموقع.','Calls need a code from the site owner.');
+  :accWhy==='locked'?T('الغرفة مقفولة. محتاجة كود من صاحب الموقع.','This room is locked. It needs a code from the site owner.')
+  :c?T('الكود غلط أو ملغي. المكالمة محتاجة كود من صاحب الموقع.','Wrong or cancelled code. Calls need a code from the site owner.'):T('الغرفة مقفولة. محتاجة كود من صاحب الموقع.','This room is locked. It needs a code from the site owner.');
  st.style.color=accOk?'#1F7A5C':''}
-function accCheck(cb){var c=accGet();accOk=false;accWhy='';
- if(!c||c.length<6){accUI();if(cb)cb(false);return}
+function roomCode(){return String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function accCheck(cb){var c=accGet(),RC=roomCode();accOk=false;accWhy='';
  function done(){accUI();if(cb)cb(accOk)}
- fetch(API+'/code/check?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(j){
-  if(!j||!j.ok){accWhy=(j&&j.reason)||'bad';return done()}
-  if(j.iceServers&&j.iceServers.length)ICE={iceServers:j.iceServers};
-  accLeft=Math.max(0,Number(j.left_ms)||0);accOk=accLeft>30000;if(!accOk)accWhy='expired';
-  done()
- }).catch(function(){done()})}
+ if(!RC){accWhy='locked';return done()}
+ fetch(API+'/code/state?room='+encodeURIComponent(RC)).then(function(r){return r.json()}).then(function(j){
+  if(!j){accWhy='net';return done()}
+  if(j.unlocked){if(j.iceServers&&j.iceServers.length)ICE={iceServers:j.iceServers};
+   accLeft=Math.max(0,Number(j.left_ms)||0);accOk=accLeft>30000;if(!accOk)accWhy='expired';return done()}
+  if(!c||c.length<6){accWhy='locked';return done()}
+  return fetch(API+'/code/check?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(k){
+   if(!k||!k.ok){accWhy=(k&&k.reason)||'bad';return done()}
+   if(k.iceServers&&k.iceServers.length)ICE={iceServers:k.iceServers};
+   accLeft=Math.max(0,Number(k.left_ms)||0);accOk=accLeft>30000;if(!accOk)accWhy='expired';
+   done()})
+ }).catch(function(){accWhy='net';done()})}
 var mq=null,mqUp=false,me=(function(){try{var v=localStorage.getItem('mojez-dev');if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem('mojez-dev',v)}return v}catch(e){return Math.random().toString(36).slice(2,8)}})(),seen={},topic='',reg='',lastN=-1;
 var mqs=[],msgSeq=0,dup={};
 /* ---- end to end encryption: the broker only ever gets ciphertext ---- */
@@ -461,11 +470,14 @@ function callClockStart(leftMs){callClockStop();
  var max=Math.min(leftMs&&leftMs>0?leftMs:CALLMAX,CALLMAX),lim=max<CALLMAX-1000;
  callWarn=setTimeout(function(){vtxt(T('فاضل ٥ دقايق والمكالمة تقفل.','5 minutes left, then the call closes.'))},Math.max(1000,max-5*60*1000));
  callEnd=setTimeout(function(){callClockStop(lim);try{stopMic()}catch(e){}vtxt(lim?T('وقت الكود خلص. المكالمة قفلت ومحتاج كود جديد من صاحب الموقع.','This code ran out of time. The call closed and you need a new code from the site owner.'):T('المكالمة قفلت بعد ساعة. لو عايز تكمل، افتح المايك تاني.','The call closed after an hour. Turn the mic on again to keep going.'));if(lim){accOk=false;accWhy='expired';accUI()}},max);
- beatT=setInterval(function(){var c=accGet();if(!c||!callSess)return;
-  fetch(API+'/code/beat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c,sess:callSess})}).then(function(r){return r.json()}).then(function(j){
-   if(j&&j.ok){accLeft=Math.max(0,Number(j.left_ms)||0);return}
-   callClockStop(true);try{stopMic()}catch(e){}accOk=false;accWhy='expired';accUI();
-   vtxt(T('وقت الكود خلص. المكالمة قفلت ومحتاج كود جديد من صاحب الموقع.','This code ran out of time. The call closed and you need a new code from the site owner.'))}).catch(function(){})},20000)}
+ beatT=setInterval(function(){var RC=roomCode();if(!RC)return;
+  fetch(API+'/code/state?room='+encodeURIComponent(RC)).then(function(r){return r.json()}).then(function(j){
+   if(!j)return;
+   if(!j.unlocked){callClockStop(true);try{stopMic()}catch(e){}accOk=false;accWhy='expired';accUI();
+    vtxt(T('وقت الكود خلص. المكالمة قفلت ومحتاج كود جديد من صاحب الموقع.','This code ran out of time. The call closed and you need a new code from the site owner.'));return}
+   accLeft=Math.max(0,Number(j.left_ms)||0);
+   var c=accGet();if(c&&callSess)fetch(API+'/code/beat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c,sess:callSess})}).catch(function(){});
+  }).catch(function(){})},20000)}
 function stopMic(keepState){callClockStop();stopCalls();if(mStream){try{mStream.getTracks().forEach(function(t){t.stop()})}catch(e){}mStream=null}
  if(!keepState){mic='off'}micUI()}
 function micErr(e){var n=e&&e.name||'';
@@ -553,7 +565,7 @@ function onCall(call){
  call.on('stream',playRemote);call.on('close',function(){if(peerSpk){peerSpk=false;micUI()}});call.on('error',function(){})}
 function micTap(){
  if(micBusy)return;
- if(!accOk){var ac=accGet();if(ac&&ac.length>=6){vtxt(T('بتأكد الكود…','Checking the code…'));accCheck(function(ok){if(ok)micTap();else vtxt(T('محتاج كود من صاحب الموقع.','You need a code from the site owner.'))})}else vtxt(T('المكالمة محتاجة كود من صاحب الموقع.','Calls need a code from the site owner.'));return}
+ if(!accOk){var ac=accGet();if(ac&&ac.length>=6){vtxt(T('بتأكد الكود…','Checking the code…'));accCheck(function(ok){if(ok)micTap();else vtxt(accMsg(accWhy))})}else vtxt(T('المكالمة محتاجة كود من صاحب الموقع.','Calls need a code from the site owner.'));return}
  if(mic==='on'){mic='muted';if(mStream)mStream.getAudioTracks().forEach(function(t){t.enabled=false});micUI();return}
  if(mic==='muted'){if(mStream&&mStream.getAudioTracks().some(function(t){return t.readyState==='live'})){mic='on';mStream.getAudioTracks().forEach(function(t){t.enabled=true});micUI();return}mic='off'}
  /* off: ask for the mic right here, inside the tap */
@@ -563,16 +575,27 @@ function micTap(){
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(function(st){
   micBusy=false;if(!joined){st.getTracks().forEach(function(t){t.stop()});return}
   startCall(st)}).catch(function(e){micBusy=false;mic='off';micUI();vtxt(micErr(e))})}
-function startCall(st){var c=accGet();
- fetch(API+'/turn?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(t){
-  if(!t||!t.ok){try{st.getTracks().forEach(function(x){x.stop()})}catch(e){}mic='off';micUI();accOk=false;accWhy=(t&&t.reason)||'bad';accUI();
-   vtxt(accWhy==='expired'?T('وقت الكود خلص. محتاج كود جديد من صاحب الموقع.','This code ran out of time. You need a new code from the site owner.'):T('محتاج كود من صاحب الموقع.','You need a code from the site owner.'));return}
-  if(t.iceServers&&t.iceServers.length)ICE={iceServers:t.iceServers};
-  accLeft=Math.max(0,Number(t.left_ms)||0);
-  mStream=st;mic='on';callClockStart(accLeft);callSess=t.sess||'';
+function accMsg(w){return w==='net'?T('مش قادر أوصل للسيرفر، جرّب تاني.','Cannot reach the server. Try again.')
+ :w==='expired'?T('وقت الكود خلص. محتاج كود جديد من صاحب الموقع.','This code ran out of time. You need a new code from the site owner.')
+ :T('الغرفة مقفولة. محتاجة كود من صاحب الموقع.','This room is locked. It needs a code from the site owner.')}
+function startCall(st){var c=accGet(),RC=roomCode();
+ function fail(w){try{st.getTracks().forEach(function(x){x.stop()})}catch(e){}mic='off';micUI();accOk=false;accWhy=w;accUI();vtxt(accMsg(w));return null}
+ if(!RC)return fail('locked');
+ fetch(API+'/code/state?room='+encodeURIComponent(RC)).then(function(r){return r.json()}).then(function(j){
+  if(!j)return fail('net');
+  if(j.unlocked)return {left:j.left_ms,ice:j.iceServers,sess:''};
+  if(!c||c.length<6)return fail('locked');
+  return fetch(API+'/code/unlock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({room:RC,code:c})}).then(function(r){return r.json()}).then(function(u){
+   if(u&&u.ok)return {left:u.left_ms,ice:u.iceServers,sess:u.sess||''};
+   return fail((u&&u.reason)||'bad')})
+ }).then(function(r){
+  if(!r)return;
+  if(r.ice&&r.ice.length)ICE={iceServers:r.ice};
+  accOk=true;accWhy='';accLeft=Math.max(0,Number(r.left)||0);
+  mStream=st;mic='on';callSess=r.sess||'';callClockStart(accLeft);
   st.getAudioTracks().forEach(function(t2){t2.onended=function(){if(mStream===st){mStream=null;mic='off';stopCalls();micUI();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}});
   micUI();callAll()
- }).catch(function(){try{st.getTracks().forEach(function(x){x.stop()})}catch(e){}mic='off';micUI();vtxt(T('مش قادر أوصل للسيرفر. جرّب تاني.','Cannot reach the server. Try again.'))})}
+ }).catch(function(){fail('net')})}
 function micResume(){
  /* after a reconnect: reuse the live stream, never prompt outside a tap */
  if(mic==='off')return;
@@ -629,7 +652,7 @@ function build(){
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
  '<div id="rmType" class="rm-hint"></div><div id="rmSw" hidden><div class="rm-sw" id="rmSwRow"></div></div><div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
  '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
- '<div class="rm-join" style="margin-top:2px"><input id="rmAcc" maxlength="9" placeholder="'+T('كود من صاحب الموقع','Code from the site owner')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmAccBtn" class="rm-b alt">'+T('اتأكد','Check')+'</button></div><p id="rmAccSt" class="rm-hint"></p>'+
+ '<div class="rm-join" style="margin-top:2px"><input id="rmAcc" maxlength="9" placeholder="'+T('كود من صاحب الموقع','Code from the site owner')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmAccBtn" class="rm-b alt">'+T('اتأكد','Check')+'</button></div><p id="rmAccSt" class="rm-hint"></p><p id="rmNet" class="rm-hint" style="display:none;color:#A33B2B;font-weight:800"></p>'+
  '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmRec" class="rm-b alt">🎤 '+T('سجل رسالة','Record a message')+'</button><button type="button" id="rmImg" class="rm-b alt">🖼 '+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden><button type="button" id="rmHear" class="rm-b" hidden>🔊 '+T('اسمع التاني','Hear the other phone')+'</button><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
  '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div></div>'+
   '<button type="button" id="rmNotif" class="rm-mo" hidden></button>'+
