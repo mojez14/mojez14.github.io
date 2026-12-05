@@ -53,20 +53,23 @@ function dot(){pillMic();var b=$('tm-room');if(b){b.classList.toggle('on',!!join
 var BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],bi=0;
 /* the TURN credentials are never shipped in this file: the worker hands them out only for a valid code */
 var API='https://mojez-room-api.mojez14.workers.dev';
-var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]},accOk=false;
+var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]},accOk=false,accLeft=0,accWhy='';
 function accGet(){try{return String(localStorage.getItem('mojez-acc')||'').toUpperCase()}catch(e){return ''}}
 function accSet(v){try{localStorage.setItem('mojez-acc',v)}catch(e){}}
-function accUI(){var st=$('rmAccSt');if(!st)return;var c=accGet();
- st.textContent=accOk?T('الكود متأكد ✓','Code confirmed ✓'):c?T('الكود غلط أو ملغي. المكالمة محتاجة كود من صاحب الموقع.','Wrong or cancelled code. Calls need a code from the site owner.'):T('المكالمة محتاجة كود من صاحب الموقع.','Calls need a code from the site owner.');
+function accUI(){var st=$('rmAccSt');if(!st)return;var c=accGet(),m=Math.max(1,Math.round(accLeft/60000));
+ st.textContent=accOk?T('الكود متأكد ✓ · فاضل '+m+' دقيقة','Code confirmed ✓ · '+m+' min left')
+  :accWhy==='expired'?T('وقت الكود خلص. محتاج كود جديد من صاحب الموقع.','This code ran out of time. You need a new code from the site owner.')
+  :c?T('الكود غلط أو ملغي. المكالمة محتاجة كود من صاحب الموقع.','Wrong or cancelled code. Calls need a code from the site owner.'):T('المكالمة محتاجة كود من صاحب الموقع.','Calls need a code from the site owner.');
  st.style.color=accOk?'#1F7A5C':''}
-function accCheck(cb){var c=accGet();accOk=false;
+function accCheck(cb){var c=accGet();accOk=false;accWhy='';
  if(!c||c.length<6){accUI();if(cb)cb(false);return}
  function done(){accUI();if(cb)cb(accOk)}
  fetch(API+'/code/check?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(j){
-  if(!j||!j.ok)return done();
-  return fetch(API+'/turn?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(t){
-   if(t&&t.ok&&t.iceServers&&t.iceServers.length){ICE={iceServers:t.iceServers};accOk=true}}).catch(function(){})
- }).catch(function(){}).then(done)}
+  if(!j||!j.ok){accWhy=(j&&j.reason)||'bad';return done()}
+  if(j.iceServers&&j.iceServers.length)ICE={iceServers:j.iceServers};
+  accLeft=Math.max(0,Number(j.left_ms)||0);accOk=accLeft>0;if(!accOk)accWhy='expired';
+  done()
+ }).catch(function(){done()})}
 var mq=null,mqUp=false,me=(function(){try{var v=localStorage.getItem('mojez-dev');if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem('mojez-dev',v)}return v}catch(e){return Math.random().toString(36).slice(2,8)}})(),seen={},topic='',reg='',lastN=-1;
 var mqs=[],msgSeq=0,dup={};
 /* ---- end to end encryption: the broker only ever gets ciphertext ---- */
@@ -450,11 +453,19 @@ function micUI(){var b=$('rmMic'),o=$('rmMicOff');if(!b)return;
  vtxt(peerSpk?T('التاني بيتكلم','The other phone is talking'):mic==='off'?T('بتسمع التاني لو فتح مايكه. مايكك مقفول.','You hear the other phone if its mic is on. Yours is off.'):'');pillMic()}
 function stopCalls(){
  Object.keys(pcs).forEach(function(k){try{broadcast({t:'rtc',kind:'bye',to:k})}catch(e){};try{pcs[k].close()}catch(e){};delete pcs[k]})}
-var CALLMAX=60*60*1000,callWarn=null,callEnd=null;
-function callClockStop(){if(callWarn){clearTimeout(callWarn);callWarn=null}if(callEnd){clearTimeout(callEnd);callEnd=null}}
-function callClockStart(){callClockStop();
- callWarn=setTimeout(function(){vtxt(T('فاضل ٥ دقايق والمكالمة تقفل.','5 minutes left, then the call closes.'))},Math.max(1000,CALLMAX-5*60*1000));
- callEnd=setTimeout(function(){callClockStop();try{stopMic()}catch(e){}vtxt(T('المكالمة قفلت بعد ساعة. لو عايز تكمل، افتح المايك تاني.','The call closed after an hour. Turn the mic on again to keep going.'))},CALLMAX)}
+var CALLMAX=60*60*1000,callWarn=null,callEnd=null,callSess='',beatT=null;
+function callSettle(){var c=accGet(),s=callSess;callSess='';if(!c||!s)return;
+ try{fetch(API+'/code/end',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c,sess:s}),keepalive:true}).catch(function(){})}catch(e){}}
+function callClockStop(){if(callWarn){clearTimeout(callWarn);callWarn=null}if(callEnd){clearTimeout(callEnd);callEnd=null}if(beatT){clearInterval(beatT);beatT=null}callSettle()}
+function callClockStart(leftMs){callClockStop();
+ var max=Math.min(leftMs&&leftMs>0?leftMs:CALLMAX,CALLMAX),lim=max<CALLMAX-1000;
+ callWarn=setTimeout(function(){vtxt(T('فاضل ٥ دقايق والمكالمة تقفل.','5 minutes left, then the call closes.'))},Math.max(1000,max-5*60*1000));
+ callEnd=setTimeout(function(){callClockStop();try{stopMic()}catch(e){}vtxt(lim?T('وقت الكود خلص. المكالمة قفلت ومحتاج كود جديد من صاحب الموقع.','This code ran out of time. The call closed and you need a new code from the site owner.'):T('المكالمة قفلت بعد ساعة. لو عايز تكمل، افتح المايك تاني.','The call closed after an hour. Turn the mic on again to keep going.'));if(lim){accOk=false;accWhy='expired';accUI()}},max);
+ beatT=setInterval(function(){var c=accGet();if(!c||!callSess)return;
+  fetch(API+'/code/beat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c,sess:callSess})}).then(function(r){return r.json()}).then(function(j){
+   if(j&&j.ok){accLeft=Math.max(0,Number(j.left_ms)||0);return}
+   callClockStop();try{stopMic()}catch(e){}accOk=false;accWhy='expired';accUI();
+   vtxt(T('وقت الكود خلص. المكالمة قفلت ومحتاج كود جديد من صاحب الموقع.','This code ran out of time. The call closed and you need a new code from the site owner.'))}).catch(function(){})},20000)}
 function stopMic(keepState){callClockStop();stopCalls();if(mStream){try{mStream.getTracks().forEach(function(t){t.stop()})}catch(e){}mStream=null}
  if(!keepState){mic='off'}micUI()}
 function micErr(e){var n=e&&e.name||'';
@@ -551,8 +562,17 @@ function micTap(){
  try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(function(st){
   micBusy=false;if(!joined){st.getTracks().forEach(function(t){t.stop()});return}
-  mStream=st;mic='on';callClockStart();st.getAudioTracks().forEach(function(t){t.onended=function(){if(mStream===st){mStream=null;mic='off';stopCalls();micUI();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}});
-  micUI();callAll()}).catch(function(e){micBusy=false;mic='off';micUI();vtxt(micErr(e))})}
+  startCall(st)}).catch(function(e){micBusy=false;mic='off';micUI();vtxt(micErr(e))})}
+function startCall(st){var c=accGet();
+ fetch(API+'/turn?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(t){
+  if(!t||!t.ok){try{st.getTracks().forEach(function(x){x.stop()})}catch(e){}mic='off';micUI();accOk=false;accWhy=(t&&t.reason)||'bad';accUI();
+   vtxt(accWhy==='expired'?T('وقت الكود خلص. محتاج كود جديد من صاحب الموقع.','This code ran out of time. You need a new code from the site owner.'):T('محتاج كود من صاحب الموقع.','You need a code from the site owner.'));return}
+  if(t.iceServers&&t.iceServers.length)ICE={iceServers:t.iceServers};
+  accLeft=Math.max(0,Number(t.left_ms)||0);
+  mStream=st;mic='on';callClockStart(accLeft);callSess=t.sess||'';
+  st.getAudioTracks().forEach(function(t2){t2.onended=function(){if(mStream===st){mStream=null;mic='off';stopCalls();micUI();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}});
+  micUI();callAll()
+ }).catch(function(){try{st.getTracks().forEach(function(x){x.stop()})}catch(e){}mic='off';micUI();vtxt(T('مش قادر أوصل للسيرفر. جرّب تاني.','Cannot reach the server. Try again.'))})}
 function micResume(){
  /* after a reconnect: reuse the live stream, never prompt outside a tap */
  if(mic==='off')return;
