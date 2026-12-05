@@ -636,7 +636,9 @@ function init(o){
  /* any phone can drive the player; the action goes to the whole room */
  if(SP&&SP.onact)SP.onact(function(a){if(joined)broadcast({t:'song',act:a})});
  /* a file from this phone goes to the other phone in chunks, then the room plays it */
+ var sentOnce={};
  if(SP&&SP.onshare)SP.onshare(function(t,b){if(!joined||!b||t._sent)return;
+  var sk0=(t.title||'')+'|'+b.size;if(sentOnce[sk0])return;sentOnce[sk0]=1;
   if(b.size>10485760){msg(T('الأغنية دي أكبر من ١٠ ميجا، مش هتتبعت. جرّب أغنية أصغر أو دور عليها في يوتيوب.','That song is over 10 MB and will not be sent. Try a smaller file, or find it on YouTube.'),1);return}
   t._sent=1;
   sendBlob(b,t.title,'track',function(id){t.rx=id;setTimeout(function(){broadcast({t:'song',act:{a:'clip',id:id}})},400)})});
