@@ -12,7 +12,9 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({code:code,main:isMain?1:0}))}catch(e){}}
 function loadSaved(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
-function code4(){var a='ABCDEF23456789',s='';for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+var CALPHA='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+function codeNew(){var u=new Uint8Array(8),s='',i;try{crypto.getRandomValues(u)}catch(e){for(i=0;i<8;i++)u[i]=Math.floor(Math.random()*256)}
+ for(i=0;i<8;i++)s+=CALPHA[u[i]%32];return s}
 function peerId(c,host){return 'mojezpnd-'+c+(host?'-h':'-g'+Math.random().toString(36).slice(2,7))}
 function msg(t,bad){var m=$('rmMsg');if(!m)return;m.textContent=t||'';m.hidden=!t;m.className='rm-msg'+(bad?' bad':'')}
 function status(t,kind){var s=$('rmStat');if(s){s.textContent=t||'';s.className='rm-stat'+(kind?' '+kind:'')}}
@@ -54,8 +56,38 @@ var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare
  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}]};
 var mq=null,mqUp=false,me=(function(){try{var v=localStorage.getItem('mojez-dev');if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem('mojez-dev',v)}return v}catch(e){return Math.random().toString(36).slice(2,8)}})(),seen={},topic='',reg='',lastN=-1;
 var mqs=[],msgSeq=0,dup={};
-function pub(m,retain){var p=topic+'/'+(m.t==='st'?'st':'p'),s=JSON.stringify(m);
- for(var i=0;i<mqs.length;i++){try{if(mqs[i].up)mqs[i].c.publish(p,s,{qos:0,retain:!!retain})}catch(e){}}}
+/* ---- end to end encryption: the broker only ever gets ciphertext ---- */
+var PBI=250000,CR=null,CRfor='',pubQ=Promise.resolve(),rxQ=Promise.resolve();
+function u8b(u){var s='',i;for(i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function bu8(s){var b=atob(s),n=b.length,u=new Uint8Array(n),i;for(i=0;i<n;i++)u[i]=b.charCodeAt(i);return u}
+function hx(u){var s='',i;for(i=0;i<u.length;i++)s+=('0'+u[i].toString(16)).slice(-2);return s}
+function tenc(s){return new TextEncoder().encode(s)}
+/* key and room topic both come out of one slow KDF over the room code, so a captured topic cannot be turned back into a code quickly */
+function derive(c){
+ if(CR&&CRfor===c)return Promise.resolve(CR);
+ return crypto.subtle.digest('SHA-256',tenc('mojez-room-v3|'+c)).then(function(salt){
+  return crypto.subtle.importKey('raw',tenc('mojez-room-key|'+c),'PBKDF2',false,['deriveBits']).then(function(base){
+   return crypto.subtle.deriveBits({name:'PBKDF2',salt:new Uint8Array(salt),iterations:PBI,hash:'SHA-256'},base,512)})})
+ .then(function(bits){var b=new Uint8Array(bits);
+  return crypto.subtle.importKey('raw',b.slice(0,32),{name:'AES-GCM'},false,['encrypt','decrypt']).then(function(k){
+   CR={key:k,tid:hx(b.slice(32,48))};CRfor=c;return CR})})}
+function sealText(plain){var c=code;
+ return derive(c).then(function(d){var iv=crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},d.key,tenc(plain)).then(function(ct){
+   return JSON.stringify({e:3,n:u8b(iv),d:u8b(new Uint8Array(ct))})})})}
+function openEnv(o){var c=code;
+ return derive(c).then(function(d){
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:bu8(o.n)},d.key,bu8(o.d)).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))})})}
+function sendRaw(p,s,retain){for(var i=0;i<mqs.length;i++){try{if(mqs[i].up)mqs[i].c.publish(p,s,{qos:0,retain:!!retain})}catch(e){}}}
+function afterRx(m){
+ if(!m)return;
+ if(m.n){var k=m.from+'|'+m.n;if(dup[k])return;dup[k]=1;if(msgSeq>0&&Object.keys(dup).length>600)dup={}}
+ onData(null,m)}
+function pub(m,retain){
+ if(!m||!topic)return;
+ var p=topic+'/'+(m.t==='st'?'st':'p'),snap=JSON.stringify(m);
+ if(m.t==='rtc'){sendRaw(p,snap,retain);return}
+ pubQ=pubQ.then(function(){return sealText(snap)}).then(function(s){sendRaw(p,s,retain)}).catch(function(){})}
 function broadcast(m){if(m&&typeof m==='object'){if(!m.from)m.from=me;m.n=++msgSeq}pub(m)}
 function send(c,m){broadcast(m)}
 function peerCount(){var n=0,now=Date.now();Object.keys(seen).forEach(function(k){if(k!==me&&now-seen[k].t<15000)n++});return n}
@@ -74,10 +106,12 @@ function ensurePeer(cb){
  var s=document.createElement('script');s.src='vendor/peerjs.min.js?v='+(window.__VER||'1');s.onload=function(){cb()};s.onerror=function(){cb('lib')};document.head.appendChild(s)}
 /* stay on both public brokers at once: a phone whose network blocks one of them still meets the other phone */
 function busJoin(cb){
- topic='mojez/v2/'+code;mqUp=false;seen={};dup={};
+ mqUp=false;seen={};dup={};topic='';
  mqs.forEach(function(x){try{x.c.end(true)}catch(e){}});mqs=[];mq=null;
  ensureLib(function(err){
   if(err)return cb('lib');
+  derive(code).then(function(dr){
+  topic='mojez/v3/'+dr.tid;
   var done=false;
   BROKERS.forEach(function(url){
    var c;
@@ -86,12 +120,14 @@ function busJoin(cb){
    c.on('connect',function(){o.up=true;mqUp=true;setReg('up');
     c.subscribe(topic+'/+',{qos:0},function(){if(!done){done=true;cb('ok')}});
     if(joined)hello()});
-   c.on('message',function(t,pl){var m=null;try{m=JSON.parse(pl.toString())}catch(e){return}
-    if(m&&m.n){var k=m.from+'|'+m.n;if(dup[k])return;dup[k]=1;if(msgSeq>0&&Object.keys(dup).length>600)dup={}}
-    onData(null,m)});
+   c.on('message',function(t,pl){
+    var s=pl.toString();if(!s)return;
+    var m=null;try{m=JSON.parse(s)}catch(e){return}
+    if(m&&m.e===3){rxQ=rxQ.then(function(){return openEnv(m)}).then(function(o){if(o)afterRx(o)}).catch(function(){});return}
+    afterRx(m)});
    c.on('close',function(){o.up=false;mqUp=mqs.some(function(x){return x.up});if(joined&&!mqUp)setReg('down')});
    c.on('error',function(){})});
-  setTimeout(function(){if(!done){done=true;cb('timeout')}},13000)})}
+  setTimeout(function(){if(!done){done=true;cb('timeout')}},13000)}).catch(function(){cb('crypto')})})}
 function hello(){pub({t:'here',from:me,main:isMain?1:0,mic:micId()})}
 function stateMsg(){return{t:'st',timer:TM?TM.snapshot():null,song:SP?SP.now():null,reqs:reqs,type:rtype,cfg:rtype==='private'?cfg:null,from:me}}
 function pushState(){if(!isMain||!mqUp)return;var now=Date.now();if(now-lastSend<350)return;lastSend=now;pub(stateMsg(),true)}
@@ -165,7 +201,12 @@ function chatClear(){var l=$('rmChatList');if(l)l.innerHTML='';var i=$('rmChatIn
 /* ---- audio over the room topic: a local song or a voice clip travels in chunks ---- */
 var CH=12288,clips={},chatSeen={},sentBlobs={};
 function unb64(s){var bin=atob(s),n=bin.length,b=new Uint8Array(n),i;for(i=0;i<n;i++)b[i]=bin.charCodeAt(i);return b}
-function pubC(m,cb){try{if(mq&&mqUp)mq.publish(topic+'/p',JSON.stringify(m),{qos:0},cb||function(){});else if(cb)cb()}catch(e){if(cb)cb()}}
+function pubC(m,cb){
+ var snap=JSON.stringify(m);
+ pubQ=pubQ.then(function(){return sealText(snap)}).then(function(s){
+  if(!(mq&&mqUp)){if(cb)cb();return}
+  try{mq.publish(topic+'/p',s,{qos:0},function(){if(cb)cb()})}catch(e){if(cb)cb()}
+ }).catch(function(){if(cb)cb()})}
 function sendBlob(blob,title,kind,done){
  if(!joined||!blob||!blob.size)return '';
  var id=me+Math.random().toString(36).slice(2,6),n=Math.ceil(blob.size/CH),i=0;
@@ -337,7 +378,7 @@ function host(t,n){
  if(!n&&busy)return;unlockAudio();
  if(!navigator.onLine){busy=false;msg(T('مفيش نت دلوقتي','No connection right now'),1);return}
  busy=true;gone=false;joined=false;isMain=true;lastN=-1;applyCfg();
- if(!n){code=code4();msg(T('بجهز الغرفة…','Setting up…'));setReg('wait')}else msg(T('بجرب تاني…','Trying again…'));
+ if(!n){code=codeNew();msg(T('بجهز الغرفة…','Setting up…'));setReg('wait')}else msg(T('بجرب تاني…','Trying again…'));
  busJoin(function(res){
   if(res!=='ok'){busy=false;isMain=false;setReg('down');msg(T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'),1);return}
   busy=false;joined=true;save();msg('');view();setLink('ok');setReg('up');hello();pub(stateMsg(),true);
@@ -365,7 +406,7 @@ function join(){
  var raw=String($('rmIn').value||'');
  if(/[\uFFFD\u25A0-\u25FF]/.test(raw)){msg(T('الكود فيه حروف مش واضحة. اكتبه تاني أو خلي صاحبك يبعتهولك تاني.','That code looks damaged. Retype it, or ask your friend to send it again.'),1);return}
  var c=raw.toUpperCase().replace(/[^A-Z0-9]/g,'');
- if(c.length<4){msg(T('اكتب الكود كامل (٤ حروف)','Type the full 4-letter code'),1);return}
+ if(c.length<8){msg(T('اكتب الكود كامل (٨ حروف)','Type the full 8-character code'),1);return}
  if(!navigator.onLine){msg(T('مفيش نت دلوقتي','No connection right now'),1);return}
  busy=true;gone=false;tries=0;msg(T('بجرب أدخل…','Connecting…'));code=c;isMain=false;joined=false;
  connectGuest(false,0)}
@@ -513,7 +554,7 @@ function style(){
  '.rm-join input::placeholder{letter-spacing:0;font:600 .8rem Cairo,sans-serif;text-transform:none;opacity:.6}'+
  '.rm-msg{margin:0;padding:8px 10px;border-radius:10px;background:#F6EDD5;font:700 .78rem Cairo,sans-serif}.rm-msg.bad{background:#F6E0D6;color:#7a3a2a}.rm-msg[hidden]{display:none}'+
  '.rm-srv{display:flex;align-items:center;gap:7px;background:none;border:0;padding:2px 0;text-align:start;color:inherit;font:700 .72rem Cairo,sans-serif;opacity:.7}.rm-srv[hidden]{display:none}.rm-srv i{width:7px;height:7px;border-radius:50%;background:#6E9A5F;flex:none}.rm-srv.bad{opacity:1;color:#7a3a2a}.rm-srv.bad i{background:#B4553F}.rm-srv.wait i{background:#C79A3E}'+
- '.rm-code{display:flex;align-items:center;justify-content:space-between;gap:8px}.rm-code b{font-family:Cairo,system-ui,sans-serif;font-weight:900;font-size:1.45rem;letter-spacing:.22em;direction:ltr;unicode-bidi:isolate;user-select:all}'+
+ '.rm-code{display:flex;align-items:center;justify-content:space-between;gap:8px}.rm-code b{font-family:Cairo,system-ui,sans-serif;font-weight:900;font-size:1.18rem;letter-spacing:.12em;direction:ltr;unicode-bidi:isolate;user-select:all}'+
  '.rm-stat{font:700 .78rem Cairo,sans-serif;opacity:.85}.rm-stat.ok{color:#2f6b3a;opacity:1}.rm-stat.bad{color:#9a4a32;opacity:1}'+
  '.rm-hint{font-size:.76rem;opacity:.6;margin:0}'+
  '.rm-warn{opacity:1;color:#9a4a32;font-weight:700}'+
@@ -543,7 +584,7 @@ function build(){
  ov.innerHTML='<div id="rmScrim"></div><div id="rmSheet"><div id="rmHead"><b>'+T('الغرفة','Room')+'</b><button type="button" id="rmX" aria-label="'+T('اقفل','Close')+'">&times;</button></div><div id="rmBody">'+
  '<div id="rmIdle"><p class="rm-p">'+T('كل موبايلاتك على نفس المؤقت والأغنية. كله اختياري.','All your phones on one timer and song. Fully optional.')+'</p>'+
  '<button type="button" id="rmNew" class="rm-b">'+T('اعمل غرفة','Create a room')+'</button>'+
- '<div class="rm-join"><input id="rmIn" maxlength="4" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
+ '<div class="rm-join"><input id="rmIn" maxlength="9" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
  '<div id="rmType" class="rm-hint"></div><p class="rm-hint rm-warn" id="rmWarn">'+T('الغرفة لسه مش مشفرة · متبعتش حاجة خاصة هنا لحد ما تتظبط','Not encrypted yet · do not send anything private here until it is fixed')+'</p><div id="rmSw" hidden><div class="rm-sw" id="rmSwRow"></div></div><div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
  '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
@@ -604,7 +645,7 @@ function init(o){
   window.addEventListener('online',function(){if(joined){status(T('النت رجع','Back online'),'');wake()}});
   window.addEventListener('offline',function(){if(joined){setLink('re');status(T('مفيش نت','No connection'),'bad')}})}}
 
-function linkCode(){var m=/(?:[?&]r=)([A-Za-z0-9]{4})/.exec(location.hash||'');return m?m[1].toUpperCase():''}
+function linkCode(){var m=/(?:[?&]r=)([A-Za-z0-9]{8})/.exec(location.hash||'');return m?m[1].toUpperCase():''}
 function restore(){
  var lc=linkCode();
  if(lc&&!joined&&!busy){code=lc;isMain=false;joined=false;gone=false;build();ov._lang=L;ov.hidden=false;busy=true;msg(T('بجرب أدخل…','Connecting…'));view();connectGuest(false,0);return}
