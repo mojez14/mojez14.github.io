@@ -665,3 +665,5 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .cf-st{margin:0;min-height:0;font-size:14px;font-weight:800;line-height:1.5}
 .cf-st.ok{color:#2F6B4F}.cf-st.bad{color:#8C3A2E}
 .cform .btn.off{opacity:.5;cursor:not-allowed}
+
+@media(max-width:760px){.hg-main{display:flex;flex-direction:column}.hg-main>.home-2{order:1}.hg-main>.sec.first{order:2}.hg-main>.two{order:3}.hg-main>.cta.blk{order:4}}
