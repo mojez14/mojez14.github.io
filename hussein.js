@@ -34,6 +34,7 @@ var CSS='\
 #hs-box{position:fixed;z-index:61;inset-inline-start:12px;inset-inline-end:12px;bottom:12px;max-width:440px;height:min(620px,calc(100dvh - 24px));display:none;flex-direction:column;background:#F7F0DC;border:1px solid #C2C4A9;border-radius:20px;box-shadow:0 14px 40px rgba(24,78,78,.28);overflow:hidden;font-family:Cairo,system-ui,sans-serif;color:#184E4E}\
 #hs-box.on{display:flex}\
 @media(min-width:520px){#hs-box{inset-inline-end:auto;width:420px;inset-inline-start:16px;bottom:16px}}\
+@media(min-width:900px){#hs-fab{inset-inline-start:auto;inset-inline-end:18px}#hs-box{inset-inline-start:auto;inset-inline-end:18px}}\
 .hs-h{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#184E4E;color:#F7F0DC}\
 .hs-av{width:48px;height:48px;border-radius:50%;background:#F7F0DC;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}.hs-av svg{height:42px;width:auto;max-width:44px}\
 .hs-h b{font-size:18px;font-weight:800;flex:1}.hs-h small{font-weight:600;opacity:.8;font-size:12.5px;display:block;line-height:1.3}\
