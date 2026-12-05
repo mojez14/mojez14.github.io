@@ -658,3 +658,14 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .ng-ex{display:flex;flex-direction:column;gap:8px;text-align:start}
 .ng-f{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:14px}
 .ng-f select{font:inherit;font-weight:700;font-size:14px;min-height:44px;flex:0 0 55%;max-width:55%;padding:6px 12px;border:1px solid var(--line);border-radius:14px;background:#F6EDD5;color:var(--ink)}
+.cf-ans{font-size:15px!important;font-weight:800;color:var(--mut);margin:0}
+.cform{margin-top:14px;padding:24px 18px;display:flex;flex-direction:column;gap:14px}
+.cform h2{margin:0;font-size:20px;font-weight:900}
+.cform form{display:flex;flex-direction:column;gap:12px}
+.cf-f{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:14px}
+.cf-f input,.cf-f textarea{font:inherit;font-weight:700;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#F6EDD5;color:var(--ink);outline:none;min-height:48px;width:100%;box-sizing:border-box}
+.cf-f textarea{resize:vertical;min-height:120px}
+.cf-f input:focus,.cf-f textarea:focus{border-color:var(--ink);background:var(--card)}
+.cf-st{margin:0;min-height:0;font-size:14px;font-weight:800;line-height:1.5}
+.cf-st.ok{color:#2F6B4F}.cf-st.bad{color:#8C3A2E}
+.cform .btn.off{opacity:.5;cursor:not-allowed}
