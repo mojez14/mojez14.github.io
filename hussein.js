@@ -6,7 +6,7 @@ var EN=false;try{EN=localStorage.getItem('briefy-lang')==='en'}catch(e){}
 var T=EN?{fab:'Ask Hussein',sub:'Study assistant, answers from the site books',name:'Hussein',ph:'Type your question',send:'Send',
  hi:"Hi, I'm Hussein. Ask me about the anatomy, histology and biology books and I'll tell you the book and page. If the answer is not in the books, I'll say so clearly.",
  chips:['What are the levels of classification in biology?','What is epithelial tissue?','Explain the animal cell'],
- wait:'Hussein is searching the books...',gen:'Not from the books, general knowledge',pg:'page',warn:'Hussein can be wrong. Check the page in the book before relying on the answer.',
+ wait:'Hussein is searching the books...',gen:'Not from the books, general knowledge',pg:'page',sl:'slide',warn:'Hussein can be wrong. Check the page in the book before relying on the answer.',
  foot:'AI answers. Limited to 5 questions per day.',left:function(n){return n+(n==1?' question':' questions')+' left today'},close:'Close',open:'Open the study assistant Hussein',
  quota:'Hussein used up the free daily allowance for everyone today. He is back tomorrow at dawn (about 2 or 3 AM Cairo time). Meanwhile browse the books from the subject page.',
  limit:'You used your 5 questions for today. Hussein will be ready again tomorrow, the counter resets at midnight Cairo time.',
@@ -14,7 +14,7 @@ var T=EN?{fab:'Ask Hussein',sub:'Study assistant, answers from the site books',n
 :{fab:'اسأل حسين',sub:'مساعد المذاكرة، بيجاوب من كتب الموقع',name:'حسين',ph:'اكتب سؤالك هنا',send:'ابعت',
  hi:'أهلاً، أنا حسين. اسألني في أي حاجة من كتب الأناتومي والهستولوجي والبيولوجي، وهقولك الكتاب والصفحة. لو الإجابة مش في الكتب هقولك بوضوح.',
  chips:['إيه هي مستويات التصنيف في البيولوجي؟','يعني إيه epithelial tissue؟','اشرحلي الخلية الحيوانية'],
- wait:'حسين بيدوّر في الكتب…',gen:'مش من الكتب، معلومات عامة',pg:'صفحة',warn:'حسين ممكن يغلط، راجع الصفحة في الكتاب قبل ما تعتمد على الإجابة.',
+ wait:'حسين بيدوّر في الكتب…',gen:'مش من الكتب، معلومات عامة',pg:'صفحة',sl:'سلايد',warn:'حسين ممكن يغلط، راجع الصفحة في الكتاب قبل ما تعتمد على الإجابة.',
  foot:'الإجابات من ذكاء اصطناعي. الحد 5 أسئلة في اليوم.',left:function(n){return 'باقي لك '+n+' من 5 أسئلة النهارده'},close:'اقفل',open:'افتح مساعد المذاكرة حسين',
  quota:'حسين خلّص حصته المجانية النهارده لكل الطلبة. هيرجع بكرة الفجر (حوالي 2 أو 3 الصبح بتوقيت القاهرة). لحد وقتها اتصفح الكتب من صفحة المادة.',
  limit:'خلّصت أسئلتك الخمسة النهارده. حسين هيكون جاهز تاني بكرة، العداد بيتصفّر الساعة 12 بالليل بتوقيت القاهرة.',
@@ -62,7 +62,7 @@ function toks(s){var o=[];norm(s).split(/[^a-z0-9\u0621-\u064A]+/).forEach(funct
  if(/[\u0621-\u064A]/.test(w)){if(w.length>3&&w.slice(0,2)=='ال')w=w.slice(2);if(w.length>3&&/^[وبلفك]/.test(w)&&w.slice(1,3)=='ال')w=w.slice(3)}
  else{if(w.length>4)w=w.replace(/(ies|es|s|ing|ed)$/,function(m){return m=='ies'?'y':''})}
  if(w.length>1&&!STOP.test(w))o.push(w)});return o}
-function load(){if(idxP)return idxP;idxP=fetch('books-index.json?v='+VER).then(function(r){return r.json()}).then(function(o){var j=o.c.map(function(r){var b=o.books[r[0]];return{s:b.s,b:b.b,f:b.f,p:r[1],t:r[2]}});
+function load(){if(idxP)return idxP;idxP=Promise.all(['books-index.json','lectures-index.json'].map(function(u){return fetch(u+'?v='+VER).then(function(r){return r.json()}).catch(function(){return null})})).then(function(os){if(!os[0])throw new Error('idx');var j=[];os.forEach(function(o,n){if(o)o.c.forEach(function(r){var b=o.books[r[0]];j.push({s:b.s,b:b.b,f:b.f,p:r[1],t:r[2],u:n?1:0})})});
  var df={},N=j.length,tot=0;
  j.forEach(function(c){c._t=toks(c.t);tot+=c._t.length;var tf={};c._t.forEach(function(w){tf[w]=(tf[w]||0)+1});c._tf=tf;Object.keys(tf).forEach(function(w){df[w]=(df[w]||0)+1})});
  idx={docs:j,df:df,avg:tot/N,N:N};return idx});return idxP}
@@ -90,7 +90,7 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
  load().then(function(){return post({q:q,kw:1,id:DID})}).then(function(k){
   if(!k.ok&&(k.error=='limit')){return {r:k,ctx:[]}}
   var qq=q+' '+(k.ok&&k.kw||''),ctx=search(qq,4),qt=toks(qq);
-  var body={q:q,who:GIRL?'g':'b',lang:EN?'en':'ar',ctx:ctx.map(function(c){return{title:c.b+' ('+T.pg+' '+c.p+')',text:win(c,qt,1800)}}),hist:hist.slice(-4),id:DID};
+  var body={q:q,who:GIRL?'g':'b',lang:EN?'en':'ar',ctx:ctx.map(function(c){return{title:c.b+' ('+(/\.pptx$/.test(c.f)?T.sl:T.pg)+' '+c.p+')',text:win(c,qt,1800)}}),hist:hist.slice(-4),id:DID};
   return post(body).then(function(r){return{r:r,ctx:ctx}})}).then(function(o){
   busy=false;go.disabled=left!==null&&left<=0;window.__hsLast=o;
   if(o.r&&o.r.left!=null)setLeft(o.r.left);
@@ -98,7 +98,7 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   var a=o.r.answer,cites=srcLinks(a,o.ctx);wait.textContent='';
   if(!cites.length){wait.appendChild(el('div','hs-bd',T.gen))}
   wait.appendChild(document.createTextNode(a.replace(/^(من معلومات عامة \(مش من الموقع\)|From general knowledge \(not from the site\)):\s*/i,'')));
-  if(cites.length){var box=el('div','hs-src');cites.forEach(function(i){var c=o.ctx[i-1];var l=el('a','','['+i+'] '+c.b+', '+T.pg+' '+c.p);l.href=encodeURI(c.f)+'#page='+c.p;l.target='_blank';l.rel='noopener';box.appendChild(l)});wait.appendChild(box)}
+  if(cites.length){var box=el('div','hs-src');cites.forEach(function(i){var c=o.ctx[i-1];var l=el('a','','['+i+'] '+c.b+', '+(/\.pptx$/.test(c.f)?T.sl:T.pg)+' '+c.p);l.href=encodeURI(c.f)+(/\.pdf$/.test(c.f)?'#page='+c.p:'');l.target='_blank';l.rel='noopener';box.appendChild(l)});wait.appendChild(box)}
   wait.appendChild(el('div','hs-note',T.warn));
   hist.push({role:'user',content:q},{role:'assistant',content:a});log.scrollTop=log.scrollHeight}).catch(function(e){busy=false;go.disabled=left!==null&&left<=0;wait.textContent=T.fail;window.__hsErr=String(e&&e.message||e)})}
 function build(){
