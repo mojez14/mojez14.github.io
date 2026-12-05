@@ -450,7 +450,12 @@ function micUI(){var b=$('rmMic'),o=$('rmMicOff');if(!b)return;
  vtxt(peerSpk?T('التاني بيتكلم','The other phone is talking'):mic==='off'?T('بتسمع التاني لو فتح مايكه. مايكك مقفول.','You hear the other phone if its mic is on. Yours is off.'):'');pillMic()}
 function stopCalls(){
  Object.keys(pcs).forEach(function(k){try{broadcast({t:'rtc',kind:'bye',to:k})}catch(e){};try{pcs[k].close()}catch(e){};delete pcs[k]})}
-function stopMic(keepState){stopCalls();if(mStream){try{mStream.getTracks().forEach(function(t){t.stop()})}catch(e){}mStream=null}
+var CALLMAX=60*60*1000,callWarn=null,callEnd=null;
+function callClockStop(){if(callWarn){clearTimeout(callWarn);callWarn=null}if(callEnd){clearTimeout(callEnd);callEnd=null}}
+function callClockStart(){callClockStop();
+ callWarn=setTimeout(function(){vtxt(T('فاضل ٥ دقايق والمكالمة تقفل.','5 minutes left, then the call closes.'))},55*60*1000);
+ callEnd=setTimeout(function(){callClockStop();try{stopMic()}catch(e){}vtxt(T('المكالمة قفلت بعد ساعة. لو عايز تكمل، افتح المايك تاني.','The call closed after an hour. Turn the mic on again to keep going.'))},CALLMAX)}
+function stopMic(keepState){callClockStop();stopCalls();if(mStream){try{mStream.getTracks().forEach(function(t){t.stop()})}catch(e){}mStream=null}
  if(!keepState){mic='off'}micUI()}
 function micErr(e){var n=e&&e.name||'';
  return n==='NotAllowedError'||n==='SecurityError'?T('المايك مش مسموح. فعّله من إعدادات المتصفح وجرّب تاني.','Mic is blocked. Allow it in the browser settings and try again.'):
@@ -546,7 +551,7 @@ function micTap(){
  try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(function(st){
   micBusy=false;if(!joined){st.getTracks().forEach(function(t){t.stop()});return}
-  mStream=st;mic='on';st.getAudioTracks().forEach(function(t){t.onended=function(){if(mStream===st){mStream=null;mic='off';stopCalls();micUI();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}});
+  mStream=st;mic='on';callClockStart();st.getAudioTracks().forEach(function(t){t.onended=function(){if(mStream===st){mStream=null;mic='off';stopCalls();micUI();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}});
   micUI();callAll()}).catch(function(e){micBusy=false;mic='off';micUI();vtxt(micErr(e))})}
 function micResume(){
  /* after a reconnect: reuse the live stream, never prompt outside a tap */
