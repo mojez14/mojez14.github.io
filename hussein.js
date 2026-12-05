@@ -83,7 +83,7 @@ function win(c,qt,n){var t=c.t;if(t.length<=n)return t;var nt=norm(t),best=0,bi=
 function post(body){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},12000);
  return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal}).then(function(r){clearTimeout(tm);return r.json().catch(function(){return{ok:false,error:'fail'}})}).catch(function(){clearTimeout(tm);return{ok:false,error:'net'}})}
 function postPlain(b){var c=new AbortController(),t=setTimeout(function(){c.abort()},25000);
- var o={q:b.q,who:b.who,lang:b.lang,ctx:b.ctx,hist:b.hist,id:b.id};
+ var o={q:b.q,who:b.who,lang:b.lang,ctx:b.ctx,hist:b.hist,id:b.id,nm:b.nm};
  return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o),signal:c.signal}).then(function(r){clearTimeout(t);return r.json().catch(function(){return{ok:false,error:'fail'}})}).catch(function(){clearTimeout(t);return{ok:false,error:'net'}})}
 var MSG=T;
 var log,inp,go;
@@ -133,7 +133,8 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
  load().then(function(){return post({q:q,kw:1,id:DID})}).then(function(k){
   if(!k.ok&&(k.error=='limit')){return {r:k,ctx:[]}}
   var qq=q+' '+(k.ok&&k.kw||''),ctx=search(qq,3),qt=toks(qq);
-  var body={q:q,who:GIRL?'g':'b',lang:EN?'en':'ar',stream:1,ctx:ctx.map(function(c){return{title:c.b+' ('+(/\.pptx$/.test(c.f)?T.sl:T.pg)+' '+c.p+')',text:win(c,qt,1800)}}),hist:hist.slice(-2),id:DID};
+  var SN='';try{SN=localStorage.getItem('briefy-name')||''}catch(e){}
+ var body={q:q,nm:SN,who:GIRL?'g':'b',lang:EN?'en':'ar',stream:1,ctx:ctx.map(function(c){return{title:c.b+' ('+(/\.pptx$/.test(c.f)?T.sl:T.pg)+' '+c.p+')',text:win(c,qt,1800)}}),hist:hist.slice(-2),id:DID};
   return sse(body,function(raw){if(wait.firstChild){wait.textContent='';wait.appendChild(live)}live.textContent=show(raw);log.scrollTop=log.scrollHeight}).then(function(r){if(r.error==='fallback')return postPlain(body).then(function(p){return{r:p,ctx:ctx}});return{r:r,ctx:ctx}})}).then(function(o){
   busy=false;go.disabled=left!==null&&left<=0;window.__hsLast=o;
   var r=o.r||{};if(r.left!=null)setLeft(r.left);
@@ -143,7 +144,7 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   wait.textContent='';wait.appendChild(document.createTextNode(clean));
   if(src)wait.appendChild(el('div','hs-src1',src));
   hist.push({role:'user',content:q},{role:'assistant',content:clean});log.scrollTop=log.scrollHeight;
-  mailLog(q,clean,src)}).catch(function(e){busy=false;go.disabled=left!==null&&left<=0;wait.textContent=T.fail;window.__hsErr=String(e&&e.message||e)})}
+  }).catch(function(e){busy=false;go.disabled=left!==null&&left<=0;wait.textContent=T.fail;window.__hsErr=String(e&&e.message||e)})}
 function build(){
  var st=el('style');st.textContent=CSS;document.head.appendChild(st);
  var fab=el('button',null,T.fab);fab.id='hs-fab';fab.type='button';fab.setAttribute('aria-label',T.open);
