@@ -654,3 +654,7 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .home-2{display:grid;gap:12px}
 @media(min-width:760px){.home-2{grid-template-columns:1fr 1fr}}
 .calpage .exl{margin-top:14px}
+.ng-card .ng-opt-t{margin:2px 0 -4px;font-size:13px;font-weight:800;color:var(--mut)}
+.ng-ex{display:flex;flex-direction:column;gap:8px;text-align:start}
+.ng-f{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:14px}
+.ng-f select{font:inherit;font-weight:700;font-size:14px;min-height:44px;flex:0 0 55%;max-width:55%;padding:6px 12px;border:1px solid var(--line);border-radius:14px;background:#F6EDD5;color:var(--ink)}
