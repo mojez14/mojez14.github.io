@@ -403,6 +403,13 @@ function micId(){return 'mojezmic-'+code+(isMain?'-h':'-g'+me)}
 var pcs={};
 function ensureMicPeer(cb){if(cb)cb('ok')}
 function mainId(){var id='';Object.keys(seen).forEach(function(k){if(k!==me&&seen[k].main&&Date.now()-seen[k].t<15000)id=k});return id}
+function addLocal(pc){
+ if(!mStream)return false;
+ var has=false;
+ try{has=pc.getSenders().some(function(s){return s.track&&s.track.kind==='audio'})}catch(e){}
+ if(has)return false;
+ mStream.getTracks().forEach(function(t){try{pc.addTrack(t,mStream)}catch(e){}});
+ return true}
 function pcFor(id){
  if(pcs[id])return pcs[id];
  var pc=new RTCPeerConnection(ICE);
@@ -428,6 +435,7 @@ function onSig(m){
  var id=m.from;
  if(m.kind==='offer'){
   var pc=pcFor(id);
+  addLocal(pc);
   pc.setRemoteDescription({type:'offer',sdp:m.sdp&&m.sdp.sdp}).then(function(){return pc.createAnswer()})
    .then(function(a){return pc.setLocalDescription(a)})
    .then(function(){broadcast({t:'rtc',kind:'answer',to:id,sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})})
@@ -442,7 +450,11 @@ function callAll(){
  if(!isMain){var mid=mainId();if(mid)rtcCall(mid);else vtxt(T('مستني الأساسي…','Waiting for the main phone…'));
   return}
  /* the main phone answers; it also calls back any guest that already has its mic on */
- Object.keys(seen).forEach(function(k){if(k!==me&&seen[k].mic&&Date.now()-seen[k].t<15000&&!pcs[k])rtcCall(k)})}
+ Object.keys(seen).forEach(function(k){
+  if(k===me||Date.now()-seen[k].t>15000)return;
+  var pc=pcs[k];
+  if(pc){if(addLocal(pc))rtcCall(k)}
+  else if(seen[k].mic)rtcCall(k)})}
 function prepRemote(){
  if(!remoteEl){remoteEl=document.createElement('audio');remoteEl.id='rmRemote';remoteEl.autoplay=true;remoteEl.setAttribute('playsinline','');remoteEl.hidden=true;document.body.appendChild(remoteEl)}
  try{var p=remoteEl.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
