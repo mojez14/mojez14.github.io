@@ -453,7 +453,7 @@ function stopCalls(){
 var CALLMAX=60*60*1000,callWarn=null,callEnd=null;
 function callClockStop(){if(callWarn){clearTimeout(callWarn);callWarn=null}if(callEnd){clearTimeout(callEnd);callEnd=null}}
 function callClockStart(){callClockStop();
- callWarn=setTimeout(function(){vtxt(T('فاضل ٥ دقايق والمكالمة تقفل.','5 minutes left, then the call closes.'))},55*60*1000);
+ callWarn=setTimeout(function(){vtxt(T('فاضل ٥ دقايق والمكالمة تقفل.','5 minutes left, then the call closes.'))},Math.max(1000,CALLMAX-5*60*1000));
  callEnd=setTimeout(function(){callClockStop();try{stopMic()}catch(e){}vtxt(T('المكالمة قفلت بعد ساعة. لو عايز تكمل، افتح المايك تاني.','The call closed after an hour. Turn the mic on again to keep going.'))},CALLMAX)}
 function stopMic(keepState){callClockStop();stopCalls();if(mStream){try{mStream.getTracks().forEach(function(t){t.stop()})}catch(e){}mStream=null}
  if(!keepState){mic='off'}micUI()}
