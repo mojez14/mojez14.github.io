@@ -51,12 +51,22 @@ function dot(){pillMic();var b=$('tm-room');if(b){b.classList.toggle('on',!!join
 
 /* room state lives on a public MQTT relay, so neither phone has to stay awake for the room to exist */
 var BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],bi=0;
-var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},
- {urls:'stun:stun.relay.metered.ca:80'},
- {urls:'turn:global.relay.metered.ca:80',username:'b31678dea4d695497be98e4f',credential:'Tsei7aaN1d6OgHD1'},
- {urls:'turn:global.relay.metered.ca:80?transport=tcp',username:'b31678dea4d695497be98e4f',credential:'Tsei7aaN1d6OgHD1'},
- {urls:'turn:global.relay.metered.ca:443',username:'b31678dea4d695497be98e4f',credential:'Tsei7aaN1d6OgHD1'},
- {urls:'turns:global.relay.metered.ca:443?transport=tcp',username:'b31678dea4d695497be98e4f',credential:'Tsei7aaN1d6OgHD1'}]};
+/* the TURN credentials are never shipped in this file: the worker hands them out only for a valid code */
+var API='https://mojez-room-api.mojez14.workers.dev';
+var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]},accOk=false;
+function accGet(){try{return String(localStorage.getItem('mojez-acc')||'').toUpperCase()}catch(e){return ''}}
+function accSet(v){try{localStorage.setItem('mojez-acc',v)}catch(e){}}
+function accUI(){var st=$('rmAccSt');if(!st)return;var c=accGet();
+ st.textContent=accOk?T('الكود متأكد ✓','Code confirmed ✓'):c?T('الكود غلط أو ملغي. المكالمة محتاجة كود من صاحب الموقع.','Wrong or cancelled code. Calls need a code from the site owner.'):T('المكالمة محتاجة كود من صاحب الموقع.','Calls need a code from the site owner.');
+ st.style.color=accOk?'#1F7A5C':''}
+function accCheck(cb){var c=accGet();accOk=false;
+ if(!c||c.length<6){accUI();if(cb)cb(false);return}
+ function done(){accUI();if(cb)cb(accOk)}
+ fetch(API+'/code/check?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.ok)return done();
+  return fetch(API+'/turn?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(t){
+   if(t&&t.ok&&t.iceServers&&t.iceServers.length){ICE={iceServers:t.iceServers};accOk=true}}).catch(function(){})
+ }).catch(function(){}).then(done)}
 var mq=null,mqUp=false,me=(function(){try{var v=localStorage.getItem('mojez-dev');if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem('mojez-dev',v)}return v}catch(e){return Math.random().toString(36).slice(2,8)}})(),seen={},topic='',reg='',lastN=-1;
 var mqs=[],msgSeq=0,dup={};
 /* ---- end to end encryption: the broker only ever gets ciphertext ---- */
@@ -370,7 +380,7 @@ function view(){
  var idle=$('rmIdle'),live=$('rmLive');if(!idle||!live)return;
  idle.hidden=joined;live.hidden=!joined;
  if(joined){$('rmCode').textContent=String(code||'').replace(/[^A-Z0-9]/g,'');$('rmReq').hidden=isMain;
-  status(isMain?T('انت الأساسي · الكود ده لصاحبك','You are the main phone · share the code'):T('متصل','Connected'),isMain?'ok':'');renderReqs(reqs);applyCfg();keepAwake()}
+  status(isMain?T('انت الأساسي · الكود ده لصاحبك','You are the main phone · share the code'):T('متصل','Connected'),isMain?'ok':'');renderReqs(reqs);applyCfg();accCheck();keepAwake()}
  else dropAwake();
  srvRow();notifyUI();dot()}
 
@@ -527,6 +537,7 @@ function onCall(call){
  call.on('stream',playRemote);call.on('close',function(){if(peerSpk){peerSpk=false;micUI()}});call.on('error',function(){})}
 function micTap(){
  if(micBusy)return;
+ if(!accOk){var ac=accGet();if(ac&&ac.length>=6){vtxt(T('بتأكد الكود…','Checking the code…'));accCheck(function(ok){if(ok)micTap();else vtxt(T('محتاج كود من صاحب الموقع.','You need a code from the site owner.'))})}else vtxt(T('المكالمة محتاجة كود من صاحب الموقع.','Calls need a code from the site owner.'));return}
  if(mic==='on'){mic='muted';if(mStream)mStream.getAudioTracks().forEach(function(t){t.enabled=false});micUI();return}
  if(mic==='muted'){if(mStream&&mStream.getAudioTracks().some(function(t){return t.readyState==='live'})){mic='on';mStream.getAudioTracks().forEach(function(t){t.enabled=true});micUI();return}mic='off'}
  /* off: ask for the mic right here, inside the tap */
@@ -593,6 +604,7 @@ function build(){
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
  '<div id="rmType" class="rm-hint"></div><div id="rmSw" hidden><div class="rm-sw" id="rmSwRow"></div></div><div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
  '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
+ '<div class="rm-join" style="margin-top:2px"><input id="rmAcc" maxlength="9" placeholder="'+T('كود من صاحب الموقع','Code from the site owner')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmAccBtn" class="rm-b alt">'+T('اتأكد','Check')+'</button></div><p id="rmAccSt" class="rm-hint"></p>'+
  '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmRec" class="rm-b alt">🎤 '+T('سجل رسالة','Record a message')+'</button><button type="button" id="rmImg" class="rm-b alt">🖼 '+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden><button type="button" id="rmHear" class="rm-b" hidden>🔊 '+T('اسمع التاني','Hear the other phone')+'</button><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
  '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div></div>'+
   '<button type="button" id="rmNotif" class="rm-mo" hidden></button>'+
@@ -605,6 +617,10 @@ function build(){
  $('rmImgIn').addEventListener('change',function(){var i=this;if(i.files&&i.files[0])sendImg(i.files[0]);i.value=''});$('rmMicOff').onclick=function(){stopMic();vtxt('')};
  $('rmHear').onclick=function(){var b=this;b.hidden=true;try{remoteEl.play().then(function(){vtxt(T('الصوت شغال','Sound is on'))},function(){b.hidden=false})}catch(e){b.hidden=false}};
  $('rmNew').onclick=function(){host('public')};$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
+ $('rmAcc').value=accGet();
+ $('rmAcc').addEventListener('input',function(){var v=String(this.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');this.value=v;accSet(v);accOk=false;accUI()});
+ $('rmAcc').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();accCheck(function(ok){vtxt(ok?T('الكود متأكد. تقدر تفتح المايك.','Code confirmed. You can turn the mic on.'):T('محتاج كود من صاحب الموقع.','You need a code from the site owner.'))})}});
+ $('rmAccBtn').onclick=function(){accCheck(function(ok){vtxt(ok?T('الكود متأكد. تقدر تفتح المايك.','Code confirmed. You can turn the mic on.'):T('محتاج كود من صاحب الموقع.','You need a code from the site owner.'))})};
  $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
  $('rmIn').addEventListener('keydown',function(e){if(e.key==='Enter')join()});

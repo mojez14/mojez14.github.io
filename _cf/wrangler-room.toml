@@ -1,0 +1,10 @@
+name = "mojez-room-api"
+main = "room-worker.js"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "CODES"
+id = "6f1fdda8227b4ce0b2b04ee694f556b5"
+
+[vars]
+ORIGIN = "https://mojez14.github.io"
