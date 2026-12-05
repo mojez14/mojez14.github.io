@@ -1,4 +1,4 @@
-/* songs player for the timer page: 9 built-in tracks + files from the device */
+/* songs player for the timer page: device files + 30-second previews */
 (function(){
 var au=null,cur=null,built=[],mine=[],seq=0,curUrl=null,ov=null,els=null;
 var KVOL='mojez-vol',KTRK='mojez-song';
@@ -202,7 +202,7 @@ function render(){
   b.addEventListener('click',function(){if(r.url)YAUR[r.id]=r.url;ytPick(r.id,r.title)});w.appendChild(b);l.appendChild(w)})}
  if(rxTracks.length){sec(T('من الغرفة','From the room'));rxTracks.forEach(row)}
  if(mine.length){sec(T('من جهازك','From your device'));mine.forEach(row)}
- sec(T('الأغاني الجاهزة','Built-in'));built.forEach(row);
+ if(built.length){sec(T('الأغاني الجاهزة','Built-in'));built.forEach(row)}
  if(!built.length&&!mine.length){var e=document.createElement('div');e.className='sp-sec';e.textContent=T('مفيش أغاني','No songs');l.appendChild(e)}
  paint()}
 function remove(t){var was=t===cur;var id=t.id;if(was){seq++;if(au){au.pause();au.removeAttribute('src');au.load()}freeUrl();cur=null;saveLast('');setName('');note('')}
