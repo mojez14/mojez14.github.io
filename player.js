@@ -199,7 +199,7 @@ function render(){
   var w=document.createElement('div');w.className='sp-row';var b=document.createElement('button');b.type='button';b.className='sp-b'+(ytCur&&ytCur.id===r.id?' cur':'');
   var sp=document.createElement('span');sp.textContent=r.title;sp.setAttribute('dir','auto');b.appendChild(sp);
   if(r.by){var a2=document.createElement('small');a2.textContent=r.by;a2.setAttribute('dir','auto');b.appendChild(a2)}
-  b.addEventListener('click',function(){if(r.url)YAUR[r.id]=r.url;ytPick(r.id,r.title)});w.appendChild(b);l.appendChild(w)})}
+  b.addEventListener('click',function(){if(r.url)YAUR[r.id]=r.url;ytPick(r.id,r.title,r.url)});w.appendChild(b);l.appendChild(w)})}
  if(rxTracks.length){sec(T('من الغرفة','From the room'));rxTracks.forEach(row)}
  if(mine.length){sec(T('من جهازك','From your device'));mine.forEach(row)}
  if(built.length){sec(T('الأغاني الجاهزة','Built-in'));built.forEach(row)}
@@ -298,7 +298,7 @@ function ytApply(m){
  var tb=document.getElementById('spTap');if(tb)tb.hidden=true;
  if(!same){
   setName(ytCur.title,T('بيجيب الأغنية…','Getting the song…'));render();
-  ytResolve(m.id,function(u){
+  var start=function(u){
    if(!u){ytBad();setName(ytCur.title,T('مش متاحة','Not available'));render();return}
    note('');ensure();freeUrl();
    cur={kind:'yt',id:m.id,title:ytCur.title,artist:pvMode?T('معاينة ٣٠ ثانية','30-second preview'):T('من يوتيوب · بدون إعلانات','From YouTube · no ads')};
@@ -307,7 +307,8 @@ function ytApply(m){
    var sk=(m.at&&Math.abs(Date.now()-m.at)<3000&&m.playing)?(Date.now()-m.at)/1000:0;
    setTimeout(function(){try{if(m.pos)au.currentTime=(m.pos||0)+sk}catch(e){}},700);
    if(m.playing===false)setTimeout(function(){try{au.pause()}catch(e){}},900);
-   render();paint()});
+   render();paint()};
+  if(m.u){YAUR[m.id]=m.u;start(m.u)}else ytResolve(m.id,start);
   return}
  ensure();
  var k2=(m.at&&Math.abs(Date.now()-m.at)<3000&&m.playing)?(Date.now()-m.at)/1000:0;
@@ -318,9 +319,9 @@ function ytApply(m){
   if(typeof m.pos==='number'&&Math.abs((au.currentTime||0)-want)>1.5)au.currentTime=want;
  }catch(e){}
  paint()}
-function ytPick(id,title){
- ytApply({id:id,title:title,pos:0,playing:true,at:Date.now()});
- if(!remote)act({a:'yt',id:id,title:title,pos:0,playing:true,at:Date.now()})}
+function ytPick(id,title,url){
+ ytApply({id:id,title:title,pos:0,playing:true,at:Date.now(),u:url||''});
+ if(!remote)act({a:'yt',id:id,title:title,pos:0,playing:true,at:Date.now(),u:url||''})}
 function pvSearch(q,cb){
  fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=song&limit=20&country=EG&media=music',{cache:'no-store'})
  .then(function(r){return r.json()}).then(function(d){

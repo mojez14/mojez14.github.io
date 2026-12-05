@@ -204,8 +204,8 @@ function unb64(s){var bin=atob(s),n=bin.length,b=new Uint8Array(n),i;for(i=0;i<n
 function pubC(m,cb){
  var snap=JSON.stringify(m);
  pubQ=pubQ.then(function(){return sealText(snap)}).then(function(s){
-  if(!(mq&&mqUp)){if(cb)cb();return}
-  try{mq.publish(topic+'/p',s,{qos:0},function(){if(cb)cb()})}catch(e){if(cb)cb()}
+  for(var i=0;i<mqs.length;i++){try{if(mqs[i].up)mqs[i].c.publish(topic+'/p',s,{qos:0})}catch(e){}}
+  if(cb)cb()
  }).catch(function(){if(cb)cb()})}
 function sendBlob(blob,title,kind,done){
  if(!joined||!blob||!blob.size)return '';
@@ -219,7 +219,7 @@ function sendBlob(blob,title,kind,done){
  pubC({t:'fx',k:'b',id:id,title:title||'',size:blob.size,chunks:n,mime:blob.type||'audio/mpeg',kind:kind||'track',from:me});
  (function step(){
   if(gone||!mqUp||dead)return;
-  if(i>=n){pubC({t:'fx',k:'e',id:id,from:me});if(done)done(id);return}
+  if(i>=n){pubC({t:'fx',k:'e',id:id,from:me});setTimeout(function(){try{pubC({t:'fx',k:'e',id:id,from:me})}catch(e){}},1200);if(done)done(id);return}
   var fr=new FileReader();
   fr.onload=function(){var d=String(fr.result);
    pubC({t:'fx',k:'c',id:id,i:i,d:d.slice(d.indexOf(',')+1),from:me},function(){
@@ -227,13 +227,23 @@ function sendBlob(blob,title,kind,done){
   fr.onerror=function(){i++;setTimeout(step,45)};
   fr.readAsDataURL(blob.slice(i*CH,(i+1)*CH))})();
  return id}
+function finishClip(id,c){
+ if(!c||c.finished)return;
+ c.finished=1;c.done=1;if(c.wd)clearInterval(c.wd);
+ var blob=new Blob(c.parts,{type:c.mime||'audio/mpeg'});c.blob=blob;c.parts=[];
+ if(c.kind==='clip'){msg('');clips[id]={blob:blob};
+  if(!chatSeen[id]){chatSeen[id]=1;chatLine('guest',T('رسالة صوتية','Voice message'),id,null,c.from)}return}
+ if(c.kind==='img'){msg('');if(!chatSeen[id]){chatSeen[id]=1;clips[id]={blob:blob};
+  chatLine('guest',T('صورة','Photo'),null,URL.createObjectURL(blob),c.from)}return}
+ if(SP&&SP.addRemote)SP.addRemote({id:id,title:c.title,blob:blob});
+ msg(T('وصلت الأغنية','The song arrived'));setTimeout(function(){msg('')},2500)}
 function onFx(m){
  if(m.from===me)return;
  if(m.k==='b'&&m.kind==='img'&&!cfgOn('img'))return;
  if(m.k==='b'&&m.kind==='clip'&&!cfgOn('rec'))return;
  if(m.k==='b'&&m.size>10485760){if(!isMain)msg(T('الملف كبير، أقصى حجم ١٠ ميجا','That file is too big, the limit is 10 MB'),1);return}
  var c=clips[m.id]||(clips[m.id]={parts:[],got:0});
- if(m.k==='b'){c.title=m.title;c.size=m.size;c.chunks=m.chunks;c.mime=m.mime;c.kind=m.kind;c.got=0;c.parts=[];c.lastAt=Date.now();c.t0=Date.now();c.done=0;c.warned=0;
+ if(m.k==='b'){c.title=m.title;c.size=m.size;c.chunks=m.chunks;c.mime=m.mime;c.kind=m.kind;c.got=0;c.parts=[];c.lastAt=Date.now();c.t0=Date.now();c.done=0;c.warned=0;c.finished=0;c.from=m.from;
   if(c.wd)clearInterval(c.wd);
   var mid=m.id;
   c.wd=setInterval(function(){var cc=clips[mid];if(!cc||cc.done){clearInterval(cc&&cc.wd);return}
@@ -241,6 +251,7 @@ function onFx(m){
     msg(T('الملف مش بيوصل كامل. جرّب ملف أصغر.','The file is not arriving. Try a smaller one.'),1)}},4000);
   if(m.kind!=='clip'&&m.kind!=='img')msg(T('بستقبل الأغنية… 0%','Receiving… 0%'));return}
  if(m.k==='c'){c.lastAt=Date.now();if(c.parts[m.i]==null){c.parts[m.i]=unb64(m.d||'');c.got++}
+  if(c.chunks&&c.got>=c.chunks){finishClip(m.id,c);return}
   if(c.kind!=='clip'&&c.kind!=='img'&&c.chunks)msg(T('بستقبل الأغنية… ','Receiving… ')+Math.round(c.got/c.chunks*100)+'%');return}
  if(m.k==='r'){var s2=sentBlobs[m.id];if(!s2||s2.round>3)return;s2.round++;
   var have={};(m.have||[]).forEach(function(i2){have[i2]=1});var j=0;
@@ -249,20 +260,12 @@ function onFx(m){
     pubC({t:'fx',k:'c',id:m.id,i:j,d:d2.slice(d2.indexOf(',')+1),from:me},function(){j++;setTimeout(again,45)})};
    f2.readAsDataURL(s2.blob.slice(j*CH,(j+1)*CH))})();return}
  if(m.k==='e'){
-  c.done=1;if(c.wd)clearInterval(c.wd);
-  if(c.chunks&&c.got<c.chunks){
-   if(!c.asks)c.asks=0;
-   if(c.asks<6){c.asks++;var have2=[];for(var q=0;q<c.chunks;q++)if(c.parts[q]!=null)have2.push(q);
-    msg(T('مستني باقي الأغنية… ','Waiting for the rest of the song… ')+Math.round(c.got/c.chunks*100)+'%');
-    pubC({t:'fx',k:'r',id:m.id,have:have2,from:me});setTimeout(function(){try{pubC({t:'fx',k:'e',id:m.id,from:me})}catch(e){}},50);return}
-   msg(T('الأغنية مش بتكمل، جرّب تبعتها تاني','The song is not completing, try sending it again'),1);return}
-  var blob=new Blob(c.parts,{type:c.mime||'audio/mpeg'});c.blob=blob;c.parts=[];
-  if(c.kind==='clip'){msg('');clips[m.id]={blob:blob};
-   if(!chatSeen[m.id]){chatSeen[m.id]=1;chatLine(m.from===me?'main':'guest',T('رسالة صوتية','Voice message'),m.id,null,m.from)}return}
-  if(c.kind==='img'){msg('');if(!chatSeen[m.id]){chatSeen[m.id]=1;clips[m.id]={blob:blob};
-   chatLine(m.from===me?'main':'guest',T('صورة','Photo'),null,URL.createObjectURL(blob),m.from)}return}
-  if(SP&&SP.addRemote)SP.addRemote({id:m.id,title:c.title,blob:blob});
-  msg(T('وصلت الأغنية','The song arrived'));setTimeout(function(){msg('')},2500);return}}
+  if(!c.chunks||c.got>=c.chunks){finishClip(m.id,c);return}
+  if(!c.asks)c.asks=0;
+  if(c.asks<6){c.asks++;var have2=[];for(var q=0;q<c.chunks;q++)if(c.parts[q]!=null)have2.push(q);
+   msg(T('مستني باقي الأغنية… ','Waiting for the rest of the song… ')+Math.round(c.got/c.chunks*100)+'%');
+   pubC({t:'fx',k:'r',id:m.id,have:have2,from:me});return}
+  msg(T('الأغنية مش بتكمل، جرّب تبعتها تاني','The song is not completing, try sending it again'),1);return}}
 setInterval(function(){
  var now=Date.now();
  Object.keys(clips).forEach(function(k){var c=clips[k];
@@ -271,7 +274,7 @@ setInterval(function(){
   if(now-last>12000&&!c.warned){c.warned=1;
    msg(T('الملف مش بيوصل كامل. جرّب ملف أصغر أو أغنية من الموقع.','The file is not arriving in full. Try a smaller file, or a song from the site.'),1)}})},5000);
 function playClip(id){var c=clips[id];if(!c||!c.blob)return;try{var a=new Audio(URL.createObjectURL(c.blob));a.play()}catch(e){}}
-function tryClip(id,n){n=n||0;if(!SP||!SP.playRemoteClip)return;if(SP.playRemoteClip(id))return;if(n<60)setTimeout(function(){tryClip(id,n+1)},500)}
+function tryClip(id,n){n=n||0;if(!SP||!SP.playRemoteClip)return;if(SP.playRemoteClip(id))return;if(n<6)setTimeout(function(){tryClip(id,n+1)},500)}
 
 /* ---- record a voice clip ---- */
 var rec=null,recChunks=[],recT=null;
