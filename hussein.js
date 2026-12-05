@@ -4,7 +4,7 @@ var API='https://mojez-hussein.mojez14.workers.dev/';
 var VER=(window.__VER||'x');
 var EN=false;try{EN=localStorage.getItem('briefy-lang')==='en'}catch(e){}
 var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your question',send:'Send',
- hi:"Hi, I'm Hussein. Ask me about the anatomy, histology and biology books and I'll tell you the book and page. If the answer is not in the books, I'll say so clearly.",
+ hi:"Hi, I'm Hussein.",
  chips:['What are the levels of classification in biology?','What is epithelial tissue?','Explain the animal cell'],
  wait:'Hussein is searching the books...',gen:'Not from the books, general knowledge',pg:'page',sl:'slide',warn:'Hussein can be wrong. Check the page in the book before relying on the answer.',
  foot:'AI answers. Limited to 5 questions per day.',left:function(n){return n+(n==1?' question':' questions')+' left today'},close:'Close',open:'Open the study assistant Hussein',
@@ -12,7 +12,7 @@ var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your q
  limit:'You used your 5 questions for today. Hussein will be ready again tomorrow, the counter resets at midnight Cairo time.',
  slow:'Wait a few seconds and send again.',net:'No connection. Try again in a bit.',fail:'Hussein cannot answer right now. Try again soon. The books are on the subject page.',bad:'Rephrase your question and send again.',stall:'This is taking too long. Try again.',retry:'Try again'}
 :{fab:'اسأل حسين',sub:'مساعد المذاكرة',name:'حسين',ph:'اكتب سؤالك هنا',send:'ابعت',
- hi:'أهلاً، أنا حسين. اسألني في أي حاجة من كتب الأناتومي والهستولوجي والبيولوجي، وهقولك الكتاب والصفحة. لو الإجابة مش في الكتب هقولك بوضوح.',
+ hi:'أهلاً أنا حسين.',
  chips:['إيه هي مستويات التصنيف في البيولوجي؟','يعني إيه epithelial tissue؟','اشرحلي الخلية الحيوانية'],
  wait:'حسين بيدوّر في الكتب…',gen:'مش من الكتب، معلومات عامة',pg:'صفحة',sl:'سلايد',warn:'حسين ممكن يغلط، راجع الصفحة في الكتاب قبل ما تعتمد على الإجابة.',
  foot:'الإجابات من ذكاء اصطناعي. الحد 5 أسئلة في اليوم.',left:function(n){return (GIRL?'باقي لكي ':'باقي لك ')+n+' من 5 أسئلة النهارده'},close:'اقفل',open:'افتح مساعد المذاكرة حسين',
