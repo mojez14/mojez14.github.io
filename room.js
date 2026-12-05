@@ -592,7 +592,7 @@ function startCall(st){var c=accGet(),RC=roomCode();
   if(!r)return;
   if(r.ice&&r.ice.length)ICE={iceServers:r.ice};
   accOk=true;accWhy='';accLeft=Math.max(0,Number(r.left)||0);
-  mStream=st;mic='on';callSess=r.sess||'';callClockStart(accLeft);
+  mStream=st;mic='on';callClockStart(accLeft);callSess=r.sess||'';
   st.getAudioTracks().forEach(function(t2){t2.onended=function(){if(mStream===st){mStream=null;mic='off';stopCalls();micUI();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}});
   micUI();callAll()
  }).catch(function(){fail('net')})}

@@ -216,6 +216,40 @@ export default {
       return json({ ok: true, left_ms: left(rec), revoked: rec.revoked ? 1 : 0 }, env);
     }
 
+    if ((p === '/room/unlock' || p === '/code/unlock') && req.method === 'POST') {
+      let body = {}; try { body = await req.json(); } catch (e) {}
+      const room = String(body.room || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const code = String(body.code || '').toUpperCase().trim();
+      if (!/^[A-Z0-9]{4,12}$/.test(room)) return json({ ok: false, error: 'room' }, env, 400);
+      let rec = await getCode(env, code);
+      if (!rec) return json({ ok: false, reason: 'missing' }, env, 403);
+      if (rec.revoked) return json({ ok: false, reason: rec.reason || 'revoked' }, env, 403);
+      rec = await settle(env, code, rec, null);
+      if (!rec.revoked && left(rec) < 30000) { rec.used_ms = TOTAL; rec.revoked = 1; rec.reason = 'expired'; await env.CODES.put('code:' + code, JSON.stringify(rec)); }
+      if (rec.revoked) return json({ ok: false, reason: 'expired' }, env, 403);
+      const sid = newCode(12);
+      const ms = left(rec);
+      await env.CODES.put('sess:' + code, JSON.stringify({ id: sid, start: Date.now() }), { expirationTtl: 10800 });
+      await touch(env, code, rec);
+      await env.CODES.put('room:' + room, JSON.stringify({ code, sess: sid, start: Date.now(), until: Date.now() + ms }), { expirationTtl: Math.ceil(ms / 1000) + 300 });
+      return json({ ok: true, left_ms: ms, sess: sid, iceServers: iceServers(env) }, env);
+    }
+    if (p === '/room/state' || p === '/code/state') {
+      const room = (url.searchParams.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!/^[A-Z0-9]{4,12}$/.test(room)) return json({ ok: false, unlocked: false }, env, 400);
+      const r = await env.CODES.get('room:' + room, 'json');
+      if (!r) return json({ ok: true, unlocked: false }, env);
+      const leftMs = Math.max(0, (r.until || 0) - Date.now());
+      if (leftMs <= 0) {
+        await env.CODES.delete('room:' + room);
+        const rec = await getCode(env, r.code);
+        if (rec && !rec.revoked) { rec.used_ms = TOTAL; rec.revoked = 1; rec.reason = 'expired'; await env.CODES.put('code:' + r.code, JSON.stringify(rec)); }
+        await env.CODES.delete('sess:' + r.code);
+        return json({ ok: true, unlocked: false, expired: true }, env);
+      }
+      return json({ ok: true, unlocked: true, left_ms: leftMs, iceServers: iceServers(env) }, env);
+    }
+
     if (p === '/admin') {
       return new Response(ADMIN_PAGE, { status: 200, headers: { 'content-type': 'text/html;charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer' } });
     }
