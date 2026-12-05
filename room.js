@@ -67,7 +67,7 @@ function accCheck(cb){var c=accGet();accOk=false;accWhy='';
  fetch(API+'/code/check?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.ok){accWhy=(j&&j.reason)||'bad';return done()}
   if(j.iceServers&&j.iceServers.length)ICE={iceServers:j.iceServers};
-  accLeft=Math.max(0,Number(j.left_ms)||0);accOk=accLeft>0;if(!accOk)accWhy='expired';
+  accLeft=Math.max(0,Number(j.left_ms)||0);accOk=accLeft>30000;if(!accOk)accWhy='expired';
   done()
  }).catch(function(){done()})}
 var mq=null,mqUp=false,me=(function(){try{var v=localStorage.getItem('mojez-dev');if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem('mojez-dev',v)}return v}catch(e){return Math.random().toString(36).slice(2,8)}})(),seen={},topic='',reg='',lastN=-1;
@@ -454,17 +454,17 @@ function micUI(){var b=$('rmMic'),o=$('rmMicOff');if(!b)return;
 function stopCalls(){
  Object.keys(pcs).forEach(function(k){try{broadcast({t:'rtc',kind:'bye',to:k})}catch(e){};try{pcs[k].close()}catch(e){};delete pcs[k]})}
 var CALLMAX=60*60*1000,callWarn=null,callEnd=null,callSess='',beatT=null;
-function callSettle(){var c=accGet(),s=callSess;callSess='';if(!c||!s)return;
- try{fetch(API+'/code/end',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c,sess:s}),keepalive:true}).catch(function(){})}catch(e){}}
-function callClockStop(){if(callWarn){clearTimeout(callWarn);callWarn=null}if(callEnd){clearTimeout(callEnd);callEnd=null}if(beatT){clearInterval(beatT);beatT=null}callSettle()}
+function callSettle(ex){var c=accGet(),s=callSess;callSess='';if(!c||!s)return;
+ try{fetch(API+'/code/end',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c,sess:s,exhausted:ex?1:0}),keepalive:true}).catch(function(){})}catch(e){}}
+function callClockStop(ex){if(callWarn){clearTimeout(callWarn);callWarn=null}if(callEnd){clearTimeout(callEnd);callEnd=null}if(beatT){clearInterval(beatT);beatT=null}callSettle(ex)}
 function callClockStart(leftMs){callClockStop();
  var max=Math.min(leftMs&&leftMs>0?leftMs:CALLMAX,CALLMAX),lim=max<CALLMAX-1000;
  callWarn=setTimeout(function(){vtxt(T('فاضل ٥ دقايق والمكالمة تقفل.','5 minutes left, then the call closes.'))},Math.max(1000,max-5*60*1000));
- callEnd=setTimeout(function(){callClockStop();try{stopMic()}catch(e){}vtxt(lim?T('وقت الكود خلص. المكالمة قفلت ومحتاج كود جديد من صاحب الموقع.','This code ran out of time. The call closed and you need a new code from the site owner.'):T('المكالمة قفلت بعد ساعة. لو عايز تكمل، افتح المايك تاني.','The call closed after an hour. Turn the mic on again to keep going.'));if(lim){accOk=false;accWhy='expired';accUI()}},max);
+ callEnd=setTimeout(function(){callClockStop(lim);try{stopMic()}catch(e){}vtxt(lim?T('وقت الكود خلص. المكالمة قفلت ومحتاج كود جديد من صاحب الموقع.','This code ran out of time. The call closed and you need a new code from the site owner.'):T('المكالمة قفلت بعد ساعة. لو عايز تكمل، افتح المايك تاني.','The call closed after an hour. Turn the mic on again to keep going.'));if(lim){accOk=false;accWhy='expired';accUI()}},max);
  beatT=setInterval(function(){var c=accGet();if(!c||!callSess)return;
   fetch(API+'/code/beat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c,sess:callSess})}).then(function(r){return r.json()}).then(function(j){
    if(j&&j.ok){accLeft=Math.max(0,Number(j.left_ms)||0);return}
-   callClockStop();try{stopMic()}catch(e){}accOk=false;accWhy='expired';accUI();
+   callClockStop(true);try{stopMic()}catch(e){}accOk=false;accWhy='expired';accUI();
    vtxt(T('وقت الكود خلص. المكالمة قفلت ومحتاج كود جديد من صاحب الموقع.','This code ran out of time. The call closed and you need a new code from the site owner.'))}).catch(function(){})},20000)}
 function stopMic(keepState){callClockStop();stopCalls();if(mStream){try{mStream.getTracks().forEach(function(t){t.stop()})}catch(e){}mStream=null}
  if(!keepState){mic='off'}micUI()}

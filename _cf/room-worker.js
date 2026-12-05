@@ -180,6 +180,7 @@ export default {
       if (!rec) return json({ ok: false, error: 'code', reason: 'missing', left_ms: 0 }, env, 403);
       if (rec.revoked) return json({ ok: false, error: 'code', reason: rec.reason || 'revoked', left_ms: 0 }, env, 403);
       rec = await settle(env, code, rec, null);
+      if (!rec.revoked && left(rec) < 30000) { rec.used_ms = TOTAL; rec.revoked = 1; rec.reason = 'expired'; await env.CODES.put('code:' + code, JSON.stringify(rec)); }
       if (rec.revoked || left(rec) <= 0) return json({ ok: false, error: 'expired', reason: 'expired', left_ms: 0 }, env, 403);
       const sid = newCode(12);
       await env.CODES.put('sess:' + code, JSON.stringify({ id: sid, start: Date.now() }), { expirationTtl: 10800 });
@@ -211,6 +212,7 @@ export default {
       let rec = await getCode(env, code);
       if (!rec) return json({ ok: false, left_ms: 0 }, env, 404);
       rec = await settle(env, code, rec, sess || null);
+      if (body.exhausted) { rec.used_ms = TOTAL; rec.revoked = 1; rec.reason = 'expired'; await env.CODES.put('code:' + code, JSON.stringify(rec)); }
       return json({ ok: true, left_ms: left(rec), revoked: rec.revoked ? 1 : 0 }, env);
     }
 
