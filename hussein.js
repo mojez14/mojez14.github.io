@@ -10,7 +10,7 @@ var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your q
  foot:'AI answers. Limited to 5 questions per day.',left:function(n){return n+(n==1?' question':' questions')+' left today'},close:'Close',open:'Open the study assistant Hussein',
  quota:'Hussein used up the free daily allowance for everyone today. He is back tomorrow at dawn (about 2 or 3 AM Cairo time). Meanwhile browse the books from the subject page.',
  limit:'You used your 5 questions for today. Hussein will be ready again tomorrow, the counter resets at midnight Cairo time.',
- slow:'Wait a few seconds and send again.',net:'No connection. Try again in a bit.',fail:'Hussein cannot answer right now. Try again soon. The books are on the subject page.',bad:'Rephrase your question and send again.'}
+ slow:'Wait a few seconds and send again.',net:'No connection. Try again in a bit.',fail:'Hussein cannot answer right now. Try again soon. The books are on the subject page.',bad:'Rephrase your question and send again.',stall:'This is taking too long. Try again.',retry:'Try again'}
 :{fab:'اسأل حسين',sub:'مساعد المذاكرة',name:'حسين',ph:'اكتب سؤالك هنا',send:'ابعت',
  hi:'أهلاً، أنا حسين. اسألني في أي حاجة من كتب الأناتومي والهستولوجي والبيولوجي، وهقولك الكتاب والصفحة. لو الإجابة مش في الكتب هقولك بوضوح.',
  chips:['إيه هي مستويات التصنيف في البيولوجي؟','يعني إيه epithelial tissue؟','اشرحلي الخلية الحيوانية'],
@@ -18,7 +18,7 @@ var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your q
  foot:'الإجابات من ذكاء اصطناعي. الحد 5 أسئلة في اليوم.',left:function(n){return (GIRL?'باقي لكي ':'باقي لك ')+n+' من 5 أسئلة النهارده'},close:'اقفل',open:'افتح مساعد المذاكرة حسين',
  quota:'حسين خلّص حصته المجانية النهارده لكل الطلبة. هيرجع بكرة الفجر (حوالي 2 أو 3 الصبح بتوقيت القاهرة). لحد وقتها اتصفح الكتب من صفحة المادة.',
  limit:'خلّصت أسئلتك الخمسة النهارده. حسين هيكون جاهز تاني بكرة، العداد بيتصفّر الساعة 12 بالليل بتوقيت القاهرة.',
- slow:'استنى ثواني وابعت تاني، السؤال جه بسرعة.',net:'مفيش نت أو الاتصال ضعيف. جرب تاني بعد شوية.',fail:'حسين مش قادر يرد دلوقتي. جرب تاني بعد شوية، والكتب موجودة في صفحة المادة.',bad:'اكتب سؤالك تاني بصيغة تانية.'};
+ slow:'استنى ثواني وابعت تاني، السؤال جه بسرعة.',net:'مفيش نت أو الاتصال ضعيف. جرب تاني بعد شوية.',fail:'حسين مش قادر يرد دلوقتي. جرب تاني بعد شوية، والكتب موجودة في صفحة المادة.',bad:'اكتب سؤالك تاني بصيغة تانية.',stall:'الرد اتأخر جامد. جرب تاني.',retry:'جرب تاني'};
 var GIRL=false;try{GIRL=localStorage.getItem('briefy-gender')==='g'}catch(e){}
 var NM=EN?(GIRL?'Maddy':'Harry'):(GIRL?'مادي':'هاري');
 (function(){var F=[['بيدوّر','بتدوّر'],['خلّص حصته','خلّصت حصتها'],['ممكن يغلط','ممكن تغلط'],['هيرجع','هترجع'],['هيكون جاهز','هتكون جاهزة'],['مش قادر','مش قادرة'],['بيجاوب','بتجاوب'],['اسألني','اسأليني'],['اكتب سؤالك','اكتبي سؤالك'],['ابعت','ابعتي'],['استنى','استني'],['جرب تاني','جربي تاني'],['اتصفح','اتصفحي'],['راجع الصفحة','راجعي الصفحة'],['ما تعتمد','ما تعتمدي']];
@@ -80,8 +80,11 @@ function search(q,n){var qt=toks(q),k1=1.4,b=.75,sc=[],sb=subjOf(q),pb=sb?null:p
 function win(c,qt,n){var t=c.t;if(t.length<=n)return t;var nt=norm(t),best=0,bi=0;
  for(var i=0;i<=t.length-n;i+=150){var seg=nt.slice(i,i+n),h=0;qt.forEach(function(w){if(seg.indexOf(w)>=0)h++});if(h>best){best=h;bi=i}}
  return t.slice(bi,bi+n)}
-function post(body){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},45000);
+function post(body){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},12000);
  return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal}).then(function(r){clearTimeout(tm);return r.json().catch(function(){return{ok:false,error:'fail'}})}).catch(function(){clearTimeout(tm);return{ok:false,error:'net'}})}
+function postPlain(b){var c=new AbortController(),t=setTimeout(function(){c.abort()},25000);
+ var o={q:b.q,who:b.who,lang:b.lang,ctx:b.ctx,hist:b.hist,id:b.id};
+ return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o),signal:c.signal}).then(function(r){clearTimeout(t);return r.json().catch(function(){return{ok:false,error:'fail'}})}).catch(function(){clearTimeout(t);return{ok:false,error:'net'}})}
 var MSG=T;
 var log,inp,go;
 function add(cls,txt){var m=el('div','hs-m '+cls,txt);log.appendChild(m);log.scrollTop=log.scrollHeight;return m}
@@ -93,21 +96,24 @@ function grnd(ans,c){var A=lats(ans),t=String((c&&c.t)||'').toLowerCase(),n=0;A.
 function show(raw){var s=raw.replace(/^(من معلومات عامة[^:]{0,40}:|From general knowledge[^:]{0,40}:)\s*/i,'').replace(/\s*\[\d+\]/g,'').replace(/\n{3,}/g,'\n\n');
  var m=/\[\d*$/.exec(s);if(m)s=s.slice(0,m.index);
  s=s.replace(/\n?\s*SRC:[^\n]*$/i,'');return s.replace(/^\s+/,'')}
-function sse(body,onDelta){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},60000);
+function sse(body,onDelta){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},45000),idle=null,stalled=false,first=false;
+ function bump(ms){clearTimeout(idle);idle=setTimeout(function(){stalled=true;try{ctl.abort()}catch(e){}},ms)}
+ bump(6000);
  return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal}).then(function(r){
   var ct=r.headers.get('content-type')||'';
-  if(!r.body||!r.body.getReader||ct.indexOf('text/event-stream')<0)return r.json().then(function(j){return j}).catch(function(){return{ok:false,error:'fail'}});
+  if(!r.body||!r.body.getReader||ct.indexOf('text/event-stream')<0){clearTimeout(idle);return r.json().then(function(j){return j}).catch(function(){return{ok:false,error:'fail'}})}
   var rd=r.body.getReader(),dec=new TextDecoder(),buf='',out={answer:''};
   function pump(){return rd.read().then(function(s){
-   if(s.done){clearTimeout(tm);return out}
+   if(s.done){clearTimeout(tm);clearTimeout(idle);return out}
+   first=true;bump(12000);
    buf+=dec.decode(s.value,{stream:true});
    var parts=buf.split('\n\n');buf=parts.pop();
    parts.forEach(function(p){var ln=p.split('\n').filter(function(x){return x.indexOf('data:')===0})[0];if(!ln)return;var raw=ln.slice(5).trim();if(!raw)return;var j;try{j=JSON.parse(raw)}catch(e){return}
-    if(j.t){out.answer+=j.t;onDelta(out.answer)}
+    if(j.t){out.answer+=String(j.t);onDelta(out.answer)}
     if(j.done){out.ok=true;if(j.left!=null)out.left=j.left;if(j.limit!=null)out.limit=j.limit}
     if(j.error)out.error=j.error});
    return pump()})}
-  return pump()}).catch(function(e){clearTimeout(tm);return {ok:false,error:'net'}})}
+  return pump()}).catch(function(e){clearTimeout(tm);clearTimeout(idle);return {ok:false,error:(stalled&&!first)?'fallback':'stall'}})}
 var MAILC=null;
 function mailCfg(){if(MAILC)return MAILC;return MAILC=fetch('content.json?v='+VER).then(function(r){return r.json()}).then(function(j){var s=(j&&j.site)||{};return{u:s.logUrl||'',k:s.logKey||''}}).catch(function(){return{u:'',k:''}})}
 function mailLog(q,a,src){try{mailCfg().then(function(c){if(!c.u||!c.k)return;
@@ -115,6 +121,11 @@ function mailLog(q,a,src){try{mailCfg().then(function(c){if(!c.u||!c.k)return;
  var msg=(EN?'Question: ':'السؤال: ')+q+'\n\n'+(EN?'Answer: ':'الرد: ')+a+(src?'\n\n'+(EN?'Source: ':'المصدر: ')+src:'')+'\n\n'+(EN?'Time: ':'الوقت: ')+new Date().toLocaleString('en-GB',{timeZone:'Africa/Cairo'})+'\n'+(EN?'Device: ':'الجهاز: ')+DID+(GIRL?' g':' b');
  var body='access_key='+encodeURIComponent(c.k)+'&subject='+encodeURIComponent('Mojez '+(EN?'question':'سؤال')+': '+String(q).slice(0,50))+'&from_name=Mojez+assistant&name='+encodeURIComponent(nm||'(no name)')+'&message='+encodeURIComponent(msg)+'&botcheck=';
  fetch(c.u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).catch(function(){})}).catch(function(){})}catch(e){}}
+function showErr(w,err,q){w.textContent='';w.appendChild(document.createTextNode(MSG[err]||MSG.fail));
+ var b=document.createElement('button');b.type='button';b.textContent=T.retry;b.className='hs-retry';
+ b.style.cssText='margin-top:10px;padding:9px 16px;border:0;border-radius:12px;background:#0f4c46;color:#fff;font:inherit;cursor:pointer;display:block';
+ b.onclick=function(){try{w.remove()}catch(e){}ask(q)};
+ w.appendChild(b)}
 function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
  if(busy||!q.trim())return;busy=true;go.disabled=true;
  var chips=log.querySelector('.hs-chips');if(chips)chips.remove();
@@ -123,10 +134,10 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   if(!k.ok&&(k.error=='limit')){return {r:k,ctx:[]}}
   var qq=q+' '+(k.ok&&k.kw||''),ctx=search(qq,3),qt=toks(qq);
   var body={q:q,who:GIRL?'g':'b',lang:EN?'en':'ar',stream:1,ctx:ctx.map(function(c){return{title:c.b+' ('+(/\.pptx$/.test(c.f)?T.sl:T.pg)+' '+c.p+')',text:win(c,qt,1800)}}),hist:hist.slice(-2),id:DID};
-  return sse(body,function(raw){if(wait.firstChild){wait.textContent='';wait.appendChild(live)}live.textContent=show(raw);log.scrollTop=log.scrollHeight}).then(function(r){return{r:r,ctx:ctx}})}).then(function(o){
+  return sse(body,function(raw){if(wait.firstChild){wait.textContent='';wait.appendChild(live)}live.textContent=show(raw);log.scrollTop=log.scrollHeight}).then(function(r){if(r.error==='fallback')return postPlain(body).then(function(p){return{r:p,ctx:ctx}});return{r:r,ctx:ctx}})}).then(function(o){
   busy=false;go.disabled=left!==null&&left<=0;window.__hsLast=o;
   var r=o.r||{};if(r.left!=null)setLeft(r.left);
-  if(!r.ok||!r.answer){wait.textContent=MSG[r.error]||MSG.fail;return}
+  if(!r.ok||!r.answer){showErr(wait,r.error,q);return}
   var a=r.answer,mm=/SRC:\s*(\d+)/i.exec(a),ci=mm?+mm[1]:0,clean=show(a).trim(),src='';
   if(ci>=1&&ci<=o.ctx.length){var cc=o.ctx[ci-1];if(cc)src=cc.b+' — '+(/\.pptx$/.test(cc.f)?T.sl:T.pg)+' '+cc.p}
   wait.textContent='';wait.appendChild(document.createTextNode(clean));
