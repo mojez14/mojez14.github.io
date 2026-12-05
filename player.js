@@ -73,7 +73,7 @@ function act(a){if(remote)return;if(actCb)try{actCb(a)}catch(e){}}
 function doAct(x){
  var a=typeof x==='string'?x:(x&&x.a)||'';
  if(a==='yt'){ytApply(x);return}
- if(a==='track'){var f=x.file,t=null;built.forEach(function(y){if(y.file===f)t=y});if(!t)return;
+ if(a==='track'){var f=x.file,t=null;built.forEach(function(y){if(y.file===f)t=y});if(!t&&RADIO.file===f)t=RADIO;if(!t)return;
   if(!cur||cur.file!==f)play(t);
   else if(au&&au.paused){var pp=au.play();if(pp&&pp.catch)pp.catch(function(){})}return}
  if(a==='seek'){ensure();var d=au.duration||0;if(!isFinite(d)||!d)return;
@@ -193,7 +193,7 @@ function render(){
   var b=document.createElement('button');b.type='button';b.className='sp-b'+(t===cur?' cur':'');
   var s=document.createElement('span');s.textContent=t.title;b.appendChild(s);
   if(t.artist){var a=document.createElement('small');a.textContent=t.artist;b.appendChild(a)}
-  b.addEventListener('click',function(){play(t);if(t.kind==='b'&&t.file)act({a:'track',file:t.file})});w.appendChild(b);
+  b.addEventListener('click',function(){play(t);if((t.kind==='b'||t.kind==='l')&&t.file)act({a:'track',file:t.file})});w.appendChild(b);
   if(t.kind==='u'){var x=document.createElement('button');x.type='button';x.className='sp-rm';x.setAttribute('aria-label',T('حذف','Remove'));x.innerHTML='&times;';x.addEventListener('click',function(){remove(t)});w.appendChild(x)}
   l.appendChild(w)}
  sec(T('راديو','Radio'));row(RADIO);
@@ -250,9 +250,9 @@ function load(){
 var SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 function unlock(){try{ensure();if(au.getAttribute('src'))return;au.src=SIL;var p=au.play();if(p&&p.then)p.then(function(){au.pause();if(au.src===SIL||au.getAttribute('src')===SIL){au.removeAttribute('src');au.load()}}).catch(function(){})}catch(e){}}
 function listB(){return built.map(function(t){return{file:t.file,title:t.title,artist:t.artist}})}
-function playFile(file,pos,playing){var t=null;built.forEach(function(x){if(x.file===file)t=x});if(!t)return false;
+function playFile(file,pos,playing){var t=null;built.forEach(function(x){if(x.file===file)t=x});if(!t&&RADIO.file===file)t=RADIO;if(!t)return false;
  if(!cur||cur.file!==file){play(t)}else{ensure();if(au.paused&&playing!==false){var p=au.play();if(p&&p.catch)p.catch(function(){})}}
- setTimeout(function(){try{if(pos&&au&&isFinite(pos))au.currentTime=pos}catch(e){}},300);
+ setTimeout(function(){try{if(pos&&au&&isFinite(pos)&&!(cur&&cur.kind==='l'))au.currentTime=pos}catch(e){}},300);
  if(playing===false&&au)au.pause();return true}
 function addRemote(t){for(var i=0;i<rxTracks.length;i++)if(rxTracks[i].id===t.id)return rxTracks[i];
  var x={kind:'r',id:t.id,rx:t.id,title:t.title||T('أغنية','Song'),blob:t.blob};rxTracks.push(x);render();return x}
@@ -348,5 +348,5 @@ function ytDoSearch(){
  (pvMode?pvSearch:ytSearch)(v,function(list){
   if(!list){note(T('البحث مش راضي يرد، جرّب تاني أو الزق لينك الأغنية','Search is not answering, try again or paste the song link'));return}
   note('');ytRes=list.slice(0,14);render()})}
-window.SongsPlayer={onshare:function(f){shareCb=f},addRemote:addRemote,playRemoteClip:playRemoteClip,onact:function(f){actCb=f},remote:remoteAct,resume:function(){if(au&&cur&&au.paused&&au.getAttribute('src')){var p=au.play();if(p&&p.catch)p.catch(function(){})}},init:load,unlock:unlock,list:listB,playFile:playFile,onchange:function(f){chg=f},open:open,close:close,isOpen:isOpen,yt:ytCur?{id:ytCur.id,title:ytCur.title,pos:ytPos(),playing:ytOn()}:null,ytApply:ytApply,ytPick:ytPick,now:function(){return{file:cur&&cur.kind==='b'&&cur.file||'',id:cur&&cur.rx||'',title:cur&&cur.title||'',pos:au?au.currentTime:0,playing:!!(au&&!au.paused&&cur)}},pause:function(){if(au)au.pause()},isMounted:function(){return !!ov}};
+window.SongsPlayer={onshare:function(f){shareCb=f},addRemote:addRemote,playRemoteClip:playRemoteClip,onact:function(f){actCb=f},remote:remoteAct,resume:function(){if(au&&cur&&au.paused&&au.getAttribute('src')){var p=au.play();if(p&&p.catch)p.catch(function(){})}},init:load,unlock:unlock,list:listB,playFile:playFile,onchange:function(f){chg=f},open:open,close:close,isOpen:isOpen,yt:ytCur?{id:ytCur.id,title:ytCur.title,pos:ytPos(),playing:ytOn()}:null,ytApply:ytApply,ytPick:ytPick,now:function(){return{file:cur&&(cur.kind==='b'||cur.kind==='l')&&cur.file||'',id:cur&&cur.rx||'',title:cur&&cur.title||'',pos:au?au.currentTime:0,playing:!!(au&&!au.paused&&cur)}},pause:function(){if(au)au.pause()},isMounted:function(){return !!ov}};
 })();
