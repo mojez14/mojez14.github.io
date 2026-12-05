@@ -52,8 +52,11 @@ function dot(){pillMic();var b=$('tm-room');if(b){b.classList.toggle('on',!!join
 /* room state lives on a public MQTT relay, so neither phone has to stay awake for the room to exist */
 var BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],bi=0;
 var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},
- {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
- {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}]};
+ {urls:'stun:stun.relay.metered.ca:80'},
+ {urls:'turn:global.relay.metered.ca:80',username:'b31678dea4d695497be98e4f',credential:'Tsei7aaN1d6OgHD1'},
+ {urls:'turn:global.relay.metered.ca:80?transport=tcp',username:'b31678dea4d695497be98e4f',credential:'Tsei7aaN1d6OgHD1'},
+ {urls:'turn:global.relay.metered.ca:443',username:'b31678dea4d695497be98e4f',credential:'Tsei7aaN1d6OgHD1'},
+ {urls:'turns:global.relay.metered.ca:443?transport=tcp',username:'b31678dea4d695497be98e4f',credential:'Tsei7aaN1d6OgHD1'}]};
 var mq=null,mqUp=false,me=(function(){try{var v=localStorage.getItem('mojez-dev');if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem('mojez-dev',v)}return v}catch(e){return Math.random().toString(36).slice(2,8)}})(),seen={},topic='',reg='',lastN=-1;
 var mqs=[],msgSeq=0,dup={};
 /* ---- end to end encryption: the broker only ever gets ciphertext ---- */
