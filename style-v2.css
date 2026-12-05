@@ -649,3 +649,8 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 
 /* break icons: real emoji instead of the pixel figures */
 .tm-ic{display:flex;align-items:center;justify-content:center;width:36px;height:42px}
+
+/* home: timer and exam schedule side by side */
+.home-2{display:grid;gap:12px}
+@media(min-width:760px){.home-2{grid-template-columns:1fr 1fr}}
+.calpage .exl{margin-top:14px}
