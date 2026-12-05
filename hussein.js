@@ -88,7 +88,8 @@ function srcLinks(ans,ctx){var used={};var re=/\[(\d+)\]/g,m;while((m=re.exec(an
  var keys=Object.keys(used).map(Number).filter(function(i){return i>=1&&i<=ctx.length});return keys}
 function setLeft(n){left=n;if(leftEl)leftEl.textContent=T.left(n);if(inp){inp.disabled=n<=0;go.disabled=n<=0||busy}}
 function show(raw){var s=raw.replace(/^(من معلومات عامة[^:]{0,40}:|From general knowledge[^:]{0,40}:)\s*/i,'').replace(/\s*\[\d+\]/g,'').replace(/\n{3,}/g,'\n\n');
- var m=/\[\d*$/.exec(s);if(m)s=s.slice(0,m.index);return s.replace(/^\s+/,'')}
+ var m=/\[\d*$/.exec(s);if(m)s=s.slice(0,m.index);
+ s=s.replace(/\n?\s*SRC:\s*\d*\s*$/i,'');return s.replace(/^\s+/,'')}
 function sse(body,onDelta){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},60000);
  return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal}).then(function(r){
   var ct=r.headers.get('content-type')||'';
@@ -123,8 +124,8 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   busy=false;go.disabled=left!==null&&left<=0;window.__hsLast=o;
   var r=o.r||{};if(r.left!=null)setLeft(r.left);
   if(!r.ok||!r.answer){wait.textContent=MSG[r.error]||MSG.fail;return}
-  var a=r.answer,cites=srcLinks(a,o.ctx),clean=show(a).trim(),src='';
-  if(cites.length&&o.ctx.length){var ci=Math.min.apply(null,cites),cc=o.ctx[ci-1];if(cc)src=cc.b+' — '+(/\.pptx$/.test(cc.f)?T.sl:T.pg)+' '+cc.p}
+  var a=r.answer,mm=/SRC:\s*(\d+)/i.exec(a),ci=mm?+mm[1]:0,clean=show(a).trim(),src='';
+  if(ci>=1&&ci<=o.ctx.length){var cc=o.ctx[ci-1];if(cc)src=cc.b+' — '+(/\.pptx$/.test(cc.f)?T.sl:T.pg)+' '+cc.p}
   wait.textContent='';wait.appendChild(document.createTextNode(clean));
   if(src)wait.appendChild(el('div','hs-src1',src));
   wait.appendChild(el('div','hs-note',T.warn));
