@@ -428,9 +428,10 @@ function rtcCall(to,tryN){
  if(pc.signalingState!=='stable'){/* let the current negotiation finish first */
   if((tryN||0)<8)setTimeout(function(){if(joined&&pcs[to]===pc)rtcCall(to,(tryN||0)+1)},1000);
   return}
- vtxt(T('بجرب أوصل الصوت…','Connecting the audio…'));
+ if(pc.connectionState!=='connected')vtxt(T('بجرب أوصل الصوت…','Connecting the audio…'));
  pc.createOffer().then(function(o){return pc.setLocalDescription(o)}).then(function(){
-  broadcast({t:'rtc',kind:'offer',to:to,sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})})
+  broadcast({t:'rtc',kind:'offer',to:to,sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}});
+  setTimeout(micUI,1500)})
  .catch(function(){vtxt(T('الصوت مش متاح دلوقتي، الغرفة شغالة عادي.','Audio is not available right now; the room works anyway.'))})}
 function onSig(m){
  if(!m||!m.from||m.from===me)return;
