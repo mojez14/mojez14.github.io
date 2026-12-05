@@ -127,10 +127,8 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   busy=false;go.disabled=left!==null&&left<=0;window.__hsLast=o;
   var r=o.r||{};if(r.left!=null)setLeft(r.left);
   if(!r.ok||!r.answer){wait.textContent=MSG[r.error]||MSG.fail;return}
-  var a=r.answer,clean=show(a).trim(),src='',bi=0,bn=0;
-  o.ctx.forEach(function(c,i){var n=grnd(clean,c);if(n>bn){bn=n;bi=i}});
-  window.__hsG=bn;
-  if(bn>=3){var cc=o.ctx[bi];if(cc)src=cc.b+' — '+(/\.pptx$/.test(cc.f)?T.sl:T.pg)+' '+cc.p}
+  var a=r.answer,mm=/SRC:\s*(\d+)/i.exec(a),ci=mm?+mm[1]:0,clean=show(a).trim(),src='';
+  if(ci>=1&&ci<=o.ctx.length){var cc=o.ctx[ci-1];if(cc)src=cc.b+' — '+(/\.pptx$/.test(cc.f)?T.sl:T.pg)+' '+cc.p}
   wait.textContent='';wait.appendChild(document.createTextNode(clean));
   if(src)wait.appendChild(el('div','hs-src1',src));
   hist.push({role:'user',content:q},{role:'assistant',content:clean});log.scrollTop=log.scrollHeight;
