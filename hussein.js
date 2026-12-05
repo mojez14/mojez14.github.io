@@ -35,6 +35,7 @@ var CSS='\
 #hs-box.on{display:flex}\
 @media(min-width:520px){#hs-box{inset-inline-end:auto;width:420px;inset-inline-start:16px;bottom:16px}}\
 .hs-h{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#184E4E;color:#F7F0DC}\
+.hs-av{width:48px;height:48px;border-radius:50%;background:#F7F0DC;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}.hs-av svg{height:42px;width:auto;max-width:44px}\
 .hs-h b{font-size:18px;font-weight:800;flex:1}.hs-h small{font-weight:600;opacity:.8;font-size:12.5px;display:block;line-height:1.3}\
 .hs-x{border:0;background:rgba(247,240,220,.16);color:#F7F0DC;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}\
 #hs-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#F2E5C3}\
@@ -105,7 +106,8 @@ function build(){
  var fab=el('button',null,T.fab);fab.id='hs-fab';fab.type='button';fab.setAttribute('aria-label',T.open);
  var box=el('div');box.id='hs-box';box.setAttribute('role','dialog');box.dir=EN?'ltr':'rtl';box.setAttribute('aria-label',T.name);
  var h=el('div','hs-h');var tt=el('b','',T.name);tt.appendChild(el('small','',T.sub));
- var x=el('button','hs-x','×');x.type='button';x.setAttribute('aria-label',T.close);h.appendChild(tt);h.appendChild(x);
+ var x=el('button','hs-x','×');x.type='button';x.setAttribute('aria-label',T.close);var av=el('span','hs-av');av.setAttribute('aria-hidden','true');h.appendChild(av);h.appendChild(tt);h.appendChild(x);
+ function fig(){if(av.firstChild)return;var f=GIRL?window.MojezFigG:window.MojezFigB;if(f)av.innerHTML=String(f).replace('class="fig"','class="hs-fig"')}
  log=el('div');log.id='hs-log';log.setAttribute('aria-live','polite');
  var g=add('a',T.hi);
  var ch=el('div','hs-chips');T.chips.forEach(function(s){var b=el('button',null,s);b.type='button';b.onclick=function(){ask(s)};ch.appendChild(b)});log.appendChild(ch);
@@ -113,7 +115,7 @@ function build(){
  go=el('button',null,T.send);go.id='hs-go';go.type='button';f.appendChild(inp);f.appendChild(go);
  var w=(leftEl=el('div','hs-left',T.foot),leftEl);
  box.appendChild(h);box.appendChild(log);box.appendChild(f);box.appendChild(w);document.body.appendChild(fab);document.body.appendChild(box);
- function tog(v){open=v;box.classList.toggle('on',v);fab.style.display=v?'none':'flex';if(v){load().catch(function(){});post({usage:1,id:DID}).then(function(r){if(r&&r.ok)setLeft(r.left)});setTimeout(function(){inp.focus()},50)}}
+ function tog(v){open=v;box.classList.toggle('on',v);fab.style.display=v?'none':'flex';if(v){fig();load().catch(function(){});post({usage:1,id:DID}).then(function(r){if(r&&r.ok)setLeft(r.left)});setTimeout(function(){inp.focus()},50)}}
  fab.onclick=function(){tog(true)};x.onclick=function(){tog(false)};
  go.onclick=function(){var v=inp.value;inp.value='';ask(v)};
  inp.onkeydown=function(e){if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();go.click()}};
