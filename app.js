@@ -119,7 +119,7 @@ function home(){
  var st=stat(),n=visitorName(),fig=visitorGender()==='g'?FIGG:FIG;
  var h1=L==='ar'?(t('hello')+(n?' يا '+e(n):'')):(t('hello')+(n?' '+e(n):'')+'!');
  return '<div class="toprow">'+
- '<section class="greet blk"><div class="greet-t"><h1>'+h1+'</h1><b class="gline">'+e(sv('hero'))+'</b>'+'<div class="btns"><a class="btn" href="#/subjects">'+t('goSubjects')+ARR+'</a></div><button type="button" class="gedit" onclick="askName(1)">'+t('changeName')+'</button></div>'+fig+'</section>'+
+ '<section class="greet blk"><div class="greet-t"><h1>'+h1+'</h1><b class="gline">'+e(sv('hero'))+'</b>'+'<button type="button" class="gedit" onclick="askName(1)">'+t('changeName')+'</button></div>'+fig+'</section>'+
  '<div class="tops"><label class="search blk">'+SIC+'<input id="q" type="search" placeholder="'+t('searchPh')+'" oninput="qfilter(this.value)"></label>'+
  '<p class="sline"><b class="mono">'+z(st.s)+'</b> '+t('statsA')+'</p></div></div>'+
  '<div class="home-grid"><div class="hg-main">'+
