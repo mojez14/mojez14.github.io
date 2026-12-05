@@ -92,7 +92,7 @@ function lats(s){var m=String(s).toLowerCase().match(/[a-z][a-z-]{3,}/g)||[],o={
 function grnd(ans,c){var A=lats(ans),t=String((c&&c.t)||'').toLowerCase(),n=0;A.forEach(function(w){if(t.indexOf(w)>=0)n++});return n}
 function show(raw){var s=raw.replace(/^(من معلومات عامة[^:]{0,40}:|From general knowledge[^:]{0,40}:)\s*/i,'').replace(/\s*\[\d+\]/g,'').replace(/\n{3,}/g,'\n\n');
  var m=/\[\d*$/.exec(s);if(m)s=s.slice(0,m.index);
- s=s.replace(/\n?\s*SRC:\s*\d*\s*$/i,'');return s.replace(/^\s+/,'')}
+ s=s.replace(/\n?\s*SRC:[^\n]*$/i,'');return s.replace(/^\s+/,'')}
 function sse(body,onDelta){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},60000);
  return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal}).then(function(r){
   var ct=r.headers.get('content-type')||'';
