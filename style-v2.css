@@ -692,6 +692,7 @@ html,body,*,a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 
 /* ---- winter scene on the study-timer page ---- */
 .xmas{position:relative;overflow:hidden;margin:24px auto 6px;width:100%;max-width:640px;aspect-ratio:480/190;border:3px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);background:linear-gradient(#DFE9DF 0%,#E9EBDD 52%,#F4EAD0 100%)}
+.xmas-hit{fill:transparent;pointer-events:all;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .xmas-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .xmas-snow{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:55}
 .xmas-ground{fill:#E4EBDB;stroke:#184E4E;stroke-width:2.5;stroke-linejoin:round}
@@ -739,6 +740,21 @@ html,body,*,a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 .xmas .xmas-puff.p2{animation:xmasPuff 2.8s ease-out .75s infinite!important}
 .xmas .xmas-puff.p3{animation:xmasPuff 2.8s ease-out 1.35s infinite!important}
 }
+.xmas-hatg{transform-box:fill-box;transform-origin:50% 100%}
+.xmas .xmas-guy[data-k="1"]{animation:xmasJump .95s cubic-bezier(.3,1.4,.5,1) both!important}
+.xmas .xmas-guy[data-k="2"]{animation:xmasSpin .95s ease-in-out both!important}
+.xmas .xmas-guy[data-k="3"]{animation:xmasSweep .95s ease-in-out both!important}
+.xmas .xmas-guy[data-k="4"]{animation:xmasHop .85s ease-in-out both!important}
+.xmas .xmas-guy[data-k="1"] .xmas-shovel-g{animation:xmasSwing .95s ease-out both!important}
+.xmas .xmas-guy[data-k="3"] .xmas-shovel-g{animation:xmasSweepShovel .95s ease-in-out both!important}
+.xmas .xmas-guy[data-k="4"] .xmas-hatg{animation:xmasHatWobble .85s ease-in-out both!important}
+@keyframes xmasSpin{0%{transform:rotate(-3deg)}55%{transform:rotate(357deg)}100%{transform:rotate(357deg)}}
+@keyframes xmasSweep{0%{transform:rotate(-3deg)}18%{transform:rotate(-11deg)}40%{transform:rotate(7deg)}62%{transform:rotate(-9deg)}100%{transform:rotate(-3deg)}}
+@keyframes xmasSweepShovel{0%{transform:rotate(0)}18%{transform:rotate(-32deg)}40%{transform:rotate(26deg)}62%{transform:rotate(-18deg)}100%{transform:rotate(0)}}
+@keyframes xmasHop{0%{transform:translateY(0) rotate(-3deg)}30%{transform:translateY(-7px) rotate(2deg)}60%{transform:translateY(0) rotate(-4deg)}80%{transform:translateY(-3px) rotate(-2deg)}100%{transform:translateY(0) rotate(-3deg)}}
+@keyframes xmasHatWobble{0%{transform:rotate(0)}25%{transform:rotate(-13deg)}55%{transform:rotate(11deg)}80%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+@keyframes xmasJump{0%{transform:translateY(0) rotate(-3deg)}22%{transform:translateY(-11px) rotate(5deg)}52%{transform:translateY(0) rotate(-7deg)}72%{transform:translateY(-3px) rotate(-1deg)}100%{transform:translateY(0) rotate(-3deg)}}
+@keyframes xmasSwing{0%{transform:rotate(0)}22%{transform:rotate(-26deg)}52%{transform:rotate(14deg)}100%{transform:rotate(0)}}
 @keyframes xmasBob{0%,100%{transform:translateY(0) rotate(-3deg)}45%{transform:translateY(-1.5px) rotate(-5deg)}72%{transform:translateY(0) rotate(-3.6deg)}}
 @keyframes xmasPush{0%,100%{transform:rotate(0)}45%{transform:rotate(-7deg)}70%{transform:rotate(-2deg)}}
 @keyframes xmasTw{0%,100%{opacity:1}50%{opacity:.45}}
