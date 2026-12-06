@@ -915,3 +915,10 @@ html[data-theme=dark] .tm-cw.on button{background:#EDE3C8;color:#0E2A2A}
 .tm-mils{margin-top:6px}
 .on-timer .xmas{margin-bottom:28px}
 .on-timer .tm-card{margin-top:0}
+/* snow that settles on the character, and the thank-you bubble */
+.xmas-cap{fill:#FFFDF8;stroke:none;opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .45s ease,transform .45s ease}
+.xmas-cap.c3{fill:none;stroke:#FFFDF8;stroke-width:3.2;stroke-linecap:round}
+html[data-theme=dark] .xmas-cap{fill:#F4F7F6}
+html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
+.xmas-say{position:absolute;left:31%;top:1%;transform:translate(-50%,6px) scale(.92);opacity:0;pointer-events:none;z-index:3;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-weight:800;font-size:13px;line-height:1.7;white-space:nowrap;box-shadow:2px 2px 0 var(--ink);transition:opacity .35s ease,transform .35s ease}
+@media(prefers-reduced-motion:reduce){.xmas-cap{transition:none}}
