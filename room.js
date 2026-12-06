@@ -6,7 +6,7 @@ function T(ar,en){return L==='ar'?ar:en}
 var KEY='mojez-room-v1';
 var rtype='public',cfg={songs:1,reqs:1,chat:1,mic:1,rec:1,img:1};
 var peer=null,conns=[],isMain=false,code='',joined=false,busy=false,lastSend=0,retryT=null,gone=false,tries=0;
-var mic='off',mStream=null,outCalls={},remoteEl=null,ac=null,spkT=null,peerSpk=false,micBusy=false;
+var mic='off',mStream=null,outCalls={},ac=null,peerSpk=false,micBusy=false;
 var reqs=[],link='off',lastRx=0,lastT='',lastS='',lastKick=0,rehosting=false,wdT=null;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -153,7 +153,7 @@ function busJoin(cb){
    c.on('close',function(){o.up=false;mqUp=mqs.some(function(x){return x.up});if(joined&&!mqUp)setReg('down')});
    c.on('error',function(){})});
   setTimeout(function(){if(!done){done=true;cb('timeout')}},13000)}).catch(function(){cb('crypto')})})}
-function hello(){pub({t:'here',from:me,main:isMain?1:0,mic:micId()})}
+function hello(){pub({t:'here',from:me,main:isMain?1:0,mic:micId(),mo:mStream?1:0})}
 function stateMsg(){return{t:'st',timer:TM?TM.snapshot():null,song:SP?SP.now():null,reqs:reqs,type:rtype,cfg:rtype==='private'?cfg:null,from:me}}
 function pushState(){if(!isMain||!mqUp)return;var now=Date.now();if(now-lastSend<350)return;lastSend=now;pub(stateMsg(),true)}
 
@@ -350,7 +350,7 @@ function onData(c,m){
  if(!m||!m.t)return;
  lastRx=Date.now();
  if(m.t==='here'&&m.from&&m.from!==me){
-  var isNew=!seen[m.from];seen[m.from]={t:Date.now(),main:!!m.main,mic:m.mic||''};
+  var isNew=!seen[m.from];seen[m.from]={t:Date.now(),main:!!m.main,mic:m.mic||'',mo:m.mo?1:0};
   if(isNew&&isMain){notify(T('حد دخل الغرفة','Someone joined the room'),T('الكود ','Code ')+code);pub(stateMsg(),true)}}
  if(m.t==='here'){
   if(m.from===me)return;
@@ -444,7 +444,7 @@ function keepAwake(){try{if(!navigator.wakeLock||wl)return;navigator.wakeLock.re
 function dropAwake(){try{if(wl){wl.release();wl=null}}catch(e){}}
 
 function leave(){
- stopMic();peerSpk=false;try{if(remoteEl){remoteEl.srcObject=null}}catch(e){}clearInterval(spkT);micUI();
+ stopMic();peerSpk=false;dropAllRemote();micUI();
  gone=true;dropAwake();
  try{if(isMain&&mq&&mqUp)mq.publish(topic+'/st','',{qos:0,retain:true})}catch(e){}
  mqs.forEach(function(x){try{x.c.end(true)}catch(e){}});mqs=[];
@@ -461,7 +461,7 @@ function micUI(){var b=$('rmMic'),o=$('rmMicOff');if(!b)return;
  b.classList.toggle('live',mic==='on');o.hidden=mic==='off';
  vtxt(peerSpk?T('التاني بيتكلم','The other phone is talking'):mic==='off'?T('بتسمع التاني لو فتح مايكه. مايكك مقفول.','You hear the other phone if its mic is on. Yours is off.'):'');pillMic()}
 function stopCalls(){
- Object.keys(pcs).forEach(function(k){try{broadcast({t:'rtc',kind:'bye',to:k})}catch(e){};try{pcs[k].close()}catch(e){};delete pcs[k]})}
+ Object.keys(pcs).forEach(function(k){try{broadcast({t:'rtc',kind:'bye',to:k})}catch(e){};try{pcs[k].close()}catch(e){};delete pcs[k];dropRemote(k)})}
 var CALLMAX=60*60*1000,callWarn=null,callEnd=null,callSess='',beatT=null;
 function callSettle(ex){var c=accGet(),s=callSess;callSess='';if(!c||!s)return;
  try{fetch(API+'/code/end',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c,sess:s,exhausted:ex?1:0}),keepalive:true}).catch(function(){})}catch(e){}}
@@ -479,7 +479,7 @@ function callClockStart(leftMs){callClockStop();
    var c=accGet();if(c&&callSess)fetch(API+'/code/beat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c,sess:callSess})}).catch(function(){});
   }).catch(function(){})},20000)}
 function stopMic(keepState){callClockStop();stopCalls();if(mStream){try{mStream.getTracks().forEach(function(t){t.stop()})}catch(e){}mStream=null}
- if(!keepState){mic='off'}micUI()}
+ if(!keepState){mic='off'}micUI();try{if(joined&&!gone&&mqUp)hello()}catch(e){}}
 function micErr(e){var n=e&&e.name||'';
  return n==='NotAllowedError'||n==='SecurityError'?T('المايك مش مسموح. فعّله من إعدادات المتصفح وجرّب تاني.','Mic is blocked. Allow it in the browser settings and try again.'):
   n==='NotFoundError'||n==='OverconstrainedError'?T('مفيش مايك على الجهاز ده.','No microphone found on this device.'):
@@ -500,11 +500,11 @@ function pcFor(id){
  var pc=new RTCPeerConnection(ICE);
  pcs[id]=pc;
  pc.onicecandidate=function(e){if(e.candidate&&e.candidate.candidate)broadcast({t:'rtc',kind:'ice',to:id,cand:e.candidate})};
- pc.ontrack=function(e){try{playRemote(e.streams[0])}catch(x){}};
+ pc.ontrack=function(e){try{playRemote(e.streams[0],id)}catch(x){}};
  pc.onconnectionstatechange=function(){
   var st=pc.connectionState;
   if(st==='connected'){vtxt(peerSpk?T('التاني بيتكلم','The other phone is talking'):T('الصوت متوصل','Audio connected'))}
-  if(st==='failed'||st==='closed'||st==='disconnected'){if(pcs[id]===pc)delete pcs[id]}};
+  if(st==='failed'||st==='closed'||st==='disconnected'){if(pcs[id]===pc){delete pcs[id];dropRemote(id)}}};
  if(mStream)mStream.getTracks().forEach(function(t){try{pc.addTrack(t,mStream)}catch(e){}});
  return pc}
 function rtcCall(to,tryN){
@@ -524,6 +524,9 @@ function onSig(m){
  var id=m.from;
  if(m.kind==='offer'){
   var pc=pcFor(id);
+  if(pc.signalingState==='have-local-offer'){/* both offered at once: the smaller id keeps its offer */
+   if(me<id)return;
+   try{pc.close()}catch(e){}delete pcs[id];pc=pcFor(id)}
   addLocal(pc);
   pc.setRemoteDescription({type:'offer',sdp:m.sdp&&m.sdp.sdp}).then(function(){return pc.createAnswer()})
    .then(function(a){return pc.setLocalDescription(a)})
@@ -536,36 +539,49 @@ function onSig(m){
  if(m.kind==='bye'){var p4=pcs[id];if(p4){try{p4.close()}catch(e){}delete pcs[id]}return}}
 function callAll(){
  if(!mStream||!joined)return;
- if(!isMain){var mid=mainId();if(mid)rtcCall(mid);else vtxt(T('مستني الأساسي…','Waiting for the main phone…'));
-  return}
- /* the main phone answers; it also calls back any guest that already has its mic on */
+ var now=Date.now();
+ /* mesh: whoever has a live mic offers to every phone in the room; if both have a mic the smaller id offers */
  Object.keys(seen).forEach(function(k){
-  if(k===me||Date.now()-seen[k].t>15000)return;
+  if(k===me||now-seen[k].t>15000)return;
   var pc=pcs[k];
-  if(pc){if(addLocal(pc))rtcCall(k)}
-  else if(seen[k].mic)rtcCall(k)})}
+  if(pc){if(addLocal(pc))rtcCall(k);return}
+  if(!seen[k].mo||me<k)rtcCall(k)})}
+function meshTick(){
+ var now=Date.now();
+ Object.keys(pcs).forEach(function(k){if(!seen[k]||now-seen[k].t>15000){try{pcs[k].close()}catch(e){}delete pcs[k];dropRemote(k)}});
+ if(mStream&&joined)callAll()}
+var remPool=[],spk={},spkT=null;
+function mkAudio(){var a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');a.hidden=true;document.body.appendChild(a);return a}
 function prepRemote(){
- if(!remoteEl){remoteEl=document.createElement('audio');remoteEl.id='rmRemote';remoteEl.autoplay=true;remoteEl.setAttribute('playsinline','');remoteEl.hidden=true;document.body.appendChild(remoteEl)}
- try{var p=remoteEl.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
-function playRemote(st){
- if(!remoteEl){remoteEl=document.createElement('audio');remoteEl.id='rmRemote';remoteEl.autoplay=true;remoteEl.setAttribute('playsinline','');remoteEl.hidden=true;document.body.appendChild(remoteEl)}
- remoteEl.srcObject=st;
+ while(remPool.length<3)remPool.push({el:mkAudio(),id:''});
+ remPool.forEach(function(x){try{var p=x.el.play();if(p&&p.catch)p.catch(function(){})}catch(e){}})}
+function slotFor(id){var s0=null;remPool.forEach(function(x){if(x.id===id)s0=x});if(s0)return s0;
+ remPool.forEach(function(x){if(!s0&&!x.id)s0=x});if(!s0){s0={el:mkAudio(),id:''};remPool.push(s0)}s0.id=id;return s0}
+function spkAny(){var on=false;Object.keys(spk).forEach(function(k){if(spk[k].on)on=true});if(on!==peerSpk){peerSpk=on;micUI()}}
+function dropRemote(id){
+ remPool.forEach(function(x){if(x.id===id){try{x.el.srcObject=null}catch(e){}x.id=''}});
+ if(spk[id]){try{spk[id].node.disconnect()}catch(e){}delete spk[id]}
+ if(!Object.keys(spk).length){clearInterval(spkT);spkT=null}
+ spkAny()}
+function dropAllRemote(){Object.keys(spk).forEach(dropRemote);remPool.forEach(function(x){try{x.el.srcObject=null}catch(e){}x.id=''});clearInterval(spkT);spkT=null;peerSpk=false}
+function playRemote(st,id){
+ var sl=slotFor(id||'x');sl.el.srcObject=st;
  var hb=$('rmHear');
- var p=remoteEl.play();if(p&&p.catch)p.catch(function(){vtxt(T('دوس زرار الصوت تحت عشان تسمع التاني','Tap the sound button below to hear the other phone'));if(hb)hb.hidden=false;
-  document.addEventListener('click',function f(){document.removeEventListener('click',f);try{remoteEl.play()}catch(e){}},{once:true})});
+ var p=sl.el.play();if(p&&p.catch)p.catch(function(){vtxt(T('دوس زرار الصوت تحت عشان تسمع التاني','Tap the sound button below to hear the other phone'));if(hb)hb.hidden=false;
+  document.addEventListener('click',function f(){document.removeEventListener('click',f);remPool.forEach(function(x){try{x.el.play()}catch(e){}})},{once:true})});
  if(p&&p.then)p.then(function(){if(hb)hb.hidden=true},function(){});
- watchSpeak(st)}
-function watchSpeak(st){
+ watchSpeak(st,id||'x')}
+function watchSpeak(st,id){
  try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ac)ac=new AC();if(ac.state==='suspended')ac.resume();
-  var an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(st).connect(an);var d=new Uint8Array(an.fftSize);
-  clearInterval(spkT);spkT=setInterval(function(){an.getByteTimeDomainData(d);var m=0;for(var i=0;i<d.length;i++){var v=Math.abs(d[i]-128);if(v>m)m=v}
-   var on=m>9;if(on!==peerSpk){peerSpk=on;micUI()}},250)}catch(e){}}
+  if(spk[id]){try{spk[id].node.disconnect()}catch(e){}}
+  var an=ac.createAnalyser();an.fftSize=512;var nd=ac.createMediaStreamSource(st);nd.connect(an);spk[id]={an:an,node:nd,d:new Uint8Array(an.fftSize),on:false};
+  if(!spkT)spkT=setInterval(function(){Object.keys(spk).forEach(function(k){var o=spk[k];o.an.getByteTimeDomainData(o.d);var m=0;for(var i=0;i<o.d.length;i++){var v=Math.abs(o.d[i]-128);if(v>m)m=v}o.on=m>9});spkAny()},250)}catch(e){}}
 function onCall(call){
  try{call.answer()}catch(e){return}
  call.on('stream',playRemote);call.on('close',function(){if(peerSpk){peerSpk=false;micUI()}});call.on('error',function(){})}
 function micTap(){
  if(micBusy)return;
- if(!accOk){var ac=accGet();if(ac&&ac.length>=6){vtxt(T('بتأكد الكود…','Checking the code…'));accCheck(function(ok){if(ok)micTap();else vtxt(accMsg(accWhy))})}else vtxt(T('المكالمة محتاجة كود من صاحب الموقع.','Calls need a code from the site owner.'));return}
+ if(!accOk){vtxt(T('بتأكد الكود…','Checking the code…'));accCheck(function(ok){if(ok)micTap();else{var ac=accGet();vtxt(ac&&ac.length>=6?accMsg(accWhy):T('المكالمة محتاجة كود من صاحب الموقع.','Calls need a code from the site owner.'))}});return}
  if(mic==='on'){mic='muted';if(mStream)mStream.getAudioTracks().forEach(function(t){t.enabled=false});micUI();return}
  if(mic==='muted'){if(mStream&&mStream.getAudioTracks().some(function(t){return t.readyState==='live'})){mic='on';mStream.getAudioTracks().forEach(function(t){t.enabled=true});micUI();return}mic='off'}
  /* off: ask for the mic right here, inside the tap */
@@ -594,7 +610,7 @@ function startCall(st){var c=accGet(),RC=roomCode();
   accOk=true;accWhy='';accMine=!!(r.sess);accLeft=Math.max(0,Number(r.left)||0);
   mStream=st;mic='on';callClockStart(accLeft);callSess=r.sess||'';
   st.getAudioTracks().forEach(function(t2){t2.onended=function(){if(mStream===st){mStream=null;mic='off';stopCalls();micUI();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}});
-  micUI();callAll();accUI()
+  micUI();hello();callAll();accUI()
  }).catch(function(){fail('net')})}
 function micResume(){
  /* after a reconnect: reuse the live stream, never prompt outside a tap */
@@ -663,7 +679,7 @@ function build(){
  $('rmMic').onclick=micTap;$('rmRec').onclick=recTap;
  $('rmImg').onclick=function(){var i=$('rmImgIn');if(i)i.click()};
  $('rmImgIn').addEventListener('change',function(){var i=this;if(i.files&&i.files[0])sendImg(i.files[0]);i.value=''});$('rmMicOff').onclick=function(){stopMic();vtxt('')};
- $('rmHear').onclick=function(){var b=this;b.hidden=true;try{remoteEl.play().then(function(){vtxt(T('الصوت شغال','Sound is on'))},function(){b.hidden=false})}catch(e){b.hidden=false}};
+ $('rmHear').onclick=function(){var b=this;b.hidden=true;try{Promise.all(remPool.map(function(x){return x.el.srcObject?x.el.play():Promise.resolve()})).then(function(){vtxt(T('الصوت شغال','Sound is on'))},function(){b.hidden=false})}catch(e){b.hidden=false}};
  $('rmNew').onclick=function(){host('public')};$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
  $('rmAcc').value=accGet();
  $('rmAcc').addEventListener('input',function(){var v=String(this.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');this.value=v;accSet(v);accOk=false;accUI()});
@@ -709,7 +725,7 @@ function init(o){
   if(b.size>10485760){msg(T('الأغنية دي أكبر من ١٠ ميجا، مش هتتبعت. جرّب أغنية أصغر أو دور عليها في يوتيوب.','That song is over 10 MB and will not be sent. Try a smaller file, or find it on YouTube.'),1);return}
   t._sent=1;
   sendBlob(b,t.title,'track',function(id){t.rx=id;setTimeout(function(){broadcast({t:'song',act:{a:'clip',id:id}})},400)})});
- if(!init.t){init.t=setInterval(pushState,4000);wdT=setInterval(watchdog,3000);setInterval(function(){if(joined&&mqUp)hello()},5000);
+ if(!init.t){init.t=setInterval(pushState,4000);wdT=setInterval(watchdog,3000);setInterval(function(){if(joined&&mqUp){hello();meshTick()}},5000);
   document.addEventListener('visibilitychange',function(){if(!SP)return;if(document.visibilityState==='hidden'){init.wp=!!SP.now().playing}else if(init.wp&&joined&&!SP.now().playing&&SP.resume){setTimeout(function(){SP.resume()},300)}});
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){wake();if(joined)keepAwake()}});
   window.addEventListener('pageshow',function(){wake()});window.addEventListener('focus',function(){wake()});
