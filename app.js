@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261208C56';window.__VER=VER;
+var VER='20261208C57';window.__VER=VER;
 var STR={
 en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',cfH:'Or send a message',cfName:'Your name (optional)',cfReach:'How can I reach you?',cfReachPh:'Email, WhatsApp number or Instagram',cfSubj:'Subject',cfMsg:'Your message',cfSend:'Send',cfSending:'Sending…',cfOk:'Sent. Thank you, I will reply as soon as I can.',cfBad:'Fill in how to reach you and your message.',cfFail:'Could not send it. Please email me directly using the button above.',cfAns:'I answer as soon as I can.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',figures:'Drawings',figure:'Figure',figOpen:'Open drawings',figBack:'Back to revision',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',timer:'Timer',tmTitle:'Study timer',tmStreakLine:'Work 30 min a day to start a streak',tmStart:'START',tmPause:'PAUSE',tmResume:'RESUME',tmReset:'RESET',tmFocus:'FOCUS',tmBreak:'BREAK',tmIdle:'READY',tmSess:'Sessions today',tmStreak:'Streak',tmDays:'days',tmPreview:'PREVIEW ONLY',tmNice:'NICE',tmCustom:'min…',tmSet:'SET',tmDone:'DONE!',tmGame:'Game',tmOffer:'Break started',search:'Search',srchPh:'Search lectures, maps, summaries…',srchNone:'No results. Try other words.',srchMap:'MAP',srchSum:'SUMMARY',srchTerm:'TERM'},
 ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',cfH:'أو ابعتلي رسالة',cfName:'اسمك (اختياري)',cfReach:['أرد عليك إزاي؟','أرد عليكي إزاي؟'],cfReachPh:'إيميل أو رقم واتساب أو إنستجرام',cfSubj:'الموضوع',cfMsg:['رسالتك','رسالتك'],cfSend:'ابعت',cfSending:'جاري الإرسال…',cfOk:'اتبعتت. شكراً ليك، هرد عليك في أقرب وقت أقدر عليه.',cfBad:['اكتب طريقة أرد بيها عليك ورسالتك.','اكتبي طريقة أرد بيها عليكي ورسالتك.'],cfFail:'مقدرناش نبعتها. ابعتلي إيميل مباشرة من الزرار اللي فوق.',cfAns:'بردّ في أقرب وقت أقدر عليه.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',figures:'الرسومات',figure:'رسمة',figOpen:['افتح الرسومات','افتحي الرسومات'],figBack:'رجوع لصفحة المراجعة',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],timer:'مؤقت',tmTitle:'مؤقت المذاكرة',tmStreakLine:'ذاكر ٣٠ دقيقة النهاردة عشان تبدأ سلسلة',tmStart:'ابدأ',tmPause:'وقفة',tmResume:'كمّل',tmReset:'من الأول',tmFocus:'مذاكرة',tmBreak:'بريك',tmIdle:'جاهز؟',tmSess:'جلسات النهاردة',tmStreak:'سلسلة',tmDays:'يوم',tmPreview:'بريفيو بس',tmNice:'جميل',tmCustom:'دقايق…',tmSet:'ظبط',tmDone:'خلصت!',tmGame:'اللعبة',tmOffer:'البريك بدأ',search:'دوّر',srchPh:'دوّر في المحاضرات والخرايط والملخصات…',srchNone:'مفيش نتايج. جرّب كلمات تانية.',srchMap:'خريطة',srchSum:'ملخص',srchTerm:'مصطلح'}};
@@ -524,6 +524,7 @@ function pixSvg(name,px){
  for(var y=0;y<rows.length;y++)for(var x=0;x<rows[y].length;x++){var ch=rows[y][x];if(ch!=='.'&&d.pal[ch])out+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+d.pal[ch]+'"/>'}
  return '<svg class="pix" viewBox="0 0 '+w+' '+rows.length+'" width="'+w*px+'" height="'+rows.length*px+'" shape-rendering="crispEdges" aria-hidden="true">'+out+'</svg>'}
 function tmFmt(ms){ms=Math.max(0,Math.round(ms/1000));var h=Math.floor(ms/3600),m=Math.floor(ms%3600/60),s=ms%60;return h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function tmBig(ms){ms=Math.max(0,Math.round(ms/1000));var h=Math.floor(ms/3600),m=Math.floor(ms%3600/60),s=ms%60;return h>0?h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'):String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
 function tmIn(ms){ms=Math.max(0,Math.ceil(ms/60000));if(ms>=60)return Math.floor(ms/60)+'H'+(ms%60?String(ms%60).padStart(2,'0')+'M':'M');return ms+'M'}
 var TMR=(function(){
  var K='mojez-timer-v1',KS='mojez-timer-set';
@@ -538,6 +539,16 @@ var TMR=(function(){
   save()}
  var chg=null;
   function save(){st.run=run;try{localStorage.setItem(K,JSON.stringify(st))}catch(x){}if(chg)try{chg()}catch(x){}}
+ function togglePause(){
+  if(run.phase==='idle')return;
+  if(run.endAt){run.remain=Math.max(0,run.endAt-Date.now());if(run.phase==='focus'){st.work+=Math.max(0,Date.now()-run.startAt);streakCheck()}run.endAt=0;run.startAt=0}
+  else{run.endAt=Date.now()+run.remain;if(run.phase==='focus')run.startAt=Date.now()}
+  save();paint();try{nfSync(true)}catch(x){}}
+ function addTime(ms){
+  if(run.phase==='idle'){run.dur+=ms;run.remain+=ms}
+  else if(run.endAt){run.dur+=ms;run.endAt+=ms;run.remain=Math.max(0,run.endAt-Date.now())}
+  else{run.dur+=ms;run.remain+=ms}
+  save();paint();try{nfSync(true)}catch(x){}}
  function settings(){try{var s=JSON.parse(localStorage.getItem(KS));if(s&&s.min)return s}catch(x){}return {min:25}}
  function saveSettings(min){try{localStorage.setItem(KS,JSON.stringify({min:min}))}catch(x){}}
  function workNow(){return st.work+((run.phase==='focus'&&run.startAt&&run.endAt)?Math.max(0,Math.min(Date.now(),run.endAt)-run.startAt):0)}
@@ -545,7 +556,36 @@ var TMR=(function(){
  function alarm(){try{var AC=window.AudioContext||window.webkitAudioContext;var ac=new AC();[0,180,360].forEach(function(d,i){var o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='square';o.frequency.value=i===2?880:660;g.gain.setValueAtTime(.12,ac.currentTime+d/1000);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d/1000+.16);o.start(ac.currentTime+d/1000);o.stop(ac.currentTime+d/1000+.18)});setTimeout(function(){ac.close()},1200)}catch(x){}
   try{if(navigator.vibrate)navigator.vibrate([220,90,220])}catch(x){}
   try{if(window.Notification&&Notification.permission==='granted')new Notification(t('tmTitle'),{body:t('tmDone')})}catch(x){}}
- function askNotif(){try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(x){}}
+ function nfPerm(){try{return (window.Notification&&Notification.permission)||'denied'}catch(x){return 'denied'}}
+ var NF={p:null,reg:null,last:0,endAt:0,lastBody:''};
+ function nfReg(){if(NF.p)return NF.p;if(!('serviceWorker' in navigator))return null;try{NF.p=navigator.serviceWorker.register('sw.js').then(function(r){return navigator.serviceWorker.ready.then(function(){NF.reg=r;return r})}).catch(function(){NF.p=null;return null})}catch(x){NF.p=null;return null}return NF.p}
+ function nfActs(){
+  var a=[{action:'add5',title:(L==='ar'?'+5 دقايق':'+5 min')}];
+  a.push({action:'pause',title:run.endAt?(L==='ar'?'وقفة':'Pause'):(L==='ar'?'كمّل':'Resume')});
+  return a}
+ function nfShow(title,body,opt){if(nfPerm()!=='granted')return;var p=nfReg();if(!p)return;p.then(function(r){if(!r||!r.showNotification)return;var o={body:body,tag:'mojez-timer',icon:'icon-192.png',badge:'favicon-32.png',requireInteraction:true,silent:true,dir:'rtl',lang:L,data:{url:'./#/timer'}};if(opt)for(var k in opt)o[k]=opt[k];try{r.showNotification(title,o)}catch(x){}})}
+ function nfClose(){var p=nfReg();if(!p)return;p.then(function(r){if(!r||!r.getNotifications)return;try{r.getNotifications({tag:'mojez-timer'}).then(function(l){for(var i=0;i<l.length;i++){try{l[i].close()}catch(x){}}})}catch(x){}})}
+ function nfSync(force){
+  if(nfPerm()!=='granted')return;
+  var now=Date.now();
+  if(run.phase==='idle'){NF.lastBody='';if(now-NF.endAt>25000)nfClose();return}
+  var left=run.endAt?Math.max(0,run.endAt-now):Math.max(0,run.remain);
+  var what=run.phase==='break'?(L==='ar'?'بريك':'Break'):(L==='ar'?'مذاكرة':'Focus');
+  var title=run.endAt?(what+' · '+(L==='ar'?'باقي ':'left ')+tmBig(left)):((L==='ar'?'متوقف':'Paused')+' · '+(L==='ar'?'باقي ':'left ')+tmBig(left));
+  var body=run.phase==='break'?(L==='ar'?'وقت الراحة، اتمطع واشرب مية.':'Break time. Stretch and drink water.'):(L==='ar'?'محتاج وقت زيادة؟ دوس +5. لو هتقوم دوس وقفة.':'Need more time? Tap +5. Stepping away? Tap Pause.');
+  if(title+body===NF.lastBody)return;
+  if(!force&&now-NF.last<15000)return;
+  NF.last=now;NF.lastBody=title+body;
+  nfShow(title,body,{actions:nfActs()})}
+ function nfEnd(focusDone,brk){
+  NF.endAt=Date.now();NF.lastBody='';
+  var title=focusDone?(L==='ar'?'خلصت الجلسة!':'Session done!'):(L==='ar'?'البريك خلص':'Break over');
+  var body=focusDone?(L==='ar'?'خد بريك '+brk+' دقايق، وبعدها نكمّل.':'Take a '+brk+' min break, then we go again.'):(L==='ar'?'يلا نكمّل مذاكرة.':'Back to it.');
+  nfShow(title,body,{renotify:true,silent:false,vibrate:[220,90,220],requireInteraction:true,actions:nfActs()})}
+ try{if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(!d||!d.mojez)return;
+  if((location.hash||'').indexOf('/timer')<0)location.hash='#/timer';
+  setTimeout(function(){try{if(d.mojez==='add5')addTime(5*60e3);else if(d.mojez==='pause')togglePause()}catch(x){}},150)})}}catch(x){}
+ function askNotif(){try{if(!('Notification' in window))return;if(Notification.permission==='default'){Notification.requestPermission().then(function(p){if(p==='granted'){nfSync(true)}}).catch(function(){})}else if(Notification.permission==='granted'){nfSync(true)}}catch(x){}}
  function fireMile(m){if(st.fired.indexOf(m.t)>-1)return;st.fired.push(m.t);save();alarm();showReward(m,false)}
  function completePhase(){
   if(run.phase==='focus'){st.work+=run.dur;st.sess++;streakCheck();save();alarm();
@@ -553,8 +593,8 @@ var TMR=(function(){
    var justFired=MILS.filter(function(m){return st.fired.indexOf(m.t)>-1&&Math.abs(workNow()-m.ms)<run.dur});
    if(justFired.length)brk=justFired[justFired.length-1].brk;
    MILS.forEach(function(m){if(st.fired.indexOf(m.t)<=-1&&workNow()>=m.ms)fireMile(m)});
-   run={phase:'break',dur:brk*60e3,remain:brk*60e3,endAt:Date.now()+brk*60e3,startAt:0};
-  }else if(run.phase==='break'){alarm();var set=settings();run={phase:'idle',dur:set.min*60e3,remain:set.min*60e3,endAt:0,startAt:0}}
+   run={phase:'break',dur:brk*60e3,remain:brk*60e3,endAt:Date.now()+brk*60e3,startAt:0};try{nfEnd(true,brk)}catch(x){}
+  }else if(run.phase==='break'){alarm();var set=settings();run={phase:'idle',dur:set.min*60e3,remain:set.min*60e3,endAt:0,startAt:0};try{nfEnd(false,0)}catch(x){}}
   save();paint()}
  function tick(){
   var now=Date.now();
@@ -580,7 +620,8 @@ var TMR=(function(){
    if(inl)inl.textContent=w>=m.ms?'✓':'IN '+tmIn(m.ms-w)});
   var s1=el('tm-sess');if(s1)s1.textContent=st.sess;
   var s2=el('tm-streak');if(s2)s2.textContent=st.streak;
-  var b=el('tm-go');if(b)b.textContent=run.phase==='idle'?t('tmStart'):(run.endAt?t('tmPause'):t('tmResume'))}
+  var b=el('tm-go');if(b)b.textContent=run.phase==='idle'?t('tmStart'):(run.endAt?t('tmPause'):t('tmResume'));
+  try{nfSync(false)}catch(x){}}
  function showReward(m,preview){
   var old=document.getElementById('tm-rw');if(old)old.parentNode.removeChild(old);
   var d=document.createElement('div');d.id='tm-rw';d.className='tm-rw';
@@ -595,7 +636,7 @@ var TMR=(function(){
  function openSongs(){if(window.MojezRoom)window.MojezRoom.close();loadSongs(function(err){if(err||!window.SongsPlayer)return;window.SongsPlayer.open({lang:L})})}
  function closeGame(){var o=document.getElementById('tm-offer');if(o&&o.parentNode)o.parentNode.removeChild(o)}
  function mount(){
-  load();paint();XM.mount(el('xmas'));
+  load();paint();XM.mount(el('xmas'));try{nfSync(true)}catch(x){}
   var sb=el('tm-songs');if(sb)sb.addEventListener('click',openSongs);
   var rb=el('tm-room');if(rb)rb.addEventListener('click',openRoom);
   restoreRoom();
@@ -607,21 +648,23 @@ var TMR=(function(){
   if(go)go.addEventListener('click',function(){
    askNotif();
    if(run.phase==='idle'){run.phase='focus';run.startAt=Date.now();run.endAt=Date.now()+run.remain}
-   else if(run.endAt){run.remain=Math.max(0,run.endAt-Date.now());if(run.phase==='focus'){st.work+=Math.max(0,Date.now()-run.startAt);streakCheck()}run.endAt=0;run.startAt=0}
-   else{run.endAt=Date.now()+run.remain;if(run.phase==='focus')run.startAt=Date.now()}
+   else togglePause();
    save();paint()});
   var rs=el('tm-rs');
   if(rs)rs.addEventListener('click',function(){if(run.phase==='focus'&&run.startAt){st.work+=Math.max(0,Date.now()-run.startAt);streakCheck()}var set=settings();run={phase:'idle',dur:set.min*60e3,remain:set.min*60e3,endAt:0,startAt:0};save();paint()});
   [].forEach.call(document.querySelectorAll('.tm-peek'),function(b,i){b.addEventListener('click',function(){showReward(MILS[i],true)})});
+  try{var q=(location.hash||'');
+   if(/[?&]add=5/.test(q)){addTime(5*60e3);try{history.replaceState(null,'','#/timer')}catch(x){}}
+   else if(/[?&]act=pause/.test(q)){togglePause();try{history.replaceState(null,'','#/timer')}catch(x){}}}catch(x){}
   if(iv)clearInterval(iv);iv=setInterval(tick,250);
   document.addEventListener('visibilitychange',tmVisSave);window.addEventListener('beforeunload',tmVisSave)}
- function tmVisSave(){if(st){if(run.phase==='focus'&&run.startAt&&run.endAt===0){}save()}}
- function unmount(){XM.unmount();closeGame();if(window.SongsPlayer)window.SongsPlayer.close();if(window.MojezRoom)window.MojezRoom.close();if(iv){clearInterval(iv);iv=null}if(st)save();document.removeEventListener('visibilitychange',tmVisSave);window.removeEventListener('beforeunload',tmVisSave)}
+ function tmVisSave(){if(st){if(run.phase==='focus'&&run.startAt&&run.endAt===0){}save()}try{if(!document.hidden)nfSync(true)}catch(x){}}
+ function unmount(){XM.unmount();closeGame();try{nfClose()}catch(x){}if(window.SongsPlayer)window.SongsPlayer.close();if(window.MojezRoom)window.MojezRoom.close();if(iv){clearInterval(iv);iv=null}if(st)save();document.removeEventListener('visibilitychange',tmVisSave);window.removeEventListener('beforeunload',tmVisSave)}
  function snapshot(){return{run:{phase:run.phase,dur:run.dur,remain:run.remain,endAt:run.endAt,startAt:run.startAt},min:settings().min}}
  function apply(x){if(!st||!x||!x.run)return;var r=x.run;if(!r.phase)return;run={phase:r.phase,dur:+r.dur||run.dur,remain:+r.remain||0,endAt:+r.endAt||0,startAt:+r.startAt||0};
   if(x.min&&run.phase==='idle'){saveSettings(x.min);[].forEach.call(document.querySelectorAll('.tm-preset'),function(b){b.classList.toggle('on',+b.getAttribute('data-m')===x.min)})}
   var c0=chg;chg=null;save();chg=c0;paint()}
- return {mount:mount,unmount:unmount,settings:settings,snapshot:snapshot,apply:apply,onchange:function(f){chg=f}}})();
+ return {mount:mount,unmount:unmount,settings:settings,snapshot:snapshot,apply:apply,onchange:function(f){chg=f},addTime:addTime,togglePause:togglePause}})();
 /* ---- winter: snow over the whole timer page, shoveller at the end of it, tap him and he reacts ---- */
 var XM=(function(){
  var cv=null,ctx=null,raf=0,fl=[],bu=[],W=1,H=1,dpr=1,last=0,acc=0,live=false,reduced=false,on=false,hitEl=null,hitFn=null,ac=null;
