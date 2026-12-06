@@ -1,4 +1,4 @@
-var CACHEx='mojez-20261208C81';
+var CACHEx='mojez-20261208C82';
 
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});

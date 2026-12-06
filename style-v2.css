@@ -176,14 +176,14 @@ main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
 .yt .tag{font-family:Cairo,var(--mono);background:var(--card)}
 .note{margin-top:28px;padding:16px 20px;font-size:16px;line-height:2}
 /* contact */
-.why-head{padding-top:2px;text-align:center}
-.why-l1,.why-l2{display:block}
-.why-l2{margin-top:6px}
-.why-h1{font-family:Cairo,system-ui,sans-serif;font-weight:900;font-size:clamp(28px,8.6vw,40px);line-height:1.45;letter-spacing:0;margin:2px 0 16px;color:var(--ink);text-align:center;text-wrap:balance;text-rendering:optimizeLegibility}
-.why-h1::after{content:"";display:block;width:54px;height:5px;border-radius:3px;background:var(--pp);margin:12px auto 0}
-html[dir=ltr] .why-h1{letter-spacing:-.01em;line-height:1.25}
-.why-vidwrap{display:flex;justify-content:center;padding:4px 0 40px}
-.why-player{width:100%;max-width:520px;display:block;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);background:#000}
+
+
+
+
+
+html[dir=ltr] 
+
+
 .cbox{padding:32px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
 .cbox p{font-size:21px;font-weight:800;line-height:1.7}
 .big-btn{font-size:clamp(15px,4vw,20px);max-width:100%}
