@@ -139,7 +139,7 @@
    "n": 7,
    "title": "الفاشيولا",
    "title_en": "Fasciola",
-   "img": "files/biology/figures/fig-7.svg",
+   "img": "files/biology/figures/fig-7.svg?v=35",
    "cls_ar": [
     "تحت المملكة الأوليات",
     "الشعبة الديدان المفلطحة",
@@ -157,7 +157,7 @@
    "note": "لو مش عاوز ترسم الـ life cycle، ارسم دول",
    "extra": [
     {
-     "img": "files/biology/figures/fig-7b.svg",
+     "img": "files/biology/figures/fig-7b.svg?v=35",
      "label": "ميراسيديوم/سيركاريا وبويضة فاشيولا"
     }
    ]
@@ -167,7 +167,7 @@
    "id": "fig-8",
    "n": 8,
    "title": "Schistosoma",
-   "img": "files/biology/figures/fig-8.svg",
+   "img": "files/biology/figures/fig-8.svg?v=35",
    "cls_ar": [
     "تحت المملكة البعديات-الحيوانات عديدة الخلايا",
     "الشعبة الديدان المفلطحة",
@@ -185,11 +185,11 @@
    "note": "لو مش عاوز ترسم الـ life cycle، ارسم دول",
    "extra": [
     {
-     "img": "files/biology/figures/fig-8b.svg",
+     "img": "files/biology/figures/fig-8b.svg?v=35",
      "label": "تشريح مقرّب"
     },
     {
-     "img": "files/biology/figures/fig-8c.svg",
+     "img": "files/biology/figures/fig-8c.svg?v=35",
      "label": "بويضات وسيركاريا"
     }
    ]
