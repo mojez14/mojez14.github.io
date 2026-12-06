@@ -760,3 +760,20 @@ html,body,*,a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 @keyframes xmasTw{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes xmasPuff{0%{opacity:0;transform:translate(0,2px) scale(.55)}25%{opacity:.95}100%{opacity:0;transform:translate(11px,-17px) scale(1.2)}}
 @media(max-width:520px){.xmas{margin-top:12px;border-width:2px;box-shadow:4px 4px 0 var(--ink)}}
+
+/* ===== v6: subject picker, history, locked gifts ===== */
+.tm-subw{display:flex;align-items:center;gap:8px;margin:10px 0 0}
+.tm-subw label{font-weight:800;font-size:13px;color:var(--mut)}
+.tm-subw select{flex:1;min-width:0;font-family:inherit;font-weight:700;font-size:14px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);padding:7px 10px}
+.tm-m.locked .tm-ic{opacity:.55}
+.tm-m.locked .tm-mt,.tm-m.locked .tm-td{opacity:.6}
+.tm-peek:disabled{opacity:.55;cursor:not-allowed}
+.tm-hist{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
+.tm-hist h3{margin:6px 0;font-size:14px;font-weight:900}
+.th-r{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;padding:3px 0}
+.th-d{width:84px;flex:none}
+.th-b{flex:1;height:8px;background:#E7DCC2;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.th-b i{display:block;height:100%;background:var(--ink)}
+.th-v{flex:none;color:var(--mut);font-size:11.5px}
+.th-s{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:3px 0;border-bottom:1px dashed var(--line)}
+.th-e{font-size:12.5px;color:var(--mut);font-weight:700}
