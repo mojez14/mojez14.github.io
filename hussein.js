@@ -232,12 +232,11 @@ function askNow(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   var want=qs||ms;
   if(cc&&want&&cc.s&&cc.s!==want)cc=null;
   if(cc)src=ttl(cc);
-  if(isGen||!clean||!o.ctx||!o.ctx.length||(!ci&&ungrounded(q,o.ctx,clean))){
-   wait.textContent='';
-   wait.appendChild(el('div','hs-note',EN?'Not in the site content — searching outside the site…':'مش لاقيها في محتوى الموقع — بدوّر برّه الموقع…'));
-   outside(q,wait,hist,log);return}
+  if(!clean){showErr(wait,'fail',q);return}
+  var gen=isGen||!o.ctx||!o.ctx.length||(!ci&&ungrounded(q,o.ctx,clean));
   wait.textContent='';wait.appendChild(document.createTextNode(clean));
-  if(src)wait.appendChild(el('div','hs-src1',src));
+  if(gen)wait.appendChild(el('div','hs-note',T.gen));
+  else if(src)wait.appendChild(el('div','hs-src1',src));
   else if(o.ctx&&o.ctx.length)wait.appendChild(el('div','hs-note',SRCG));
   hist.push({role:'user',content:q},{role:'assistant',content:clean});log.scrollTop=log.scrollHeight;
   }).catch(function(e){busy=false;go.disabled=left!==null&&left<=0;wait.textContent=T.fail;window.__hsErr=String(e&&e.message||e)})}
