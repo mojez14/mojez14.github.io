@@ -169,6 +169,7 @@ function build(){
  '<button type="button" id="spTap" hidden></button><div id="spErr" hidden></div><div id="spList"></div><button type="button" id="spAdd">+ '+T('من جهازك','From your device')+'</button></div>';
  document.body.appendChild(ov);
  els={ttl:ov.querySelector('#spTtl b'),art:ov.querySelector('#spTtl span'),pp:ov.querySelector('#spPp'),list:ov.querySelector('#spList'),sk:ov.querySelector('#spSk'),cur:ov.querySelector('#spCur'),dur:ov.querySelector('#spDur'),vr:ov.querySelector('#spVr')};
+els.ttl.dir='auto';els.art.dir='auto';
  ov.querySelector('#spScrim').addEventListener('click',close);
  ov.querySelector('#spX').addEventListener('click',close);
  ov.querySelector('#spGo').addEventListener('click',ytDoSearch);
@@ -200,8 +201,8 @@ function render(){
  function row(t){
   var w=document.createElement('div');w.className='sp-row'+(t.special?' sp-x':'');
   var b=document.createElement('button');b.type='button';b.className='sp-b'+(t===cur?' cur':'')+(t.special?' sp-x':'');
-  var s=document.createElement('span');s.textContent=t.title;b.appendChild(s);
-  if(t.artist){var a=document.createElement('small');a.textContent=t.artist;b.appendChild(a)}
+  var s=document.createElement('span');s.dir='auto';s.textContent=t.title;b.appendChild(s);
+  if(t.artist){var a=document.createElement('small');a.dir='auto';a.textContent=t.artist;b.appendChild(a)}
   b.addEventListener('click',function(){play(t);if((t.kind==='b'||t.kind==='l')&&t.file)act({a:'track',file:t.file})});w.appendChild(b);
   if(t.kind==='u'){var x=document.createElement('button');x.type='button';x.className='sp-rm';x.setAttribute('aria-label',T('حذف','Remove'));x.innerHTML='&times;';x.addEventListener('click',function(){remove(t)});w.appendChild(x)}
   l.appendChild(w)}
