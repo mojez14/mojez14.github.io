@@ -589,6 +589,7 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .hd-menu{display:inline-flex}
 .hd-side{gap:8px;margin-inline-end:12px}
 .hd-side>.lsw{display:none}
+.hd-side>.tsw{display:none}
 }
 #hdPanel{position:fixed;inset:0;z-index:60}
 #hdPanel[hidden]{display:none}
@@ -871,3 +872,10 @@ html[data-theme=dark] .xmas-arm-o,html[data-theme=dark] .xmas-handle-o{stroke:#0
 .xmas .xmas-sky:nth-child(3n){animation-delay:1.2s!important}
 }
 @keyframes xmasGlow{0%,100%{opacity:1}50%{opacity:.42}}
+
+/* C62.1 theme control lives in the side menu on phones; dark-mode drawings */
+#hdPanel .hp-foot{flex-wrap:wrap}
+#hdPanel .hp-foot .tsw{background:rgba(242,229,195,.16)}
+html[data-theme=dark] svg.fig path{fill:#EDE3C8}
+html[data-theme=dark] .hs-av{background:#1F3C38}
+html[data-theme=dark] .hs-av svg path{fill:#EDE3C8}
