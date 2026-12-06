@@ -7,7 +7,7 @@ var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your q
  hi:"Hi, I'm Hussein.",
  chips:['What are the levels of classification in biology?','What is epithelial tissue?','Explain the animal cell'],
  wait:'Hussein is searching the books...',gen:'Not from the books, general knowledge',pg:'page',sl:'slide',warn:'Hussein can be wrong. Check the page in the book before relying on the answer.',
- foot:'AI answers. Limited to 5 questions per day.',left:function(n){return n+(n==1?' question':' questions')+' left today'},close:'Close',open:'Open the study assistant Hussein',
+ foot:'AI answers. Limited to 5 questions per day.',left:function(n){return n>1000?'No limit':n+(n==1?' question':' questions')+' left today'},close:'Close',open:'Open the study assistant Hussein',
  quota:'Hussein used up the free daily allowance for everyone today. He is back tomorrow at dawn (about 2 or 3 AM Cairo time). Meanwhile browse the books from the subject page.',
  limit:'You used your 5 questions for today. Hussein will be ready again tomorrow, the counter resets at midnight Cairo time.',
  slow:'Wait a few seconds and send again.',net:'No connection. Try again in a bit.',fail:'Hussein cannot answer right now. Try again soon. The books are on the subject page.',bad:'Rephrase your question and send again.',stall:'This is taking too long. Try again.',retry:'Try again'}
@@ -15,7 +15,7 @@ var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your q
  hi:'أهلاً أنا حسين.',
  chips:['إيه هي مستويات التصنيف في البيولوجي؟','يعني إيه epithelial tissue؟','اشرحلي الخلية الحيوانية'],
  wait:'حسين بيدوّر في الكتب…',gen:'مش من الكتب، معلومات عامة',pg:'صفحة',sl:'سلايد',warn:'حسين ممكن يغلط، راجع الصفحة في الكتاب قبل ما تعتمد على الإجابة.',
- foot:'الإجابات من ذكاء اصطناعي. الحد 5 أسئلة في اليوم.',left:function(n){return (GIRL?'باقي لكي ':'باقي لك ')+n+' من 5 أسئلة النهارده'},close:'اقفل',open:'افتح مساعد المذاكرة حسين',
+ foot:'الإجابات من ذكاء اصطناعي. الحد 5 أسئلة في اليوم.',left:function(n){return n>1000?'من غير حد':(GIRL?'باقي لكي ':'باقي لك ')+n+' من 5 أسئلة النهارده'},close:'اقفل',open:'افتح مساعد المذاكرة حسين',
  quota:'حسين خلّص حصته المجانية النهارده لكل الطلبة. هيرجع بكرة الفجر (حوالي 2 أو 3 الصبح بتوقيت القاهرة). لحد وقتها اتصفح الكتب من صفحة المادة.',
  limit:'خلّصت أسئلتك الخمسة النهارده. حسين هيكون جاهز تاني بكرة، العداد بيتصفّر الساعة 12 بالليل بتوقيت القاهرة.',
  slow:'استنى ثواني وابعت تاني، السؤال جه بسرعة.',net:'مفيش نت أو الاتصال ضعيف. جرب تاني بعد شوية.',fail:'حسين مش قادر يرد دلوقتي. جرب تاني بعد شوية، والكتب موجودة في صفحة المادة.',bad:'اكتب سؤالك تاني بصيغة تانية.',stall:'الرد اتأخر جامد. جرب تاني.',retry:'جرب تاني'};
@@ -24,7 +24,7 @@ var NM=EN?'Harry':'هاري';
 (function(){var F=[['بيدوّر','بتدوّر'],['خلّص حصته','خلّصت حصتها'],['ممكن يغلط','ممكن تغلط'],['هيرجع','هترجع'],['هيكون جاهز','هتكون جاهزة'],['مش قادر','مش قادرة'],['بيجاوب','بتجاوب'],['اسألني','اسأليني'],['اكتب سؤالك','اكتبي سؤالك'],['ابعت','ابعتي'],['استنى','استني'],['جرب تاني','جربي تاني'],['اتصفح','اتصفحي'],['راجع الصفحة','راجعي الصفحة'],['ما تعتمد','ما تعتمدي']];
  Object.keys(T).forEach(function(k){var v=T[k];if(typeof v=='string'){v=v.replace(/حسين|Hussein/g,NM);if(GIRL&&!EN)F.forEach(function(p){v=v.split(p[0]).join(p[1])});T[k]=v}
   else if(v instanceof Array){T[k]=v.map(function(x){return x.replace(/حسين|Hussein/g,NM)})}})})();
-var DID=(function(){var k='hs_id',v=null;try{v=localStorage.getItem(k)}catch(e){}
+var DID=(function(){var k='hs_id',v=null;try{var pm=/[?&]hsid=([a-f0-9-]{20,40})/.exec(location.search);if(pm)localStorage.setItem(k,pm[1])}catch(e){}try{v=localStorage.getItem(k)}catch(e){}
  if(!v||!/^[a-f0-9-]{20,40}$/.test(v)){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)}));try{localStorage.setItem(k,v)}catch(e){}}
  return v})();
 var left=null,leftEl=null,idx=null,idxP=null,hist=[],busy=false,open=false;
