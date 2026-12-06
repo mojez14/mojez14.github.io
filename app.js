@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261208C69';window.__VER=VER;
+var VER='20261208C70';window.__VER=VER;
 var STR={
 en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',cfH:'Or send a message',cfName:'Your name (optional)',cfReach:'How can I reach you?',cfReachPh:'Email, WhatsApp number or Instagram',cfSubj:'Subject',cfMsg:'Your message',cfSend:'Send',cfSending:'Sending…',cfOk:'Sent. Thank you, I will reply as soon as I can.',cfBad:'Fill in how to reach you and your message.',cfFail:'Could not send it. Please email me directly using the button above.',cfAns:'I answer as soon as I can.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',figures:'Drawings',figure:'Figure',figOpen:'Open drawings',figBack:'Back to revision',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',timer:'Timer',tmTitle:'Study timer',tmStreakLine:'Work 30 min a day to start a streak',tmStart:'START',tmPause:'PAUSE',tmResume:'RESUME',tmReset:'RESET',tmFocus:'FOCUS',tmBreak:'BREAK',tmIdle:'READY',tmSess:'Sessions today',tmStreak:'Streak',tmDays:'days',tmPreview:'PREVIEW ONLY',tmNice:'NICE',tmCustom:'min…',tmSet:'SET',tmDone:'DONE!',tmGame:'Game',tmOffer:'Break started',search:'Search',srchPh:'Search lectures, maps, summaries…',srchNone:'No results. Try other words.',srchMap:'MAP',srchSum:'SUMMARY',srchTerm:'TERM'},
 ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',cfH:'أو ابعتلي رسالة',cfName:'اسمك (اختياري)',cfReach:['أرد عليك إزاي؟','أرد عليكي إزاي؟'],cfReachPh:'إيميل أو رقم واتساب أو إنستجرام',cfSubj:'الموضوع',cfMsg:['رسالتك','رسالتك'],cfSend:'ابعت',cfSending:'جاري الإرسال…',cfOk:'اتبعتت. شكراً ليك، هرد عليك في أقرب وقت أقدر عليه.',cfBad:['اكتب طريقة أرد بيها عليك ورسالتك.','اكتبي طريقة أرد بيها عليكي ورسالتك.'],cfFail:'مقدرناش نبعتها. ابعتلي إيميل مباشرة من الزرار اللي فوق.',cfAns:'بردّ في أقرب وقت أقدر عليه.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',figures:'الرسومات',figure:'رسمة',figOpen:['افتح الرسومات','افتحي الرسومات'],figBack:'رجوع لصفحة المراجعة',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],timer:'مؤقت',tmTitle:'مؤقت المذاكرة',tmStreakLine:'ذاكر ٣٠ دقيقة النهاردة عشان تبدأ سلسلة',tmStart:'ابدأ',tmPause:'وقفة',tmResume:'كمّل',tmReset:'من الأول',tmFocus:'مذاكرة',tmBreak:'بريك',tmIdle:'جاهز؟',tmSess:'جلسات النهاردة',tmStreak:'سلسلة',tmDays:'يوم',tmPreview:'بريفيو بس',tmNice:'جميل',tmCustom:'دقايق…',tmSet:'ظبط',tmDone:'خلصت!',tmGame:'اللعبة',tmOffer:'البريك بدأ',search:'دوّر',srchPh:'دوّر في المحاضرات والخرايط والملخصات…',srchNone:'مفيش نتايج. جرّب كلمات تانية.',srchMap:'خريطة',srchSum:'ملخص',srchTerm:'مصطلح'}};
@@ -302,6 +302,11 @@ function doctors(){
   if((s.youtube||[]).length)h+='<span class="tag t-pink">'+t('yt')+'</span><ul class="yt">'+(s.youtube||[]).map(function(y){return '<li><a href="'+e(y.url)+'" target="_blank" rel="noopener"><span>'+e((L==='ar'?y.title:(y.te||y.title))+' '+(L==='ar'?y.name:(y.name_en||y.name)))+'</span><span class="tag t-white">('+e(L==='ar'?y.kind:(y.kind_en||y.kind))+')</span>'+EXT+'</a></li>'}).join('')+'</ul>';
   return h+'</div></article>'}).join('');
  return ph('GUIDE',dp('title'),'pink',e(dp('heading')))+'<div class="dgrid">'+cards+'</div><p class="note blk c-yellow">'+e(dp('note'))+'</p>'}
+function why(){
+ var ar='أنا محمد اللي عملت الموقع، ولو عايز تعرف أكتر أنا مين وعملت الموقع ليه، ممكن تبص هنا.';
+ var en="I'm Mohamed, the one who made this site. If you want to know more about who I am and why I made it, you can take a look here.";
+ var btn=WHY_VIDEO?'<a class="btn big-btn why-vid" href="'+e(WHY_VIDEO)+'" target="_blank" rel="noopener"><span>'+(L==='ar'?'اتفرج على الفيديو':'Watch the video')+'</span>'+EXT+'</a>':'';
+ return ph(L==='ar'?'ليه؟':'WHY',L==='ar'?'ليه؟':'Why','green')+'<section class="cbox blk why-box"><p>'+(L==='ar'?ar:en)+'</p>'+btn+'</section>'}
 function contact(){
  var c=C.contact||{},em=c.email||'',ig=c.instagram||'';
  return ph('CONTACT',t('contactTitle'),'purple')+'<section class="cbox blk"><p>'+e(sv('cta')||t('contactCta'))+'</p>'+(em?'<a class="btn big-btn" href="mailto:'+e(em)+'"><span class="mono" dir="ltr">'+e(em)+'</span>'+ARR+'</a>':'')+(ig?'<a class="btn big-btn" href="'+e(ig)+'" target="_blank" rel="noopener"><span class="mono" dir="ltr">Instagram</span>'+EXT+'</a>':'')+'<p class="cf-ans">'+t('cfAns')+'</p></section>'+'<section class="cform blk"><h2>'+t('cfH')+'</h2><form id="cff" onsubmit="return window.sendContact(this)" novalidate><input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="display:none"><label class="cf-f"><span>'+t('cfName')+'</span><input name="cname" type="text" maxlength="60" autocomplete="name"></label><label class="cf-f"><span>'+t('cfReach')+'</span><input name="reach" type="text" maxlength="120" placeholder="'+t('cfReachPh')+'" autocomplete="off"></label><label class="cf-f"><span>'+t('cfSubj')+'</span><input name="subj" type="text" maxlength="100"></label><label class="cf-f"><span>'+t('cfMsg')+'</span><textarea name="msg" rows="5" maxlength="2000"></textarea></label><p class="cf-st" id="cfst" role="status"></p><button class="btn" id="cfgo" type="submit">'+t('cfSend')+ARR+'</button></form></section>'}
@@ -320,6 +325,7 @@ window.sendContact=function(f){
  return false};
 
 var IC={
+q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.7 2.5c-.7.3-1.1.9-1.1 1.7v.3"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>',
 cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg>',
 r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8V5.4M14.2 12h4.4M9.8 12H5.4M13.6 13.6 16.6 16.6M10.4 13.6 7.4 16.6"/></svg>',
 b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg>',
@@ -354,7 +360,7 @@ function shell(){
  var MENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
  var ML=(L==='ar'?'القائمة':'Menu');
  hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">'+ARNAME+'</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/calendar" data-r="calendar">'+IC.cal+'<span>'+(L==='ar'?'المواعيد':'Dates')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a><a href="#/revision" data-r="revision">'+IC.r+'<span>'+t('revision')+'</span></a><a href="#/timer" data-r="timer">'+IC.t+'<span>'+t('timer')+'</span></a></nav><span class="hd-side"><button type="button" class="hd-cta icn" onclick="openSearch()" aria-label="'+t('search')+'" title="'+t('search')+'">'+IC.s+'</button><button type="button" class="hd-menu" id="hdMenu" aria-label="'+ML+'" aria-expanded="false">'+MENU+'</button>'+lseg()+tsw()+'</span>'+
- '<div id="hdPanel" hidden><div class="hp-scrim"></div><div class="hp-sheet"><div class="hp-head"><b>'+ARNAME+'</b><button type="button" class="hp-x" id="hdX" aria-label="x">&times;</button></div><div class="hp-list"><a href="#/calendar" data-r="calendar">'+IC.cal+'<span>'+(L==='ar'?'المواعيد':'Dates')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a><a href="#/revision" data-r="revision">'+IC.r+'<span>'+t('revision')+'</span></a><a href="#/timer" data-r="timer">'+IC.t+'<span>'+t('timer')+'</span></a></div><div class="hp-foot">'+lseg()+tsw()+'<a class="hp-link" href="#/contact" data-r="contact">'+t('contact')+'</a></div></div></div>';
+ '<div id="hdPanel" hidden><div class="hp-scrim"></div><div class="hp-sheet"><div class="hp-head"><b>'+ARNAME+'</b><button type="button" class="hp-x" id="hdX" aria-label="x">&times;</button></div><div class="hp-list"><a href="#/calendar" data-r="calendar">'+IC.cal+'<span>'+(L==='ar'?'المواعيد':'Dates')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a><a href="#/revision" data-r="revision">'+IC.r+'<span>'+t('revision')+'</span></a><a href="#/timer" data-r="timer">'+IC.t+'<span>'+t('timer')+'</span></a><a href="#/why" data-r="why">'+IC.q+'<span>'+(L==='ar'?'ليه؟':'Why')+'</span></a></div><div class="hp-foot">'+lseg()+tsw()+'<a class="hp-link" href="#/contact" data-r="contact">'+t('contact')+'</a></div></div></div>';
  if(!window.__hdMenuBound){window.__hdMenuBound=1;
   document.addEventListener('click',function(e){
    var hp=document.getElementById('hdPanel');if(!hp)return;
@@ -379,9 +385,11 @@ function route(keep){
  else if(r==='doctors')html=doctors();
  else if(r==='revision')html=h[2]?(h[2]==='figures'?figpage(decodeURIComponent(h[1])):revmap(decodeURIComponent(h[1]),decodeURIComponent(h[2]))):h[1]?revsubject(decodeURIComponent(h[1])):revision();
  else if(r==='contact')html=contact();
+ else if(r==='why')html=why();
  else if(r==='timer')html=timerview();
  else html=home();
  app.innerHTML=html;if(!keep)window.scrollTo(0,0);
+ try{XM.mount()}catch(x){}
  if(r==='revision'&&h[2]&&h[3])anchorRev(decodeURIComponent(h[3]));
  if(r==='timer')TMR.mount(keep);else TMR.unmount();
  document.body.classList.toggle('on-timer',r==='timer');
@@ -556,6 +564,8 @@ function tmBig(ms){ms=Math.max(0,Math.round(ms/1000));var h=Math.floor(ms/3600),
 function tmIn(ms){ms=Math.max(0,Math.ceil(ms/60000));if(ms>=60)return Math.floor(ms/60)+'H'+(ms%60?String(ms%60).padStart(2,'0')+'M':'M');return ms+'M'}
 /* feature switches: set subjectPicker to true to bring the subject picker back on the timer card */
 var FEATURES={subjectPicker:false};
+/* the why page video: put the URL (or a local file path like 'video/why.mp4') here and the button shows up on its own */
+var WHY_VIDEO='';
 var TMR=(function(){
  var K='mojez-timer-v1',KS='mojez-timer-set';
  var st=null,iv=null,lastSave=0;
@@ -744,14 +754,18 @@ var TMR=(function(){
  return {flush:function(){try{if(st)save()}catch(x){}},relang:function(){try{nfSync(true)}catch(x){}},mount:mount,unmount:unmount,settings:settings,snapshot:snapshot,apply:apply,onchange:function(f){chg=f},addTime:addTime,togglePause:togglePause}})();
 /* ---- winter: snow over the whole timer page, shoveller at the end of it, tap him and he reacts ---- */
 var XM=(function(){
- var cv=null,ctx=null,raf=0,fl=[],bu=[],W=1,H=1,dpr=1,last=0,acc=0,live=false,reduced=false,on=false,hitEl=null,hitFn=null,ac=null,lvl=0,MAXL=.9,caps=[],sayT=0,sayT2=0;
- function paintSnow(){for(var i=0;i<caps.length;i++){var c=caps[i],k=lvl/MAXL;c.style.opacity=lvl>.015?String(Math.min(.9,lvl*4)):'0';c.style.transform='scale('+(.6+.3*k).toFixed(3)+','+(Math.max(.05,k*.55)).toFixed(3)+')'}}
+ var cv=null,ctx=null,raf=0,fl=[],bu=[],W=1,H=1,dpr=1,last=0,acc=0,live=false,reduced=false,on=false,hitEl=null,hitFn=null,ac=null,lvl=0,MAXL=1,caps=[],gs=null,tapT=0,sayT=0,sayT2=0;
+ function paintSnow(){
+  var k=Math.max(0,Math.min(MAXL,lvl));
+  if(gs){var gk=.14+k*4;gs.setAttribute('transform','matrix(1 0 0 '+gk.toFixed(3)+' 0 '+(190*(1-gk)).toFixed(2)+')')}
+  for(var i=0;i<caps.length;i++){var c=caps[i];c.style.opacity=k>.006?(Math.min(1,.2+k*3)).toFixed(2):'0';c.style.transform='scale('+(.55+.45*Math.min(1,k*1.5)).toFixed(3)+','+(Math.max(.06,k*2.4)).toFixed(3)+')'}
+ }
  function say(){var box=document.getElementById('xmas');if(!box)return;var o=box.querySelector('.xmas-say');if(o&&o.parentNode)o.parentNode.removeChild(o);clearTimeout(sayT);clearTimeout(sayT2);
   var d=document.createElement('div');d.className='xmas-say';d.setAttribute('aria-hidden','true');d.textContent=(L==='ar'?'شكرًا':'Thank you');box.appendChild(d);
   requestAnimationFrame(function(){requestAnimationFrame(function(){d.style.opacity='1';d.style.transform='translate(-50%,0) scale(1)'})});
   sayT=setTimeout(function(){d.style.opacity='0';d.style.transform='translate(-50%,-8px) scale(.96)'},1300);
   sayT2=setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},1900)}
- function shake(r){var n=Math.round(5+lvl*24);if(lvl>.03&&ctx&&r){for(var i=0;i<n;i++)bu.push({x:r.left+r.width*(.25+Math.random()*.5),y:r.top+r.height*(.22+Math.random()*.2),vx:rnd(-55,55),vy:rnd(15,95),r:rnd(1.5,3.2),a:1});start()}lvl=0;paintSnow()}
+ function clearSnow(r){lvl=Math.max(0,lvl-.2);paintSnow();if(reduced||!ctx||!r)return;for(var i=0;i<16;i++)bu.push({x:r.left+r.width*(.06+Math.random()*.88),y:r.top+r.height*(.66+Math.random()*.26),vx:rnd(-110,110),vy:rnd(-170,-30),r:rnd(1.5,3.2),a:rnd(.55,1)});start()}
  function rnd(a,b){return a+Math.random()*(b-a)}
  function mk(seed){var r=rnd(1.2,3);return {x:rnd(0,W),y:seed?rnd(-H,H):rnd(-H*.15,-4),r:r,s:rnd(14,40),a:rnd(.45,.92),ph:rnd(0,6.283),sw:rnd(.3,.9)}}
  function size(){
@@ -799,7 +813,7 @@ var XM=(function(){
     f.vy+=340*d;f.x+=f.vx*d;f.y+=f.vy*d;f.a-=d*1.05;f.vx*=.99;
     if(f.a<=0||f.y>H+20)bu.splice(i,1);
    }
-   if(!reduced&&lvl<MAXL){lvl=Math.min(MAXL,lvl+d/95);paintSnow()}
+   if(!reduced&&lvl<MAXL){lvl=Math.min(MAXL,lvl+d/120);paintSnow()}
    draw();
   }
   raf=requestAnimationFrame(step);
@@ -831,17 +845,11 @@ var XM=(function(){
  }
  function party(ev){
   var now=Date.now();
-  if(party.t&&now-party.t<500)return;
-  party.t=now;
-  puff();
-  say();
-  if(reduced)return;
-  var g=document.querySelector('.xmas-guy');
-  var r=hitEl?hitEl.getBoundingClientRect():null;
-  shake(r);
-  var k=1+Math.floor(Math.random()*4);
-  if(g){g.setAttribute('data-k',String(k));setTimeout(function(){g.removeAttribute('data-k')},1000)}
-  if(r){var n=k===3?22:k===1?14:k===2?10:7;burst(r.left+r.width*.5,r.top+r.height*.45,n)}
+  if(now-tapT<320)return;
+  if(lvl<=.01)return;
+  tapT=now;
+  puff();say();
+  clearSnow(hitEl?hitEl.getBoundingClientRect():null);
  }
  function bindTap(){
   hitEl=document.querySelector('.xmas-hit');
@@ -850,35 +858,37 @@ var XM=(function(){
   if(window.PointerEvent)hitEl.addEventListener('pointerdown',hitFn);
   else{hitEl.addEventListener('touchstart',hitFn,{passive:true});hitEl.addEventListener('click',hitFn)}
  }
- function mount(){
-  if(on)return;
-  cv=document.createElement('canvas');
-  cv.className='xmas-snow';
-  cv.setAttribute('aria-hidden','true');
-  document.body.appendChild(cv);
-  ctx=cv.getContext&&cv.getContext('2d');
-  if(!ctx){if(cv.parentNode)cv.parentNode.removeChild(cv);cv=null;return}
-  on=true;
-  try{reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(x){reduced=false}
-  caps=[].slice.call(document.querySelectorAll('.xmas-cap'));paintSnow();
-  size();start();bindTap();
-  document.addEventListener('visibilitychange',onvis);
-  window.addEventListener('resize',size);
-  window.addEventListener('orientationchange',size);
+ function scene(){
+  sceneOff();
+  gs=document.querySelector('.xmas-snowg');
+  caps=[].slice.call(document.querySelectorAll('.xmas-cap'));
+  paintSnow();bindTap();
  }
- function unmount(){
-  on=false;stop();
+ function sceneOff(){
   if(hitEl&&hitFn){hitEl.removeEventListener('pointerdown',hitFn);hitEl.removeEventListener('touchstart',hitFn);hitEl.removeEventListener('click',hitFn)}
-  hitEl=null;hitFn=null;bu=[];
-  document.removeEventListener('visibilitychange',onvis);
-  window.removeEventListener('resize',size);
-  window.removeEventListener('orientationchange',size);
-  if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);
-  cv=null;ctx=null;fl=[];
+  hitEl=null;hitFn=null;gs=null;caps=[];
  }
+ function mount(){
+  if(!on){
+   cv=document.createElement('canvas');
+   cv.className='xmas-snow';
+   cv.setAttribute('aria-hidden','true');
+   document.body.appendChild(cv);
+   ctx=cv.getContext&&cv.getContext('2d');
+   if(!ctx){if(cv.parentNode)cv.parentNode.removeChild(cv);cv=null;return}
+   on=true;
+   try{reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(x){reduced=false}
+   size();start();
+   document.addEventListener('visibilitychange',onvis);
+   window.addEventListener('resize',size);
+   window.addEventListener('orientationchange',size);
+  }
+  scene();
+ }
+ function unmount(){sceneOff()}
  return {mount:mount,unmount:unmount};
 })();
-function xmasScene(){return "<div class=\"xmas\" id=\"xmas\" aria-hidden=\"true\">\n<svg class=\"xmas-art\" viewBox=\"0 0 480 190\" preserveAspectRatio=\"xMidYMax meet\" focusable=\"false\">\n<g class=\"xmas-moon\"><circle cx=\"46\" cy=\"34\" r=\"15\"/><circle class=\"xmas-crater\" cx=\"41\" cy=\"29\" r=\"3.4\"/><circle class=\"xmas-crater\" cx=\"52\" cy=\"38\" r=\"2.6\"/></g>\n<path class=\"xmas-spark s1\" d=\"M124 26 L125.4 30.1 L129.7 30.1 L126.3 32.7 L127.5 36.9 L124 34.4 L120.5 36.9 L121.7 32.7 L118.3 30.1 L122.6 30.1 Z\"/>\n<path class=\"xmas-spark s2\" d=\"M268 22 L269.2 25.4 L272.8 25.5 L269.9 27.6 L270.9 31 L268 29 L265.1 31 L266.1 27.6 L263.2 25.5 L266.8 25.4 Z\"/>\n<path class=\"xmas-spark s3\" d=\"M330 62 L330.9 64.7 L333.8 64.8 L331.5 66.5 L332.4 69.2 L330 67.6 L327.6 69.2 L328.5 66.5 L326.2 64.8 L329.1 64.7 Z\"/>\n<path class=\"xmas-ground\" d=\"M0 150 Q80 143 160 149 Q240 155 320 148 Q400 141 480 149 L480 190 L0 190 Z\"/>\n<g class=\"xmas-tree\">\n<rect class=\"xmas-trunk\" x=\"392\" y=\"130\" width=\"14\" height=\"22\" rx=\"2\"/>\n<path class=\"xmas-leaf l1\" d=\"M399 60 L352 136 L446 136 Z\"/>\n<path class=\"xmas-leaf l2\" d=\"M399 40 L361 108 L437 108 Z\"/>\n<path class=\"xmas-leaf l3\" d=\"M399 22 L372 82 L426 82 Z\"/>\n<path class=\"xmas-star\" d=\"M399.0 3.5 L401.8 11.1 L409.9 11.4 L403.6 16.5 L405.8 24.3 L399.0 19.8 L392.2 24.3 L394.4 16.5 L388.1 11.4 L396.2 11.1 Z\"/>\n<circle class=\"xmas-orn o1\" cx=\"378\" cy=\"122\" r=\"4.6\"/>\n<circle class=\"xmas-orn o2\" cx=\"416\" cy=\"118\" r=\"4.6\"/>\n<circle class=\"xmas-orn o3\" cx=\"399\" cy=\"94\" r=\"4\"/>\n<circle class=\"xmas-orn o4\" cx=\"366\" cy=\"130\" r=\"4\"/>\n<circle class=\"xmas-orn o5\" cx=\"428\" cy=\"130\" r=\"4\"/>\n</g>\n<path class=\"xmas-pile\" d=\"M230 151 Q240 128 254 120 Q268 112 280 128 Q288 140 292 151 Z\"/>\n<g class=\"xmas-gifts\">\n<rect class=\"xmas-gift g1\" x=\"312\" y=\"122\" width=\"32\" height=\"28\" rx=\"3\"/>\n<rect class=\"xmas-rib\" x=\"324\" y=\"122\" width=\"7\" height=\"28\"/>\n<ellipse class=\"xmas-bow\" cx=\"318\" cy=\"119\" rx=\"6.4\" ry=\"3.4\" transform=\"rotate(-22 318 119)\"/>\n<ellipse class=\"xmas-bow\" cx=\"337\" cy=\"119\" rx=\"6.4\" ry=\"3.4\" transform=\"rotate(22 337 119)\"/>\n<rect class=\"xmas-gift g2\" x=\"286\" y=\"132\" width=\"24\" height=\"18\" rx=\"3\"/>\n<rect class=\"xmas-rib2\" x=\"286\" y=\"138\" width=\"24\" height=\"6\"/>\n</g>\n<g transform=\"translate(-41.5 -24.7) scale(1.12)\">\n<g class=\"xmas-guy\">\n<rect class=\"xmas-pants\" x=\"160\" y=\"139\" width=\"9\" height=\"14\" rx=\"2\"/>\n<rect class=\"xmas-pants\" x=\"173\" y=\"139\" width=\"9\" height=\"14\" rx=\"2\"/>\n<rect class=\"xmas-boot\" x=\"156\" y=\"149\" width=\"14\" height=\"7\" rx=\"3.5\"/>\n<rect class=\"xmas-boot\" x=\"172\" y=\"149\" width=\"14\" height=\"7\" rx=\"3.5\"/>\n<path class=\"xmas-coat\" d=\"M156 118 Q171 112 186 118 L188 143 Q171 149 154 143 Z\"/>\n<path class=\"xmas-trim\" d=\"M154 141 Q171 147 188 141 L188 145 Q171 151 154 145 Z\"/>\n<path class=\"xmas-arm-o\" d=\"M183 121 Q195 126 201 133\"/>\n<path class=\"xmas-arm\" d=\"M183 121 Q195 126 201 133\"/>\n<path class=\"xmas-cap c2\" d=\"M156.5 118 Q171 110.5 185.5 118 Q171 114.8 156.5 118 Z\"/>\n<circle class=\"xmas-face\" cx=\"171\" cy=\"103\" r=\"12\"/>\n<circle class=\"xmas-eye\" cx=\"177\" cy=\"101\" r=\"1.9\"/>\n<path class=\"xmas-mouth\" d=\"M174 109 Q178 112 182 109\"/>\n<g class=\"xmas-hatg\"><rect class=\"xmas-fur\" x=\"156\" y=\"88\" width=\"29\" height=\"8\" rx=\"4\"/>\n<path class=\"xmas-hat\" d=\"M157 91 Q158 72 172 70 Q182 69 184 78 Q186 86 188 91 Z\"/>\n<circle class=\"xmas-fur\" cx=\"189\" cy=\"79\" r=\"5\"/><path class=\"xmas-cap c1\" d=\"M159.5 83 Q161 71.5 172 70 Q182 69 184 77 Q178 73.6 172 75.6 Q165 77.6 159.5 83 Z\"/></g>\n<g class=\"xmas-shovel-g\">\n<path class=\"xmas-handle-o\" d=\"M201 133 L234 147\"/>\n<path class=\"xmas-handle\" d=\"M201 133 L234 147\"/>\n<path class=\"xmas-blade\" d=\"M226 136 L252 147 L248 165 Q237 170 226 161 Z\"/>\n<circle class=\"xmas-hand\" cx=\"201\" cy=\"133\" r=\"4.2\"/>\n</g>\n</g>\n</g>\n<circle class=\"xmas-puff p1\" cx=\"262\" cy=\"126\" r=\"3.4\"/>\n<circle class=\"xmas-puff p2\" cx=\"250\" cy=\"120\" r=\"2.6\"/>\n<circle class=\"xmas-puff p3\" cx=\"276\" cy=\"130\" r=\"3\"/>\n<circle class=\"xmas-flake d1\" cx=\"258\" cy=\"112\" r=\"2.2\"/>\n<circle class=\"xmas-flake d2\" cx=\"272\" cy=\"106\" r=\"1.7\"/>\n<circle class=\"xmas-flake d3\" cx=\"243\" cy=\"117\" r=\"1.5\"/>\n<rect class=\"xmas-hit\" x=\"116\" y=\"36\" width=\"136\" height=\"124\"/>\n<g class=\"xmas-night\"><circle class=\"xmas-sky\" cx=\"96\" cy=\"16\" r=\"1.5\"/><circle class=\"xmas-sky\" cx=\"140\" cy=\"40\" r=\"1.2\"/><circle class=\"xmas-sky\" cx=\"180\" cy=\"14\" r=\"1.4\"/><circle class=\"xmas-sky\" cx=\"212\" cy=\"34\" r=\"1.1\"/><circle class=\"xmas-sky\" cx=\"252\" cy=\"12\" r=\"1.5\"/><circle class=\"xmas-sky\" cx=\"300\" cy=\"40\" r=\"1.2\"/><circle class=\"xmas-sky\" cx=\"340\" cy=\"14\" r=\"1.3\"/><circle class=\"xmas-sky\" cx=\"432\" cy=\"22\" r=\"1.2\"/><circle class=\"xmas-sky\" cx=\"462\" cy=\"44\" r=\"1.4\"/><circle class=\"xmas-sky\" cx=\"62\" cy=\"58\" r=\"1.2\"/><circle class=\"xmas-sky\" cx=\"150\" cy=\"58\" r=\"1.1\"/><circle class=\"xmas-sky\" cx=\"318\" cy=\"20\" r=\"1.3\"/><path class=\"xmas-str\" d=\"M399 30 L378 52 L420 66 L368 84 L428 96 L358 112 L440 124 L350 134\"/><circle class=\"xmas-bulb\" cx=\"399\" cy=\"30\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"378\" cy=\"52\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"420\" cy=\"66\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"368\" cy=\"84\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"428\" cy=\"96\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"358\" cy=\"112\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"440\" cy=\"124\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"350\" cy=\"134\" r=\"2.7\"/></g>\n</svg>\n</div>"}
+function xmasScene(){return "<div class=\"xmas\" id=\"xmas\" aria-hidden=\"true\">\n<svg class=\"xmas-art\" viewBox=\"0 0 480 190\" preserveAspectRatio=\"xMidYMax meet\" focusable=\"false\">\n<g class=\"xmas-moon\"><circle cx=\"46\" cy=\"34\" r=\"15\"/><circle class=\"xmas-crater\" cx=\"41\" cy=\"29\" r=\"3.4\"/><circle class=\"xmas-crater\" cx=\"52\" cy=\"38\" r=\"2.6\"/></g>\n<path class=\"xmas-spark s1\" d=\"M124 26 L125.4 30.1 L129.7 30.1 L126.3 32.7 L127.5 36.9 L124 34.4 L120.5 36.9 L121.7 32.7 L118.3 30.1 L122.6 30.1 Z\"/>\n<path class=\"xmas-spark s2\" d=\"M268 22 L269.2 25.4 L272.8 25.5 L269.9 27.6 L270.9 31 L268 29 L265.1 31 L266.1 27.6 L263.2 25.5 L266.8 25.4 Z\"/>\n<path class=\"xmas-spark s3\" d=\"M330 62 L330.9 64.7 L333.8 64.8 L331.5 66.5 L332.4 69.2 L330 67.6 L327.6 69.2 L328.5 66.5 L326.2 64.8 L329.1 64.7 Z\"/>\n<path class=\"xmas-ground\" d=\"M0 150 Q80 143 160 149 Q240 155 320 148 Q400 141 480 149 L480 190 L0 190 Z\"/>\n<g class=\"xmas-tree\">\n<rect class=\"xmas-trunk\" x=\"392\" y=\"130\" width=\"14\" height=\"22\" rx=\"2\"/>\n<path class=\"xmas-leaf l1\" d=\"M399 60 L352 136 L446 136 Z\"/>\n<path class=\"xmas-leaf l2\" d=\"M399 40 L361 108 L437 108 Z\"/>\n<path class=\"xmas-leaf l3\" d=\"M399 22 L372 82 L426 82 Z\"/>\n<path class=\"xmas-star\" d=\"M399.0 3.5 L401.8 11.1 L409.9 11.4 L403.6 16.5 L405.8 24.3 L399.0 19.8 L392.2 24.3 L394.4 16.5 L388.1 11.4 L396.2 11.1 Z\"/>\n<circle class=\"xmas-orn o1\" cx=\"378\" cy=\"122\" r=\"4.6\"/>\n<circle class=\"xmas-orn o2\" cx=\"416\" cy=\"118\" r=\"4.6\"/>\n<circle class=\"xmas-orn o3\" cx=\"399\" cy=\"94\" r=\"4\"/>\n<circle class=\"xmas-orn o4\" cx=\"366\" cy=\"130\" r=\"4\"/>\n<circle class=\"xmas-orn o5\" cx=\"428\" cy=\"130\" r=\"4\"/>\n</g>\n<path class=\"xmas-pile\" d=\"M230 151 Q240 128 254 120 Q268 112 280 128 Q288 140 292 151 Z\"/>\n<g class=\"xmas-gifts\">\n<rect class=\"xmas-gift g1\" x=\"312\" y=\"122\" width=\"32\" height=\"28\" rx=\"3\"/>\n<rect class=\"xmas-rib\" x=\"324\" y=\"122\" width=\"7\" height=\"28\"/>\n<ellipse class=\"xmas-bow\" cx=\"318\" cy=\"119\" rx=\"6.4\" ry=\"3.4\" transform=\"rotate(-22 318 119)\"/>\n<ellipse class=\"xmas-bow\" cx=\"337\" cy=\"119\" rx=\"6.4\" ry=\"3.4\" transform=\"rotate(22 337 119)\"/>\n<rect class=\"xmas-gift g2\" x=\"286\" y=\"132\" width=\"24\" height=\"18\" rx=\"3\"/>\n<rect class=\"xmas-rib2\" x=\"286\" y=\"138\" width=\"24\" height=\"6\"/>\n</g>\n<g transform=\"translate(-41.5 -24.7) scale(1.12)\">\n<g class=\"xmas-guy\">\n<rect class=\"xmas-pants\" x=\"160\" y=\"139\" width=\"9\" height=\"14\" rx=\"2\"/>\n<rect class=\"xmas-pants\" x=\"173\" y=\"139\" width=\"9\" height=\"14\" rx=\"2\"/>\n<rect class=\"xmas-boot\" x=\"156\" y=\"149\" width=\"14\" height=\"7\" rx=\"3.5\"/>\n<rect class=\"xmas-boot\" x=\"172\" y=\"149\" width=\"14\" height=\"7\" rx=\"3.5\"/>\n<path class=\"xmas-coat\" d=\"M156 118 Q171 112 186 118 L188 143 Q171 149 154 143 Z\"/>\n<path class=\"xmas-trim\" d=\"M154 141 Q171 147 188 141 L188 145 Q171 151 154 145 Z\"/>\n<path class=\"xmas-arm-o\" d=\"M183 121 Q195 126 201 133\"/>\n<path class=\"xmas-arm\" d=\"M183 121 Q195 126 201 133\"/>\n<path class=\"xmas-cap c2\" d=\"M156.5 118 Q171 110.5 185.5 118 Q171 114.8 156.5 118 Z\"/><path class=\"xmas-cap c3\" d=\"M155 121 Q171 113.5 187 121 L187 128.5 Q171 134.5 155 128.5 Z\"/>\n<circle class=\"xmas-face\" cx=\"171\" cy=\"103\" r=\"12\"/>\n<circle class=\"xmas-eye\" cx=\"177\" cy=\"101\" r=\"1.9\"/>\n<path class=\"xmas-mouth\" d=\"M174 109 Q178 112 182 109\"/>\n<g class=\"xmas-hatg\"><rect class=\"xmas-fur\" x=\"156\" y=\"88\" width=\"29\" height=\"8\" rx=\"4\"/>\n<path class=\"xmas-hat\" d=\"M157 91 Q158 72 172 70 Q182 69 184 78 Q186 86 188 91 Z\"/>\n<circle class=\"xmas-fur\" cx=\"189\" cy=\"79\" r=\"5\"/><path class=\"xmas-cap c1\" d=\"M159.5 83 Q161 71.5 172 70 Q182 69 184 77 Q178 73.6 172 75.6 Q165 77.6 159.5 83 Z\"/></g>\n<g class=\"xmas-shovel-g\">\n<path class=\"xmas-handle-o\" d=\"M201 133 L234 147\"/>\n<path class=\"xmas-handle\" d=\"M201 133 L234 147\"/>\n<path class=\"xmas-blade\" d=\"M226 136 L252 147 L248 165 Q237 170 226 161 Z\"/>\n<circle class=\"xmas-hand\" cx=\"201\" cy=\"133\" r=\"4.2\"/>\n</g>\n</g>\n</g>\n<circle class=\"xmas-puff p1\" cx=\"262\" cy=\"126\" r=\"3.4\"/>\n<circle class=\"xmas-puff p2\" cx=\"250\" cy=\"120\" r=\"2.6\"/>\n<circle class=\"xmas-puff p3\" cx=\"276\" cy=\"130\" r=\"3\"/>\n<circle class=\"xmas-flake d1\" cx=\"258\" cy=\"112\" r=\"2.2\"/>\n<circle class=\"xmas-flake d2\" cx=\"272\" cy=\"106\" r=\"1.7\"/>\n<circle class=\"xmas-flake d3\" cx=\"243\" cy=\"117\" r=\"1.5\"/>\n<g class=\"xmas-snowg\"><path d=\"M0 151 Q60 145 120 150 Q190 156 250 149 Q320 142 390 150 Q440 155 480 148 L480 190 L0 190 Z\"/></g><rect class=\"xmas-hit\" x=\"0\" y=\"30\" width=\"480\" height=\"160\"/>\n<g class=\"xmas-night\"><circle class=\"xmas-sky\" cx=\"96\" cy=\"16\" r=\"1.5\"/><circle class=\"xmas-sky\" cx=\"140\" cy=\"40\" r=\"1.2\"/><circle class=\"xmas-sky\" cx=\"180\" cy=\"14\" r=\"1.4\"/><circle class=\"xmas-sky\" cx=\"212\" cy=\"34\" r=\"1.1\"/><circle class=\"xmas-sky\" cx=\"252\" cy=\"12\" r=\"1.5\"/><circle class=\"xmas-sky\" cx=\"300\" cy=\"40\" r=\"1.2\"/><circle class=\"xmas-sky\" cx=\"340\" cy=\"14\" r=\"1.3\"/><circle class=\"xmas-sky\" cx=\"432\" cy=\"22\" r=\"1.2\"/><circle class=\"xmas-sky\" cx=\"462\" cy=\"44\" r=\"1.4\"/><circle class=\"xmas-sky\" cx=\"62\" cy=\"58\" r=\"1.2\"/><circle class=\"xmas-sky\" cx=\"150\" cy=\"58\" r=\"1.1\"/><circle class=\"xmas-sky\" cx=\"318\" cy=\"20\" r=\"1.3\"/><path class=\"xmas-str\" d=\"M399 30 L378 52 L420 66 L368 84 L428 96 L358 112 L440 124 L350 134\"/><circle class=\"xmas-bulb\" cx=\"399\" cy=\"30\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"378\" cy=\"52\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"420\" cy=\"66\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"368\" cy=\"84\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"428\" cy=\"96\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"358\" cy=\"112\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"440\" cy=\"124\" r=\"2.7\"/><circle class=\"xmas-bulb\" cx=\"350\" cy=\"134\" r=\"2.7\"/></g>\n</svg>\n</div>"}
 
 function subjPick(){
  var cur='';try{cur=localStorage.getItem('mojez-timer-subj')||''}catch(x){}
@@ -895,8 +905,7 @@ function timerview(){
  '<section class="tm-card"><div class="tm-head"><span class="tm-today px">TODAY</span><span class="tm-streakw">'+t('tmStreak')+': <b id="tm-streak">0</b> '+t('tmDays')+'</span><button type="button" class="tm-mus" id="tm-songs" aria-label="'+(L==='ar'?'الأغاني':'Songs')+'" title="'+(L==='ar'?'الأغاني':'Songs')+'">&#9835;</button><button type="button" class="tm-room" id="tm-room" aria-label="'+(L==='ar'?'الغرفة':'Room')+'" title="'+(L==='ar'?'الغرفة':'Room')+'">'+(L==='ar'?'غرفة':'Room')+'<i id="tm-room-n" hidden></i></button></div>'+
  '<div class="tm-time px" id="tm-time">0:25:00</div><div class="tm-sub" id="tm-sub"></div>'+
  (FEATURES.subjectPicker?'<div class="tm-tools">'+'<button type="button" class="tm-tbtn" id="tm-subjbtn" aria-expanded="false" aria-controls="tm-subjpanel"><span>'+(L==='ar'?'المادة':'Subject')+'</span><b id="tm-subjv"></b></button>'+'</div><div class="tm-panel" id="tm-subjpanel" hidden>'+subjPick()+'</div>':'')+
- '<div class="tm-set"><div class="tm-set-r"><span class="tm-set-l">'+(L==='ar'?'المدة':'Length')+'</span><div class="tm-presets">'+[25,45,60].map(function(m){return '<button type="button" class="tm-preset'+(set.min===m?' on':'')+'" data-m="'+m+'">'+m+'<small>'+(L==='ar'?'د':'min')+'</small></button>'}).join('')+'</div></div>'+
- '<div class="tm-set-r"><label class="tm-set-l" for="tm-custom">'+(L==='ar'?'مدة تانية':'Custom')+'</label><div class="tm-cw"><input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="'+(L==='ar'?'اكتب الدقايق':'minutes')+'" aria-label="'+(L==='ar'?'عدد الدقايق':'Minutes')+'"><span class="tm-unit">'+(L==='ar'?'د':'min')+'</span><button type="button" id="tm-cset">'+t('tmSet')+'</button></div></div></div>'+
+ '<div class="tm-presets">'+[25,45,60].map(function(m){return '<button type="button" class="tm-preset'+(set.min===m?' on':'')+'" data-m="'+m+'">'+m+'<small>'+(L==='ar'?'د':'min')+'</small></button>'}).join('')+'<span class="tm-cw"><input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="'+(L==='ar'?'اكتب الدقايق':'minutes')+'" aria-label="'+(L==='ar'?'عدد الدقايق':'Minutes')+'"><button type="button" id="tm-cset" class="px">'+t('tmSet')+'</button></span></div>'+
  '<div class="tm-ctrls"><button type="button" class="tm-go px" id="tm-go">'+t('tmStart')+'</button><button type="button" class="tm-rs" id="tm-rs">'+t('tmReset')+'</button></div>'+
  '<div class="tm-sessw">'+t('tmSess')+': <b id="tm-sess">0</b></div>'+
  '<div class="tm-mils">'+rows+'</div>'+
