@@ -101,6 +101,12 @@ function load(){if(idxP)return idxP;idxP=Promise.all(['books-index.json','lectur
  j.forEach(function(c){c._t=toks(c.t);tot+=c._t.length;var tf={};c._t.forEach(function(w){tf[w]=(tf[w]||0)+1;if(w.length>3){var k4=w.slice(0,4);if(!pre[k4])pre[k4]=[];if(pre[k4].length<40&&pre[k4].indexOf(w)<0)pre[k4].push(w)}});c._tf=tf;Object.keys(tf).forEach(function(w){df[w]=(df[w]||0)+1})});
  idx={docs:j,df:df,pre:pre,gl:gl,avg:tot/N,N:N};return idx});return idxP}
 
+var SH={},SHALL=['anatomy','histology','biology','biophysics','general-chemistry','terminology'];
+function addDocs(L){L.forEach(function(c){if(!c||!c.t)return;c._t=toks(c.t);c._tf={};c._t.forEach(function(w){c._tf[w]=(c._tf[w]||0)+1;if(w.length>3){var k4=w.slice(0,4);if(!idx.pre[k4])idx.pre[k4]=[];if(idx.pre[k4].length<40&&idx.pre[k4].indexOf(w)<0)idx.pre[k4].push(w)}});Object.keys(c._tf).forEach(function(w){idx.df[w]=(idx.df[w]||0)+1});idx.docs.push(c)});
+ var tot=0;idx.docs.forEach(function(c){tot+=c._t.length});idx.N=idx.docs.length;idx.avg=tot/Math.max(idx.N,1)}
+function loadShard(s){if(SH[s])return SH[s];SH[s]=load().then(function(){return fetch('img-index/'+s+'.json?v='+VER)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
+ if(!o||!o.c||!o.books)return false;var L=[];o.c.forEach(function(r){var b=o.books[r[0]];if(!b)return;L.push({s:b.s,b:b.b,f:b.f,p:r[1],t:r[2]})});addDocs(L);return L.length>0}).catch(function(){return false});return SH[s]}
+function loadShards(list){return Promise.all(list.map(function(s){return loadShard(s)}))}
 var SUBJKW=[[/anatomy|تشريح|اناتومي/,'anatomy'],[/histolog|هيستولوج|انسج|أنسج/,'histology'],[/biolog|بيولوج|احياء|أحياء/,'biology'],[/biophysic|فيزياء|بيوفيزي/,'biophysics'],[/chemist|كيمياء|كيميا/,'general-chemistry'],[/terminolog|مصطلح/,'terminology']];
 function subjOf(s){var x=norm(s);for(var i=0;i<SUBJKW.length;i++)if(SUBJKW[i][0].test(x))return SUBJKW[i][1];return null}
 function pageSubj(){var p=location.pathname||'';for(var i=0;i<SUBJKW.length;i++)if(p.indexOf(SUBJKW[i][1])>=0)return SUBJKW[i][1];return null}
@@ -176,7 +182,7 @@ function showErr(w,err,q){w.textContent='';w.appendChild(document.createTextNode
  b.style.cssText='margin-top:10px;padding:9px 16px;border:0;border-radius:12px;background:#0f4c46;color:#fff;font:inherit;cursor:pointer;display:block';
  b.onclick=function(){try{w.remove()}catch(e){}ask(q)};
  w.appendChild(b)}
-function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
+function askNow(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
  if(busy||!q.trim())return;busy=true;go.disabled=true;
  var chips=log.querySelector('.hs-chips');if(chips)chips.remove();
  add('u',q);var wait=add('a',T.wait),live=el('span','');
@@ -195,6 +201,10 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   if(src)wait.appendChild(el('div','hs-src1',src));else if(clean.length>=120)wait.appendChild(el('div','hs-note',T.gen));
   hist.push({role:'user',content:q},{role:'assistant',content:clean});log.scrollTop=log.scrollHeight;
   }).catch(function(e){busy=false;go.disabled=left!==null&&left<=0;wait.textContent=T.fail;window.__hsErr=String(e&&e.message||e)})}
+function ask(q){var sb=subjOf(q)||pageSubj(),done=false;
+ function fire(){if(done)return;done=true;askNow(q)}
+ var tm=setTimeout(fire,5000);
+ (sb?loadShard(sb):loadShards(SHALL)).then(function(){clearTimeout(tm);fire()},function(){clearTimeout(tm);fire()})}
 function build(){
  var st=el('style');st.textContent=CSS;document.head.appendChild(st);
  var fab=el('button',null,T.fab);fab.id='hs-fab';fab.type='button';fab.setAttribute('aria-label',T.open);
