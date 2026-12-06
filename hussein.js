@@ -206,9 +206,9 @@ function askNow(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
  if(busy||!q.trim())return;busy=true;go.disabled=true;
  var chips=log.querySelector('.hs-chips');if(chips)chips.remove();
  add('u',q);var wait=add('a',T.wait),live=el('span','');
- load().then(function(){return post({q:q,kw:1,id:DID})}).then(function(k){
+ load().then(function(){return {ok:false}}).then(function(k){
   if(!k.ok&&(k.error=='limit')){return {r:k,ctx:[]}}
-  var qq=q+' '+(k.ok&&k.kw||''),c1=pick(q,3),ctx=c1.slice();pick(qq,8).forEach(function(c){if(ctx.length<5&&ctx.indexOf(c)<0)ctx.push(c)});var qt=toks(qq);
+  var qq=q,ctx=pick(q,5),qt=toks(q);
   var SN='';try{SN=localStorage.getItem('briefy-name')||''}catch(e){}
  var body={q:q,nm:SN,who:GIRL?'g':'b',lang:EN?'en':'ar',stream:1,ctx:ctx.map(function(c,i){return{title:(i+1)+'. '+ttl(c),text:win(c,qt,1400)}}),hist:hist.slice(-2),id:DID};
   return sse(body,function(raw){if(wait.firstChild){wait.textContent='';wait.appendChild(live)}live.textContent=show(raw);log.scrollTop=log.scrollHeight}).then(function(r){if(r.error==='fallback')return postPlain(body).then(function(p){return{r:p,ctx:ctx}});return{r:r,ctx:ctx}})}).then(function(o){
