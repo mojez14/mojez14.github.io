@@ -1,0 +1,97 @@
+{
+ "biology": [
+  {
+   "subject": "biology",
+   "id": "fig-1",
+   "n": 1,
+   "title": "اليوجلينا",
+   "title_en": "Euglena",
+   "img": "files/biology/figures/fig-1.svg",
+   "cls_ar": [
+    "المملكة الطلائعيات",
+    "الشعبة الأوليات",
+    "تحت الشعبة اللحميات السوطية",
+    "الطائفة السوطيات",
+    "تحت الطائفة السوطيات النباتية",
+    "الجنس اليوجلينا"
+   ],
+   "cls_en": [
+    "Kingdom Protista",
+    "Phylum Protozoa",
+    "Subphylum Sarcomastigophora",
+    "Class Mastigophora",
+    "Subclass Phytomastigophorea",
+    "Genus Euglena"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-2",
+   "n": 2,
+   "title": "التريبانوسوما",
+   "title_en": "Trypanosoma",
+   "img": "files/biology/figures/fig-2.svg",
+   "cls_ar": [
+    "تحت المملكة الطلائعيات",
+    "الشعبة الأوليات",
+    "تحت الشعبة اللحميات السوطية",
+    "الطائفة السوطيات",
+    "تحت الطائفة السوطيات الحيوانية",
+    "الجنس التريبانوسوما"
+   ],
+   "cls_en": [
+    "Subkingdom Protista",
+    "Phylum Protozoa",
+    "Subphylum Sarcomastigophora",
+    "Class Mastigophora",
+    "Subclass Zoomastigophora",
+    "Genus Trypanosoma"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-3",
+   "n": 3,
+   "title": "الأميبا",
+   "title_en": "Amoeba",
+   "img": "files/biology/figures/fig-3.svg",
+   "cls_ar": [
+    "تحت المملكة الطلائعيات",
+    "الشعبة الأوليات",
+    "تحت الشعبة اللحميات السوطية",
+    "الطائفة الجذريات-اللحميات",
+    "الجنس الأميبا"
+   ],
+   "cls_en": [
+    "Subkingdom Protista",
+    "Phylum Protozoa",
+    "Subphylum Sarcomastigophora",
+    "Class Sarcodina",
+    "Genus Amoeba"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-4",
+   "n": 4,
+   "title": "الإنتاميبا",
+   "title_en": "Entamoeba",
+   "img": "files/biology/figures/fig-4.svg",
+   "cls_ar": [
+    "تحت المملكة الطلائعيات",
+    "الشعبة الأوليات",
+    "تحت الشعبة اللحميات السوطية",
+    "الطائفة الجذريات-اللحميات",
+    "الجنس الإنتاميبا"
+   ],
+   "cls_en": [
+    "Subkingdom Protista",
+    "Phylum Protozoa",
+    "Subphylum Sarcomastigophora",
+    "Class Sarcodina",
+    "Genus Entamoeba"
+   ],
+   "note": "لازم ترسم كل الأشكال اللي في الصورة، مش واحدة وتسيب الباقي."
+  }
+ ]
+}
