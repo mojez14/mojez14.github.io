@@ -132,6 +132,28 @@
     "Class Ciliata",
     "Genus Paramecium"
    ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-7",
+   "n": 7,
+   "title": "الفاشيولا",
+   "title_en": "Fasciola",
+   "img": "files/biology/figures/fig-7.svg",
+   "cls_ar": [
+    "تحت المملكة الأوليات",
+    "الشعبة الديدان المفلطحة",
+    "الطائفة المثقوبات-التريماتودا",
+    "الجنس الفاشيولا",
+    "النوع الكبدية والعملاقة"
+   ],
+   "cls_en": [
+    "Subkingdom Protozoa",
+    "Phylum Platyhelminthes",
+    "Class Trematoda",
+    "Genus Fasciola",
+    "Species hepatica and gigantica"
+   ]
   }
  ]
 }
