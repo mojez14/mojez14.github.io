@@ -686,3 +686,6 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 #fig-lb figcaption{color:#F2E5C3;font-size:13px;font-weight:700}
 #fig-lb .fig-x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;border:0;background:#F2E5C3;color:var(--dark);font-size:22px;line-height:1;cursor:pointer;font-weight:700}
 @media(max-width:560px){.fig-grid{gap:12px}.fig-card{padding:8px}.fig-t{font-size:14px}}
+
+/* Suppress the mobile tap overlay on the home action only. */
+.greet .btn{-webkit-tap-highlight-color:transparent}
