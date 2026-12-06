@@ -189,7 +189,7 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   busy=false;go.disabled=left!==null&&left<=0;window.__hsLast=o;
   var r=o.r||{};if(r.left!=null)setLeft(r.left);
   if(!r.ok||!r.answer){showErr(wait,r.error,q);return}
-  var a=r.answer,mm=/SRC:\s*(\d+)/i.exec(a),ci=mm?+mm[1]:0,clean=show(a).trim(),src='';
+  var a=r.answer,mm=/SRC:\s*\[?\s*(\d+)\s*\]?/i.exec(a),ci=mm?+mm[1]:0,clean=show(a).trim(),src='';if(!ci){var m2=/\[(\d{1,2})\]/.exec(a);if(m2)ci=+m2[1]}
   if(ci>=1&&ci<=o.ctx.length){var cc=o.ctx[ci-1];if(cc)src=ttl(cc)}
   wait.textContent='';wait.appendChild(document.createTextNode(clean));
   if(src)wait.appendChild(el('div','hs-src1',src));else if(clean.length>=120)wait.appendChild(el('div','hs-note',T.gen));
