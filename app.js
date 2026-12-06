@@ -7,6 +7,7 @@ ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أ
 function getLang(){try{return localStorage.getItem('briefy-lang')||'ar'}catch(x){return 'ar'}}
 var L=getLang();
 var ARNAME=(L==='ar'?'مُوجز':'Mojez');
+var ARNAME_TAG=(L==='ar'?'مذكرات بيطري السادات الأهلية | أسئلة أناتومي وهستولوجي':'Vet med notes & anatomy/histology Q&A');
 window.setLang=function(l){if(l===L)return;try{localStorage.setItem('briefy-lang',l)}catch(x){}location.reload()};
 document.documentElement.lang=L==='ar'?'ar':'en';
 document.documentElement.dir=L==='ar'?'rtl':'ltr';
@@ -335,7 +336,7 @@ function route(){
  var s0=sub(h[1]);
  var ptt=app.querySelector('[data-ttl]'),ph1=app.querySelector('h1');
  var pnm=(ptt?ptt.getAttribute('data-ttl'):(ph1?ph1.textContent:'')||'').trim();
- document.title=(pnm?pnm+' | ':'')+ARNAME}
+ document.title=(pnm?pnm+' | ':ARNAME+' — ')+ARNAME_TAG
 /* keep the site working whatever the panel saves: every field is filled with a safe value first */
 function str(v){return v==null?'':String(v)}
 function arr(v){return Array.isArray(v)?v:[]}
