@@ -212,7 +212,7 @@ function render(){
  if(rxTracks.length){sec(T('من الغرفة','From the room'));rxTracks.forEach(row)}
  if(mine.length){sec(T('من جهازك','From your device'));mine.forEach(row)}
  var bn=built.filter(function(x){return !x.special}),bs=built.filter(function(x){return x.special});
- if(bn.length){sec(T('الأغاني الجاهزة','Built-in'));bn.forEach(row)}
+ if(bn.length){sec('literally me');bn.forEach(row)}
  if(bs.length){sec('Special Event',1);bs.forEach(row)}
  if(!built.length&&!mine.length){var e=document.createElement('div');e.className='sp-sec';e.textContent=T('مفيش أغاني','No songs');l.appendChild(e)}
  paint()}
