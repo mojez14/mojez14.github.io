@@ -665,3 +665,24 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .cf-st{margin:0;min-height:0;font-size:14px;font-weight:800;line-height:1.5}
 .cf-st.ok{color:#2F6B4F}.cf-st.bad{color:#8C3A2E}
 .cform .btn.off{opacity:.5;cursor:not-allowed}
+
+/* figures (drawings) group */
+.fig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:14px;margin-top:10px}
+.fig-card{display:block;background:#F6EDD5;border:1px solid var(--line);border-radius:18px;padding:10px;text-decoration:none;color:var(--ink);transition:background .12s}
+.fig-card:hover{background:#F9F2DE}
+.fig-imgw{display:block;background:#fff;border-radius:12px;overflow:hidden}
+.fig-card img{width:100%;display:block;height:auto}
+.fig-hd{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.fig-num{flex:none;background:var(--dark);color:#F2E5C3;font-family:var(--mono);font-size:11px;padding:1px 8px;line-height:20px;border-radius:999px}
+.fig-t{font-size:15px;font-weight:800}
+.fig-en{opacity:.55;font-size:12px;font-weight:600}
+.fig-ca{display:block;margin-top:5px;font-size:12px;line-height:1.65;opacity:.8}
+.fig-ce{display:block;margin-top:4px;font-size:11px;line-height:1.6;opacity:.55}
+.fig-note{display:block;margin-top:9px;padding:8px 12px;background:#F2E5C3;border:1px solid var(--line);border-radius:12px;font-size:12.5px;font-weight:800;line-height:1.7}
+#fig-lb{position:fixed;inset:0;background:rgba(12,40,36,.9);display:none;align-items:center;justify-content:center;padding:16px;z-index:95}
+#fig-lb.on{display:flex}
+#fig-lb figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+#fig-lb img{max-width:100%;max-height:80vh;border-radius:12px;background:#fff}
+#fig-lb figcaption{color:#F2E5C3;font-size:13px;font-weight:700}
+#fig-lb .fig-x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;border:0;background:#F2E5C3;color:var(--dark);font-size:22px;line-height:1;cursor:pointer;font-weight:700}
+@media(max-width:560px){.fig-grid{gap:12px}.fig-card{padding:8px}.fig-t{font-size:14px}}
