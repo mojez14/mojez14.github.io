@@ -13,5 +13,17 @@
   "file": "songs/08.mp3",
   "title": "هاصلا",
   "artist": "Wegz"
+ },
+ {
+  "file": "songs/09.mp3",
+  "title": "Last Christmas",
+  "artist": "Wham!",
+  "special": 1
+ },
+ {
+  "file": "songs/10.mp3",
+  "title": "Last Christmas (Egyptian Edition)",
+  "artist": "Omar Kamal",
+  "special": 1
  }
 ]

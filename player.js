@@ -204,7 +204,9 @@ function render(){
   b.addEventListener('click',function(){if(r.url)YAUR[r.id]=r.url;ytPick(r.id,r.title,r.url)});w.appendChild(b);l.appendChild(w)})}
  if(rxTracks.length){sec(T('من الغرفة','From the room'));rxTracks.forEach(row)}
  if(mine.length){sec(T('من جهازك','From your device'));mine.forEach(row)}
- if(built.length){sec(T('الأغاني الجاهزة','Built-in'));built.forEach(row)}
+ var bn=built.filter(function(x){return !x.special}),bs=built.filter(function(x){return x.special});
+ if(bn.length){sec(T('الأغاني الجاهزة','Built-in'));bn.forEach(row)}
+ if(bs.length){sec('Special Event');bs.forEach(row)}
  if(!built.length&&!mine.length){var e=document.createElement('div');e.className='sp-sec';e.textContent=T('مفيش أغاني','No songs');l.appendChild(e)}
  paint()}
 function remove(t){var was=t===cur;var id=t.id;if(was){seq++;if(au){au.pause();au.removeAttribute('src');au.load()}freeUrl();cur=null;saveLast('');setName('');note('')}
