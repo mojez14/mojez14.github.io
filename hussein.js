@@ -147,6 +147,7 @@ function add(cls,txt){var m=el('div','hs-m '+cls,txt);log.appendChild(m);log.scr
 function srcLinks(ans,ctx){var used={};var re=/\[(\d+)\]/g,m;while((m=re.exec(ans)))used[+m[1]]=1;
  var keys=Object.keys(used).map(Number).filter(function(i){return i>=1&&i<=ctx.length});return keys}
 function setLeft(n){left=n;if(leftEl)leftEl.textContent=T.left(n);if(inp){inp.disabled=n<=0;go.disabled=n<=0||busy}}
+var SRCG=EN?'From the site content':'من محتوى الموقع';
 function lats(s){var m=String(s).toLowerCase().match(/[a-z][a-z-]{3,}/g)||[],o={};m.forEach(function(w){o[w]=1});return Object.keys(o)}
 function grnd(ans,c){var A=lats(ans),t=String((c&&c.t)||'').toLowerCase(),n=0;A.forEach(function(w){if(t.indexOf(w)>=0)n++});return n}
 function show(raw){var s=raw.replace(/^(من معلومات عامة[^:]{0,40}:|From general knowledge[^:]{0,40}:)\s*/i,'').replace(/\s*\[\d+\]/g,'').replace(/\n{3,}/g,'\n\n');
@@ -190,15 +191,22 @@ function askNow(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   if(!k.ok&&(k.error=='limit')){return {r:k,ctx:[]}}
   var qq=q+' '+(k.ok&&k.kw||''),ctx=pick(qq,5),qt=toks(qq);
   var SN='';try{SN=localStorage.getItem('briefy-name')||''}catch(e){}
- var body={q:q,nm:SN,who:GIRL?'g':'b',lang:EN?'en':'ar',stream:1,ctx:ctx.map(function(c){return{title:ttl(c),text:win(c,qt,1400)}}),hist:hist.slice(-2),id:DID};
+ var body={q:q,nm:SN,who:GIRL?'g':'b',lang:EN?'en':'ar',stream:1,ctx:ctx.map(function(c,i){return{title:(i+1)+'. '+ttl(c),text:win(c,qt,1400)}}),hist:hist.slice(-2),id:DID};
   return sse(body,function(raw){if(wait.firstChild){wait.textContent='';wait.appendChild(live)}live.textContent=show(raw);log.scrollTop=log.scrollHeight}).then(function(r){if(r.error==='fallback')return postPlain(body).then(function(p){return{r:p,ctx:ctx}});return{r:r,ctx:ctx}})}).then(function(o){
   busy=false;go.disabled=left!==null&&left<=0;window.__hsLast=o;
   var r=o.r||{};if(r.left!=null)setLeft(r.left);
   if(!r.ok||!r.answer){showErr(wait,r.error,q);return}
-  var a=r.answer,mm=/SRC:\s*\[?\s*(\d+)\s*\]?/i.exec(a),ci=mm?+mm[1]:0,clean=show(a).trim(),src='';if(!ci){var m2=/\[(\d{1,2})\]/.exec(a);if(m2)ci=+m2[1]}
-  if(ci>=1&&ci<=o.ctx.length){var cc=o.ctx[ci-1];if(cc)src=ttl(cc)}
+  var a=r.answer,mm=/SRC:\s*\[?\s*(\d+)\s*\]?/i.exec(a),ci=mm?+mm[1]:0,clean=show(a).trim(),src='',cc=null,isGen=/^(من معلومات عامة|From general knowledge)/i.test(String(a||'').trim());
+  if(ci>=1&&ci<=o.ctx.length)cc=o.ctx[ci-1];
+  var qs=subjOf(qq)||pageSubj(),ms='',mc=0,sm={};
+  if(!qs&&o.ctx)o.ctx.forEach(function(c){if(c&&c.s){sm[c.s]=(sm[c.s]||0)+1;if(sm[c.s]>mc){mc=sm[c.s];ms=c.s}}});
+  var want=qs||ms;
+  if(cc&&want&&cc.s&&cc.s!==want)cc=null;
+  if(cc)src=ttl(cc);
   wait.textContent='';wait.appendChild(document.createTextNode(clean));
-  if(src)wait.appendChild(el('div','hs-src1',src));else if(clean.length>=120)wait.appendChild(el('div','hs-note',T.gen));
+  if(src)wait.appendChild(el('div','hs-src1',src));
+  else if(o.ctx&&o.ctx.length)wait.appendChild(el('div','hs-note',isGen?T.gen:SRCG));
+  else if(isGen||clean.length>=120)wait.appendChild(el('div','hs-note',T.gen));
   hist.push({role:'user',content:q},{role:'assistant',content:clean});log.scrollTop=log.scrollHeight;
   }).catch(function(e){busy=false;go.disabled=left!==null&&left<=0;wait.textContent=T.fail;window.__hsErr=String(e&&e.message||e)})}
 function ask(q){var sb=subjOf(q)||pageSubj(),done=false;
