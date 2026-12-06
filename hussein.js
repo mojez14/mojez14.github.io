@@ -20,7 +20,7 @@ var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your q
  limit:'خلّصت أسئلتك الخمسة النهارده. حسين هيكون جاهز تاني بكرة، العداد بيتصفّر الساعة 12 بالليل بتوقيت القاهرة.',
  slow:'استنى ثواني وابعت تاني، السؤال جه بسرعة.',net:'مفيش نت أو الاتصال ضعيف. جرب تاني بعد شوية.',fail:'حسين مش قادر يرد دلوقتي. جرب تاني بعد شوية، والكتب موجودة في صفحة المادة.',bad:'اكتب سؤالك تاني بصيغة تانية.',stall:'الرد اتأخر جامد. جرب تاني.',retry:'جرب تاني'};
 var GIRL=false;try{GIRL=localStorage.getItem('briefy-gender')==='g'}catch(e){}
-var NM=EN?(GIRL?'Maddy':'Harry'):(GIRL?'مادي':'هاري');
+var NM=EN?'Harry':'هاري';
 (function(){var F=[['بيدوّر','بتدوّر'],['خلّص حصته','خلّصت حصتها'],['ممكن يغلط','ممكن تغلط'],['هيرجع','هترجع'],['هيكون جاهز','هتكون جاهزة'],['مش قادر','مش قادرة'],['بيجاوب','بتجاوب'],['اسألني','اسأليني'],['اكتب سؤالك','اكتبي سؤالك'],['ابعت','ابعتي'],['استنى','استني'],['جرب تاني','جربي تاني'],['اتصفح','اتصفحي'],['راجع الصفحة','راجعي الصفحة'],['ما تعتمد','ما تعتمدي']];
  Object.keys(T).forEach(function(k){var v=T[k];if(typeof v=='string'){v=v.replace(/حسين|Hussein/g,NM);if(GIRL&&!EN)F.forEach(function(p){v=v.split(p[0]).join(p[1])});T[k]=v}
   else if(v instanceof Array){T[k]=v.map(function(x){return x.replace(/حسين|Hussein/g,NM)})}})})();
