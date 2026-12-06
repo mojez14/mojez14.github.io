@@ -92,6 +92,26 @@
     "Genus Entamoeba"
    ],
    "note": "لازم ترسم كل الأشكال اللي في الصورة، مش واحدة وتسيب الباقي."
+  },
+  {
+   "subject": "biology",
+   "id": "fig-5",
+   "n": 5,
+   "title": "البلازموديوم",
+   "title_en": "Plasmodium",
+   "img": "files/biology/figures/fig-5.svg",
+   "cls_ar": [
+    "تحت المملكة الطلائعيات",
+    "الشعبة الأوليات",
+    "الطائفة البوغيات",
+    "الجنس البلازموديوم"
+   ],
+   "cls_en": [
+    "Subkingdom Protista",
+    "Phylum Protozoa",
+    "Class Sporozoa",
+    "Genus Plasmodium"
+   ]
   }
  ]
 }
