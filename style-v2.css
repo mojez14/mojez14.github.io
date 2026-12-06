@@ -45,6 +45,8 @@ h1.hbox{font-size:30px;line-height:1.4}
 /* header: the one dark element */
 .hd{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"b n c";background:var(--dark);color:#F2E5C3}
 .hd-brand{grid-area:b;display:flex;align-items:center;gap:8px;direction:ltr;padding:0 20px;font-weight:900;font-size:24px;text-decoration:none;min-height:60px;color:#F2E5C3}
+.hd-brand .wm:lang(ar){letter-spacing:0}
+html[dir=rtl] .hd-brand .wm{letter-spacing:0;font-weight:800}
 .hd-brand .wm{font-weight:1000;font-size:26px;letter-spacing:-.03em;line-height:1.15}
 .logo{width:10px;height:10px;background:#F2E5C3;display:inline-block;border-radius:2px;margin-bottom:4px;align-self:center}
 .hd-nav{grid-area:n;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 6px}
