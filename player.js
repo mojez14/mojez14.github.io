@@ -11,6 +11,8 @@ function saveLast(f){try{localStorage.setItem(KTRK,f||'')}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
 var RADIO={kind:'l',title:'إذاعة القرآن الكريم · مباشر',artist:'القاهرة',file:'https://stream.radiojar.com/8s5u5tpdtwzuv'};
+/* radio switch: the live radio row is hidden from the songs sheet. set SHOW_RADIO=true to bring it back (RADIO stays defined, the stream URL and the sync code are untouched) */
+var SHOW_RADIO=false;
 var bl={},loaded=false,chg=null,dragging=false,rxTracks=[],shareCb=null;
 var MT={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',opus:'audio/ogg',flac:'audio/flac',webm:'audio/webm',mp4:'audio/mp4',caf:'audio/x-caf',weba:'audio/webm'};
 function extOf(n){var m=/\.([A-Za-z0-9]+)$/.exec(n||'');return m?m[1].toLowerCase():''}
@@ -203,7 +205,7 @@ function render(){
   b.addEventListener('click',function(){play(t);if((t.kind==='b'||t.kind==='l')&&t.file)act({a:'track',file:t.file})});w.appendChild(b);
   if(t.kind==='u'){var x=document.createElement('button');x.type='button';x.className='sp-rm';x.setAttribute('aria-label',T('حذف','Remove'));x.innerHTML='&times;';x.addEventListener('click',function(){remove(t)});w.appendChild(x)}
   l.appendChild(w)}
- sec(T('راديو','Radio'));row(RADIO);
+ if(SHOW_RADIO){sec(T('راديو','Radio'));row(RADIO)}
  if(ytRes.length){sec(pvMode?T('معاينات ٣٠ ثانية','30-second previews'):T('يوتيوب','YouTube'));ytRes.forEach(function(r){
   var w=document.createElement('div');w.className='sp-row';var b=document.createElement('button');b.type='button';b.className='sp-b'+(ytCur&&ytCur.id===r.id?' cur':'');
   var sp=document.createElement('span');sp.textContent=r.title;sp.setAttribute('dir','auto');b.appendChild(sp);
