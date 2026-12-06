@@ -153,6 +153,52 @@
     "Class Trematoda",
     "Genus Fasciola",
     "Species hepatica and gigantica"
+   ],
+   "note": "لازم ترسم الاتنين"
+  },
+  {
+   "subject": "biology",
+   "id": "fig-8",
+   "n": 8,
+   "title": "الشستوسوما-البلهارسيا",
+   "title_en": "Schistosoma",
+   "img": "files/biology/figures/fig-8.svg",
+   "cls_ar": [
+    "تحت المملكة البعديات-الحيوانات عديدة الخلايا",
+    "الشعبة الديدان المفلطحة",
+    "الطائفة المثقوبات-التريماتودا",
+    "الجنس الشستوسوما-البلهارسيا",
+    "النوع المانسونية والدموية"
+   ],
+   "cls_en": [
+    "Subkingdom Metazoa",
+    "Phylum Platyhelminthes",
+    "Class Trematoda",
+    "Genus Schistosoma",
+    "Species mansoni and haematobium"
+   ],
+   "note": "لو مش عايز ترسم الـ life cycle، ارسم دول"
+  },
+  {
+   "subject": "biology",
+   "id": "fig-9",
+   "n": 9,
+   "title": "التينيا-الدودة الشريطية",
+   "title_en": "Taenia",
+   "img": "files/biology/figures/fig-9.svg",
+   "cls_ar": [
+    "تحت المملكة البعديات-الحيوانات عديدة الخلايا",
+    "الشعبة الديدان المفلطحة",
+    "الطائفة السيستودا-الديدان الشريطية",
+    "الجنس التينيا-الدودة الشريطية",
+    "النوع السوليوم والساجيناتا"
+   ],
+   "cls_en": [
+    "Subkingdom Metazoa",
+    "Phylum Platyhelminthes",
+    "Class Cestoda",
+    "Genus Taenia",
+    "Species solium and saginata"
    ]
   }
  ]
