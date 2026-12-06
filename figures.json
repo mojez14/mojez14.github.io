@@ -154,14 +154,19 @@
     "Genus Fasciola",
     "Species hepatica and gigantica"
    ],
-   "note": "لو مش عاوز ترسم الـ life cycle، ارسم دي"
+   "note": "لو مش عاوز ترسم الـ life cycle، ارسم دول",
+   "extra": [
+    {
+     "img": "files/biology/figures/fig-7b.svg",
+     "label": "ميراسيديوم/سيركاريا وبويضة فاشيولا"
+    }
+   ]
   },
   {
    "subject": "biology",
    "id": "fig-8",
    "n": 8,
-   "title": "الشستوسوما-البلهارسيا",
-   "title_en": "Schistosoma",
+   "title": "Schistosoma",
    "img": "files/biology/figures/fig-8.svg",
    "cls_ar": [
     "تحت المملكة البعديات-الحيوانات عديدة الخلايا",
@@ -177,7 +182,17 @@
     "Genus Schistosoma",
     "Species mansoni and haematobium"
    ],
-   "note": "لو مش عايز ترسم الـ life cycle، ارسم دول"
+   "note": "لو مش عاوز ترسم الـ life cycle، ارسم دول",
+   "extra": [
+    {
+     "img": "files/biology/figures/fig-8b.svg",
+     "label": "تشريح مقرّب"
+    },
+    {
+     "img": "files/biology/figures/fig-8c.svg",
+     "label": "بويضات وسيركاريا"
+    }
+   ]
   },
   {
    "subject": "biology",
