@@ -546,7 +546,7 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .tm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .tm-today{font-size:11px}
 .tm-streakw{font-size:13px;font-weight:800;color:var(--mut)}
-.tm-time{font-size:34px;line-height:1.25;text-align:center;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.tm-time{font-size:clamp(46px,15.2vw,60px);line-height:1.15;letter-spacing:-.01em;text-align:center;margin:10px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tm-time.tm-break{color:#6E9A5F}
 .tm-sub{text-align:center;font-size:13px;font-weight:700;color:var(--mut);min-height:20px}
 .tm-presets{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
@@ -914,7 +914,7 @@ html[data-theme=dark] .tm-cw input{background:var(--card2);color:var(--ink)}
 .tm-tools-low .tm-tbtn{justify-content:space-between;min-height:44px;box-shadow:none;border-color:var(--line);color:var(--mut);font-weight:800}
 .tm-tools-low .tm-tbtn.on{border-color:var(--ink);color:var(--ink)}
 .tm-mils{margin-top:6px}
-.on-timer .xmas{margin-bottom:28px}
+.on-timer .xmas{margin:0 auto 14px}
 .on-timer .tm-card{margin-top:0}
 /* snow that settles on the character, and the thank-you bubble */
 .xmas-cap{fill:#FFFDF8;stroke:none;opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .45s ease,transform .45s ease}
