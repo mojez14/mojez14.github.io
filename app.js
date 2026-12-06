@@ -336,7 +336,7 @@ function route(){
  var s0=sub(h[1]);
  var ptt=app.querySelector('[data-ttl]'),ph1=app.querySelector('h1');
  var pnm=(ptt?ptt.getAttribute('data-ttl'):(ph1?ph1.textContent:'')||'').trim();
- document.title=(pnm?pnm+' | ':ARNAME+' — ')+ARNAME_TAG
+ document.title=(pnm?pnm+' | ':ARNAME+' — ')+ARNAME_TAG}
 /* keep the site working whatever the panel saves: every field is filled with a safe value first */
 function str(v){return v==null?'':String(v)}
 function arr(v){return Array.isArray(v)?v:[]}
