@@ -112,6 +112,26 @@
     "Class Sporozoa",
     "Genus Plasmodium"
    ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-6",
+   "n": 6,
+   "title": "البراميسيوم",
+   "title_en": "Paramecium",
+   "img": "files/biology/figures/fig-6.svg",
+   "cls_ar": [
+    "تحت المملكة الطلائعيات",
+    "الشعبة الأوليات",
+    "الطائفة الهدبيات",
+    "الجنس البراميسيوم"
+   ],
+   "cls_en": [
+    "Subkingdom Protista",
+    "Phylum Protozoa",
+    "Class Ciliata",
+    "Genus Paramecium"
+   ]
   }
  ]
 }
