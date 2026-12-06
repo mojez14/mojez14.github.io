@@ -546,7 +546,7 @@ html[dir=rtl] .hd-brand{direction:rtl;justify-content:flex-start}
 .tm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .tm-today{font-size:11px}
 .tm-streakw{font-size:13px;font-weight:800;color:var(--mut)}
-.tm-time{font-size:clamp(46px,15.2vw,60px);line-height:1.15;letter-spacing:-.01em;text-align:center;margin:10px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm-time{font-family:Cairo,system-ui,sans-serif;font-weight:900;font-size:clamp(46px,15.2vw,60px);line-height:1.15;letter-spacing:-.02em;text-align:center;margin:10px 0 2px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1;white-space:nowrap}
 .tm-time.tm-break{color:#6E9A5F}
 .tm-sub{text-align:center;font-size:13px;font-weight:700;color:var(--mut);min-height:20px}
 .tm-presets{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
