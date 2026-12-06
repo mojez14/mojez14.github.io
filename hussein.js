@@ -58,27 +58,77 @@ var CSS='\
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var AR_D=/[\u064B-\u065F\u0670\u0640]/g;
 function norm(s){return String(s).toLowerCase().replace(AR_D,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632})}
-var STOP=/^(the|and|of|in|is|are|to|a|an|for|with|on|by|or|as|at|from|that|this|it|be|can|which|what|how|ما|هو|هي|من|في|على|الي|ان|عن|مع|ايه|اي|ازاي|يعني|لو|او|هل|كل|ده|دي|دا|لما|امتي|فين)$/;
+var STOP=/^(the|and|of|in|is|are|to|a|an|for|with|on|by|or|as|at|from|that|this|it|be|can|which|what|how|about|does|do|why|when|where|ما|هو|هي|من|في|على|الي|ان|عن|مع|ايه|اي|ازاي|يعني|لو|او|هل|كل|ده|دي|دا|لما|امتي|فين|ليه|لماذا|كيف|اشرح|اشرحلي|وضح|وضحلي|قولي|قولى|عايز|عاوز|ممكن|اذكر|عدد|تعريف|معني|فرق|الفرق|بين|بتاع|ام|دلوقتي|كمان|تاني)$/;
+function stem(w){
+ if(/[\u0621-\u064A]/.test(w)){
+  if(w.length>3&&w.slice(0,2)=='ال')w=w.slice(2);
+  else if(w.length>4&&/^[وبلفك]/.test(w)&&w.slice(1,3)=='ال')w=w.slice(3);
+  if(w.length>5&&/(ات|ون|ين|ان|ها|هم|هن)$/.test(w))w=w.slice(0,-2);
+  if(w.length>4&&/ه$/.test(w))w=w.slice(0,-1);
+  if(w.length>4&&/ي$/.test(w))w=w.slice(0,-1);
+ }else{
+  if(w.length>4)w=w.replace(/(ies|es|s|ing|ed)$/,function(m){return m=='ies'?'y':''});
+  if(w.length>5&&/ly$/.test(w))w=w.slice(0,-2);
+ }
+ return w}
 function toks(s){var o=[];norm(s).split(/[^a-z0-9\u0621-\u064A]+/).forEach(function(w){
  if(!w)return;
- if(/[\u0621-\u064A]/.test(w)){if(w.length>3&&w.slice(0,2)=='ال')w=w.slice(2);if(w.length>3&&/^[وبلفك]/.test(w)&&w.slice(1,3)=='ال')w=w.slice(3)}
- else{if(w.length>4)w=w.replace(/(ies|es|s|ing|ed)$/,function(m){return m=='ies'?'y':''})}
+ w=stem(w);
  if(w.length>1&&!STOP.test(w))o.push(w)});return o}
-function load(){if(idxP)return idxP;idxP=Promise.all(['books-index.json','lectures-index.json'].map(function(u){return fetch(u+'?v='+VER).then(function(r){return r.json()}).catch(function(){return null})})).then(function(os){if(!os[0])throw new Error('idx');var j=[];os.forEach(function(o,n){if(o)o.c.forEach(function(r){var b=o.books[r[0]];j.push({s:b.s,b:b.b,f:b.f,p:r[1],t:r[2],u:n?1:0})})});
- var df={},N=j.length,tot=0;
- j.forEach(function(c){c._t=toks(c.t);tot+=c._t.length;var tf={};c._t.forEach(function(w){tf[w]=(tf[w]||0)+1});c._tf=tf;Object.keys(tf).forEach(function(w){df[w]=(df[w]||0)+1})});
- idx={docs:j,df:df,avg:tot/N,N:N};return idx});return idxP}
-var SUBJKW=[[/anatomy|تشريح|اناتومي|انatom/,'anatomy'],[/biophysic|فيزياء|بيوفيزي/,'biophysics'],[/chemist|كيمياء|كيميا/,'general-chemistry'],[/terminolog|مصطلح/,'terminology']];
+var GLOS=[['muscle','عضلة'],['cell','خلية'],['tissue','نسيج'],['membrane','غشاء'],['nucleus','نواة'],['cytoplasm','سيتوبلازم'],['mitochondria','ميتوكوندريا'],['ribosome','رايبوسوم'],['blood','دم'],['nerve','عصب'],['artery','شريان'],['vein','وريد'],['heart','قلب'],['bone','عظمة'],['joint','مفصل'],['skin','جلد'],['liver','كبد'],['kidney','كلية'],['lung','رئة'],['stomach','معدة'],['intestine','أمعاء'],['gland','غدة'],['hormone','هرمون'],['brain','مخ'],['spinal cord','حبل شوكي'],['embryology','أجنة'],['anatomy','تشريح'],['histology','أنسجة'],['cytology','خلايا'],['classification','تصنيف'],['photosynthesis','تمثيل ضوئي'],['respiration','تنفس'],['mitosis','انقسام'],['gene','جين'],['protein','بروتين'],['enzyme','إنزيم'],['acid','حمض'],['solution','محلول'],['atom','ذرة'],['molecule','جزيء'],['energy','طاقة'],['matter','مادة'],['reaction','تفاعل'],['skeletal','هيكلي'],['smooth','ملساء'],['cardiac','قلبية'],['epithelial','طلايي'],['connective','ضام'],['nervous','عصبي'],['dorsal','ظهري'],['ventral','بطني'],['cranial','جمجمي'],['caudal','ذيلي'],['proximal','قريب'],['distal','بعيد'],['median','منصف'],['lateral','جانبي'],['medial','إنسي'],['superior','علوي'],['inferior','سفلي'],['homeostasis','اتزان داخلي'],['digestive','هضمي'],['classification','تصنيف'],['kingdom','مملكة'],['phylum','شعبة'],['species','نوع'],['vertebra','فقرة'],['skull','جمجمة'],['rib','ضلع'],['pelvis','حوض'],['limb','طرف'],['thorax','صدر'],['abdomen','بطن'],['neck','رقبة'],['muscular','عضلي'],['skeletal system','هيكل عظمي'],['embryo','جنين'],['fertilization','إخصاب'],['chromosome','كروموسوم'],['mutation','طفرة'],['hormone','هرمون'],['secretion','إفراز'],['absorption','امتصاص'],['excretion','إخراج'],['growth','نمو'],['movement','حركة'],['support','دعامة']];
+var GEN=/^(function|functions|functional|structure|structures|types|type|layers|layer|parts|part|وظيف|وظائف|تركيب|انواع|نوع|طبقات|طبق|اجزاء|جزء|خصائص|صفات|تعريف|مقارنه|مقارنة|يعني|معني)$/;
+function glAdd(m,a,b){var A=toks(a),B=toks(b);if(!A.length||!B.length)return;for(var i=0;i<A.length;i++)if(GEN.test(A[i]))return;for(var j=0;j<B.length;j++)if(GEN.test(B[j]))return;for(var i2=0;i2<A.length;i2++)for(var j2=0;j2<B.length;j2++){var x=A[i2],y=B[j2];if(x==y)continue;if(!m[x])m[x]={};if(!m[y])m[y]={};m[x][y]=1;m[y][x]=1}}
+
+function load(){if(idxP)return idxP;idxP=Promise.all(['books-index.json','lectures-index.json','revision.json'].map(function(u){return fetch(u+'?v='+VER).then(function(r){return r.json()}).catch(function(){return null})})).then(function(os){if(!os[0])throw new Error('idx');
+ var j=[],gl={},pairs=[];
+ [os[0],os[1]].forEach(function(o,n){if(!o||!o.c||!o.books)return;o.c.forEach(function(r){var b=o.books[r[0]];if(!b)return;j.push({s:b.s,b:b.b,f:b.f,p:r[1],t:r[2],u:n?1:0})})});
+ var rv=os[2]||{};
+ (rv.summaries||[]).forEach(function(sm){
+  (sm.terms||[]).forEach(function(p){if(p&&p[0]&&p[1])pairs.push([p[0],p[1]])});
+  (sm.sections||[]).forEach(function(sec){var tt=[sec.a||sec.t||''];(sec.pts||[]).forEach(function(p){if(p&&p[0])tt.push(p[0]);if(p&&p[1])tt.push(p[1])});
+   j.push({s:sm.subject,b:sm.title,f:'sum',p:sec.a||sec.t||'',k:'sum',t:tt.join('\n')})})});
+ (rv.mindmaps||[]).forEach(function(m){(function walk(n,path){if(!n)return;var lab=n.a||n.t||'';var np=path?(lab?path+' › '+lab:path):lab;
+   var tx=[n.a||'',n.t||'',n.da||'',n.d||''];(n.c||[]).forEach(function(c){tx.push(c.a||'');tx.push(c.t||'');tx.push(c.da||'');tx.push(c.d||'')});
+   var body=tx.filter(Boolean).join('\n');
+   if(body)j.push({s:m.subject,b:m.title,f:'map',p:String(np).slice(0,90),k:'map',t:body});
+   (n.c||[]).forEach(function(c){walk(c,np)})})(m.tree,'')});
+ (rv.quizzes||[]).forEach(function(qz){(qz.questions||[]).forEach(function(q){
+   var tx=[q.q||'',(q.o||[]).join(' | '),q.ex||'',q.ea||''].filter(Boolean).join('\n');
+   if(tx)j.push({s:qz.subject,b:qz.title,f:'quiz',p:q.n?('سؤال '+q.n):'',k:'quiz',t:tx})})});
+ GLOS.forEach(function(p){pairs.push(p)});
+ pairs.forEach(function(p){glAdd(gl,p[0],p[1])});
+ var df={},pre={},N=j.length,tot=0;
+ j.forEach(function(c){c._t=toks(c.t);tot+=c._t.length;var tf={};c._t.forEach(function(w){tf[w]=(tf[w]||0)+1;if(w.length>3){var k4=w.slice(0,4);if(!pre[k4])pre[k4]=[];if(pre[k4].length<40&&pre[k4].indexOf(w)<0)pre[k4].push(w)}});c._tf=tf;Object.keys(tf).forEach(function(w){df[w]=(df[w]||0)+1})});
+ idx={docs:j,df:df,pre:pre,gl:gl,avg:tot/N,N:N};return idx});return idxP}
+
+var SUBJKW=[[/anatomy|تشريح|اناتومي/,'anatomy'],[/histolog|هيستولوج|انسج|أنسج/,'histology'],[/biolog|بيولوج|احياء|أحياء/,'biology'],[/biophysic|فيزياء|بيوفيزي/,'biophysics'],[/chemist|كيمياء|كيميا/,'general-chemistry'],[/terminolog|مصطلح/,'terminology']];
 function subjOf(s){var x=norm(s);for(var i=0;i<SUBJKW.length;i++)if(SUBJKW[i][0].test(x))return SUBJKW[i][1];return null}
 function pageSubj(){var p=location.pathname||'';for(var i=0;i<SUBJKW.length;i++)if(p.indexOf(SUBJKW[i][1])>=0)return SUBJKW[i][1];return null}
-function search(q,n){var qt=toks(q),k1=1.4,b=.75,sc=[],sb=subjOf(q),pb=sb?null:pageSubj();
- idx.docs.forEach(function(c){var s=0,L=c._t.length||1;
-  qt.forEach(function(w){var f=c._tf[w];if(!f)return;var d=idx.df[w],idf=Math.log(1+(idx.N-d+.5)/(d+.5));s+=idf*(f*(k1+1))/(f+k1*(1-b+b*L/idx.avg))});
-  if(s>0){if(sb&&c.s==sb)s*=2.2;else if(pb&&c.s==pb)s*=1.4;sc.push([s,c])}});
+function dup(o,c){for(var i=0;i<o.length;i++){var d=o[i];if(d.b==c.b&&d.k&&d.k==c.k&&(String(d.p).indexOf(String(c.p))==0||String(c.p).indexOf(String(d.p))==0))return true}return false}
+function search(q,n,mins){var qt=toks(q),k1=1.4,b=.75,sc=[],sb=subjOf(q),pb=sb?null:pageSubj(),W={},keys,lim=mins==null?2.5:mins,nk=1;
+ qt.forEach(function(w){W[w]=1});
+ qt.forEach(function(w){var g=idx.gl[w];if(!g)return;for(var x in g)if(!(x in W))W[x]=.75});
+ qt.forEach(function(w){if(idx.df[w])return;if(w.length<4)return;var cs=idx.pre[w.slice(0,4)];if(!cs)return;var k=0;
+  for(var i=0;i<cs.length&&k<8;i++){var x=cs[i];if(!(x in W)){W[x]=.6;k++}}});
+ keys=Object.keys(W);nk=keys.length||1;
+ idx.docs.forEach(function(c){var s=0,L=Math.max(c._t.length,60),mt=0;
+  for(var i=0;i<keys.length;i++){var w=keys[i],f=c._tf[w];if(!f)continue;mt+=W[w];var d=idx.df[w]||0,idf=Math.log(1+(idx.N-d+.5)/(d+.5));s+=W[w]*idf*(f*(k1+1))/(f+k1*(1-b+b*L/idx.avg))}
+  if(s<=0)return;
+  s*=.4+.6*(mt/nk);
+  if(sb&&c.s==sb)s*=2.2;else if(pb&&c.s==pb)s*=1.4;
+  if(c.k==='quiz')s*=.85;
+  sc.push([s,c])});
  sc.sort(function(a,b){return b[0]-a[0]});
- return sc.slice(0,n).filter(function(x){return x[0]>=3}).map(function(x){return x[1]})}
+ var out=[];
+ for(var i=0;i<sc.length&&out.length<n;i++){if(sc[i][0]<lim)break;if(dup(out,sc[i][1]))continue;out.push(sc[i][1])}
+ if(out.length<2){for(var j=0;j<sc.length&&out.length<n;j++){if(sc[j][0]<1.2)break;if(out.indexOf(sc[j][1])>=0)continue;
+  var cc=sc[j][1],bad=false;for(var k2=0;k2<out.length;k2++)if(out[k2].b==cc.b&&out[k2].k&&out[k2].k==cc.k)bad=true;if(bad)continue;out.push(cc)}}
+ return out}
+function pick(qq,n){return search(qq,n,2.5)}
+function ttl(c){return c.k?(c.b+' — '+c.p):(c.b+' ('+(/\.pptx$/.test(c.f)?T.sl:T.pg)+' '+c.p+')')}
+
 function win(c,qt,n){var t=c.t;if(t.length<=n)return t;var nt=norm(t),best=0,bi=0;
- for(var i=0;i<=t.length-n;i+=150){var seg=nt.slice(i,i+n),h=0;qt.forEach(function(w){if(seg.indexOf(w)>=0)h++});if(h>best){best=h;bi=i}}
+ for(var i=0;i<=t.length-n;i+=150){var seg=nt.slice(i,i+n),h=0;qt.forEach(function(w){if(seg.indexOf(w)>=0)h+=(idx&&idx.df[w])?Math.log(1+(idx.N-idx.df[w]+.5)/(idx.df[w]+.5)):.5});if(h>best){best=h;bi=i}}
  return t.slice(bi,bi+n)}
 function post(body){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},12000);
  return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal}).then(function(r){clearTimeout(tm);return r.json().catch(function(){return{ok:false,error:'fail'}})}).catch(function(){clearTimeout(tm);return{ok:false,error:'net'}})}
@@ -132,17 +182,17 @@ function ask(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
  add('u',q);var wait=add('a',T.wait),live=el('span','');
  load().then(function(){return post({q:q,kw:1,id:DID})}).then(function(k){
   if(!k.ok&&(k.error=='limit')){return {r:k,ctx:[]}}
-  var qq=q+' '+(k.ok&&k.kw||''),ctx=search(qq,3),qt=toks(qq);
+  var qq=q+' '+(k.ok&&k.kw||''),ctx=pick(qq,5),qt=toks(qq);
   var SN='';try{SN=localStorage.getItem('briefy-name')||''}catch(e){}
- var body={q:q,nm:SN,who:GIRL?'g':'b',lang:EN?'en':'ar',stream:1,ctx:ctx.map(function(c){return{title:c.b+' ('+(/\.pptx$/.test(c.f)?T.sl:T.pg)+' '+c.p+')',text:win(c,qt,1800)}}),hist:hist.slice(-2),id:DID};
+ var body={q:q,nm:SN,who:GIRL?'g':'b',lang:EN?'en':'ar',stream:1,ctx:ctx.map(function(c){return{title:ttl(c),text:win(c,qt,1400)}}),hist:hist.slice(-2),id:DID};
   return sse(body,function(raw){if(wait.firstChild){wait.textContent='';wait.appendChild(live)}live.textContent=show(raw);log.scrollTop=log.scrollHeight}).then(function(r){if(r.error==='fallback')return postPlain(body).then(function(p){return{r:p,ctx:ctx}});return{r:r,ctx:ctx}})}).then(function(o){
   busy=false;go.disabled=left!==null&&left<=0;window.__hsLast=o;
   var r=o.r||{};if(r.left!=null)setLeft(r.left);
   if(!r.ok||!r.answer){showErr(wait,r.error,q);return}
   var a=r.answer,mm=/SRC:\s*(\d+)/i.exec(a),ci=mm?+mm[1]:0,clean=show(a).trim(),src='';
-  if(ci>=1&&ci<=o.ctx.length){var cc=o.ctx[ci-1];if(cc)src=cc.b+' — '+(/\.pptx$/.test(cc.f)?T.sl:T.pg)+' '+cc.p}
+  if(ci>=1&&ci<=o.ctx.length){var cc=o.ctx[ci-1];if(cc)src=ttl(cc)}
   wait.textContent='';wait.appendChild(document.createTextNode(clean));
-  if(src)wait.appendChild(el('div','hs-src1',src));
+  if(src)wait.appendChild(el('div','hs-src1',src));else if(clean.length>=120)wait.appendChild(el('div','hs-note',T.gen));
   hist.push({role:'user',content:q},{role:'assistant',content:clean});log.scrollTop=log.scrollHeight;
   }).catch(function(e){busy=false;go.disabled=left!==null&&left<=0;wait.textContent=T.fail;window.__hsErr=String(e&&e.message||e)})}
 function build(){
