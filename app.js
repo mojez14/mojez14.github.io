@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261208C64';window.__VER=VER;
+var VER='20261208C65';window.__VER=VER;
 var STR={
 en:{subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',cfH:'Or send a message',cfName:'Your name (optional)',cfReach:'How can I reach you?',cfReachPh:'Email, WhatsApp number or Instagram',cfSubj:'Subject',cfMsg:'Your message',cfSend:'Send',cfSending:'Sending…',cfOk:'Sent. Thank you, I will reply as soon as I can.',cfBad:'Fill in how to reach you and your message.',cfFail:'Could not send it. Please email me directly using the button above.',cfAns:'I answer as soon as I can.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',figures:'Drawings',figure:'Figure',figOpen:'Open drawings',figBack:'Back to revision',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',timer:'Timer',tmTitle:'Study timer',tmStreakLine:'Work 30 min a day to start a streak',tmStart:'START',tmPause:'PAUSE',tmResume:'RESUME',tmReset:'RESET',tmFocus:'FOCUS',tmBreak:'BREAK',tmIdle:'READY',tmSess:'Sessions today',tmStreak:'Streak',tmDays:'days',tmPreview:'PREVIEW ONLY',tmNice:'NICE',tmCustom:'min…',tmSet:'SET',tmDone:'DONE!',tmGame:'Game',tmOffer:'Break started',search:'Search',srchPh:'Search lectures, maps, summaries…',srchNone:'No results. Try other words.',srchMap:'MAP',srchSum:'SUMMARY',srchTerm:'TERM'},
 ar:{subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',cfH:'أو ابعتلي رسالة',cfName:'اسمك (اختياري)',cfReach:['أرد عليك إزاي؟','أرد عليكي إزاي؟'],cfReachPh:'إيميل أو رقم واتساب أو إنستجرام',cfSubj:'الموضوع',cfMsg:['رسالتك','رسالتك'],cfSend:'ابعت',cfSending:'جاري الإرسال…',cfOk:'اتبعتت. شكراً ليك، هرد عليك في أقرب وقت أقدر عليه.',cfBad:['اكتب طريقة أرد بيها عليك ورسالتك.','اكتبي طريقة أرد بيها عليكي ورسالتك.'],cfFail:'مقدرناش نبعتها. ابعتلي إيميل مباشرة من الزرار اللي فوق.',cfAns:'بردّ في أقرب وقت أقدر عليه.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',figures:'الرسومات',figure:'رسمة',figOpen:['افتح الرسومات','افتحي الرسومات'],figBack:'رجوع لصفحة المراجعة',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],timer:'مؤقت',tmTitle:'مؤقت المذاكرة',tmStreakLine:'ذاكر ٣٠ دقيقة النهاردة عشان تبدأ سلسلة',tmStart:'ابدأ',tmPause:'وقفة',tmResume:'كمّل',tmReset:'من الأول',tmFocus:'مذاكرة',tmBreak:'بريك',tmIdle:'جاهز؟',tmSess:'جلسات النهاردة',tmStreak:'سلسلة',tmDays:'يوم',tmPreview:'بريفيو بس',tmNice:'جميل',tmCustom:'دقايق…',tmSet:'ظبط',tmDone:'خلصت!',tmGame:'اللعبة',tmOffer:'البريك بدأ',search:'دوّر',srchPh:'دوّر في المحاضرات والخرايط والملخصات…',srchNone:'مفيش نتايج. جرّب كلمات تانية.',srchMap:'خريطة',srchSum:'ملخص',srchTerm:'مصطلح'}};
@@ -8,7 +8,12 @@ function getLang(){try{return localStorage.getItem('briefy-lang')||'ar'}catch(x)
 var L=getLang();
 var ARNAME=(L==='ar'?'مُوجز':'Mojez');
 var ARNAME_TAG=(L==='ar'?'مذكرات بيطري السادات الأهلية | أسئلة أناتومي وهستولوجي':'Vet med notes & anatomy/histology Q&A');
-window.setLang=function(l){if(l===L)return;try{localStorage.setItem('briefy-lang',l)}catch(x){}try{TMR.flush()}catch(x){}location.reload()};
+window.setLang=function(l){if(l===L||(l!=='ar'&&l!=='en'))return;try{localStorage.setItem('briefy-lang',l)}catch(x){}try{TMR.flush()}catch(x){}
+ L=l;ARNAME=(L==='ar'?'مُوجز':'Mojez');ARNAME_TAG=(L==='ar'?'مذكرات بيطري السادات الأهلية | أسئلة أناتومي وهستولوجي':'Vet med notes & anatomy/histology Q&A');
+ document.documentElement.lang=L==='ar'?'ar':'en';document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ try{shell()}catch(x){}
+ var sy=window.pageYOffset||0;route(true);try{window.scrollTo(0,sy)}catch(x){}
+ try{TMR.relang()}catch(x){}};
 document.documentElement.lang=L==='ar'?'ar':'en';
 document.documentElement.dir=L==='ar'?'rtl':'ltr';
 function gF(){return visitorGender()==='g'?1:0}
@@ -325,9 +330,9 @@ IC.t='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 function lseg(){var A=(L==='ar'?' on':''),E=(L==='en'?' on':'');return '<span class="lsw">'+'<button type="button" class="lsw-b'+A+'" onclick="setLang(\'ar\')" aria-label="العربية" title="العربية">A</button>'+'<button type="button" class="lsw-b'+E+'" onclick="setLang(\'en\')" aria-label="English" title="English">E</button>'+'</span>'}
 var TH=(function(){
  var K='mojez-theme',N1=19,N2=6,iv0=null;
- function mode(){try{var m=localStorage.getItem(K);return m==='light'||m==='dark'?m:'auto'}catch(x){return 'auto'}}
+ function mode(){try{return localStorage.getItem(K)==='dark'?'dark':'light'}catch(x){return 'light'}}
  function night(){var h=new Date().getHours();return h>=N1||h<N2}
- function eff(){var m=mode();return m==='auto'?(night()?'dark':'light'):m}
+ function eff(){return mode()}
  function paint(){
   var e0=eff();document.documentElement.setAttribute('data-theme',e0);
   var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',e0==='dark'?'#0B1618':'#184E4E');
@@ -335,17 +340,16 @@ var TH=(function(){
   [].forEach.call(document.querySelectorAll('.tsw-b'),function(b){var on=b.getAttribute('data-th')===m0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
   return e0}
  function set(m){try{localStorage.setItem(K,m)}catch(x){}paint()}
- function start(){paint();if(iv0)clearInterval(iv0);iv0=setInterval(function(){if(mode()==='auto'&&document.documentElement.getAttribute('data-theme')!==eff())paint()},60000)}
+ function start(){try{if(localStorage.getItem(K)==='auto')localStorage.setItem(K,'light')}catch(x){}paint()}
  return {mode:mode,eff:eff,set:set,paint:paint,start:start};
 })();
 function tsw(){
  var m=TH.mode(),ar=L==='ar';
  return '<span class="tsw" role="group" aria-label="'+(ar?'وضع الإضاءة':'Light mode')+'">'+
-  '<button type="button" class="tsw-b'+(m==='auto'?' on':'')+'" data-th="auto" aria-pressed="'+(m==='auto')+'" title="'+(ar?'تلقائي حسب الساعة':'Auto by the clock')+'">&#9680;</button>'+
   '<button type="button" class="tsw-b'+(m==='light'?' on':'')+'" data-th="light" aria-pressed="'+(m==='light')+'" title="'+(ar?'نهاري':'Light')+'">&#9728;</button>'+
   '<button type="button" class="tsw-b'+(m==='dark'?' on':'')+'" data-th="dark" aria-pressed="'+(m==='dark')+'" title="'+(ar?'ليلي':'Dark')+'">&#9790;</button></span>'}
 function shell(){
- var old=document.querySelector('header.top');
+ var old=document.querySelector('header.top')||document.querySelector('header.hd');
  var hd=document.createElement('header');hd.className='hd';
  var MENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
  var ML=(L==='ar'?'القائمة':'Menu');
@@ -364,7 +368,7 @@ function shell(){
  if(!window.__thBound){window.__thBound=1;document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.tsw-b[data-th]'):null;if(!b)return;TH.set(b.getAttribute('data-th'))},true)}
  TH.start();
  var f=document.getElementById('foot');f.className='ft';f.innerHTML='<span class="tag t-lime">MOJEZ</span>'}
-function route(){
+function route(keep){
  var raw=(location.hash||'#/').slice(2);var qi=raw.indexOf('?');if(qi>-1)raw=raw.slice(0,qi);
  var h=raw.split('/'),r=h[0]||'home',html;
  if(r==='revision'&&!C.revision){loadRev(function(){route()});return}
@@ -377,9 +381,9 @@ function route(){
  else if(r==='contact')html=contact();
  else if(r==='timer')html=timerview();
  else html=home();
- app.innerHTML=html;window.scrollTo(0,0);
+ app.innerHTML=html;if(!keep)window.scrollTo(0,0);
  if(r==='revision'&&h[2]&&h[3])anchorRev(decodeURIComponent(h[3]));
- if(r==='timer')TMR.mount();else TMR.unmount();
+ if(r==='timer')TMR.mount(keep);else TMR.unmount();
  var act=r==='s'?'subjects':r;
  [].forEach.call(document.querySelectorAll('[data-r]'),function(a){a.classList.toggle('on',a.getAttribute('data-r')===act)});
  var s0=sub(h[1]);
@@ -690,8 +694,9 @@ var TMR=(function(){
  function restoreRoom(){var v='';try{v=localStorage.getItem('mojez-room-v1')||''}catch(x){}if(!v&&!/[?&]r=[A-Za-z0-9]{8}/.test(location.hash||''))return;withRoom(function(){window.MojezRoom.restore()})}
  function openSongs(){if(window.MojezRoom)window.MojezRoom.close();loadSongs(function(err){if(err||!window.SongsPlayer)return;window.SongsPlayer.open({lang:L})})}
  function closeGame(){var o=document.getElementById('tm-offer');if(o&&o.parentNode)o.parentNode.removeChild(o)}
- function mount(){
-  load();paint();histPaint();XM.mount(el('xmas'));
+ function mount(re){
+  if(re){try{XM.unmount()}catch(x){}}else load();
+  paint();histPaint();XM.mount(el('xmas'));
   function subjLabel(){var b0=el('tm-subjv');if(b0){var v0=curSubj();b0.textContent=v0?subjName(v0):(L==='ar'?'بدون مادة':'No subject')}}
   subjLabel();
   [].forEach.call(document.querySelectorAll('.tm-opt'),function(o){o.addEventListener('click',function(){
@@ -706,7 +711,7 @@ var TMR=(function(){
   try{nfSync(true)}catch(x){}
   var sb=el('tm-songs');if(sb)sb.addEventListener('click',openSongs);
   var rb=el('tm-room');if(rb)rb.addEventListener('click',openRoom);
-  restoreRoom();
+  if(!re)restoreRoom();else{try{if(window.MojezRoom&&window.MojezRoom.refresh)window.MojezRoom.refresh()}catch(x){}}
   [].forEach.call(document.querySelectorAll('.tm-preset'),function(b){b.classList.toggle('on',+b.getAttribute('data-m')===settings().min);
    b.addEventListener('click',function(){var m=+b.getAttribute('data-m');saveSettings(m);if(run.phase==='idle'){run.dur=m*60e3;run.remain=m*60e3}[].forEach.call(document.querySelectorAll('.tm-preset'),function(x){x.classList.toggle('on',x===b)});save();paint()})});
   var ci=el('tm-custom'),cs=el('tm-cset');
@@ -724,6 +729,7 @@ var TMR=(function(){
    if(/[?&]add=5/.test(q)){addTime(5*60e3);try{history.replaceState(null,'','#/timer')}catch(x){}}
    else if(/[?&]act=pause/.test(q)){togglePause();try{history.replaceState(null,'','#/timer')}catch(x){}}}catch(x){}
   if(iv)clearInterval(iv);iv=setInterval(tick,250);
+  document.removeEventListener('visibilitychange',tmVisSave);window.removeEventListener('beforeunload',tmVisSave);
   document.addEventListener('visibilitychange',tmVisSave);window.addEventListener('beforeunload',tmVisSave)}
  function tmVisSave(){if(st){if(run.phase==='focus'&&run.startAt&&run.endAt===0){}save()}try{if(!document.hidden)nfSync(true)}catch(x){}}
  function unmount(){XM.unmount();closeGame();try{nfClose()}catch(x){}if(window.SongsPlayer)window.SongsPlayer.close();if(window.MojezRoom)window.MojezRoom.close();if(iv){clearInterval(iv);iv=null}if(st)save();document.removeEventListener('visibilitychange',tmVisSave);window.removeEventListener('beforeunload',tmVisSave)}
@@ -731,7 +737,7 @@ var TMR=(function(){
  function apply(x){if(!st||!x||!x.run)return;var r=x.run;if(!r.phase)return;run={phase:r.phase,dur:+r.dur||run.dur,remain:+r.remain||0,endAt:+r.endAt||0,startAt:+r.startAt||0};
   if(x.min&&run.phase==='idle'){saveSettings(x.min);[].forEach.call(document.querySelectorAll('.tm-preset'),function(b){b.classList.toggle('on',+b.getAttribute('data-m')===x.min)})}
   var c0=chg;chg=null;save();chg=c0;paint()}
- return {flush:function(){try{if(st)save()}catch(x){}},mount:mount,unmount:unmount,settings:settings,snapshot:snapshot,apply:apply,onchange:function(f){chg=f},addTime:addTime,togglePause:togglePause}})();
+ return {flush:function(){try{if(st)save()}catch(x){}},relang:function(){try{nfSync(true)}catch(x){}},mount:mount,unmount:unmount,settings:settings,snapshot:snapshot,apply:apply,onchange:function(f){chg=f},addTime:addTime,togglePause:togglePause}})();
 /* ---- winter: snow over the whole timer page, shoveller at the end of it, tap him and he reacts ---- */
 var XM=(function(){
  var cv=null,ctx=null,raf=0,fl=[],bu=[],W=1,H=1,dpr=1,last=0,acc=0,live=false,reduced=false,on=false,hitEl=null,hitFn=null,ac=null;

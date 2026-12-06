@@ -879,3 +879,4 @@ html[data-theme=dark] .xmas-arm-o,html[data-theme=dark] .xmas-handle-o{stroke:#0
 html[data-theme=dark] svg.fig path{fill:#EDE3C8}
 html[data-theme=dark] .hs-av{background:#1F3C38}
 html[data-theme=dark] .hs-av svg path{fill:#EDE3C8}
+html[data-theme=dark] .greet svg.fig{display:none}

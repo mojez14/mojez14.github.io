@@ -745,5 +745,5 @@ function restore(){
  else{isMain=false;busy=true;joined=true;connectGuest(true,0)}}
 
 window.addEventListener('pagehide',function(){stopMic(true)});
-window.MojezRoom={init:init,open:open,close:close,isOpen:isOpen,restore:restore,isJoined:function(){return joined}};
+window.MojezRoom={refresh:function(){try{dot()}catch(e){}},init:init,open:open,close:close,isOpen:isOpen,restore:restore,isJoined:function(){return joined}};
 })();
