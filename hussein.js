@@ -225,7 +225,7 @@ function askNow(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
    showErr(wait,r.error,q);return}
   var a=r.answer,mm=/SRC:\s*\[?\s*(\d+)\s*\]?/i.exec(a),ci=mm?+mm[1]:0,clean=show(a).trim(),src='',cc=null,isGen=/^(من معلومات عامة|From general knowledge)/i.test(String(a||'').trim());
   if(ci>=1&&ci<=o.ctx.length)cc=o.ctx[ci-1];
-  var qs=subjOf(qq)||pageSubj(),ms='',mc=0,sm={};
+  var qs=subjOf(q)||pageSubj(),ms='',mc=0,sm={};
   if(!qs&&o.ctx)o.ctx.forEach(function(c){if(c&&c.s){sm[c.s]=(sm[c.s]||0)+1;if(sm[c.s]>mc){mc=sm[c.s];ms=c.s}}});
   var want=qs||ms;
   if(cc&&want&&cc.s&&cc.s!==want)cc=null;
