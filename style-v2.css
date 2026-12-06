@@ -701,7 +701,7 @@ html,body,*,a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 .xmas-trunk{fill:#8A5A3B;stroke:#184E4E;stroke-width:2.5}
 .xmas-leaf{stroke:#184E4E;stroke-width:2.5;stroke-linejoin:round}
 .xmas-leaf.l1{fill:#5F8C55}.xmas-leaf.l2{fill:#6E9A5F}.xmas-leaf.l3{fill:#82A970}
-.xmas-star{fill:#F2C94C;stroke:#184E4E;stroke-width:2.2;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 50%;animation:xmasTw 2.4s ease-in-out infinite}
+.xmas-star{fill:#F2C94C;stroke:#184E4E;stroke-width:2.2;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 50%}
 .xmas-orn{stroke:#184E4E;stroke-width:1.8}
 .xmas-orn.o1{fill:#D95F4B}.xmas-orn.o2{fill:#F2C94C}.xmas-orn.o3{fill:#D97BA8}
 .xmas-orn.o4{fill:#5B8DEF}.xmas-orn.o5{fill:#F2C94C}
@@ -727,11 +727,17 @@ html,body,*,a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 .xmas-flake{fill:#FFFFFF;stroke:#184E4E;stroke-width:1.1;opacity:.85}
 .xmas-hand{fill:#E8B88A;stroke:#184E4E;stroke-width:2}
 .xmas-puff{fill:#FFFDF8;stroke:#184E4E;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
-.xmas-guy{transform-box:fill-box;transform-origin:50% 100%;animation:xmasBob 2.8s ease-in-out infinite}
-.xmas-shovel-g{transform-box:fill-box;transform-origin:6% 18%;animation:xmasPush 2.8s ease-in-out infinite}
-.xmas-puff.p1{animation:xmasPuff 2.8s ease-out .15s infinite}
-.xmas-puff.p2{animation:xmasPuff 2.8s ease-out .75s infinite}
-.xmas-puff.p3{animation:xmasPuff 2.8s ease-out 1.35s infinite}
+.xmas-guy{transform-box:fill-box;transform-origin:50% 100%}
+.xmas-shovel-g{transform-box:fill-box;transform-origin:6% 18%}
+/* the site switches all CSS animation off for calm; the winter scene is the one exception, and only when motion is welcome */
+@media(prefers-reduced-motion:no-preference){
+.xmas .xmas-guy{animation:xmasBob 2.8s ease-in-out infinite!important}
+.xmas .xmas-shovel-g{animation:xmasPush 2.8s ease-in-out infinite!important}
+.xmas .xmas-star{animation:xmasTw 2.4s ease-in-out infinite!important}
+.xmas .xmas-puff.p1{animation:xmasPuff 2.8s ease-out .15s infinite!important}
+.xmas .xmas-puff.p2{animation:xmasPuff 2.8s ease-out .75s infinite!important}
+.xmas .xmas-puff.p3{animation:xmasPuff 2.8s ease-out 1.35s infinite!important}
+}
 @keyframes xmasBob{0%,100%{transform:translateY(0) rotate(-3deg)}45%{transform:translateY(-1.5px) rotate(-5deg)}72%{transform:translateY(0) rotate(-3.6deg)}}
 @keyframes xmasPush{0%,100%{transform:rotate(0)}45%{transform:rotate(-7deg)}70%{transform:rotate(-2deg)}}
 @keyframes xmasTw{0%,100%{opacity:1}50%{opacity:.45}}
