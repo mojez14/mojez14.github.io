@@ -2,7 +2,9 @@
  {
   "file": "songs/07.mp3",
   "title": "اتنين بليل",
-  "artist": "ليجي سي"
+  "artist": "ليجي سي",
+  "title_en": "2 AM",
+  "artist_en": "Lege-Cy"
  },
  {
   "file": "songs/09.mp3",
@@ -19,16 +21,22 @@
  {
   "file": "songs/12.mp3",
   "title": "يارتني",
-  "artist": "محمد عبدالوهاب"
+  "artist": "محمد عبدالوهاب",
+  "title_en": "Ya Retni",
+  "artist_en": "Mohamed Abdel Wahab"
  },
  {
   "file": "songs/14.mp3",
   "title": "ليالينا",
-  "artist": "توليت"
+  "artist": "توليت",
+  "title_en": "Layalina",
+  "artist_en": "TUL8TE"
  },
  {
   "file": "songs/15.mp3",
   "title": "اماره",
-  "artist": "ليجي سي"
+  "artist": "ليجي سي",
+  "title_en": "Amara",
+  "artist_en": "Lege-Cy"
  }
 ]
