@@ -2,7 +2,7 @@
 (function(){
 var au=null,cur=null,built=[],mine=[],seq=0,curUrl=null,ov=null,els=null;
 var KVOL='mojez-vol',KTRK='mojez-song';
-function lang(){try{if(localStorage.getItem('briefy-lang')==='en')return 'en'}catch(e){}return 'ar'}
+function lang(){try{if(localStorage.getItem('briefy-lang')==='ar')return 'ar'}catch(e){}return 'en'}
 function T(a,e){return lang()==='ar'?a:e}
 function nm(t){if(!t)return{title:'',artist:''};var en=lang()==='en';return{title:(en&&t.title_en)||t.title||'',artist:(en&&t.artist_en)||t.artist||''}}
 function showCur(){if(!els)return;if(!cur){setName('','');return}var n=nm(cur);setName(n.title,cur.kind==='u'?T('من تليفونك · التليفون التاني مش هيسمعها','From your phone · the other phone will not hear it'):n.artist)}

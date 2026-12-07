@@ -1,7 +1,7 @@
 /* two-phone room on the timer page: shared timer + shared track + song requests (PeerJS, vendored) */
 (function(){
 var TM=null,SP=null,ov=null,els=null;
-var L='ar';try{L=localStorage.getItem('briefy-lang')||'ar'}catch(e){}
+var L='en';try{L=localStorage.getItem('briefy-lang')==='ar'?'ar':'en'}catch(e){}
 function T(ar,en){return L==='ar'?ar:en}
 var KEY='mojez-room-v1';
 var rtype='public',cfg={songs:1,reqs:1,chat:1,mic:1,rec:1,img:1};

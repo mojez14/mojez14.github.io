@@ -2,7 +2,7 @@
 (function(){
 var API='https://mojez-api.vercel.app/hussein';
 var VER=(window.__VER||'x');
-var EN=false;try{EN=localStorage.getItem('briefy-lang')==='en'}catch(e){}
+var EN=true;try{var _lg=localStorage.getItem('briefy-lang');if(_lg)EN=(_lg!=='ar')}catch(e){}
 var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your question',send:'Send',
  hi:"Hi, I'm Hussein.",
  chips:['What are the levels of classification in biology?','What is epithelial tissue?','Explain the animal cell'],
@@ -247,7 +247,7 @@ function ask(q){var sb=subjOf(q)||pageSubj(),done=false;
  var tm=setTimeout(fire,5000);
  (sb?loadShard(sb):loadShards(SHALL)).then(function(){clearTimeout(tm);fire()},function(){clearTimeout(tm);fire()})}
 function build(){
- var st=el('style');st.textContent=CSS;document.head.appendChild(st);
+ var st0=document.getElementById('hs-css');if(st0&&st0.parentNode)st0.parentNode.removeChild(st0);var st=el('style');st.id='hs-css';st.textContent=CSS;document.head.appendChild(st);
  var fab=el('button',null,T.fab);fab.id='hs-fab';fab.type='button';fab.setAttribute('aria-label',T.open);
  var box=el('div');box.id='hs-box';box.setAttribute('role','dialog');box.dir=EN?'ltr':'rtl';box.setAttribute('aria-label',T.name);
  var h=el('div','hs-h');var tt=el('b','',T.name);tt.appendChild(el('small','',T.sub));
