@@ -999,3 +999,39 @@ html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
 .pf-t b{display:block;font-weight:800;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 .pf .hbox{font-size:17px;padding:1px 12px 3px}
 .pf-hint{margin:10px 0 0;font-size:12px;line-height:1.6;opacity:.6;text-align:center}
+
+/* practical files row on desktop: drag, wheel and arrows (phone swipe unchanged) */
+.pf-wrap{position:relative}
+.pf-nav{display:none}
+@media(min-width:761px){
+ .pf-wrap .pf-row{cursor:grab}
+ .pf-wrap .pf-row.pf-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+ .pf-nav{display:flex;position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(24,78,78,.16)}
+ .pf-nav:hover{background:var(--ink);color:var(--card)}
+ .pf-nav:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ .pf-nav[disabled]{opacity:.3;cursor:default;box-shadow:none}
+ .pf-nav[disabled]:hover{background:var(--card);color:var(--ink)}
+ .pf-prev{inset-inline-start:-8px}
+ .pf-next{inset-inline-end:-8px}
+}
+[dir="rtl"] .pf-nav svg{transform:scaleX(-1)}
+@media(min-width:761px){.pf-hint{display:none}}
+/* with a mouse the row scrolls freely: drag and wheel stay where you leave them,
+   and the arrows still land exactly on a card. Touch keeps its snap. */
+@media(min-width:761px){.pf-row{scroll-snap-type:none}}
+
+/* desktop home: greeting across the top, then the 3D model on the left with the
+   dates table beside it, then the practical files box full width, then the rest. */
+@media(min-width:961px){
+ .toprow{grid-template-columns:minmax(0,1fr) 330px;column-gap:22px;align-items:start}
+ .toprow>.greet{grid-column:1/-1;grid-row:1}
+ .toprow>.tops{grid-column:1;grid-row:2;margin-top:2px}
+ .toprow>.hero3d{grid-column:1;grid-row:3}
+ .toprow>.hero3d .h3d-w{height:400px}
+ .toprow>.cal{grid-column:2;grid-row:3}
+ .home-grid{grid-template-columns:1fr}
+ .hg-side{position:static;order:-1}
+ .pf-c{flex:0 0 330px}
+}
+/* phone: the dates card keeps the gap it had when it sat at the top of the side column */
+@media(max-width:960px){.toprow>.cal{margin-top:12px}.home-grid{margin-top:14px}}
