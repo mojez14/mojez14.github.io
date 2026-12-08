@@ -2,7 +2,8 @@
    Loaded only on the home page, after the page has finished loading, so it never
    blocks the first paint. Everything it needs is served from this repo. */
 (function(){
- var S={host:null,wrap:null,r:null,scene:null,cam:null,root:null,raf:0,last:0,yaw:-0.55,pitch:0.08,drag:0,px:0,py:0,idle:0,vis:1,dead:0,ro:null};
+ var BASEY=-0.55;
+ var S={host:null,wrap:null,r:null,scene:null,cam:null,root:null,raf:0,last:0,yaw:BASEY,pitch:0.08,drag:0,px:0,py:0,idle:0,vis:1,dead:0,ro:null,sway:0};
  var DRACO='vendor/three/draco/';
  function red(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
  function pick(){
@@ -49,7 +50,13 @@
   S.raf=requestAnimationFrame(loop);
   var dt=Math.min(.05,(ts-(S.last||ts))/1000);S.last=ts;
   if(!S.vis||document.hidden)return;
-  if(!red()&&!S.drag&&ts-S.idle>1800)S.yaw+=0.28*dt;
+  if(!red()&&!S.drag&&ts-S.idle>1800){
+   /* idle: a gentle sway around the front face, never a full turn. The user's own
+      drag is untouched and can still go all the way round. */
+   S.sway=(S.sway||0)+dt;
+   var tgt=BASEY+Math.sin(S.sway*0.45)*0.30;
+   S.yaw+=(tgt-S.yaw)*Math.min(1,dt*1.6);
+  }
   if(S.root){S.root.rotation.y=S.yaw;S.root.rotation.x=S.pitch}
   S.r.render(S.scene,S.cam);
  }
@@ -72,17 +79,22 @@
   S.host.classList.add('on');
   return true;
  }
- function fail(host){
+ function fail(host,why){
   if(!host)return;
+  try{if(why)host.setAttribute('data-why',why)}catch(x){}
+  /* no drawing and no notice: the card simply shrinks to its label row */
   host.classList.add('fail');
-  var im=host.querySelector('.h3d-fb');
-  if(im&&!im.getAttribute('src'))im.setAttribute('src',im.getAttribute('data-src')||'');
+ }
+ function canWebp(){
+  try{var c=document.createElement('canvas');c.width=1;c.height=1;return c.toDataURL('image/webp').indexOf('data:image/webp')===0}catch(e){return false}
  }
  function boot(){
   S.dead=0;
   var host=document.getElementById('hero3d');if(!host)return;
   if(host.getAttribute('data-on'))return;
   host.setAttribute('data-on','1');S.host=host;S.wrap=host.querySelector('.h3d-w');
+  if(typeof WebAssembly!=='object'){fail(host,'wasm');return}
+  if(!canWebp()){fail(host,'webp');return}
   var cv=host.querySelector('canvas');if(!cv||!S.wrap)return;
   scripts(['vendor/three/three.min.js','vendor/three/GLTFLoader.js','vendor/three/DRACOLoader.js'],function(err){
    if(err||!window.THREE||S.dead){if(host)fail(host);return}
@@ -114,7 +126,7 @@
      }
      fail(host);
     });
-   }catch(e){fail(host)}
+   }catch(e){fail(host,'webgl')}
   });
  }
  function stop(){

@@ -142,7 +142,7 @@ window.FASCIOLA=(function(){
    '<div class="fsp">'+
     '<section class="fsp-sec blk"><span class="tag">'+e(S.kicker)+'</span><p class="fsp-lead">'+e(S.lead)+'</p></section>'+
     '<div class="hero3d blk" id="hero3d"><div class="h3d-w" role="img" aria-label="'+e(S.plateAlt)+'"><canvas aria-hidden="true"></canvas></div>'+
-     '<img class="h3d-fb" data-src="files/biology/figures/fig-7.svg?v=35" alt="'+e(S.plateAlt)+'">'+
+     
      '<div class="h3d-nm"><b>'+e(S.plateCap)+'</b></div></div>'+
     '<section class="fsp-sec blk"><figure class="fsp-fig"><img src="files/biology/figures/fig-7.svg?v=35" alt="'+e(S.figCap)+'" loading="lazy" width="1264" height="598"><figcaption>'+e(S.figCap)+'</figcaption></figure>'+
      '<p style="margin-top:12px"><a class="btn white" href="#/revision/biology/figures/fig-7">'+e(S.figLink)+'</a></p></section>'+

@@ -929,15 +929,13 @@ html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
 .h3d-w canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .5s ease;cursor:grab;outline:none}
 .hero3d.on .h3d-w canvas{opacity:1}
 .h3d-w canvas.grab{cursor:grabbing}
-.h3d-nm{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 12px;border-top:1px solid var(--line);
+.h3d-nm{position:relative;z-index:3;background:var(--card);touch-action:manipulation;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 12px;border-top:1px solid var(--line);
  text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
 .h3d-nm b{display:block;min-width:0;font:800 14.5px/1.5 Cairo,system-ui,sans-serif;color:var(--ink);text-align:start;
  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .h3d-nm:hover b,.h3d-nm:focus-visible b{text-decoration-color:var(--mut)}
 .h3d-nm:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:0 0 var(--r) var(--r)}
-.h3d-fb{display:none;position:absolute;top:0;inset-inline:0;margin:0 auto;height:clamp(186px,26vw,340px);max-width:86%;object-fit:contain}
-.hero3d.fail .h3d-fb{display:block}
-.hero3d.fail .h3d-w{height:0}
+.hero3d.fail .h3d-w{display:none}
 @media(min-width:961px){.toprow>.greet{grid-column:1;grid-row:1}.toprow>.tops{grid-column:2;grid-row:1}}
 @media(prefers-reduced-motion:reduce){.h3d-w canvas{transition:none}}
 
