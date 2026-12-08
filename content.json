@@ -853,5 +853,16 @@
    "place_en": "Halls B012, 013, 030, 032, B029, B022"
   }
  ],
- "notes": []
+ "notes": [],
+ "subjectFiles": {
+  "general-chemistry": [
+   {
+    "name": "general-chemistry-practical.pdf",
+    "type": "pdf",
+    "href": "files/general-chemistry/practical/general-chemistry-practical.pdf",
+    "title": "كيمياء عامة",
+    "title_en": "General Chemistry"
+   }
+  ]
+ }
 }
