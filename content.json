@@ -520,69 +520,32 @@
           "te": "Dr."
         }
       ],
-      "books": [],
-      "lectures": [
+      "books": [
         {
-          "title": "المحاضره الاولي",
+          "title": "محاضرات الترم كاملة",
+          "e": "Full-term lectures",
           "files": [
             {
-              "name": "Lect 1 & 2.pdf",
+              "name": "General Chemistry - Lectures (Full Term).pdf",
               "type": "pdf",
-              "path": "files/general-chemistry/lecture/01-Lect_1_&_2.pdf",
-              "url": "https://mojez.odoo.com/web/content/1009?unique=ee9a448f496920f4c21e0d3c4c2ad4a8c230c9b4&download=true"
+              "path": "files/general-chemistry/lecture/full-term-lectures.pdf"
             }
-          ],
-          "e": "Lecture 1"
+          ]
         },
         {
-          "title": "المحاضره الثانية",
+          "title": "سكاشن الترم كاملة",
+          "e": "Full-term sections",
           "files": [
             {
-              "name": "Lect 3.pdf",
+              "name": "Practical Chemistry - Sections (Full Term).pdf",
               "type": "pdf",
-              "path": "files/general-chemistry/lecture/02-Lect_3.pdf",
-              "url": "https://mojez.odoo.com/web/content/1010?unique=fc040fe0a445aae0f4832f4d81ab286b19814030&download=true"
+              "path": "files/general-chemistry/practical/chm102-practical-chemistry.pdf"
             }
-          ],
-          "e": "Lecture 2"
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "Lecture 4.pdf",
-              "type": "pdf",
-              "path": "files/general-chemistry/lecture/03-Lecture_4.pdf",
-              "url": "https://mojez.odoo.com/web/content/1011?unique=18d270d8392ecb364294b4aa30b96fb3f28fc237&download=true"
-            }
-          ],
-          "e": "Lecture 3"
+          ]
         }
       ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [
-            {
-              "name": "Mordecai bio chemistry Section Lab Safety  1-10 .pdf",
-              "type": "pdf",
-              "path": "files/general-chemistry/section/01-Mordecai_bio_chemistry_Section_Lab_Safety_1-10_.pdf",
-              "url": "https://mojez.odoo.com/web/content/1012?unique=f957eadbb1eeb34e816f23deee22f188b4c13d97&download=true"
-            }
-          ],
-          "e": "Section 1"
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": [],
-          "e": "Section 2"
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": [],
-          "e": "Section 3"
-        }
-      ],
+      "lectures": [],
+      "sections": [],
       "banks": []
     },
     {
@@ -854,17 +817,5 @@
     }
   ],
   "notes": [],
-  "subjectFiles": {
-    "general-chemistry": [
-      {
-        "name": "chm102-practical-chemistry.pdf",
-        "type": "pdf",
-        "href": "files/general-chemistry/practical/chm102-practical-chemistry.pdf",
-        "title": "عملي كيمياء",
-        "title_en": "Practical Chemistry",
-        "note": "عملي الكيمياء العضوية والفيزيائية CHM102",
-        "note_en": "Practical Organic and Physical Chemistry CHM102"
-      }
-    ]
-  }
+  "subjectFiles": {}
 }
