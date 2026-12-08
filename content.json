@@ -8,6 +8,24 @@
       "note_en": "You will need it in the practical",
       "title": "مراجعة عملي الهيستولوجي",
       "title_en": "Revision of practical Histology"
+    },
+    {
+      "name": "سكاشن الأناتومي.pdf",
+      "type": "pdf",
+      "href": "files/anatomy/book/01-سكاشن_الأناتومي.pdf",
+      "title": "سكاشن الأناتومي كاملة",
+      "title_en": "Complete anatomy dissections",
+      "note": "سكاشن الأناتومي كاملة",
+      "note_en": "Complete anatomy dissections"
+    },
+    {
+      "name": "chm102-practical-chemistry.pdf",
+      "type": "pdf",
+      "href": "files/general-chemistry/practical/chm102-practical-chemistry.pdf",
+      "title": "سكاشن الكيمياء كاملة",
+      "title_en": "Chemistry sections",
+      "note": "سكاشن الكيمياء كاملة",
+      "note_en": "Chemistry sections"
     }
   ],
   "site": {
