@@ -26,6 +26,15 @@
       "title_en": "Chemistry sections",
       "note": "سكاشن الكيمياء كاملة",
       "note_en": "Chemistry sections"
+    },
+    {
+      "name": "Practical_Animal_biology.pdf",
+      "type": "pdf",
+      "href": "files/biology/book/02-Practical_Animal_biology.pdf",
+      "title": "سكاشن البيولوجي كاملة",
+      "title_en": "Biology sections",
+      "note": "سكاشن البيولوجي كاملة",
+      "note_en": "Biology sections"
     }
   ],
   "site": {
@@ -352,7 +361,7 @@
       ],
       "books": [
         {
-          "title": "الكتاب النظري",
+          "title": "كتاب المحاضرات",
           "files": [
             {
               "name": "Biology lectures.pdf",
@@ -361,10 +370,10 @@
               "url": "https://mojez.odoo.com/web/content/1275?unique=ad705884f53446dd4efb7b61b75adb144880a83c&download=true"
             }
           ],
-          "e": "Theory book"
+          "e": "Book of Lectures"
         },
         {
-          "title": "الكتاب العملى",
+          "title": "كتاب السكاشن",
           "files": [
             {
               "name": "Practical Animal biology.pdf",
@@ -373,7 +382,7 @@
               "url": "https://mojez.odoo.com/web/content/1276?unique=b208077e4c4daa52969dc251a6e69784dbc1eb2e&download=true"
             }
           ],
-          "e": "Practical book"
+          "e": "Book of Sections"
         }
       ],
       "lectures": [],
