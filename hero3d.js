@@ -2,8 +2,8 @@
    Loaded only on the home page, after the page has finished loading, so it never
    blocks the first paint. Everything it needs is served from this repo. */
 (function(){
- var BASEY=-0.55;
- var S={host:null,wrap:null,r:null,scene:null,cam:null,root:null,raf:0,last:0,yaw:BASEY,pitch:0.08,drag:0,px:0,py:0,idle:0,vis:1,dead:0,ro:null,sway:0};
+ var BASEY=-0.55,IDLE=0.34,BACKBOOST=0.7;
+ var S={host:null,wrap:null,r:null,scene:null,cam:null,root:null,raf:0,last:0,yaw:BASEY,pitch:0.08,drag:0,px:0,py:0,idle:0,vis:1,dead:0,ro:null,spd:0};
  var DRACO='vendor/three/draco/';
  function red(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
  function pick(){
@@ -51,11 +51,17 @@
   var dt=Math.min(.05,(ts-(S.last||ts))/1000);S.last=ts;
   if(!S.vis||document.hidden)return;
   if(!red()&&!S.drag&&ts-S.idle>1800){
-   /* idle: a gentle sway around the front face, never a full turn. The user's own
-      drag is untouched and can still go all the way round. */
-   S.sway=(S.sway||0)+dt;
-   var tgt=BASEY+Math.sin(S.sway*0.45)*0.30;
-   S.yaw+=(tgt-S.yaw)*Math.min(1,dt*1.6);
+   /* idle: one slow full turn. The speed rises smoothly as the back comes round and
+      drops again on the front, so the back passes a little quicker without a visible
+      change of pace. cos() keeps the speed curve smooth, so there is no jerk. */
+   var TAU=Math.PI*2;
+   var rel=(((S.yaw-BASEY)%TAU)+TAU)%TAU;
+   var d=Math.abs(rel-Math.PI);                 /* 0 at the back, PI at the front */
+   var want=IDLE*(1+BACKBOOST*(0.5+0.5*Math.cos(d)));
+   S.spd+=(want-S.spd)*Math.min(1,dt*1.1);
+   S.yaw+=S.spd*dt;
+  }else{
+   S.spd+=(0-S.spd)*Math.min(1,dt*6);
   }
   if(S.root){S.root.rotation.y=S.yaw;S.root.rotation.x=S.pitch}
   S.r.render(S.scene,S.cam);
@@ -93,8 +99,9 @@
   var host=document.getElementById('hero3d');if(!host)return;
   if(host.getAttribute('data-on'))return;
   host.setAttribute('data-on','1');S.host=host;S.wrap=host.querySelector('.h3d-w');
-  if(typeof WebAssembly!=='object'){fail(host,'wasm');return}
-  if(!canWebp()){fail(host,'webp');return}
+  /* the compatibility model needs neither wasm nor webp, so on a device without them
+     we go straight to it instead of the main model */
+  var compatOnly=(typeof WebAssembly!=='object')||!canWebp();
   var cv=host.querySelector('canvas');if(!cv||!S.wrap)return;
   scripts(['vendor/three/three.min.js','vendor/three/GLTFLoader.js','vendor/three/DRACOLoader.js'],function(err){
    if(err||!window.THREE||S.dead){if(host)fail(host);return}
@@ -115,17 +122,26 @@
     if(window.IntersectionObserver){new IntersectionObserver(function(en){S.vis=(en[0]&&en[0].isIntersecting)?1:0},{threshold:.05}).observe(host)}
     var dl=new THREE.DRACOLoader();dl.setDecoderPath(DRACO);
     var gl=new THREE.GLTFLoader();gl.setDRACOLoader(dl);
-    var file='models/fasciola-'+pick()+'.glb';
+    /* hi -> opt -> the compatibility build -> only then the bare label row */
+    var COMPAT='models/fasciola-compat.glb';
+    var file=compatOnly?COMPAT:('models/fasciola-'+pick()+'.glb');
+    var stage=compatOnly?'compat':(file.indexOf('-hi.')>0?'hi':'opt');
     host.setAttribute('data-src',file);
-    gl.load(file,function(g){if(S.dead)return;if(!place(THREE,g))fail(host)},undefined,function(){
-     if(S.dead)return;
-     if(file.indexOf('-hi.')>0){
-      file='models/fasciola-opt.glb';host.setAttribute('data-src',file);
-      gl.load(file,function(g){if(S.dead)return;if(!place(THREE,g))fail(host)},undefined,function(){fail(host)});
-      return;
-     }
-     fail(host);
-    });
+    function next(){
+     if(stage==='hi'){stage='opt';file='models/fasciola-opt.glb'}
+     else if(stage==='opt'){stage='compat';file=COMPAT}
+     else {fail(host,'compat');return}
+     host.setAttribute('data-src',file);
+     attempt();
+    }
+    function attempt(){
+     gl.load(file,function(g){
+      if(S.dead)return;
+      if(place(THREE,g))return;
+      next();
+     },undefined,function(){if(S.dead)return;next()});
+    }
+    attempt();
    }catch(e){fail(host,'webgl')}
   });
  }
