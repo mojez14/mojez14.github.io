@@ -736,5 +736,23 @@
     }
   ],
   "notes": [],
-  "subjectFiles": {}
+  "subjectFiles": {},
+  "music": [
+    {
+      "title": "همومي غنوة بغنيها",
+      "title_en": "Homomi Ghenwa Baghniha",
+      "by": "أحمد موزة",
+      "by_en": "Ahmed Moza",
+      "len": "3:32",
+      "src": "audio/1-homomi.mp3"
+    },
+    {
+      "title": "مخنوق تعبان",
+      "title_en": "Makhnoo2 Ta3ban",
+      "by": "عصام صاصا",
+      "by_en": "Essam Saasa",
+      "len": "5:00",
+      "src": "audio/2-makhnoo2.mp3"
+    }
+  ]
 }
