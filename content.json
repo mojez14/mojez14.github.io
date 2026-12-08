@@ -10,6 +10,15 @@
       "title_en": "Revision of practical Histology"
     },
     {
+      "name": "Practical_Cytology_Histology_A.pdf",
+      "type": "pdf",
+      "href": "files/histology/book/02-Practical_Cytology_Histology_A.pdf",
+      "title": "كتاب عملي الهيستولوجي",
+      "title_en": "Practical Histology book",
+      "note": "كتاب عملي الهيستولوجي",
+      "note_en": "Practical Histology book"
+    },
+    {
       "name": "سكاشن الأناتومي.pdf",
       "type": "pdf",
       "href": "files/anatomy/book/01-سكاشن_الأناتومي.pdf",
@@ -309,6 +318,17 @@
             }
           ],
           "e": "Practical book"
+        },
+        {
+          "title": "مراجعة العملي",
+          "e": "Practical revision",
+          "files": [
+            {
+              "name": "Revision of Practical Cytology & Histology A (First Semester).pdf",
+              "type": "pdf",
+              "path": "files/histology/practical/revision-practical-cytology-histology-a.pdf"
+            }
+          ]
         }
       ],
       "lectures": [],
