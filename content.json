@@ -118,6 +118,17 @@
       ],
       "books": [
         {
+          "title": "كتاب المحاضرات",
+          "e": "Book of Lectures",
+          "files": [
+            {
+              "name": "ANATOMY AND EMBRYOLOGY (A) 2026-2027.pdf",
+              "type": "pdf",
+              "path": "files/anatomy/book/02-ANATOMY_AND_EMBRYOLOGY_A.pdf"
+            }
+          ]
+        },
+        {
           "title": "سكاشن الاناتومي كاملة",
           "files": [
             {
@@ -130,111 +141,8 @@
           "e": "Complete anatomy dissections"
         }
       ],
-      "lectures": [
-        {
-          "title": "المحاضره الاولي",
-          "files": [
-            {
-              "name": "lecture 1 1st year 1st term.pptx",
-              "type": "pptx",
-              "path": "files/anatomy/lecture/01-lecture_1_1st_year_1st_term.pptx",
-              "url": "https://mojez.odoo.com/web/content/990?unique=6f0e47a7c196568fdabe6bb1d5e05476002fec8c&download=true"
-            }
-          ],
-          "e": "Lecture 1"
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [],
-          "e": "Lecture 2"
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "lecture 3 arthrology.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/lecture/03-lecture_3_arthrology.pdf",
-              "url": "https://mojez.odoo.com/web/content/995?unique=5da285f1facf6bfcc4aff5fb0eb9606459fec295&download=true"
-            }
-          ],
-          "e": "Lecture 3"
-        },
-        {
-          "title": "المحاضره الرابعة",
-          "files": [
-            {
-              "name": "lecture 4 Myology.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/lecture/04-lecture_4_Myology.pdf",
-              "url": "https://mojez.odoo.com/web/content/994?unique=88327e559951b2ad5d194d0cccba900e5f5cc3e3&download=true"
-            }
-          ],
-          "e": "Lecture 4"
-        }
-      ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [
-            {
-              "name": "Anatomy_Section_1 فرقة اولى اهلية.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/section/01-Anatomy_Section_1_فرقة_اولى_اهلية.pdf",
-              "url": "https://mojez.odoo.com/web/content/991?unique=97786436fc58cd9fcc0ae3275f60048a30c6baf3&download=true"
-            }
-          ],
-          "e": "Section 1"
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": [],
-          "e": "Section 2",
-          "video": {
-            "id": "H4CgGiWVMAc",
-            "url": "https://youtu.be/H4CgGiWVMAc",
-            "title": "Scapula and its comparative",
-            "channel": "Fatima Alkhouly",
-            "channel_url": "https://www.youtube.com/@FatimaAlkhouly-e8q"
-          }
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": [
-            {
-              "name": "Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/section/03-Anatomy_of_the_humerus_sec_2_فرقة_اولى_2.pdf",
-              "url": "https://mojez.odoo.com/web/content/993?unique=5edac812e41e98f49e235874b8b97bd13a0d3530&download=true"
-            }
-          ],
-          "e": "Section 3"
-        },
-        {
-          "title": "السكشن الرابع",
-          "files": [],
-          "e": "Section 4",
-          "video": {
-            "id": "2mKeQpirjiI",
-            "url": "https://youtu.be/2mKeQpirjiI",
-            "title": "Radius and ulna+comparative",
-            "channel": "Fatima Alkhouly",
-            "channel_url": "https://www.youtube.com/@FatimaAlkhouly-e8q"
-          }
-        },
-        {
-          "title": "السكشن الخامس",
-          "files": [
-            {
-              "name": "ANATOMY SEC 4    فرقة اولى.pdf",
-              "type": "pdf",
-              "path": "files/anatomy/section/05-ANATOMY_SEC_4_فرقة_اولى.pdf",
-              "url": "https://mojez.odoo.com/web/content/1374?unique=b89ce716b040fc480c17dc1b19cca47a241d4339&download=true"
-            }
-          ],
-          "e": "Section 5"
-        }
-      ],
+      "lectures": [],
+      "sections": [],
       "banks": [
         {
           "title": "MCQ",
