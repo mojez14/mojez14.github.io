@@ -857,13 +857,13 @@
   "subjectFiles": {
     "general-chemistry": [
       {
-        "name": "chm102-practical-organic-chemistry.pdf",
+        "name": "chm102-practical-chemistry.pdf",
         "type": "pdf",
-        "href": "files/general-chemistry/practical/chm102-practical-organic-chemistry.pdf",
-        "title": "عملي كيمياء عضوية",
-        "title_en": "Practical Organic Chemistry",
-        "note": "عملي الكيمياء العضوية CHM102",
-        "note_en": "Practical Organic Chemistry CHM102"
+        "href": "files/general-chemistry/practical/chm102-practical-chemistry.pdf",
+        "title": "عملي كيمياء",
+        "title_en": "Practical Chemistry",
+        "note": "عملي الكيمياء العضوية والفيزيائية CHM102",
+        "note_en": "Practical Organic and Physical Chemistry CHM102"
       }
     ]
   }
