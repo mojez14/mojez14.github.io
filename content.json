@@ -493,45 +493,20 @@
         }
       ],
       "youtube": [],
-      "books": [],
-      "lectures": [
+      "books": [
         {
-          "title": "المحاضره الاولي",
+          "title": "كتاب المصطلحات",
+          "e": "Terminology book",
           "files": [
             {
-              "name": "1 Parts of the medical term-1.pdf",
+              "name": "Veterinary Terminology.pdf",
               "type": "pdf",
-              "path": "files/terminology/lecture/01-1_Parts_of_the_medical_term-1.pdf",
-              "url": "https://mojez.odoo.com/web/content/1004?unique=a2768a00cd62431b8f45aca09b0159d7f65304f5&download=true"
+              "path": "files/terminology/book/01-Veterinary_Terminology.pdf"
             }
-          ],
-          "e": "Lecture 1"
-        },
-        {
-          "title": "المحاضره الثانية",
-          "files": [
-            {
-              "name": "1 Parts of the medical term -2.pdf",
-              "type": "pdf",
-              "path": "files/terminology/lecture/02-1_Parts_of_the_medical_term_-2.pdf",
-              "url": "https://mojez.odoo.com/web/content/1005?unique=44c3e1cc9ba3556e1a2af72b631e33c416a6d1f4&download=true"
-            }
-          ],
-          "e": "Lecture 2"
-        },
-        {
-          "title": "المحاضره الثالثة",
-          "files": [
-            {
-              "name": "2 Positional terms.pdf",
-              "type": "pdf",
-              "path": "files/terminology/lecture/03-2_Positional_terms.pdf",
-              "url": "https://mojez.odoo.com/web/content/1006?unique=8c5f998f8946191db8e994c59a7afa37e86cc9f5&download=true"
-            }
-          ],
-          "e": "Lecture 3"
+          ]
         }
       ],
+      "lectures": [],
       "sections": [],
       "banks": []
     },
