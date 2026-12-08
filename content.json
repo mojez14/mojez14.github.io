@@ -522,8 +522,8 @@
       ],
       "books": [
         {
-          "title": "محاضرات الترم كاملة",
-          "e": "Full-term lectures",
+          "title": "كتاب المحاضرات",
+          "e": "Book of Lectures",
           "files": [
             {
               "name": "General Chemistry - Lectures (Full Term).pdf",
@@ -533,8 +533,8 @@
           ]
         },
         {
-          "title": "سكاشن الترم كاملة",
-          "e": "Full-term sections",
+          "title": "كتاب السكاشن",
+          "e": "Book of Sections",
           "files": [
             {
               "name": "Practical Chemistry - Sections (Full Term).pdf",
