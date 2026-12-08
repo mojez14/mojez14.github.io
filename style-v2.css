@@ -940,3 +940,35 @@ html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
 .hero3d.fail .h3d-w{height:0}
 @media(min-width:961px){.toprow>.greet{grid-column:1;grid-row:1}.toprow>.tops{grid-column:2;grid-row:1}}
 @media(prefers-reduced-motion:reduce){.h3d-w canvas{transition:none}}
+
+/* Fasciola species page (#/fasciola) */
+.fsp{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.fsp-sec{padding:20px 22px}
+.fsp-sec h2{display:inline-block;font-size:19px;font-weight:800;line-height:1.6;padding:1px 14px 3px;margin:0 0 10px;border-radius:10px;background:var(--card2);color:var(--ink)}
+.fsp-sec p{margin:0 0 10px;line-height:1.95}
+.fsp-lead{font-size:16.5px;line-height:2;margin:10px 0 0}
+.fsp-ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;line-height:1.9}
+.fsp-ul li{list-style:disc}
+.fsp-ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.fsp-ol li{position:relative;padding-inline-start:40px;line-height:1.9}
+.fsp-ol li:before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:1px;width:27px;height:27px;border-radius:999px;background:var(--dark);color:#F2E5C3;font:800 13px/27px Cairo,system-ui,sans-serif;text-align:center}
+.fsp-tbl{width:100%;border-collapse:collapse;font-size:15px}
+.fsp-tbl th,.fsp-tbl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.fsp-tbl th{width:34%;font-weight:800;white-space:nowrap}
+.fsp-tbl tr:last-child th,.fsp-tbl tr:last-child td{border-bottom:0}
+.fsp-note{margin:12px 0 0;font-size:14px;font-weight:700;color:var(--mut);line-height:1.8}
+.fsp-fig{margin:0}
+.fsp-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.fsp-fig figcaption{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--mut);text-align:center}
+.fsp-src{display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.7}
+.fsp-src a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.fsp-src span{display:block;color:var(--mut);font-weight:700;font-size:13px}
+/* the plate on this page: the label sits above the model, so the floating Ask Harry
+   button can never cover it, and the card keeps clear space under the canvas. */
+.fsp .hero3d{margin-top:0;display:flex;flex-direction:column-reverse}
+.fsp .hero3d .h3d-nm{border-top:0;border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;min-height:48px}
+.fsp .hero3d .h3d-w{border-radius:0 0 var(--r) var(--r)}
+.fsp .hero3d .h3d-nm b{text-decoration:none}
+.fsp-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;text-decoration:none;color:var(--ink);font-weight:800;line-height:1.7}
+.fsp-link svg{width:18px;height:18px;flex:none}
+@media(min-width:760px){.fsp{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.fsp-sec.full,.fsp .hero3d{grid-column:1/-1}}
