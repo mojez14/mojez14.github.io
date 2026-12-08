@@ -982,3 +982,20 @@ html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
 .fsp-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;text-decoration:none;color:var(--ink);font-weight:800;line-height:1.7}
 .fsp-link svg{width:18px;height:18px;flex:none}
 @media(min-width:760px){.fsp{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.fsp-sec.full,.fsp .hero3d{grid-column:1/-1}}
+
+/* practical files box, directly under the dates table */
+.pf .it{align-items:flex-start}
+.pf .it .t{min-width:0;flex:1}
+.pf .it .t b{display:block;font-weight:800;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.pf-note{display:block;margin-top:4px;font-size:13px;line-height:1.75;opacity:.75}
+@media(max-width:620px){.pf .it .files{width:100%}}
+
+/* practical files: one card at a time, swipe for the next */
+.pf-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0 4px}
+.pf-row::-webkit-scrollbar{display:none}
+.pf-c{flex:0 0 84%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rs);box-shadow:0 1px 2px rgba(24,78,78,.06)}
+.pf-c:only-child{flex:0 0 100%}
+.pf-t{min-width:0}
+.pf-t b{display:block;font-weight:800;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.pf .hbox{font-size:17px;padding:1px 12px 3px}
+.pf-hint{margin:10px 0 0;font-size:12px;line-height:1.6;opacity:.6;text-align:center}
