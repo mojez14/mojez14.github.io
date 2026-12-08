@@ -5,6 +5,15 @@
  var BASEY=-0.55,IDLE=0.34,BACKBOOST=0.7;
  var S={host:null,wrap:null,r:null,scene:null,cam:null,root:null,raf:0,last:0,yaw:BASEY,pitch:0.08,drag:0,px:0,py:0,idle:0,vis:1,dead:0,ro:null,spd:0};
  var DRACO='vendor/three/draco/';
+ var BUF={};
+ /* one download per model file, started as early as possible and shared with the loader */
+ function buf(u){
+  if(!BUF[u]){
+   var p=fetch(u,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.arrayBuffer()});
+   p['catch'](function(){});BUF[u]=p;
+  }
+  return BUF[u];
+ }
  function red(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
  function pick(){
   try{
@@ -91,6 +100,9 @@
   /* no drawing and no notice: the card simply shrinks to its label row */
   host.classList.add('fail');
  }
+ /* the model download starts here, while the three.js scripts below are still loading,
+    so the card has its data ready instead of waiting on the scripts first */
+ try{buf((typeof WebAssembly!=='object'||!canWebp())?'models/fasciola-compat.glb':('models/fasciola-'+pick()+'.glb'))}catch(e){}
  function canWebp(){
   try{var c=document.createElement('canvas');c.width=1;c.height=1;return c.toDataURL('image/webp').indexOf('data:image/webp')===0}catch(e){return false}
  }
@@ -135,11 +147,15 @@
      attempt();
     }
     function attempt(){
-     gl.load(file,function(g){
+     var u=file;
+     buf(u).then(function(ab){
       if(S.dead)return;
-      if(place(THREE,g))return;
-      next();
-     },undefined,function(){if(S.dead)return;next()});
+      gl.parse(ab,'models/',function(g){
+       if(S.dead)return;
+       if(place(THREE,g))return;
+       next();
+      },function(){if(S.dead)return;next()});
+     },function(){if(S.dead)return;next()});
     }
     attempt();
    }catch(e){fail(host,'webgl')}
