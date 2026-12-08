@@ -44,6 +44,15 @@
       "title_en": "Biology sections",
       "note": "سكاشن البيولوجي كاملة",
       "note_en": "Biology sections"
+    },
+    {
+      "name": "Practical_Biophysics_Lab_Manual.pdf",
+      "type": "pdf",
+      "href": "files/biophysics/book/02-Practical_Biophysics_Lab_Manual.pdf",
+      "title": "سكاشن البيوفيزياء كاملة",
+      "title_en": "Biophysics sections",
+      "note": "سكاشن البيوفيزياء كاملة",
+      "note_en": "Biophysics sections"
     }
   ],
   "site": {
@@ -365,64 +374,32 @@
           "te": "Mr."
         }
       ],
-      "books": [],
-      "lectures": [
+      "books": [
         {
-          "title": "المحاضره الاولي",
+          "title": "كتاب المحاضرات",
+          "e": "Book of Lectures",
           "files": [
             {
-              "name": "1.pdf",
+              "name": "BIOPHYSICS for Veterinary Medicine - Interactive Student Edition.pdf",
               "type": "pdf",
-              "path": "files/biophysics/lecture/01-1.pdf",
-              "url": "https://mojez.odoo.com/web/content/1007?unique=913c45f48a89bd226d0d609be6f29d271b8519d4&download=true"
+              "path": "files/biophysics/book/01-BIOPHYSICS_Interactive_Student_Edition.pdf"
             }
-          ],
-          "e": "Lecture 1"
+          ]
         },
         {
-          "title": "المحاضره الثانية",
+          "title": "كتاب السكاشن",
+          "e": "Book of Sections",
           "files": [
             {
-              "name": "2.pdf",
+              "name": "Practical Biophysics Lab Manual.pdf",
               "type": "pdf",
-              "path": "files/biophysics/lecture/02-2.pdf",
-              "url": "https://mojez.odoo.com/web/content/1008?unique=16da5023bbd9041786004d0db2860d8933885348&download=true"
+              "path": "files/biophysics/book/02-Practical_Biophysics_Lab_Manual.pdf"
             }
-          ],
-          "e": "Lecture 2"
+          ]
         }
       ],
-      "sections": [
-        {
-          "title": "السكشن الاول",
-          "files": [],
-          "e": "Section 1",
-          "video": {
-            "id": "bnHaqK0GQZ8",
-            "url": "https://youtu.be/bnHaqK0GQZ8",
-            "title": "البندول البسيط",
-            "channel": "Ahmed ELnagar",
-            "channel_url": "https://www.youtube.com/@ahmedelnagar333"
-          }
-        },
-        {
-          "title": "السكشن الثاني",
-          "files": [],
-          "e": "Section 2",
-          "video": {
-            "id": "l7UqmP9SSiU",
-            "url": "https://youtu.be/l7UqmP9SSiU",
-            "title": "تعيين معامل اللزوجة",
-            "channel": "Ahmed ELnagar",
-            "channel_url": "https://www.youtube.com/@ahmedelnagar333"
-          }
-        },
-        {
-          "title": "السكشن الثالث",
-          "files": [],
-          "e": "Section 3"
-        }
-      ],
+      "lectures": [],
+      "sections": [],
       "banks": []
     },
     {
@@ -564,7 +541,19 @@
       "english": "Community Issues",
       "doctors": [],
       "youtube": [],
-      "books": [],
+      "books": [
+        {
+          "title": "كتاب القضايا المجتمعية",
+          "e": "Community Issues book",
+          "files": [
+            {
+              "name": "Kitab Al-Qadaya Al-Mujtamaiya 2022-2023.pdf",
+              "type": "pdf",
+              "path": "files/community/book/01-Kitab_Al-Qadaya_Al-Mujtamaiya_2022-2023.pdf"
+            }
+          ]
+        }
+      ],
       "lectures": [],
       "sections": [],
       "banks": []
