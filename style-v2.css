@@ -1025,13 +1025,17 @@ html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
 @media(min-width:961px){
  .toprow{grid-template-columns:minmax(0,1fr) 330px;column-gap:22px;align-items:start}
  .toprow>.greet{grid-column:1/-1;grid-row:1}
- .toprow>.tops{grid-column:1;grid-row:2;margin-top:2px}
- .toprow>.hero3d{grid-column:1;grid-row:3}
+ .toprow>.hero3d{grid-column:1;grid-row:2}
  .toprow>.hero3d .h3d-w{height:400px}
- .toprow>.cal{grid-column:2;grid-row:3}
+ .toprow>.cal{grid-column:2;grid-row:2}
  .home-grid{grid-template-columns:1fr}
  .hg-side{position:static;order:-1}
  .pf-c{flex:0 0 330px}
 }
 /* phone: the dates card keeps the gap it had when it sat at the top of the side column */
 @media(max-width:960px){.toprow>.cal{margin-top:12px}.home-grid{margin-top:14px}}
+
+/* the subjects count sits inside the greeting card, as a chip beside the main button */
+.gchip{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);font:800 13.5px/1.4 Cairo,system-ui,sans-serif;white-space:nowrap}
+.gchip .mono{font-family:var(--mono);font-size:15px;line-height:1}
+@media(max-width:400px){.gchip{padding:6px 13px;font-size:13px}}

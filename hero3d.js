@@ -107,9 +107,11 @@
   try{var c=document.createElement('canvas');c.width=1;c.height=1;return c.toDataURL('image/webp').indexOf('data:image/webp')===0}catch(e){return false}
  }
  function boot(){
-  S.dead=0;
   var host=document.getElementById('hero3d');if(!host)return;
   if(host.getAttribute('data-on'))return;
+  /* one model at a time: drop any renderer or loop left behind by an earlier mount */
+  if(S.r||S.raf){try{stop()}catch(e){}}
+  S.dead=0;
   host.setAttribute('data-on','1');S.host=host;S.wrap=host.querySelector('.h3d-w');
   /* the compatibility model needs neither wasm nor webp, so on a device without them
      we go straight to it instead of the main model */
