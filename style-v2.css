@@ -950,6 +950,9 @@ html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
 
 /* Fasciola species page (#/fasciola) */
 .fsp{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+/* the classification line, word for word as it appears on the drawings page (figure 7) */
+.fsp-cls{margin:0;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font:700 13.5px/1.9 Cairo,system-ui,sans-serif}
+.fsp-cls+.fsp-cls{margin-top:8px;font-weight:600;opacity:.72;text-align:left}
 .fsp-sec{padding:20px 22px}
 .fsp-sec h2{display:inline-block;font-size:19px;font-weight:800;line-height:1.6;padding:1px 14px 3px;margin:0 0 10px;border-radius:10px;background:var(--card2);color:var(--ink)}
 .fsp-sec p{margin:0 0 10px;line-height:1.95}

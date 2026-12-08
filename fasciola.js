@@ -27,8 +27,7 @@ window.FASCIOLA=(function(){
    'لا ينتقل من إنسان إلى إنسان، ولا بالشرب من مياه غير معالجة وحدها في العادة، بل يحتاج إلى قوقع (حلزون) مائي عذبة لتكمل دورة حياته.']},
   sWhere:{h:'فين بتنتشر؟',p:['تقدّر منظمة الصحة العالمية عدد المصابين بأكثر من 2.4 مليون شخص في العالم، والحالات مسجلة في أكثر من 70 دولة، خصوصًا حيث تُربّى الأغنام والأبقار.'],
    items:['أعلى نسب الانتشار البشري: بوليفيا وبيرو ومصر.','مشاكل مسجلة كذلك في إثيوبيا وتنزانيا وجنوب أفريقيا والهند ولاوس والصين.','الفاشيولا الكبدية (F. hepatica) موجودة في كل القارات المأهولة، والفاشيولا العملاقة (F. gigantica) في المناطق المدارية وشبه المدارية.']},
-  sCls:{h:'التصنيف',rows:[['المملكة','Animalia — الحيوان'],['الشعبة','Platyhelminthes — الديدان المفلطحة'],['الطائفة','Trematoda — المثقوبات'],['تحت الطائفة','Digenea'],['الرتبة','Plagiorchiida'],['العائلة','Fasciolidae'],['الجنس','Fasciola'],['النوع','F. hepatica و F. gigantica']],
-   note:'التصنيف هنا حسب NCBI Taxonomy. بعض المقررات ترسمها تحت «تحت المملكة الأوليات»، وهذا تصنيف قديم؛ التصنيف الحديث يضعها في مملكة الحيوان.'},
+  sCls:{h:'التصنيف',ar:'تحت المملكة الأوليات · الشعبة الديدان المفلطحة · الطائفة المثقوبات-التريماتودا · الجنس الفاشيولا · النوع الكبدية والعملاقة',en:'Subkingdom Protozoa / Phylum Platyhelminthes / Class Trematoda / Genus Fasciola / Species hepatica and gigantica'},
   sMorph:{h:'الشكل',items:[
    'دودة بالغة مسطحة على شكل ورقة، يصل طولها إلى 30 مم وعرضها إلى 15 مم في الفاشيولا الكبدية، وإلى 75 مم × 15 مم في الفاشيولا العملاقة.',
    'الطرف الأمامي مخروطي الشكل (البروز الأمامي)، وهو ما يميزها عن الفاشيولوبسيس بوسكي التي طرفها الأمامي مستدير.',
@@ -85,8 +84,7 @@ window.FASCIOLA=(function(){
    'It does not pass from person to person. It needs a freshwater snail to finish its life cycle.']},
   sWhere:{h:'Where it occurs',p:['WHO estimates more than 2.4 million people are affected worldwide, with cases reported in over 70 countries, especially where sheep and cattle are raised.'],
    items:['Highest human prevalence: Bolivia, Peru and Egypt.','Problems also reported in Ethiopia, Tanzania, South Africa, India, Laos and China.','F. hepatica is found on every inhabited continent; F. gigantica in tropical and subtropical regions.']},
-  sCls:{h:'Classification',rows:[['Kingdom','Animalia'],['Phylum','Platyhelminthes'],['Class','Trematoda'],['Subclass','Digenea'],['Order','Plagiorchiida'],['Family','Fasciolidae'],['Genus','Fasciola'],['Species','F. hepatica and F. gigantica']],
-   note:'Classification follows NCBI Taxonomy. Some curricula still draw it under "Subkingdom Protozoa", which is an older scheme; modern classification puts it in the animal kingdom.'},
+  sCls:{h:'Classification',ar:'تحت المملكة الأوليات · الشعبة الديدان المفلطحة · الطائفة المثقوبات-التريماتودا · الجنس الفاشيولا · النوع الكبدية والعملاقة',en:'Subkingdom Protozoa / Phylum Platyhelminthes / Class Trematoda / Genus Fasciola / Species hepatica and gigantica'},
   sMorph:{h:'Morphology',items:[
    'Adult fluke is flat and leaf-shaped, up to 30 mm long and 15 mm wide in F. hepatica, and up to 75 mm by 15 mm in F. gigantica.',
    'The anterior end is cone-shaped, which separates it from Fasciolopsis buski with its rounded anterior end.',
@@ -133,7 +131,7 @@ window.FASCIOLA=(function(){
  function ps(arr){return (arr||[]).map(function(x){return '<p>'+e(x)+'</p>'}).join('')}
  function render(L){
   var A=T[L==='ar'?'ar':'en'],S=A;
-  var cls='<table class="fsp-tbl"><tbody>'+S.sCls.rows.map(function(r){return '<tr><th>'+e(r[0])+'</th><td>'+e(r[1])+'</td></tr>'}).join('')+'</tbody></table><p class="fsp-note">'+e(S.sCls.note)+'</p>';
+  var cls='<p class="fsp-cls" dir="rtl">'+e(S.sCls.ar)+'</p><p class="fsp-cls fsp-cls-en" dir="ltr">'+e(S.sCls.en)+'</p>';
   var life='<ol class="fsp-ol">'+S.sLife.steps.map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ol>';
   var src='<div class="fsp-src">'+SRC.map(function(s){var n=(typeof s.n==='string')?s.n:s.n[L==='ar'?'ar':'en'];var d=s.d[L==='ar'?'ar':'en'];
    return '<div><a href="'+e(s.u)+'" target="_blank" rel="noopener">'+e(n)+'</a><span>'+e(d)+'</span></div>'}).join('')+'</div>';
