@@ -1165,6 +1165,15 @@ html[data-theme=dark] .hx-rvall{color:#9BC98A}
 .hx-lopts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
 .hx-lopts .qz-o{padding:8px 10px;font-size:13.5px;text-align:center}
 .hx-qline .hx-img img{max-height:38vh}
+/* one organism, several forms: the card holds them together */
+.hx-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.hx-imgs figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hx-imgs img{display:block;width:100%;height:auto;max-height:24vh;object-fit:contain;background:#fff}
+.hx-imgs figcaption{font-size:11px;line-height:1.25;text-align:center;color:var(--muted);padding:3px 4px 4px;border-top:1px solid var(--line)}
+.hx-qline .hx-imgs img{max-height:20vh}
+body.dark .hx-imgs figure{background:#1d2b2b;border-color:#3a4d4d}
+body.dark .hx-imgs figcaption{color:#9fb3b3;border-color:#3a4d4d}
+
 .hx-rvtline{display:block;font-size:13.5px}
 .hx-rlrow{display:flex;align-items:baseline;gap:6px;padding:1px 0}
 .hx-rlrow .hx-lrl{min-width:52px}
