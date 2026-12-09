@@ -440,8 +440,8 @@ function anchorFig(id){
  setTimeout(go,250);setTimeout(go,700);setTimeout(go,1500);
  if(document.readyState!=='complete')window.addEventListener('load',go,{once:true})}
 /* ===== histology practical figures: an exam over the book's plates ===== */
-var HXS={en:{hxTitle:'Practical histology figures',hxSub:'The plates of the practical book, printed names kept in English',hxPick:'Pick a part',hxAll:'All the figures together',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right name and three close ones',hxModeT:'Type the name',hxModeTD:'Write it in English',hxBack:'All parts',hxQ:'What is this structure?',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No figures here yet.',hxNote:'Names stay in English exactly as the book prints them.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} figures, so all of them are used.',hxN:'questions',hxOrder:'Figure order',hxRand:'Random',hxBook:'Book order'},
-ar:{hxTitle:'رسومات عملي الهيستولوجي',hxSub:'رسومات كتاب العملي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'اختار الجزء',hxAll:'كل الرسومات مع بعض',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'اسم صح وتلاتة قريبين منه',hxModeT:'كتابة الاسم',hxModeTD:'اكتبه بالإنجليزي',hxBack:'كل الأجزاء',hxQ:'إيه اسم التركيب ده؟',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'الأسماء بالإنجليزي زي ما الكتاب طابعها بالظبط.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال',hxOrder:'ترتيب الرسومات',hxRand:'عشوائي',hxBook:'ترتيب الكتاب'}};
+var HXS={en:{hxTitle:'Practical histology exam',hxSub:'The plates of the practical book, printed names kept in English',hxPick:'Pick a part',hxAll:'All the figures together',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right name and three close ones',hxModeT:'Type the name',hxModeTD:'Write it in English',hxBack:'All parts',hxQ:'What is this structure?',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No figures here yet.',hxNote:'Names stay in English exactly as the book prints them.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} figures, so all of them are used.',hxN:'questions',hxOrder:'Figure order',hxRand:'Random',hxBook:'Book order'},
+ar:{hxTitle:'اختبار عملي الهيستولوجي',hxSub:'رسومات كتاب العملي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'اختار الجزء',hxAll:'كل الرسومات مع بعض',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'اسم صح وتلاتة قريبين منه',hxModeT:'كتابة الاسم',hxModeTD:'اكتبه بالإنجليزي',hxBack:'كل الأجزاء',hxQ:'إيه اسم التركيب ده؟',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'الأسماء بالإنجليزي زي ما الكتاب طابعها بالظبط.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال',hxOrder:'ترتيب الرسومات',hxRand:'عشوائي',hxBook:'ترتيب الكتاب'}};
 function hxT(k){var d=HXS[L]||HXS.ar;return d[k]!=null?d[k]:(HXS.en[k]||'')}
 function loadHist(cb){
  if(C.hist)return cb&&cb();
@@ -462,18 +462,22 @@ function hxOpts(list,i,ans,seed){
  var all=[ans].concat(pick);
  return {opts:hxShuffle(all,hxRnd(((seed||0)*3+i+31)%233279)),ans:ans}}
 function hxNorm(s){return String(s||'').toLowerCase().replace(/[^a-z]+/g,'')}
-function hxCtl(sec,size,n,ord){
+function hxCtl(sec,size,n,ord,inline){
  var chips=[10,20,30,0].map(function(k){return '<button type="button" class="hx-chip'+(k===n?' on':'')+'" data-hxn="'+k+'">'+(k?z(k):hxT('hxAllN'))+'</button>'}).join('');
  var ords=[['r',hxT('hxRand')],['b',hxT('hxBook')]].map(function(o){return '<button type="button" class="hx-chip'+(o[0]===ord?' on':'')+'" data-hxo="'+o[0]+'">'+o[1]+'</button>'}).join('');
+ var m=inline?'<div class="hx-modes">'+
+  '<a class="hx-mode" data-hxmode="choice" href="#/histo/'+e(sec)+'/choice/'+n+'/'+(ord||'r')+'">'+hxT('hxModeC')+'</a>'+
+  '<a class="hx-mode" data-hxmode="type" href="#/histo/'+e(sec)+'/type/'+n+'/'+(ord||'r')+'">'+hxT('hxModeT')+'</a></div>':'';
  return '<div class="hx-ctl" data-hxsec="'+e(sec)+'" data-hxsize="'+size+'" data-hxn="'+n+'" data-hxord="'+(ord||'r')+'">'+
   '<div class="hx-count"><span class="hx-cl">'+hxT('hxCount')+'</span>'+chips+'</div>'+
-  '<div class="hx-count"><span class="hx-cl">'+hxT('hxOrder')+'</span>'+ords+'</div></div>'}
+  '<div class="hx-count"><span class="hx-cl">'+hxT('hxOrder')+'</span>'+ords+'</div>'+m+'</div>'}
 function hxSync(box){
  if(!box)return;
  var n=+box.getAttribute('data-hxn'),size=+box.getAttribute('data-hxsize'),sec=box.getAttribute('data-hxsec'),ord=box.getAttribute('data-hxord')||'r';
  [].forEach.call(box.querySelectorAll('.hx-chip[data-hxn]'),function(c){c.classList.toggle('on',+c.getAttribute('data-hxn')===n)});
  [].forEach.call(box.querySelectorAll('.hx-chip[data-hxo]'),function(c){c.classList.toggle('on',c.getAttribute('data-hxo')===ord)});
- [].forEach.call(box.parentNode.querySelectorAll('.hx-mode'),function(a){a.setAttribute('href','#/histo/'+sec+'/'+a.getAttribute('data-hxmode')+'/'+n+'/'+ord)});
+ var sc=box.closest('section')||box.parentNode;
+ [].forEach.call(sc.querySelectorAll('.hx-mode'),function(a){a.setAttribute('href','#/histo/'+sec+'/'+a.getAttribute('data-hxmode')+'/'+n+'/'+ord)});
  var nt=box.parentNode.querySelector('[data-hxnote]');if(nt)nt.textContent=(n&&n>size)?hxT('hxCap').replace('{n}',size):'';
  var sl=box.parentNode.querySelector('[data-hxsel]');if(sl)sl.textContent=hxName(sec)}
 function hstpage(h){
@@ -489,11 +493,8 @@ function hstpage(h){
   return head+'<div class="hx-wrap"><section class="sec"><div class="sh"><h2 class="hbox c-white">'+hxT('hxPick')+'</h2><span class="tag">'+z(tot)+'</span></div><div class="hx-grid">'+cards+'</div>'+
    '<p class="hx-note">'+hxT('hxNote')+'</p></section>'+
    '<section class="sec hx-side"><div class="sh"><h2 class="hbox c-white">'+hxT('hxMode')+'</h2><span class="tag" data-hxsel>'+e(hxT('hxAll'))+'</span></div>'+
-   hxCtl('all',tot,dn,'r')+
-   '<p class="hx-note" data-hxnote></p>'+
-   '<div class="hx-modes">'+
-   '<a class="hx-mode" data-hxmode="choice" href="#/histo/all/choice/'+dn+'/r">'+hxT('hxModeC')+'<span>'+hxT('hxModeCD')+'</span></a>'+
-   '<a class="hx-mode" data-hxmode="type" href="#/histo/all/type/'+dn+'/r">'+hxT('hxModeT')+'<span>'+hxT('hxModeTD')+'</span></a></div></section></div>'}
+   hxCtl('all',tot,dn,'r',true)+
+   '<p class="hx-note" data-hxnote></p></section></div>'}
  var list=hxPlates(sec==='all'?null:sec);
  var ord=(h[3]==='b')?'b':'r';
  var seed=Math.floor(Math.random()*1000000000);
