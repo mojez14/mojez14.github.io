@@ -454,13 +454,13 @@ function hxSections(){return arr((C.hist||{}).sections)}
 function hxName(sec){var s=hxSections().filter(function(x){return x.key===sec})[0];return s?s.name:(sec==='all'?hxT('hxAll'):'')}
 function hxRnd(seed){var x=seed*9301+49297;return function(){x=(x*9301+49297)%233280;return x/233280}}
 function hxShuffle(a,rnd){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t2=b[i];b[i]=b[j];b[j]=t2}return b}
-function hxOpts(list,i,ans){
- var pool=list.filter(function(p){return p.name!==ans}),rnd=hxRnd(i+7);
+function hxOpts(list,i,ans,seed){
+ var pool=list.filter(function(p){return p.name!==ans}),rnd=hxRnd(((seed||0)+i*13+7)%233279);
  var near=pool.filter(function(p){return p.sec===list[i].sec});
  var pick=hxShuffle(near.length>=3?near:pool,rnd).slice(0,3).map(function(p){return p.name});
  if(pick.length<3)pick=pick.concat(hxShuffle(arr((C.hist||{}).plates).filter(function(p){return p.name!==ans&&pick.indexOf(p.name)<0}),rnd).slice(0,3-pick.length).map(function(p){return p.name}));
  var all=[ans].concat(pick);
- return {opts:hxShuffle(all,hxRnd(i+31)),ans:ans}}
+ return {opts:hxShuffle(all,hxRnd(((seed||0)*3+i+31)%233279)),ans:ans}}
 function hxNorm(s){return String(s||'').toLowerCase().replace(/[^a-z]+/g,'')}
 function hstpage(h){
  var sec=h[0]?decodeURIComponent(h[0]):'',mode=h[1]||'';
@@ -474,6 +474,8 @@ function hstpage(h){
    '<a class="hx-card hx-all" href="#/histo/all"><span dir="ltr"><b>'+hxT('hxAll')+'</b></span><span class="hx-n">'+z(hxPlates(null).length)+' '+(L==='ar'?'رسمة':'figures')+'</span></a></div>'+
    '<p class="hx-note">'+hxT('hxNote')+'</p></section>'}
  var list=hxPlates(sec==='all'?null:sec);
+ var seed=Math.floor(Math.random()*1000000000);
+ if(mode)list=hxShuffle(list,hxRnd(seed));
  if(!mode){
   return head+'<nav class="crumbs"><a class="tag t-white" href="#/histo">'+hxT('hxBack')+'</a><span class="tag" dir="ltr">'+e(hxName(sec))+'</span></nav>'+
    '<section class="sec"><div class="sh"><h2 class="hbox c-white">'+hxT('hxMode')+'</h2><span class="tag">'+z(list.length)+'</span></div><div class="hx-modes">'+
@@ -482,7 +484,7 @@ function hstpage(h){
  if(!list.length)return head+'<section class="sec mm-sec"><p class="mm-empty">'+hxT('hxEmpty')+'</p></section>';
  var choice=(mode==='choice');
  var items=list.map(function(p,i){
-  var o=choice?hxOpts(list,i,p.name):null;
+  var o=choice?hxOpts(list,i,p.name,seed):null;
   var body=choice
    ?'<div class="qz-opts" dir="ltr">'+o.opts.map(function(nm,oi){return '<button type="button" class="qz-o" data-o="'+oi+'">'+e(nm)+'</button>'}).join('')+'</div>'+
      '<div class="qz-ex" hidden><p dir="ltr">'+e(p.name)+'</p><span class="qz-src" dir="ltr">p.'+e(String(p.page))+'</span></div>'
@@ -495,8 +497,9 @@ function hstpage(h){
  return head+'<nav class="crumbs"><a class="tag t-white" href="#/histo">'+hxT('hxBack')+'</a><a class="tag" href="#/histo/'+e(sec)+'">'+hxT('hxMode')+'</a><span class="tag" dir="ltr">'+e(hxName(sec))+'</span></nav>'+
   '<section class="qz blk"><div class="qz-score"><span>'+hxT('hxScore')+' <b data-qc>0</b> / <span data-qa>0</span> ('+z(list.length)+')</span></div>'+
   '<div class="hx-bar"><span dir="ltr">'+e(hxName(sec))+'</span><span class="hx-prog"><i style="width:0%"></i></span><span>'+hxT('hxQ')+'</span></div>'+
-  items+'<div class="hx-type" style="margin-top:14px"><a class="hx-go" href="#/histo/'+e(sec)+'/'+e(mode)+'">'+hxT('hxAgain')+'</a></div></section>'}
+  items+'<div class="hx-type" style="margin-top:14px"><button type="button" class="hx-go hx-again">'+hxT('hxAgain')+'</button></div></section>'}
 document.addEventListener('click',function(ev){
+ if(ev.target.closest&&ev.target.closest('.hx-again')){route();return}
  var g=ev.target.closest&&ev.target.closest('.hx-go[data-hxg]');
  if(g){
   var qd=g.closest('.hx-q');if(!qd)return;
