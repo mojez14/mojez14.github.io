@@ -170,7 +170,7 @@ function home(){
  '<section class="two"><div class="note-wrap c-purple blk"><span class="tag t-white">ABOUT</span><div class="polaroid"><h2>'+t('about')+'</h2><p>'+e(sv('about'))+'</p></div></div>'+
  '<div class="rights c-lime blk"><span class="tag t-white">RIGHTS</span><div class="rbox"><h2>'+t('rights')+'</h2><p>'+e((L==='ar'?sv('disclaimer').replace(/^الحقوق والأمانة:\s*/,''):sv('disclaimer').replace(/^Rights & honesty:\s*/,'')))+'</p></div></div></section>'+
  '<section class="cta blk"><h2>'+e(sv('cta')||t('contactCta'))+'</h2><a class="btn dark" href="#/contact">'+t('contact')+ARR+'</a></section></div>'+
- '<aside class="hg-side">'+pexams()+pfiles(C.practicalFiles)+'</aside></div>'}
+ '<aside class="hg-side">'+pfiles(C.practicalFiles)+pexams()+'</aside></div>'}
 function pexams(){
  return '<section class="sec pf"><div class="sh"><h2 class="hbox">'+(L==='ar'?'اختبارات عملي':'Practical exams')+'</h2><span class="tag">'+z(1)+'</span></div>'+
   '<div class="pf-row"><div class="pf-c pf-solo"><span class="pf-t"><b>'+(L==='ar'?'هيستولوجي':'Histology')+'</b></span>'+
@@ -332,7 +332,7 @@ function revsubject(id){
  var i=C.subjects.indexOf(s);
  return '<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revBack')+'</a><span class="tag t-'+col(i)+'">'+z(i+1)+'</span></nav>'+
  '<header class="sh2 blk c-'+col(i)+'"><h1>'+e(nm(s))+'</h1>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'</header>'+
- figcard(id)+mmgroup('mindmaps',id)+mmgroup('summaries',id)+mmgroup('quizzes',id)}
+ figcard(id)+mmgroup('mindmaps',id)+mmgroup('summaries',id)+mmgroup('quizzes',id)+(id==='histology'?pexams():'')}
 function revision(){
  return ph('REVISION · '+z(C.subjects.length),t('revision'),'purple',e(sv('revIntro')||t('revIntro')))+'<div class="rows">'+C.subjects.map(revrow).join('')+'</div>'}
 var MMIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6V5M14.4 12h4.2M9.6 12H5.4M13.8 13.8 17 17M10.2 13.8 7 17"/><circle cx="12" cy="3.6" r="1.6"/><circle cx="20.2" cy="12" r="1.6"/><circle cx="3.8" cy="12" r="1.6"/><circle cx="18.4" cy="18.4" r="1.6"/><circle cx="5.6" cy="18.4" r="1.6"/></svg>';
@@ -444,8 +444,8 @@ function anchorFig(id){
  setTimeout(go,250);setTimeout(go,700);setTimeout(go,1500);
  if(document.readyState!=='complete')window.addEventListener('load',go,{once:true})}
 /* ===== histology practical figures: an exam over the book's plates ===== */
-var HXS={en:{hxTitle:'Practical histology exam',hxSub:'The plates of the practical book, printed names kept in English',hxPick:'Pick a part',hxAll:'All the figures together',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right name and three close ones',hxModeT:'Type the name',hxModeTD:'Write it in English',hxBack:'All parts',hxQ:'What is this structure?',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No figures here yet.',hxNote:'Names stay in English exactly as the book prints them.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} figures, so all of them are used.',hxN:'questions',hxOrder:'Figure order',hxRand:'Random',hxBook:'Book order'},
-ar:{hxTitle:'اختبار عملي الهيستولوجي',hxSub:'رسومات كتاب العملي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'اختار الجزء',hxAll:'كل الرسومات مع بعض',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'اسم صح وتلاتة قريبين منه',hxModeT:'كتابة الاسم',hxModeTD:'اكتبه بالإنجليزي',hxBack:'كل الأجزاء',hxQ:'إيه اسم التركيب ده؟',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'الأسماء بالإنجليزي زي ما الكتاب طابعها بالظبط.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال',hxOrder:'ترتيب الرسومات',hxRand:'عشوائي',hxBook:'ترتيب الكتاب'}};
+var HXS={en:{hxTitle:'Practical histology exam',hxSub:'The plates of the practical book, printed names kept in English',hxPick:'Pick a part',hxAll:'All the figures together',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right name and three close ones',hxModeT:'Type the name',hxModeTD:'Write it in English',hxBack:'All parts',hxQ:'What is this structure?',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No figures here yet.',hxNote:'Names stay in English exactly as the book prints them.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} figures, so all of them are used.',hxN:'questions',hxOrder:'Figure order',hxRand:'Random',hxBook:'Book order',hxMiss:'Missed it this time'},
+ar:{hxTitle:'اختبار عملي الهيستولوجي',hxSub:'رسومات كتاب العملي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'اختار الجزء',hxAll:'كل الرسومات مع بعض',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'اسم صح وتلاتة قريبين منه',hxModeT:'كتابة الاسم',hxModeTD:'اكتبه بالإنجليزي',hxBack:'كل الأجزاء',hxQ:'إيه اسم التركيب ده؟',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'الأسماء بالإنجليزي زي ما الكتاب طابعها بالظبط.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال',hxOrder:'ترتيب الرسومات',hxRand:'عشوائي',hxBook:'ترتيب الكتاب',hxMiss:'فلتت منك المرة دي'}};
 function hxT(k){var d=HXS[L]||HXS.ar;return d[k]!=null?d[k]:(HXS.en[k]||'')}
 function loadHist(cb){
  if(C.hist)return cb&&cb();
@@ -553,6 +553,12 @@ document.addEventListener('click',function(ev){
   var want=qd.getAttribute('data-nm')||'',got=inp?inp.value:'';
   if(!got.trim())return;
   var ok=hxNorm(got)===hxNorm(want);
+  var tried=+(qd.getAttribute('data-try')||0);
+  if(!ok&&tried<1){
+   qd.setAttribute('data-try','1');
+   res.hidden=false;res.className='hx-res warn';res.innerHTML=e(hxT('hxMiss'));
+   if(inp){try{inp.focus();inp.select()}catch(x){}}
+   return}
   qd.setAttribute('data-ok',ok?'1':'0');
   res.hidden=false;res.className='hx-res '+(ok?'ok':'bad');
   res.innerHTML=ok?e(hxT('hxCorrect'))+' \u2713':e(hxT('hxWrong'))+' <b dir="ltr">'+e(want)+'</b>';
