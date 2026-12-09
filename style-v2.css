@@ -1040,3 +1040,28 @@ html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
 .gchip .mono{font-family:var(--mono);font-size:15px;line-height:1}
 @media(max-width:400px){.gchip{padding:6px 13px;font-size:13px}}
 
+
+/* ===== histology practical figures: exam ===== */
+.hx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.hx-card{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.hx-card b{font-size:16px;line-height:1.35}
+.hx-card .hx-n{font-size:12.5px;font-weight:800;color:var(--mut)}
+.hx-all{grid-column:1/-1;background:var(--dark);color:#F2E5C3;border-color:var(--dark)}
+.hx-all .hx-n{color:rgba(242,229,195,.75)}
+.hx-modes{display:flex;gap:12px;flex-wrap:wrap}
+.hx-mode{flex:1 1 240px;display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);font-weight:800;font-size:17px}
+.hx-mode span{font-size:13px;font-weight:700;color:var(--mut);line-height:1.5}
+.hx-img{margin:10px 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.hx-img img{display:block;width:100%;height:auto;max-height:54vh;object-fit:contain}
+.hx-bar{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--mut);padding:12px 0 4px}
+.hx-prog{flex:1;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.hx-prog i{display:block;height:100%;background:var(--ink);border-radius:999px}
+.hx-type{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.hx-in{flex:1 1 220px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;direction:ltr;text-align:left}
+.hx-go{min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid var(--dark);background:var(--dark);color:#F2E5C3;font:inherit;font-weight:800;cursor:pointer}
+.hx-res{font-size:14.5px;font-weight:800;padding:8px 0 0;direction:ltr;text-align:left}
+.hx-res.ok{color:#3E6B36}
+.hx-res.bad{color:#A6462F}
+html[data-theme=dark] .hx-res.ok{color:#9BC98A}
+html[data-theme=dark] .hx-res.bad{color:#E29A86}
+.hx-note{font-size:13px;font-weight:700;color:var(--mut);margin:8px 0 0}
