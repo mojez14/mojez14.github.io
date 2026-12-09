@@ -440,8 +440,8 @@ function anchorFig(id){
  setTimeout(go,250);setTimeout(go,700);setTimeout(go,1500);
  if(document.readyState!=='complete')window.addEventListener('load',go,{once:true})}
 /* ===== histology practical figures: an exam over the book's plates ===== */
-var HXS={en:{hxTitle:'Practical histology figures',hxSub:'The plates of the practical book, printed names kept in English',hxPick:'Pick a part',hxAll:'All the figures together',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right name and three close ones',hxModeT:'Type the name',hxModeTD:'Write it in English',hxBack:'All parts',hxQ:'What is this structure?',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No figures here yet.',hxNote:'Names stay in English exactly as the book prints them.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} figures, so all of them are used.',hxN:'questions'},
-ar:{hxTitle:'رسومات عملي الهيستولوجي',hxSub:'رسومات كتاب العملي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'اختار الجزء',hxAll:'كل الرسومات مع بعض',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'اسم صح وتلاتة قريبين منه',hxModeT:'كتابة الاسم',hxModeTD:'اكتبه بالإنجليزي',hxBack:'كل الأجزاء',hxQ:'إيه اسم التركيب ده؟',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'الأسماء بالإنجليزي زي ما الكتاب طابعها بالظبط.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال'}};
+var HXS={en:{hxTitle:'Practical histology figures',hxSub:'The plates of the practical book, printed names kept in English',hxPick:'Pick a part',hxAll:'All the figures together',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right name and three close ones',hxModeT:'Type the name',hxModeTD:'Write it in English',hxBack:'All parts',hxQ:'What is this structure?',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No figures here yet.',hxNote:'Names stay in English exactly as the book prints them.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} figures, so all of them are used.',hxN:'questions',hxOrder:'Figure order',hxRand:'Random',hxBook:'Book order'},
+ar:{hxTitle:'رسومات عملي الهيستولوجي',hxSub:'رسومات كتاب العملي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'اختار الجزء',hxAll:'كل الرسومات مع بعض',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'اسم صح وتلاتة قريبين منه',hxModeT:'كتابة الاسم',hxModeTD:'اكتبه بالإنجليزي',hxBack:'كل الأجزاء',hxQ:'إيه اسم التركيب ده؟',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'الأسماء بالإنجليزي زي ما الكتاب طابعها بالظبط.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال',hxOrder:'ترتيب الرسومات',hxRand:'عشوائي',hxBook:'ترتيب الكتاب'}};
 function hxT(k){var d=HXS[L]||HXS.ar;return d[k]!=null?d[k]:(HXS.en[k]||'')}
 function loadHist(cb){
  if(C.hist)return cb&&cb();
@@ -462,32 +462,53 @@ function hxOpts(list,i,ans,seed){
  var all=[ans].concat(pick);
  return {opts:hxShuffle(all,hxRnd(((seed||0)*3+i+31)%233279)),ans:ans}}
 function hxNorm(s){return String(s||'').toLowerCase().replace(/[^a-z]+/g,'')}
+function hxCtl(sec,size,n,ord){
+ var chips=[10,20,30,0].map(function(k){return '<button type="button" class="hx-chip'+(k===n?' on':'')+'" data-hxn="'+k+'">'+(k?z(k):hxT('hxAllN'))+'</button>'}).join('');
+ var ords=[['r',hxT('hxRand')],['b',hxT('hxBook')]].map(function(o){return '<button type="button" class="hx-chip'+(o[0]===ord?' on':'')+'" data-hxo="'+o[0]+'">'+o[1]+'</button>'}).join('');
+ return '<div class="hx-ctl" data-hxsec="'+e(sec)+'" data-hxsize="'+size+'" data-hxn="'+n+'" data-hxord="'+(ord||'r')+'">'+
+  '<div class="hx-count"><span class="hx-cl">'+hxT('hxCount')+'</span>'+chips+'</div>'+
+  '<div class="hx-count"><span class="hx-cl">'+hxT('hxOrder')+'</span>'+ords+'</div></div>'}
+function hxSync(box){
+ if(!box)return;
+ var n=+box.getAttribute('data-hxn'),size=+box.getAttribute('data-hxsize'),sec=box.getAttribute('data-hxsec'),ord=box.getAttribute('data-hxord')||'r';
+ [].forEach.call(box.querySelectorAll('.hx-chip[data-hxn]'),function(c){c.classList.toggle('on',+c.getAttribute('data-hxn')===n)});
+ [].forEach.call(box.querySelectorAll('.hx-chip[data-hxo]'),function(c){c.classList.toggle('on',c.getAttribute('data-hxo')===ord)});
+ [].forEach.call(box.parentNode.querySelectorAll('.hx-mode'),function(a){a.setAttribute('href','#/histo/'+sec+'/'+a.getAttribute('data-hxmode')+'/'+n+'/'+ord)});
+ var nt=box.parentNode.querySelector('[data-hxnote]');if(nt)nt.textContent=(n&&n>size)?hxT('hxCap').replace('{n}',size):'';
+ var sl=box.parentNode.querySelector('[data-hxsel]');if(sl)sl.textContent=hxName(sec)}
 function hstpage(h){
  var sec=h[0]?decodeURIComponent(h[0]):'',mode=h[1]||'';
  var head='<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revision')+'</a></nav>'+
   '<header class="sh2 blk c-lime"><h1>'+hxT('hxTitle')+'</h1><span class="en">'+hxT('hxSub')+'</span></header>';
  var secs=hxSections();
  if(!sec){
-  var cards=secs.map(function(x){var n=hxPlates(x.key).length;
-   return '<a class="hx-card" href="#/histo/'+e(x.key)+'"><span dir="ltr"><b>'+e(x.name)+'</b></span><span class="hx-n">'+z(n)+' '+(L==='ar'?'رسمة':'figures')+'</span></a>'}).join('');
-  return head+'<section class="sec"><div class="sh"><h2 class="hbox c-white">'+hxT('hxPick')+'</h2><span class="tag">'+z(hxPlates(null).length)+'</span></div><div class="hx-grid">'+cards+
-   '<a class="hx-card hx-all" href="#/histo/all"><span dir="ltr"><b>'+hxT('hxAll')+'</b></span><span class="hx-n">'+z(hxPlates(null).length)+' '+(L==='ar'?'رسمة':'figures')+'</span></a></div>'+
-   '<p class="hx-note">'+hxT('hxNote')+'</p></section>'}
+  var tot=hxPlates(null).length;
+  var hxCard=function(key,name,n,cls){return '<a class="hx-card'+(cls||'')+'" data-hxkey="'+e(key)+'" data-hxsize="'+n+'" href="#/histo/'+e(key)+'"><span dir="ltr"><b>'+e(name)+'</b></span><span class="hx-n">'+z(n)+' '+(L==='ar'?'رسمة':'figures')+'</span></a>'};
+  var cards=secs.map(function(x){return hxCard(x.key,x.name,hxPlates(x.key).length)}).join('')+hxCard('all',hxT('hxAll'),tot,' hx-all on');
+  var dn=tot>=10?10:0;
+  return head+'<div class="hx-wrap"><section class="sec"><div class="sh"><h2 class="hbox c-white">'+hxT('hxPick')+'</h2><span class="tag">'+z(tot)+'</span></div><div class="hx-grid">'+cards+'</div>'+
+   '<p class="hx-note">'+hxT('hxNote')+'</p></section>'+
+   '<section class="sec hx-side"><div class="sh"><h2 class="hbox c-white">'+hxT('hxMode')+'</h2><span class="tag" data-hxsel>'+e(hxT('hxAll'))+'</span></div>'+
+   hxCtl('all',tot,dn,'r')+
+   '<p class="hx-note" data-hxnote></p>'+
+   '<div class="hx-modes">'+
+   '<a class="hx-mode" data-hxmode="choice" href="#/histo/all/choice/'+dn+'/r">'+hxT('hxModeC')+'<span>'+hxT('hxModeCD')+'</span></a>'+
+   '<a class="hx-mode" data-hxmode="type" href="#/histo/all/type/'+dn+'/r">'+hxT('hxModeT')+'<span>'+hxT('hxModeTD')+'</span></a></div></section></div>'}
  var list=hxPlates(sec==='all'?null:sec);
+ var ord=(h[3]==='b')?'b':'r';
  var seed=Math.floor(Math.random()*1000000000);
- if(mode)list=hxShuffle(list,hxRnd(seed));
+ if(mode&&ord!=='b')list=hxShuffle(list,hxRnd(seed));
  var want=h[2]?parseInt(h[2],10):0;
  if(want>0&&want<list.length)list=list.slice(0,want);
  if(!mode){
   var size=list.length,defn=size>=10?10:0;
-  var chips=[10,20,30,0].map(function(n){return '<button type="button" class="hx-chip'+(n===defn?' on':'')+'" data-hxn="'+n+'">'+(n?z(n):hxT('hxAllN'))+'</button>'}).join('');
   return head+'<nav class="crumbs"><a class="tag t-white" href="#/histo">'+hxT('hxBack')+'</a><span class="tag" dir="ltr">'+e(hxName(sec))+'</span></nav>'+
    '<section class="sec"><div class="sh"><h2 class="hbox c-white">'+hxT('hxMode')+'</h2><span class="tag">'+z(size)+'</span></div>'+
-   '<div class="hx-count" data-hxsec="'+e(sec)+'" data-hxsize="'+size+'" data-hxn="'+defn+'"><span class="hx-cl">'+hxT('hxCount')+'</span>'+chips+'</div>'+
+   hxCtl(sec,size,defn,'r')+
    '<p class="hx-note" data-hxnote></p>'+
    '<div class="hx-modes">'+
-   '<a class="hx-mode" data-hxmode="choice" href="#/histo/'+e(sec)+'/choice/'+defn+'">'+hxT('hxModeC')+'<span>'+hxT('hxModeCD')+'</span></a>'+
-   '<a class="hx-mode" data-hxmode="type" href="#/histo/'+e(sec)+'/type/'+defn+'">'+hxT('hxModeT')+'<span>'+hxT('hxModeTD')+'</span></a></div></section>'}
+   '<a class="hx-mode" data-hxmode="choice" href="#/histo/'+e(sec)+'/choice/'+defn+'/r">'+hxT('hxModeC')+'<span>'+hxT('hxModeCD')+'</span></a>'+
+   '<a class="hx-mode" data-hxmode="type" href="#/histo/'+e(sec)+'/type/'+defn+'/r">'+hxT('hxModeT')+'<span>'+hxT('hxModeTD')+'</span></a></div></section>'}
  if(!list.length)return head+'<section class="sec mm-sec"><p class="mm-empty">'+hxT('hxEmpty')+'</p></section>';
  var choice=(mode==='choice');
  var items=list.map(function(p,i){
@@ -507,10 +528,18 @@ function hstpage(h){
   items+'<div class="hx-type" style="margin-top:14px"><button type="button" class="hx-go hx-again">'+hxT('hxAgain')+'</button></div></section>'}
 document.addEventListener('click',function(ev){
  var chip=ev.target.closest&&ev.target.closest('.hx-chip');
- if(chip){var box=chip.closest('.hx-count');if(box){var n=+chip.getAttribute('data-hxn'),size=+box.getAttribute('data-hxsize');
-  box.setAttribute('data-hxn',n);[].forEach.call(box.querySelectorAll('.hx-chip'),function(c){c.classList.toggle('on',+c.getAttribute('data-hxn')===n)});
-  [].forEach.call(box.parentNode.querySelectorAll('.hx-mode'),function(a){a.setAttribute('href','#/histo/'+box.getAttribute('data-hxsec')+'/'+a.getAttribute('data-hxmode')+'/'+n)});
-  var nt=box.parentNode.querySelector('[data-hxnote]');if(nt)nt.textContent=(n&&n>size)?hxT('hxCap').replace('{n}',size):''}
+ if(chip){var box=chip.closest('.hx-ctl');if(box){
+   if(chip.getAttribute('data-hxo'))box.setAttribute('data-hxord',chip.getAttribute('data-hxo'));
+   else box.setAttribute('data-hxn',+chip.getAttribute('data-hxn'));
+   hxSync(box)}return}
+ var hc=ev.target.closest&&ev.target.closest('.hx-card[data-hxkey]');
+ if(hc&&window.innerWidth>=768&&document.querySelector('.hx-side .hx-ctl')){
+  ev.preventDefault();
+  var side=document.querySelector('.hx-side'),bx=side.querySelector('.hx-ctl'),sz=+hc.getAttribute('data-hxsize');
+  bx.setAttribute('data-hxsec',hc.getAttribute('data-hxkey'));bx.setAttribute('data-hxsize',sz);bx.setAttribute('data-hxn',sz>=10?10:0);
+  [].forEach.call(document.querySelectorAll('.hx-grid .hx-card'),function(c){c.classList.toggle('on',c===hc)});
+  hxSync(bx);
+  try{if(side.getBoundingClientRect().bottom>window.innerHeight)side.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(x){}
   return}
  if(ev.target.closest&&ev.target.closest('.hx-again')){route();return}
  var g=ev.target.closest&&ev.target.closest('.hx-go[data-hxg]');
