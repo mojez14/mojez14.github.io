@@ -2,7 +2,7 @@
 (function(){
 var API='https://mojez-api.vercel.app/hussein';
 var VER=(window.__VER||'x');
-var EN=true;try{var _lg=localStorage.getItem('briefy-lang');if(_lg)EN=(_lg!=='ar')}catch(e){}
+var EN=true;try{var _lg=localStorage.getItem('briefy-lang');if(_lg==='ar'||_lg==='en')EN=(_lg!=='ar');else if(window.__LANG==='ar')EN=false}catch(e){}
 var T=EN?{fab:'Ask Hussein',sub:'Study assistant',name:'Hussein',ph:'Type your question',send:'Send',
  hi:"Hi, I'm Hussein.",
  chips:['What are the levels of classification in biology?','What is epithelial tissue?','Explain the animal cell'],
