@@ -1063,9 +1063,32 @@ html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
 .hx-res.ok{color:#3E6B36}
 .hx-res.bad{color:#A6462F}
 .hx-res.warn{color:#8A6A2F}
+.hx-res.saved{color:#8A7A5A}
+.hx-diff{display:block;font-size:13.5px;font-weight:700;padding:5px 0 0;color:#7A6A4A}
+.hx-diff s{color:#A6462F;background:#F3DCD4;text-decoration:none;border-radius:2px;padding:0 1px}
+.hx-diff .hx-short{font-weight:700;color:#A6462F;padding-inline-start:4px}
+.hx-review{margin-top:20px;border-top:1px dashed var(--line);padding-top:14px}
+.hx-rvh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:15px}
+.hx-rvh b{font-weight:800}
+.hx-rvs{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.hx-rv{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--card)}
+.hx-rv img{width:92px;height:auto;border-radius:8px;border:1px solid var(--line);flex:0 0 auto}
+.hx-rvt{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:baseline;font-size:14px}
+.hx-rvl{font-size:12px;font-weight:700;color:#8A7A5A}
+.hx-rvt b{font-weight:800}
+.hx-rvt s{color:#A6462F;background:#F3DCD4;text-decoration:none;border-radius:4px;padding:0 3px}
+.hx-rvt i{font-style:normal;color:#2F6B4F;background:#DEEDE3;border-radius:4px;padding:0 3px}
+.hx-rvall{font-weight:800;color:#3E6B36;padding:12px 0 0}
 html[data-theme=dark] .hx-res.ok{color:#9BC98A}
 html[data-theme=dark] .hx-res.bad{color:#E29A86}
 html[data-theme=dark] .hx-res.warn{color:#D8B872}
+html[data-theme=dark] .hx-res.saved{color:#B9AC8E}
+html[data-theme=dark] .hx-diff{color:#C9BC9E}
+html[data-theme=dark] .hx-diff s,html[data-theme=dark] .hx-diff .hx-short{color:#F0B4A2;background:#4A2A22}
+html[data-theme=dark] .hx-rvl{color:#B9AC8E}
+html[data-theme=dark] .hx-rvt s{color:#F0B4A2;background:#4A2A22}
+html[data-theme=dark] .hx-rvt i{color:#A9D8B9;background:#1F3A2B}
+html[data-theme=dark] .hx-rvall{color:#9BC98A}
 .hx-note{font-size:13px;font-weight:700;color:var(--mut);margin:8px 0 0}
 .hx-count{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
 .hx-cl{font-size:13.5px;font-weight:800;color:var(--mut)}
