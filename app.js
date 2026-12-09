@@ -482,8 +482,7 @@ function hxSync(box){
  var sl=box.parentNode.querySelector('[data-hxsel]');if(sl)sl.textContent=hxName(sec)}
 function hstpage(h){
  var sec=h[0]?decodeURIComponent(h[0]):'',mode=h[1]||'';
- var head='<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revision')+'</a></nav>'+
-  '<header class="sh2 blk c-lime"><h1>'+hxT('hxTitle')+'</h1><span class="en">'+hxT('hxSub')+'</span></header>';
+ var head='<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revision')+'</a><h1 class="hx-h1">'+hxT('hxTitle')+'</h1></nav>';
  var secs=hxSections();
  if(!sec){
   var tot=hxPlates(null).length;
