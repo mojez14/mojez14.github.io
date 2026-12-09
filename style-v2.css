@@ -1049,7 +1049,7 @@ html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
 .hx-all{grid-column:1/-1;background:var(--dark);color:#F2E5C3;border-color:var(--dark)}
 .hx-all .hx-n{color:rgba(242,229,195,.75)}
 .hx-modes{display:flex;gap:12px;flex-wrap:wrap}
-.hx-mode{flex:1 1 240px;display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);font-weight:800;font-size:17px}
+.hx-mode{flex:1 1 240px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:15px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);font-weight:800;font-size:17px}
 .hx-mode span{font-size:13px;font-weight:700;color:var(--mut);line-height:1.5}
 .hx-img{margin:10px 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
 .hx-img img{display:block;width:100%;height:auto;max-height:54vh;object-fit:contain}

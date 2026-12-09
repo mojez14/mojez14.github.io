@@ -490,7 +490,7 @@ function hstpage(h){
   var cards=secs.map(function(x){return hxCard(x.key,x.name,hxPlates(x.key).length)}).join('')+hxCard('all',hxT('hxAll'),tot,' hx-all on');
   var dn=tot>=10?10:0;
   return head+'<div class="hx-wrap"><section class="sec"><div class="sh"><h2 class="hbox c-white">'+hxT('hxPick')+'</h2><span class="tag">'+z(tot)+'</span></div><div class="hx-grid">'+cards+'</div>'+
-   '<p class="hx-note">'+hxT('hxNote')+'</p></section>'+
+   '</section>'+
    '<section class="sec hx-side"><div class="sh"><h2 class="hbox c-white">'+hxT('hxMode')+'</h2><span class="tag" data-hxsel>'+e(hxT('hxAll'))+'</span></div>'+
    hxCtl('all',tot,dn,'r',true)+
    '<p class="hx-note" data-hxnote></p></section></div>'}
@@ -507,8 +507,8 @@ function hstpage(h){
    hxCtl(sec,size,defn,'r')+
    '<p class="hx-note" data-hxnote></p>'+
    '<div class="hx-modes">'+
-   '<a class="hx-mode" data-hxmode="choice" href="#/histo/'+e(sec)+'/choice/'+defn+'/r">'+hxT('hxModeC')+'<span>'+hxT('hxModeCD')+'</span></a>'+
-   '<a class="hx-mode" data-hxmode="type" href="#/histo/'+e(sec)+'/type/'+defn+'/r">'+hxT('hxModeT')+'<span>'+hxT('hxModeTD')+'</span></a></div></section>'}
+   '<a class="hx-mode" data-hxmode="choice" href="#/histo/'+e(sec)+'/choice/'+defn+'/r">'+hxT('hxModeC')+'</a>'+
+   '<a class="hx-mode" data-hxmode="type" href="#/histo/'+e(sec)+'/type/'+defn+'/r">'+hxT('hxModeT')+'</a></div></section>'}
  if(!list.length)return head+'<section class="sec mm-sec"><p class="mm-empty">'+hxT('hxEmpty')+'</p></section>';
  var choice=(mode==='choice');
  var items=list.map(function(p,i){
