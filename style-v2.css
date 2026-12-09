@@ -1135,10 +1135,10 @@ html[data-theme=dark] .hx-rvall{color:#9BC98A}
 
 /* the picked part has to read as picked: one accent, a ring and a tick, nothing else changes */
 .hx-card{position:relative}
-.hx-card .hx-tick{display:none;position:absolute;top:7px;right:7px;width:19px;height:19px;border-radius:50%;background:var(--ink);color:var(--card);align-items:center;justify-content:center}
-.hx-card .hx-tick svg{width:12px;height:12px;display:block}
 .hx-card.on{border-color:var(--ink);border-inline-start-width:1px;box-shadow:inset 0 0 0 1px var(--ink)}
-.hx-card.on .hx-tick{display:flex}
-.hx-all .hx-tick{background:var(--card);color:var(--dark)}
 /* the part he is in reads as picked, on the mode screen and inside the run */
 .crumbs .tag.tag-on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+/* the option he picked reads as picked, and an answered figure carries a filled number */
+.hx-q .qz-o.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.hx-q h3 .tag.tag-done{background:var(--ink);color:var(--card);border-color:var(--ink)}
