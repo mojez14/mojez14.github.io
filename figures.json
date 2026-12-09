@@ -19,7 +19,7 @@
     "Class Mastigophora",
     "Genus Euglena"
    ],
-   "nb": "files/biology/figures/nb-euglena.jpg?v=46"
+   "nb": "files/biology/figures/nb-euglena.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -40,7 +40,7 @@
     "Class Mastigophora",
     "Genus Trypanosoma"
    ],
-   "nb": "files/biology/figures/nb-trypanosoma.jpg?v=46"
+   "nb": "files/biology/figures/nb-trypanosoma.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -61,7 +61,7 @@
     "Class Sarcodina",
     "Genus Amoeba"
    ],
-   "nb": "files/biology/figures/nb-amoeba.jpg?v=46"
+   "nb": "files/biology/figures/nb-amoeba.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -83,7 +83,7 @@
     "Genus Entamoeba"
    ],
    "note": "لازم ترسم كل الأشكال اللي في الصورة، مش واحدة وتسيب الباقي.",
-   "nb": "files/biology/figures/nb-entamoeba.jpg?v=46"
+   "nb": "files/biology/figures/nb-entamoeba.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -104,7 +104,7 @@
     "Class Sporozoa",
     "Genus Plasmodium"
    ],
-   "nb": "files/biology/figures/nb-plasmodium.jpg?v=46"
+   "nb": "files/biology/figures/nb-plasmodium.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -125,7 +125,7 @@
     "Class Ciliata",
     "Genus Paramecium"
    ],
-   "nb": "files/biology/figures/nb-paramecium.jpg?v=46"
+   "nb": "files/biology/figures/nb-paramecium.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -153,7 +153,7 @@
      "label": "ميراسيديوم/سيركاريا وبويضة فاشيولا"
     }
    ],
-   "nb": "files/biology/figures/nb-fasciola-adult.jpg?v=46"
+   "nb": "files/biology/figures/nb-fasciola-adult.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -181,7 +181,7 @@
     }
    ],
    "title_en": "Schistosoma",
-   "nb": "files/biology/figures/nb-schistosoma-adult.jpg?v=46"
+   "nb": "files/biology/figures/nb-schistosoma-adult.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -189,7 +189,7 @@
    "n": 9,
    "title": "التينيا-الدودة الشريطية",
    "title_en": "Taenia",
-   "img": "files/biology/figures/book-taenia-scolex.jpg?v=46",
+   "img": "files/biology/figures/book-taenia-scolex.jpg?v=47",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -209,7 +209,7 @@
    "n": 10,
    "title": "سيركاريا الفاشيولا",
    "title_en": "Cercaria of Fasciola",
-   "img": "files/biology/figures/book-fasciola-cercaria.jpg?v=46",
+   "img": "files/biology/figures/book-fasciola-cercaria.jpg?v=47",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -222,7 +222,7 @@
     "Class Trematoda",
     "Genus Fasciola"
    ],
-   "nb": "files/biology/figures/nb-fasciola-cercaria.jpg?v=46"
+   "nb": "files/biology/figures/nb-fasciola-cercaria.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -230,7 +230,7 @@
    "n": 11,
    "title": "بويضة الفاشيولا والريديا",
    "title_en": "Fasciola egg + Redia",
-   "img": "files/biology/figures/book-fasciola-egg.jpg?v=46",
+   "img": "files/biology/figures/book-fasciola-egg.jpg?v=47",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -243,7 +243,7 @@
     "Class Trematoda",
     "Genus Fasciola"
    ],
-   "nb": "files/biology/figures/nb-fasciola-egg.jpg?v=46"
+   "nb": "files/biology/figures/nb-fasciola-egg.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -251,7 +251,7 @@
    "n": 12,
    "title": "سيركاريا البلهارسيا",
    "title_en": "Cercaria of Schistosoma",
-   "img": "files/biology/figures/book-schistosoma-cercaria.jpg?v=46",
+   "img": "files/biology/figures/book-schistosoma-cercaria.jpg?v=47",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -264,7 +264,7 @@
     "Class Trematoda",
     "Genus Schistosoma"
    ],
-   "nb": "files/biology/figures/nb-schistosoma-cercaria.jpg?v=46"
+   "nb": "files/biology/figures/nb-schistosoma-cercaria.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -272,7 +272,7 @@
    "n": 13,
    "title": "بويضة البلهارسيا",
    "title_en": "Schistosoma egg",
-   "img": "files/biology/figures/book-schistosoma-egg.jpg?v=46",
+   "img": "files/biology/figures/book-schistosoma-egg.jpg?v=47",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -285,7 +285,7 @@
     "Class Trematoda",
     "Genus Schistosoma"
    ],
-   "nb": "files/biology/figures/nb-schistosoma-egg.jpg?v=46"
+   "nb": "files/biology/figures/nb-schistosoma-egg.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -293,7 +293,7 @@
    "n": 14,
    "title": "القطعة الحبلى في التينيا",
    "title_en": "Gravid proglottid of Taenia",
-   "img": "files/biology/figures/book-taenia-adult.jpg?v=46",
+   "img": "files/biology/figures/book-taenia-adult.jpg?v=47",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -306,7 +306,7 @@
     "Class Cestoda",
     "Genus Taenia"
    ],
-   "nb": "files/biology/figures/nb-taenia-adult.jpg?v=46"
+   "nb": "files/biology/figures/nb-taenia-adult.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -314,7 +314,7 @@
    "n": 15,
    "title": "ذكر الأسكارس",
    "title_en": "Male Ascaris",
-   "img": "files/biology/figures/book-ascaris-male.jpg?v=46",
+   "img": "files/biology/figures/book-ascaris-male.jpg?v=47",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة الخيطيات",
@@ -327,7 +327,7 @@
     "Class Nematoda",
     "Genus Ascaris"
    ],
-   "nb": "files/biology/figures/nb-ascaris-male.jpg?v=46"
+   "nb": "files/biology/figures/nb-ascaris-male.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -335,7 +335,7 @@
    "n": 16,
    "title": "أنثى الأسكارس",
    "title_en": "Female Ascaris",
-   "img": "files/biology/figures/book-ascaris-female.jpg?v=46",
+   "img": "files/biology/figures/book-ascaris-female.jpg?v=47",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة الخيطيات",
@@ -348,7 +348,7 @@
     "Class Nematoda",
     "Genus Ascaris"
    ],
-   "nb": "files/biology/figures/nb-ascaris-female.jpg?v=46"
+   "nb": "files/biology/figures/nb-ascaris-female.jpg?v=47"
   },
   {
    "subject": "biology",
@@ -356,7 +356,7 @@
    "n": 17,
    "title": "النهاية الخلفية للأسكارس",
    "title_en": "Ascaris posterior end",
-   "img": "files/biology/figures/book-ascaris-posterior.jpg?v=46",
+   "img": "files/biology/figures/book-ascaris-posterior.jpg?v=47",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة الخيطيات",
@@ -369,7 +369,7 @@
     "Class Nematoda",
     "Genus Ascaris"
    ],
-   "nb": "files/biology/figures/nb-ascaris-posterior.jpg?v=46"
+   "nb": "files/biology/figures/nb-ascaris-posterior.jpg?v=47"
   }
  ]
 }
