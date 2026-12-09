@@ -1064,8 +1064,8 @@ html[data-theme=dark] .xmas-cap.c3{fill:none;stroke:#F4F7F6}
 .hx-res.bad{color:#A6462F}
 .hx-res.warn{color:#8A6A2F}
 .hx-res.saved{color:#8A7A5A}
-.hx-diff{display:block;font-size:13.5px;font-weight:700;padding:5px 0 0;color:#7A6A4A}
-.hx-diff s{color:#A6462F;background:#F3DCD4;text-decoration:none;border-radius:2px;padding:0 1px}
+.hx-diff{display:block;font-size:14px;font-weight:700;padding:5px 0 0;color:#7A6A4A}
+.hx-diff s{color:#8E2F1C;background:#F2C9BE;text-decoration:underline;text-decoration-color:#B4432C;text-decoration-thickness:2px;text-underline-offset:2px;border-radius:3px;padding:0 2px;font-weight:900}
 .hx-diff .hx-short{font-weight:700;color:#A6462F;padding-inline-start:4px}
 .hx-review{margin-top:20px;border-top:1px dashed var(--line);padding-top:14px}
 .hx-rvh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:15px}
