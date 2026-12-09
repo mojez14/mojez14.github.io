@@ -170,7 +170,11 @@ function home(){
  '<section class="two"><div class="note-wrap c-purple blk"><span class="tag t-white">ABOUT</span><div class="polaroid"><h2>'+t('about')+'</h2><p>'+e(sv('about'))+'</p></div></div>'+
  '<div class="rights c-lime blk"><span class="tag t-white">RIGHTS</span><div class="rbox"><h2>'+t('rights')+'</h2><p>'+e((L==='ar'?sv('disclaimer').replace(/^الحقوق والأمانة:\s*/,''):sv('disclaimer').replace(/^Rights & honesty:\s*/,'')))+'</p></div></div></section>'+
  '<section class="cta blk"><h2>'+e(sv('cta')||t('contactCta'))+'</h2><a class="btn dark" href="#/contact">'+t('contact')+ARR+'</a></section></div>'+
- '<aside class="hg-side">'+pfiles(C.practicalFiles)+'</aside></div>'}
+ '<aside class="hg-side">'+pexams()+pfiles(C.practicalFiles)+'</aside></div>'}
+function pexams(){
+ return '<section class="sec pf"><div class="sh"><h2 class="hbox">'+(L==='ar'?'اختبارات عملي':'Practical exams')+'</h2><span class="tag">'+z(1)+'</span></div>'+
+  '<div class="pf-row"><div class="pf-c pf-solo"><span class="pf-t"><b>'+(L==='ar'?'هيستولوجي':'Histology')+'</b></span>'+
+  '<a class="dl" href="#/histo"><span class="tx">'+(L==='ar'?'افتح':'Open')+'</span>'+ARR+'</a></div></div></section>'}
 function visitorName(){try{return localStorage.getItem('briefy-name')||''}catch(x){return ''}}
 function visitorGenderRaw(){try{return localStorage.getItem('briefy-gender')||''}catch(x){return ''}}
 function visitorGender(){try{return localStorage.getItem('briefy-gender')||'b'}catch(x){return 'b'}}
