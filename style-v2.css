@@ -1166,6 +1166,21 @@ html[data-theme=dark] .hx-rvall{color:#9BC98A}
 .hx-lopts .qz-o{padding:8px 10px;font-size:13.5px;text-align:center}
 .hx-qline .hx-img img{max-height:38vh}
 /* one organism, several forms: the card holds them together */
+
+/* biology figure review: one block per organism, its forms and his four lines */
+.hx-rvlink{display:inline-flex;align-items:center;margin-top:12px;padding:10px 20px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;font-size:14.5px}
+.hx-rvlink:hover{background:var(--ink);color:var(--card)}
+.figrv{margin-top:6px}
+.figrv-g{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 12px;box-shadow:var(--shadow)}
+.figrv-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.figrv-h h2{margin:0;font-size:17px;font-weight:800}
+.figrv-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.figrv-f figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.figrv-f img{display:block;width:100%;height:auto;max-height:150px;object-fit:contain;background:#fff}
+.figrv-f figcaption{font-size:11px;line-height:1.25;text-align:center;color:var(--muted);padding:3px 4px;border-top:1px solid var(--line)}
+.figrv-c{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:700}
+body.dark .figrv-f figure{background:#1d2b2b;border-color:#3a4d4d}
+body.dark .figrv-f figcaption{color:#9fb3b3;border-color:#3a4d4d}
 .hx-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .hx-imgs figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .hx-imgs img{display:block;width:100%;height:auto;max-height:24vh;object-fit:contain;background:#fff}
