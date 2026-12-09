@@ -8,19 +8,15 @@
    "title_en": "Euglena",
    "img": "files/biology/figures/fig-1-book.jpg?v=36",
    "cls_ar": [
-    "المملكة الطلائعيات",
+    "المملكة الحيوانية",
     "الشعبة الأوليات",
-    "تحت الشعبة اللحميات السوطية",
     "الطائفة السوطيات",
-    "تحت الطائفة السوطيات النباتية",
     "الجنس اليوجلينا"
    ],
    "cls_en": [
-    "Kingdom Protista",
+    "Kingdom Animalia",
     "Phylum Protozoa",
-    "Subphylum Sarcomastigophora",
     "Class Mastigophora",
-    "Subclass Phytomastigophorea",
     "Genus Euglena"
    ]
   },
@@ -32,19 +28,15 @@
    "title_en": "Trypanosoma",
    "img": "files/biology/figures/fig-2.svg",
    "cls_ar": [
-    "تحت المملكة الطلائعيات",
+    "المملكة الحيوانية",
     "الشعبة الأوليات",
-    "تحت الشعبة اللحميات السوطية",
     "الطائفة السوطيات",
-    "تحت الطائفة السوطيات الحيوانية",
     "الجنس التريبانوسوما"
    ],
    "cls_en": [
-    "Subkingdom Protista",
+    "Kingdom Animalia",
     "Phylum Protozoa",
-    "Subphylum Sarcomastigophora",
     "Class Mastigophora",
-    "Subclass Zoomastigophora",
     "Genus Trypanosoma"
    ]
   },
@@ -56,16 +48,14 @@
    "title_en": "Amoeba",
    "img": "files/biology/figures/fig-3.svg",
    "cls_ar": [
-    "تحت المملكة الطلائعيات",
+    "المملكة الحيوانية",
     "الشعبة الأوليات",
-    "تحت الشعبة اللحميات السوطية",
-    "الطائفة الجذريات-اللحميات",
+    "الطائفة اللحميات",
     "الجنس الأميبا"
    ],
    "cls_en": [
-    "Subkingdom Protista",
+    "Kingdom Animalia",
     "Phylum Protozoa",
-    "Subphylum Sarcomastigophora",
     "Class Sarcodina",
     "Genus Amoeba"
    ]
@@ -78,16 +68,14 @@
    "title_en": "Entamoeba",
    "img": "files/biology/figures/fig-4.svg",
    "cls_ar": [
-    "تحت المملكة الطلائعيات",
+    "المملكة الحيوانية",
     "الشعبة الأوليات",
-    "تحت الشعبة اللحميات السوطية",
-    "الطائفة الجذريات-اللحميات",
+    "الطائفة اللحميات",
     "الجنس الإنتاميبا"
    ],
    "cls_en": [
-    "Subkingdom Protista",
+    "Kingdom Animalia",
     "Phylum Protozoa",
-    "Subphylum Sarcomastigophora",
     "Class Sarcodina",
     "Genus Entamoeba"
    ],
@@ -101,13 +89,13 @@
    "title_en": "Plasmodium",
    "img": "files/biology/figures/fig-5.svg",
    "cls_ar": [
-    "تحت المملكة الطلائعيات",
+    "المملكة الحيوانية",
     "الشعبة الأوليات",
     "الطائفة البوغيات",
     "الجنس البلازموديوم"
    ],
    "cls_en": [
-    "Subkingdom Protista",
+    "Kingdom Animalia",
     "Phylum Protozoa",
     "Class Sporozoa",
     "Genus Plasmodium"
@@ -121,13 +109,13 @@
    "title_en": "Paramecium",
    "img": "files/biology/figures/fig-6.svg",
    "cls_ar": [
-    "تحت المملكة الطلائعيات",
+    "المملكة الحيوانية",
     "الشعبة الأوليات",
     "الطائفة الهدبيات",
     "الجنس البراميسيوم"
    ],
    "cls_en": [
-    "Subkingdom Protista",
+    "Kingdom Animalia",
     "Phylum Protozoa",
     "Class Ciliata",
     "Genus Paramecium"
@@ -141,18 +129,16 @@
    "title_en": "Fasciola",
    "img": "files/biology/figures/fig-7.svg?v=35",
    "cls_ar": [
-    "تحت المملكة الأوليات",
-    "الشعبة الديدان المفلطحة",
-    "الطائفة المثقوبات-التريماتودا",
-    "الجنس الفاشيولا",
-    "النوع الكبدية والعملاقة"
+    "المملكة الحيوانية",
+    "الشعبة المفلطحات",
+    "الطائفة الثلميات",
+    "الجنس الفاشيولا"
    ],
    "cls_en": [
-    "Subkingdom Protozoa",
+    "Kingdom Animalia",
     "Phylum Platyhelminthes",
     "Class Trematoda",
-    "Genus Fasciola",
-    "Species hepatica and gigantica"
+    "Genus Fasciola"
    ],
    "note": "لو مش عاوز ترسم الـ life cycle، ارسم دول",
    "extra": [
@@ -166,21 +152,19 @@
    "subject": "biology",
    "id": "fig-8",
    "n": 8,
-   "title": "Schistosoma",
+   "title": "البلهارسيا",
    "img": "files/biology/figures/fig-8.svg?v=35",
    "cls_ar": [
-    "تحت المملكة البعديات-الحيوانات عديدة الخلايا",
-    "الشعبة الديدان المفلطحة",
-    "الطائفة المثقوبات-التريماتودا",
-    "الجنس الشستوسوما-البلهارسيا",
-    "النوع المانسونية والدموية"
+    "المملكة الحيوانية",
+    "الشعبة المفلطحات",
+    "الطائفة الثلميات",
+    "الجنس البلهارسيا"
    ],
    "cls_en": [
-    "Subkingdom Metazoa",
+    "Kingdom Animalia",
     "Phylum Platyhelminthes",
     "Class Trematoda",
-    "Genus Schistosoma",
-    "Species mansoni and haematobium"
+    "Genus Schistosoma"
    ],
    "note": "لو مش عاوز ترسم الـ life cycle، ارسم دول",
    "extra": [
@@ -188,7 +172,8 @@
      "img": "files/biology/figures/fig-8c.svg?v=35",
      "label": "بويضات وسيركاريا"
     }
-   ]
+   ],
+   "title_en": "Schistosoma"
   },
   {
    "subject": "biology",
@@ -198,18 +183,176 @@
    "title_en": "Taenia",
    "img": "files/biology/figures/fig-9.svg",
    "cls_ar": [
-    "تحت المملكة البعديات-الحيوانات عديدة الخلايا",
-    "الشعبة الديدان المفلطحة",
-    "الطائفة السيستودا-الديدان الشريطية",
-    "الجنس التينيا-الدودة الشريطية",
-    "النوع السوليوم والساجيناتا"
+    "المملكة الحيوانية",
+    "الشعبة المفلطحات",
+    "الطائفة الشريطيات",
+    "الجنس التينيا"
    ],
    "cls_en": [
-    "Subkingdom Metazoa",
+    "Kingdom Animalia",
     "Phylum Platyhelminthes",
     "Class Cestoda",
-    "Genus Taenia",
-    "Species solium and saginata"
+    "Genus Taenia"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-10",
+   "n": 10,
+   "title": "سيركاريا الفاشيولا",
+   "title_en": "Cercaria of Fasciola",
+   "img": "files/biology/figures/fig-10.jpg?v=37",
+   "cls_ar": [
+    "المملكة الحيوانية",
+    "الشعبة المفلطحات",
+    "الطائفة الثلميات",
+    "الجنس الفاشيولا"
+   ],
+   "cls_en": [
+    "Kingdom Animalia",
+    "Phylum Platyhelminthes",
+    "Class Trematoda",
+    "Genus Fasciola"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-11",
+   "n": 11,
+   "title": "بويضة الفاشيولا والريديا",
+   "title_en": "Fasciola egg + Redia",
+   "img": "files/biology/figures/fig-11.jpg?v=37",
+   "cls_ar": [
+    "المملكة الحيوانية",
+    "الشعبة المفلطحات",
+    "الطائفة الثلميات",
+    "الجنس الفاشيولا"
+   ],
+   "cls_en": [
+    "Kingdom Animalia",
+    "Phylum Platyhelminthes",
+    "Class Trematoda",
+    "Genus Fasciola"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-12",
+   "n": 12,
+   "title": "سيركاريا البلهارسيا",
+   "title_en": "Cercaria of Schistosoma",
+   "img": "files/biology/figures/fig-12.jpg?v=37",
+   "cls_ar": [
+    "المملكة الحيوانية",
+    "الشعبة المفلطحات",
+    "الطائفة الثلميات",
+    "الجنس البلهارسيا"
+   ],
+   "cls_en": [
+    "Kingdom Animalia",
+    "Phylum Platyhelminthes",
+    "Class Trematoda",
+    "Genus Schistosoma"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-13",
+   "n": 13,
+   "title": "بويضة البلهارسيا",
+   "title_en": "Schistosoma egg",
+   "img": "files/biology/figures/fig-13.jpg?v=37",
+   "cls_ar": [
+    "المملكة الحيوانية",
+    "الشعبة المفلطحات",
+    "الطائفة الثلميات",
+    "الجنس البلهارسيا"
+   ],
+   "cls_en": [
+    "Kingdom Animalia",
+    "Phylum Platyhelminthes",
+    "Class Trematoda",
+    "Genus Schistosoma"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-14",
+   "n": 14,
+   "title": "القطعة الحبلى في التينيا",
+   "title_en": "Gravid proglottid of Taenia",
+   "img": "files/biology/figures/fig-14.jpg?v=37",
+   "cls_ar": [
+    "المملكة الحيوانية",
+    "الشعبة المفلطحات",
+    "الطائفة الشريطيات",
+    "الجنس التينيا"
+   ],
+   "cls_en": [
+    "Kingdom Animalia",
+    "Phylum Platyhelminthes",
+    "Class Cestoda",
+    "Genus Taenia"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-15",
+   "n": 15,
+   "title": "ذكر الأسكارس",
+   "title_en": "Male Ascaris",
+   "img": "files/biology/figures/fig-15.jpg?v=37",
+   "cls_ar": [
+    "المملكة الحيوانية",
+    "الشعبة الخيطيات",
+    "الطائفة الأسطوانيات",
+    "الجنس الأسكارس"
+   ],
+   "cls_en": [
+    "Kingdom Animalia",
+    "Phylum Nemathelminthes",
+    "Class Nematoda",
+    "Genus Ascaris"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-16",
+   "n": 16,
+   "title": "أنثى الأسكارس",
+   "title_en": "Female Ascaris",
+   "img": "files/biology/figures/fig-16.jpg?v=37",
+   "cls_ar": [
+    "المملكة الحيوانية",
+    "الشعبة الخيطيات",
+    "الطائفة الأسطوانيات",
+    "الجنس الأسكارس"
+   ],
+   "cls_en": [
+    "Kingdom Animalia",
+    "Phylum Nemathelminthes",
+    "Class Nematoda",
+    "Genus Ascaris"
+   ]
+  },
+  {
+   "subject": "biology",
+   "id": "fig-17",
+   "n": 17,
+   "title": "النهاية الخلفية للأسكارس",
+   "title_en": "Ascaris posterior end",
+   "img": "files/biology/figures/fig-17.jpg?v=37",
+   "cls_ar": [
+    "المملكة الحيوانية",
+    "الشعبة الخيطيات",
+    "الطائفة الأسطوانيات",
+    "الجنس الأسكارس"
+   ],
+   "cls_en": [
+    "Kingdom Animalia",
+    "Phylum Nemathelminthes",
+    "Class Nematoda",
+    "Genus Ascaris"
    ]
   }
  ]
