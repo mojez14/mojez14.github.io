@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261209C157';window.__VER=VER;
+var VER='20261209C162';window.__VER=VER;
 var STR={
 en:{video:'Video',calendarTitle:'Dates',subjEmpty:'No files here yet.',h3dAlt:'3D cross-section model of Fasciola, the liver fluke',h3dHint:'Drag to turn it',h3dBtn:'Open the Fasciola page',h3dName:'Fasciola',h3dFail:'The model could not load. Here is the drawing instead.',h3dWhy:'The 3D model did not run on this device, so here is the drawing.',subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',pfTitle:"Files you'll need in the practical",pfsHint:'Swipe for more files',prevCard:'Previous files',nextCard:'Next files',openIt:'Open',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',cfH:'Or send a message',cfName:'Your name (optional)',cfReach:'How can I reach you?',cfReachPh:'Email, WhatsApp number or Instagram',cfSubj:'Subject',cfMsg:'Your message',cfSend:'Send',cfSending:'Sending…',cfOk:'Sent. Thank you, I will reply as soon as I can.',cfBad:'Fill in how to reach you and your message.',cfFail:'Could not send it. Please email me directly using the button above.',cfAns:'I answer as soon as I can.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',figures:'Drawings',figure:'Figure',figOpen:'Open drawings',figBack:'Back to revision',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',music:'Music',timer:'Timer',tmTitle:'Study timer',tmStreakLine:'Work 30 min a day to start a streak',tmStart:'START',tmPause:'PAUSE',tmResume:'RESUME',tmReset:'RESET',tmFocus:'FOCUS',tmBreak:'BREAK',tmIdle:'READY',tmSess:'Sessions today',tmStreak:'Streak',tmDays:'days',tmPreview:'PREVIEW ONLY',tmNice:'NICE',tmCustom:'min…',tmSet:'SET',tmDone:'DONE!',tmGame:'Game',tmOffer:'Break started',search:'Search',srchPh:'Search lectures, maps, summaries…',srchNone:'No results. Try other words.',srchMap:'MAP',srchSum:'SUMMARY',srchTerm:'TERM'},
 ar:{video:'فيديو',calendarTitle:'المواعيد',subjEmpty:'لسه مفيش ملفات هنا.',h3dAlt:'مقطع تشريحي ثلاثي الأبعاد للفاشيولا (الدودة الكبدية)',h3dHint:'اسحب وصّفّ النموذج',h3dBtn:['افتح صفحة شرح الفاشيولا','افتحي صفحة شرح الفاشيولا'],h3dName:'فاشيولا',h3dFail:'النموذج مفتحش. دي الرسمة بدله.',h3dWhy:'النموذج مشتغلش على الجهاز ده — دي الرسمة.',subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',pfTitle:'ملفات هتحتاجها فى العملي',pfsHint:'اسحب لبقية الملفات',prevCard:'الملفات السابقة',nextCard:'الملفات التالية',openIt:'افتح',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',cfH:'أو ابعتلي رسالة',cfName:'اسمك (اختياري)',cfReach:['أرد عليك إزاي؟','أرد عليكي إزاي؟'],cfReachPh:'إيميل أو رقم واتساب أو إنستجرام',cfSubj:'الموضوع',cfMsg:['رسالتك','رسالتك'],cfSend:'ابعت',cfSending:'جاري الإرسال…',cfOk:'اتبعتت. شكراً ليك، هرد عليك في أقرب وقت أقدر عليه.',cfBad:['اكتب طريقة أرد بيها عليك ورسالتك.','اكتبي طريقة أرد بيها عليكي ورسالتك.'],cfFail:'مقدرناش نبعتها. ابعتلي إيميل مباشرة من الزرار اللي فوق.',cfAns:'بردّ في أقرب وقت أقدر عليه.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',figures:'الرسومات',figure:'رسمة',figOpen:['افتح الرسومات','افتحي الرسومات'],figBack:'رجوع لصفحة المراجعة',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],music:'موسيقى',timer:'مؤقت',tmTitle:'مؤقت المذاكرة',tmStreakLine:'ذاكر ٣٠ دقيقة النهاردة عشان تبدأ سلسلة',tmStart:'ابدأ',tmPause:'وقفة',tmResume:'كمّل',tmReset:'من الأول',tmFocus:'مذاكرة',tmBreak:'بريك',tmIdle:'جاهز؟',tmSess:'جلسات النهاردة',tmStreak:'سلسلة',tmDays:'يوم',tmPreview:'بريفيو بس',tmNice:'جميل',tmCustom:'دقايق…',tmSet:'ظبط',tmDone:'خلصت!',tmGame:'اللعبة',tmOffer:'البريك بدأ',search:'دوّر',srchPh:'دوّر في المحاضرات والخرايط والملخصات…',srchNone:'مفيش نتايج. جرّب كلمات تانية.',srchMap:'خريطة',srchSum:'ملخص',srchTerm:'مصطلح'}};
@@ -171,10 +171,14 @@ function home(){
  '<div class="rights c-lime blk"><span class="tag t-white">RIGHTS</span><div class="rbox"><h2>'+t('rights')+'</h2><p>'+e((L==='ar'?sv('disclaimer').replace(/^الحقوق والأمانة:\s*/,''):sv('disclaimer').replace(/^Rights & honesty:\s*/,'')))+'</p></div></div></section>'+
  '<section class="cta blk"><h2>'+e(sv('cta')||t('contactCta'))+'</h2><a class="btn dark" href="#/contact">'+t('contact')+ARR+'</a></section></div>'+
  '<aside class="hg-side">'+pfiles(C.practicalFiles)+pexams()+'</aside></div>'}
-function pexams(){
- return '<section class="sec pf"><div class="sh"><h2 class="hbox">'+(L==='ar'?'اختبارات عملي':'Practical exams')+'</h2><span class="tag">'+z(1)+'</span></div>'+
-  '<div class="pf-row"><div class="pf-c pf-solo"><span class="pf-t"><b>'+(L==='ar'?'هيستولوجي':'Histology')+'</b></span>'+
-  '<a class="dl" href="#/histo"><span class="tx">'+(L==='ar'?'افتح':'Open')+'</span>'+ARR+'</a></div></div></section>'}
+function pexams(only){
+ var one=function(href,label){return '<div class="pf-c'+(only?' pf-solo':'')+'"><span class="pf-t"><b>'+label+'</b></span>'+
+  '<a class="dl" href="'+href+'"><span class="tx">'+(L==='ar'?'افتح':'Open')+'</span>'+ARR+'</a></div>'};
+ var rows=(only==='histology')?one('#/histo',(L==='ar'?'هيستولوجي':'Histology'))
+  :one('#/histo',(L==='ar'?'هيستولوجي':'Histology'))+one('#/bio',(L==='ar'?'بيولوجي':'Biology'));
+ var n=(only==='histology')?1:2;
+ return '<section class="sec pf"><div class="sh"><h2 class="hbox">'+(L==='ar'?'اختبارات عملي':'Practical exams')+'</h2><span class="tag">'+z(n)+'</span></div>'+
+  '<div class="pf-row'+(only?'':' pf-two')+'">'+rows+'</div></section>'}
 function visitorName(){try{return localStorage.getItem('briefy-name')||''}catch(x){return ''}}
 function visitorGenderRaw(){try{return localStorage.getItem('briefy-gender')||''}catch(x){return ''}}
 function visitorGender(){try{return localStorage.getItem('briefy-gender')||'b'}catch(x){return 'b'}}
@@ -223,7 +227,8 @@ function subject(id){
  var figs=arr((C.figures||{})[s.id]);
  if(figs.length)h+='<section class="sec" id="figs"><div class="sh"><h2 class="hbox c-white">'+t('figures')+'</h2><span class="tag">'+z(figs.length)+'</span></div>'+figgrid(s.id)+(s.id==='biology'?'<a class="fsp-link blk" href="#/fasciola"><b>'+(L==='ar'?'صفحة الفاشيولا: التصنيف ودورة الحياة والأعراض والتشخيص والعلاج':'The Fasciola page: classification, life cycle, symptoms, diagnosis and treatment')+'</b>'+ARR+'</a>':'')+'</section>';
  else if(s.id==='biology')loadFigs(function(){if((location.hash||'').indexOf('/s/'+s.id)>-1)route(true)});
- if(s.id==='histology')h+='<section class="sec"><a class="fsp-link blk" href="#/histo"><b>'+hxT('hxTitle')+'</b>'+ARR+'</a></section>';
+ if(s.id==='histology')h+='<section class="sec"><a class="fsp-link blk" href="#/histo"><b>'+hxStrFor('histo')[L].hxTitle+'</b>'+ARR+'</a></section>';
+ if(s.id==='biology')h+='<section class="sec"><a class="fsp-link blk" href="#/bio"><b>'+hxStrFor('bio')[L].hxTitle+'</b>'+ARR+'</a></section>';
  h+=pfiles((C.subjectFiles||{})[s.id]);
  return h}
 function mbil(n,cls){return '<span class="mn-en" dir="ltr">'+e(n.t)+'</span>'+(n.a?'<span class="mn-ar" dir="rtl" lang="ar">'+e(n.a)+'</span>':'')}
@@ -245,7 +250,7 @@ document.addEventListener('click',function(ev){
    [].forEach.call(qd.querySelectorAll('.qz-o'),function(x){x.classList.remove('sel')});
    qo.classList.add('sel');
    qd.setAttribute('data-ok',ho===ha?'1':'0');
-   qd.setAttribute('data-got',(qo.textContent||'').trim());
+   qd.setAttribute('data-got',(qo.getAttribute('data-chain')||qo.textContent||'').trim());
    hxDone(qd.closest('.qz'));
    var sec2=qd.closest('.qz');
    setTimeout(function(){hxAdvance(qd,sec2)},300);
@@ -348,7 +353,7 @@ function revsubject(id){
  var i=C.subjects.indexOf(s);
  return '<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revBack')+'</a><span class="tag t-'+col(i)+'">'+z(i+1)+'</span></nav>'+
  '<header class="sh2 blk c-'+col(i)+'"><h1>'+e(nm(s))+'</h1>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'</header>'+
- mmgroup('mindmaps',id)+mmgroup('summaries',id)+mmgroup('quizzes',id)+(id==='histology'?pexams():'')}
+ mmgroup('mindmaps',id)+mmgroup('summaries',id)+mmgroup('quizzes',id)+(id==='histology'?pexams('histology'):'')}
 function revision(){
  return ph('REVISION · '+z(C.subjects.length),t('revision'),'purple',e(sv('revIntro')||t('revIntro')))+'<div class="rows">'+C.subjects.map(revrow).join('')+'</div>'}
 var MMIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6V5M14.4 12h4.2M9.6 12H5.4M13.8 13.8 17 17M10.2 13.8 7 17"/><circle cx="12" cy="3.6" r="1.6"/><circle cx="20.2" cy="12" r="1.6"/><circle cx="3.8" cy="12" r="1.6"/><circle cx="18.4" cy="18.4" r="1.6"/><circle cx="5.6" cy="18.4" r="1.6"/></svg>';
@@ -462,15 +467,43 @@ function anchorFig(id){
 /* ===== histology practical figures: an exam over the book's plates ===== */
 var HXS={en:{hxTitle:'Practical histology exam',hxSub:'The plates of the practical book, printed names kept in English',hxPick:'Pick a part',hxAll:'All the figures together',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right name and three close ones',hxModeT:'Type the name',hxModeTD:'Write it in English',hxBack:'All parts',hxQ:'What is this structure?',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No figures here yet.',hxNote:'Names stay in English exactly as the book prints them.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} figures, so all of them are used.',hxN:'questions',hxOrder:'Figure order',hxRand:'Random',hxBook:'Book order',hxMiss:'Missed it this time',hxYours:'Your answer',hxSaved:'Answer saved',hxRight:'Correct name',hxResult:'Your result',hxAllRight:'Every figure right',hxDone:'Answered',hxShort1:'a letter short',hxShortN:'letters short',hxFin:'Done'},
 ar:{hxTitle:'اختبار عملي الهيستولوجي',hxSub:'رسومات كتاب العملي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'اختار الجزء',hxAll:'كل الرسومات مع بعض',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'اسم صح وتلاتة قريبين منه',hxModeT:'كتابة الاسم',hxModeTD:'اكتبه بالإنجليزي',hxBack:'كل الأجزاء',hxQ:'إيه اسم التركيب ده؟',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'الأسماء بالإنجليزي زي ما الكتاب طابعها بالظبط.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال',hxOrder:'ترتيب الرسومات',hxRand:'عشوائي',hxBook:'ترتيب الكتاب',hxMiss:'فلتت منك المرة دي',hxYours:'إجابتك',hxSaved:'تم تسجيل الإجابة',hxRight:'الاسم الصح',hxResult:'نتيجتك',hxAllRight:'كل الرسومات صح',hxDone:'جاوبت',hxShort1:'ناقص حرف',hxShortN:'ناقص حروف',hxFin:'خلصت'}};
-function hxT(k){var d=HXS[L]||HXS.ar;return d[k]!=null?d[k]:(HXS.en[k]||'')}
+/* the biology drawings get the same exam: one more set of words, and the same page code */
+var HXB={en:{hxTitle:'Biology drawings exam',hxSub:'The drawings of the biology book, printed names kept in English',hxPick:'What do you want to answer?',hxAll:'All the drawings together',hxScopeName:'Name only',hxScopeFull:'Name + classification',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right answer and three close ones',hxModeT:'Type the answer',hxModeTD:'Write it in English',hxBack:'All the drawings',hxQ:'What is this organism?',hxQName:'What is this organism?',hxQChain:'What is the full classification of this organism?',hxChain:'Printed classification',hxNameLbl:'Name',hxHint:'Type the whole chain in English, kingdom to genus',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No drawings here yet.',hxNote:'The classification stays in English exactly as the book prints it. Order and spelling count, capitals and commas do not, and the level names such as Kingdom and Phylum are optional.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} drawings, so all of them are used.',hxN:'questions',hxOrder:'Drawing order',hxRand:'Random',hxBook:'Book order',hxMiss:'Missed it this time',hxYours:'Your answer',hxSaved:'Answer saved',hxRight:'Correct name',hxResult:'Your result',hxAllRight:'Every drawing right',hxDone:'Answered',hxShort1:'a letter short',hxShortN:'letters short',hxFin:'Done'},
+ar:{hxTitle:'اختبار رسومات البيولوجي',hxSub:'رسومات البيولوجي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'عايز تجاوب إيه؟',hxAll:'كل الرسومات مع بعض',hxScopeName:'الاسم بس',hxScopeFull:'الاسم + التصنيف',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'إجابة صح وتلاتة قريبين منها',hxModeT:'كتابة الإجابة',hxModeTD:'اكتبها بالإنجليزي',hxBack:'كل الرسومات',hxQ:'إيه اسم الكائن ده؟',hxQName:'إيه اسم الكائن ده؟',hxQChain:'إيه التصنيف الكامل للكائن ده؟',hxChain:'التصنيف المطبوع',hxNameLbl:'الاسم',hxHint:'اكتب السلسلة كاملة بالإنجليزي، من المملكة للجنس',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'التصنيف بالإنجليزي زي ما الكتاب طابعه بالظبط. الترتيب مهم والإملاء مهم، والحروف الكبيرة أو الصغيرة والفواصل مش بتفرق، وأسماء المستويات مثل Kingdom و Phylum اختيارية.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال',hxOrder:'ترتيب الرسومات',hxRand:'عشوائي',hxBook:'ترتيب الكتاب',hxMiss:'فلتت منك المرة دي',hxYours:'إجابتك',hxSaved:'تم تسجيل الإجابة',hxRight:'الاسم الصح',hxResult:'نتيجتك',hxAllRight:'كل الرسومات صح',hxDone:'جاوبت',hxShort1:'ناقص حرف',hxShortN:'ناقص حروف',hxFin:'خلصت'}};
+var HXCTX='histo';
+function hxStrFor(w){return w==='bio'?HXB:HXS}
+function hxT(k){var d=hxStrFor(HXCTX)[L]||hxStrFor(HXCTX).ar;return d[k]!=null?d[k]:(hxStrFor(HXCTX).en[k]||'')}
+function hxRoot(){return HXCTX==='bio'?'#/bio':'#/histo'}
+/* the biology drawings are the exam data: the printed English name of each drawing is the answer */
+function bioPlates(){
+ return arr((C.figures||{}).biology).map(function(f){
+  var nm=(f.title_en&&String(f.title_en).trim())||(f.title&&String(f.title).trim())||'';
+  var cls=arr(f.cls_en).map(function(x){return String(x).trim()}).filter(Boolean);
+  var phy=cls.filter(function(x){return /^phylum\s/i.test(x)})[0]||'';
+  return {sec:'biology',secName:'Biology',n:f.n,name:nm,img:f.img,page:0,ar:f.title||'',cls:cls,phylum:phy.replace(/^phylum\s+/i,'')}}).filter(function(p){return p.name})}
+function bioChain(p){return arr(p.cls).join('\n')}
+/* the four chains offered: the right one and three from drawings in the same phylum, so they are close */
+function bioOpts(list,i){
+ var ans=bioChain(list[i]),pool=list.filter(function(p,pi){return pi!==i});
+ var near=pool.filter(function(p){return p.phylum&&p.phylum===list[i].phylum});
+ var pick=hxShuffle(near.length>=3?near:pool,hxRnd((i*13+7)%233279)).slice(0,3).map(bioChain);
+ var all=[ans].concat(pick);
+ return {opts:hxShuffle(all,hxRnd((i*3+31)%233279)),ans:ans}}
+/* what counts as the same chain: the values in the printed order, labels optional, case and punctuation ignored */
+function hxChainNorm(v){
+ var t=String(v||'').toLowerCase().replace(/[^a-z\u0621-\u064a ]+/g,' ').replace(/\s+/g,' ').trim();
+ t=t.replace(/\b(kingdom|subkingdom|phylum|subphylum|superphylum|class|subclass|order|suborder|family|subfamily|genus|species)\b/g,' ');
+ return t.replace(/\s+/g,' ').trim()}
 function loadHist(cb){
  if(C.hist)return cb&&cb();
  if(C._histLoad){C._histLoad.push(cb);return}
  C._histLoad=[cb];
  function fin(){var q=C._histLoad;C._histLoad=null;(q||[]).forEach(function(f){f&&f()})}
  fetch('histfigs.json?v='+VER).then(function(x){return x.json()}).then(function(j){C.hist=j||{sections:[],plates:[]};fin()}).catch(function(){C.hist={sections:[],plates:[]};fin()})}
-function hxPlates(sec){return arr((C.hist||{}).plates).filter(function(p){return !p.noquiz&&(!sec||p.sec===sec)})}
-function hxSections(){return arr((C.hist||{}).sections)}
+function hxPlates(sec){
+ if(HXCTX==='bio')return bioPlates();
+ return arr((C.hist||{}).plates).filter(function(p){return !p.noquiz&&(!sec||sec==='all'||p.sec===sec)})}
+function hxSections(){return (HXCTX==='bio')?[{key:'all',name:hxT('hxScopeName')},{key:'full',name:hxT('hxScopeFull')}]:arr((C.hist||{}).sections)}
 function hxName(sec){var s=hxSections().filter(function(x){return x.key===sec})[0];return s?s.name:(sec==='all'?hxT('hxAll'):'')}
 function hxRnd(seed){var x=seed*9301+49297;return function(){x=(x*9301+49297)%233280;return x/233280}}
 function hxShuffle(a,rnd){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t2=b[i];b[i]=b[j];b[j]=t2}return b}
@@ -478,7 +511,7 @@ function hxOpts(list,i,ans,seed){
  var pool=list.filter(function(p){return p.name!==ans}),rnd=hxRnd(((seed||0)+i*13+7)%233279);
  var near=pool.filter(function(p){return p.sec===list[i].sec});
  var pick=hxShuffle(near.length>=3?near:pool,rnd).slice(0,3).map(function(p){return p.name});
- if(pick.length<3)pick=pick.concat(hxShuffle(arr((C.hist||{}).plates).filter(function(p){return p.name!==ans&&pick.indexOf(p.name)<0}),rnd).slice(0,3-pick.length).map(function(p){return p.name}));
+ if(pick.length<3)pick=pick.concat(hxShuffle(hxPlates(null).filter(function(p){return p.name!==ans&&pick.indexOf(p.name)<0}),rnd).slice(0,3-pick.length).map(function(p){return p.name}));
  var all=[ans].concat(pick);
  return {opts:hxShuffle(all,hxRnd(((seed||0)*3+i+31)%233279)),ans:ans}}
 function hxNorm(s){return String(s||'').toLowerCase().replace(/[^a-z]+/g,'')}
@@ -524,6 +557,7 @@ document.addEventListener('input',function(ev){
  var inp=ev.target;
  if(!inp||!inp.classList||!inp.classList.contains('hx-in'))return;
  var qd=inp.closest('.hx-q');if(!qd)return;
+ if(inp.tagName==='TEXTAREA'){inp.style.height='auto';inp.style.height=(inp.scrollHeight+2)+'px'}
  qd.setAttribute('data-got',inp.value.trim());
  var sec=qd.closest('.qz');if(!sec)return;
  hxDone(sec);
@@ -533,17 +567,29 @@ function hxReview(sec,quiet){
  var box=sec.querySelector('.hx-review');if(!box)return;
  var qs=[].slice.call(sec.querySelectorAll('.hx-q'));
  var okof=function(q){
-  if(q.getAttribute('data-mode')==='type'){var g=hxNorm(q.getAttribute('data-got')||'');return g!==''&&g===hxNorm(q.getAttribute('data-nm')||'')}
+  if(q.getAttribute('data-mode')==='type'){
+   var g0=q.getAttribute('data-got')||'';
+   if(q.getAttribute('data-pname')&&q.getAttribute('data-nm')!==q.getAttribute('data-pname'))return g0.trim()!==''&&hxChainNorm(g0)===hxChainNorm(q.getAttribute('data-nm')||'');
+   var g=hxNorm(g0);return g!==''&&g===hxNorm(q.getAttribute('data-nm')||'')}
   return q.getAttribute('data-ok')==='1'};
  var cr=qs.filter(okof).length;
  var rows=qs.filter(function(q){return !okof(q)}).map(function(q){
   var want=q.getAttribute('data-nm')||'',got=q.getAttribute('data-got')||'';
+  if(want!==(q.getAttribute('data-pname')||want)){
+   var img0=q.querySelector('.hx-img img'),src0=img0?img0.getAttribute('src'):'';
+   var pn=q.getAttribute('data-pname')||'';
+   var lines=want.split('\n').filter(Boolean).map(function(l){return '<span>'+e(l)+'</span>'}).join('');
+   var gotl=String(got).split('\n').filter(Boolean).map(function(l){return '<span>'+e(l)+'</span>'}).join('')||e(got)||'–';
+   return '<div class="hx-rv"><img src="'+e(src0)+'" alt="'+e(pn)+'" loading="lazy"><div class="hx-rvt">'+
+    '<span class="hx-rvl">'+hxT('hxNameLbl')+'</span><b dir="ltr">'+e(pn)+'</b>'+
+    '<span class="hx-rvl">'+hxT('hxChain')+'</span><b dir="ltr" class="hx-rvch">'+lines+'</b>'+
+    '<span class="hx-rvl">'+hxT('hxYours')+'</span><b dir="ltr" class="hx-rvch hx-bad">'+gotl+'</b></div></div>'}
   var img=q.querySelector('.hx-img img'),src=img?img.getAttribute('src'):'';
   var gh=e(got),wh=e(want);
   if(q.getAttribute('data-mode')==='type'){var m=hxMark(got,want);gh=m.gh;wh=m.wh}
   return '<div class="hx-rv"><img src="'+e(src)+'" alt="'+e(want)+'" loading="lazy"><div class="hx-rvt">'+
    '<span class="hx-rvl">'+hxT('hxRight')+'</span><b dir="ltr">'+wh+'</b>'+
-   '<span class="hx-rvl">'+hxT('hxYours')+'</span><b dir="ltr" class="hx-bad">'+gh+'</b></div></div>';}).join('');
+   '<span class="hx-rvl">'+hxT('hxYours')+'</span><b dir="ltr" class="hx-bad">'+(gh||'–')+'</b></div></div>';}).join('');
  box.innerHTML='<div class="hx-rvh"><b>'+hxT('hxResult')+'</b><span dir="ltr"><b>'+z(cr)+'</b> / '+z(qs.length)+'</span></div>'+
   (rows?'<div class="hx-rvs">'+rows+'</div>':'<p class="hx-rvall">'+hxT('hxAllRight')+'</p>');
  box.hidden=false;
@@ -551,34 +597,36 @@ function hxReview(sec,quiet){
 }
 function hxCtl(sec,size,n,ord,inline){
  /* a single part carries its own figures, so the number picker only belongs to the all-figures choice */
- var all=(sec==='all'),nn=all?n:0;
- var chips=all?[10,20,30,0].map(function(k){return '<button type="button" class="hx-chip'+(k===nn?' on':'')+'" data-hxn="'+k+'">'+(k?z(k):hxT('hxAllN'))+'</button>'}).join(''):'';
+ var HXROOT=hxRoot(),all=(sec==='all'),nn=all?n:0;
+ var chips=(all&&size>=10)?[10,20,30,0].map(function(k){return '<button type="button" class="hx-chip'+(k===nn?' on':'')+'" data-hxn="'+k+'">'+(k?z(k):hxT('hxAllN'))+'</button>'}).join(''):'';
  var ords=[['r',hxT('hxRand')],['b',hxT('hxBook')]].map(function(o){return '<button type="button" class="hx-chip'+(o[0]===ord?' on':'')+'" data-hxo="'+o[0]+'">'+o[1]+'</button>'}).join('');
  var m=inline?'<div class="hx-modes">'+
-  '<a class="hx-mode" data-hxmode="choice" href="#/histo/'+e(sec)+'/choice/'+nn+'/'+(ord||'r')+'">'+hxT('hxModeC')+'</a>'+
-  '<a class="hx-mode" data-hxmode="type" href="#/histo/'+e(sec)+'/type/'+nn+'/'+(ord||'r')+'">'+hxT('hxModeT')+'</a></div>':'';
+  '<a class="hx-mode" data-hxmode="choice" href="'+HXROOT+'/'+e(sec)+'/choice/'+nn+'/'+(ord||'r')+'">'+hxT('hxModeC')+'</a>'+
+  '<a class="hx-mode" data-hxmode="type" href="'+HXROOT+'/'+e(sec)+'/type/'+nn+'/'+(ord||'r')+'">'+hxT('hxModeT')+'</a></div>':'';
  return '<div class="hx-ctl" data-hxsec="'+e(sec)+'" data-hxsize="'+size+'" data-hxn="'+nn+'" data-hxord="'+(ord||'r')+'">'+
-  '<div class="hx-count" data-hxcnt'+(all?'':' hidden')+'><span class="hx-cl">'+hxT('hxCount')+'</span>'+chips+'</div>'+
+  (chips?'<div class="hx-count" data-hxcnt><span class="hx-cl">'+hxT('hxCount')+'</span>'+chips+'</div>':'')+
   '<div class="hx-count"><span class="hx-cl">'+hxT('hxOrder')+'</span>'+ords+'</div>'+m+'</div>'}
 function hxSync(box){
  if(!box)return;
+ var HXROOT=hxRoot();
  var n=+box.getAttribute('data-hxn'),size=+box.getAttribute('data-hxsize'),sec=box.getAttribute('data-hxsec'),ord=box.getAttribute('data-hxord')||'r';
  var all=(sec==='all'),nn=all?n:0;
  var cb=box.querySelector('[data-hxcnt]');if(cb)cb.hidden=!all;
  [].forEach.call(box.querySelectorAll('.hx-chip[data-hxn]'),function(c){c.classList.toggle('on',+c.getAttribute('data-hxn')===nn)});
  [].forEach.call(box.querySelectorAll('.hx-chip[data-hxo]'),function(c){c.classList.toggle('on',c.getAttribute('data-hxo')===ord)});
  var sc=box.closest('section')||box.parentNode;
- [].forEach.call(sc.querySelectorAll('.hx-mode'),function(a){a.setAttribute('href','#/histo/'+sec+'/'+a.getAttribute('data-hxmode')+'/'+nn+'/'+ord)});
+ [].forEach.call(sc.querySelectorAll('.hx-mode'),function(a){a.setAttribute('href',HXROOT+'/'+sec+'/'+a.getAttribute('data-hxmode')+'/'+nn+'/'+ord)});
  var nt=box.parentNode.querySelector('[data-hxnote]');if(nt)nt.textContent=(nn&&nn>size)?hxT('hxCap').replace('{n}',size):'';
  var sl=box.parentNode.querySelector('[data-hxsel]');if(sl)sl.textContent=hxName(sec)}
 function hstpage(h){
+ var HXROOT=hxRoot();
  var sec=h[0]?decodeURIComponent(h[0]):'',mode=h[1]||'';
- var head='<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revision')+'</a><h1 class="hx-h1">'+hxT('hxTitle')+'</h1></nav>';
+ var head='<nav class="crumbs"><a class="tag t-white" href="'+(HXCTX==='bio'?'#/s/biology':'#/revision')+'">'+(HXCTX==='bio'?e(nm(sub('biology'))):t('revision'))+'</a><h1 class="hx-h1">'+hxT('hxTitle')+'</h1></nav>';
  var secs=hxSections();
  if(!sec){
   var tot=hxPlates(null).length;
-  var hxCard=function(key,name,n,cls){return '<a class="hx-card'+(cls||'')+'" data-hxkey="'+e(key)+'" data-hxsize="'+n+'" href="#/histo/'+e(key)+'"><span dir="ltr"><b>'+e(name)+'</b></span><span class="hx-n">'+z(n)+' '+(L==='ar'?'رسمة':'figures')+'</span></a>'};
-  var cards=secs.map(function(x){return hxCard(x.key,x.name,hxPlates(x.key).length)}).join('')+hxCard('all',hxT('hxAll'),tot,' hx-all on');
+  var hxCard=function(key,name,n,cls){return '<a class="hx-card'+(cls||'')+'" data-hxkey="'+e(key)+'" data-hxsize="'+n+'" href="'+HXROOT+'/'+e(key)+'"><span dir="ltr"><b>'+e(name)+'</b></span><span class="hx-n">'+z(n)+' '+(L==='ar'?'رسمة':'figures')+'</span></a>'};
+  var cards=secs.map(function(x){return hxCard(x.key,x.name,hxPlates(x.key).length,(HXCTX==='bio'&&x.key==='all')?' on':'')}).join('')+(HXCTX==='bio'?'':hxCard('all',hxT('hxAll'),tot,' hx-all on'));
   var dn=tot>=10?10:0;
   return head+'<div class="hx-wrap"><section class="sec"><div class="sh"><h2 class="hbox c-white">'+hxT('hxPick')+'</h2><span class="tag">'+z(tot)+'</span></div><div class="hx-grid">'+cards+'</div>'+
    '</section>'+
@@ -593,26 +641,36 @@ function hstpage(h){
  if(want>0&&want<list.length)list=list.slice(0,want);
  if(!mode){
   var size=list.length,defn=(sec==='all'&&size>=10)?10:0;
-  return head+'<nav class="crumbs"><a class="tag t-white" href="#/histo">'+hxT('hxBack')+'</a><span class="tag tag-on" dir="ltr">'+e(hxName(sec))+'</span></nav>'+
+  return head+'<nav class="crumbs"><a class="tag t-white" href="'+HXROOT+'">'+hxT('hxBack')+'</a><span class="tag tag-on" dir="ltr">'+e(hxName(sec))+'</span></nav>'+
    '<section class="sec"><div class="sh"><h2 class="hbox c-white">'+hxT('hxMode')+'</h2><span class="tag">'+z(size)+'</span></div>'+
    hxCtl(sec,size,defn,'r')+
    '<p class="hx-note" data-hxnote></p>'+
    '<div class="hx-modes">'+
-   '<a class="hx-mode" data-hxmode="choice" href="#/histo/'+e(sec)+'/choice/'+defn+'/r">'+hxT('hxModeC')+'</a>'+
-   '<a class="hx-mode" data-hxmode="type" href="#/histo/'+e(sec)+'/type/'+defn+'/r">'+hxT('hxModeT')+'</a></div></section>'}
+   '<a class="hx-mode" data-hxmode="choice" href="'+HXROOT+'/'+e(sec)+'/choice/'+defn+'/r">'+hxT('hxModeC')+'</a>'+
+   '<a class="hx-mode" data-hxmode="type" href="'+HXROOT+'/'+e(sec)+'/type/'+defn+'/r">'+hxT('hxModeT')+'</a></div></section>'}
  if(!list.length)return head+'<section class="sec mm-sec"><p class="mm-empty">'+hxT('hxEmpty')+'</p></section>';
  var choice=(mode==='choice');
  var items=list.map(function(p,i){
-  var o=choice?hxOpts(list,i,p.name,seed):null;
-  var body=choice
-   ?'<div class="qz-opts" dir="ltr">'+o.opts.map(function(nm,oi){return '<button type="button" class="qz-o" data-o="'+oi+'">'+e(nm)+'</button>'}).join('')+'</div>'+
-     '<div class="qz-ex" hidden><p dir="ltr">'+e(p.name)+'</p><span class="qz-src" dir="ltr">p.'+e(String(p.page))+'</span></div>'
-   :'<div class="hx-type"><input class="hx-in" type="text" dir="ltr" autocomplete="off" spellcheck="false" enterkeyhint="next" placeholder="'+hxT('hxChoose')+'" data-hxi="'+i+'"></div>';
-  var a=choice?o.opts.indexOf(p.name):-1;
-  return '<article class="qz-q hx-q" data-a="'+a+'" data-mode="'+e(mode)+'" data-nm="'+e(p.name)+'">'+
-   '<h3 dir="ltr"><span class="tag">'+e(String(i+1))+'</span><span dir="rtl" lang="ar">'+hxT('hxQ')+'</span></h3>'+
+  var chain=(HXCTX==='bio'&&sec==='full');
+  var o=choice?(chain?bioOpts(list,i):hxOpts(list,i,p.name,seed)):null;
+  var ansTxt=chain?bioChain(p):p.name;
+  var body;
+  if(choice&&chain){
+   body='<div class="qz-opts" dir="ltr">'+o.opts.map(function(nm,oi){
+    return '<button type="button" class="qz-o qz-chain" data-o="'+oi+'" data-chain="'+e(nm)+'">'+nm.split('\n').map(function(l){return '<span>'+e(l)+'</span>'}).join('')+'</button>'}).join('')+'</div>'}
+  else if(choice){
+   body='<div class="qz-opts" dir="ltr">'+o.opts.map(function(nm,oi){return '<button type="button" class="qz-o" data-o="'+oi+'">'+e(nm)+'</button>'}).join('')+'</div>'+
+     '<div class="qz-ex" hidden><p dir="ltr">'+e(p.name)+'</p><span class="qz-src" dir="ltr">p.'+e(String(p.page))+'</span></div>'}
+  else{
+   body=chain
+    ?'<div class="hx-type"><textarea class="hx-in hx-in-chain" rows="4" dir="ltr" autocomplete="off" spellcheck="false" enterkeyhint="next" placeholder="'+e(hxT('hxHint'))+'" data-hxi="'+i+'"></textarea></div>'
+    :'<div class="hx-type"><input class="hx-in" type="text" dir="ltr" autocomplete="off" spellcheck="false" enterkeyhint="next" placeholder="'+e(hxT('hxChoose'))+'" data-hxi="'+i+'"></div>'}
+  var a=choice?o.opts.indexOf(ansTxt):-1;
+  var qtxt=hxT(chain?'hxQChain':((HXCTX==='bio')?'hxQName':'hxQ'));
+  return '<article class="qz-q hx-q" data-a="'+a+'" data-mode="'+e(mode)+'" data-nm="'+e(ansTxt)+'" data-pname="'+e(p.name)+'">'+
+   '<h3 dir="ltr"><span class="tag">'+e(String(i+1))+'</span><span dir="rtl" lang="ar">'+qtxt+'</span></h3>'+
    '<div class="hx-img"><img src="'+e(p.img)+'" alt="'+e(p.name)+'" loading="lazy" decoding="async"></div>'+body+'</article>'}).join('');
- return head+'<nav class="crumbs"><a class="tag t-white" href="#/histo">'+hxT('hxBack')+'</a><a class="tag" href="#/histo/'+e(sec)+'">'+hxT('hxMode')+'</a><span class="tag tag-on" dir="ltr">'+e(hxName(sec))+'</span></nav>'+
+ return head+'<nav class="crumbs"><a class="tag t-white" href="'+HXROOT+'">'+hxT('hxBack')+'</a><a class="tag" href="'+HXROOT+'/'+e(sec)+'">'+hxT('hxMode')+'</a><span class="tag tag-on" dir="ltr">'+e(hxName(sec))+'</span></nav>'+
   '<section class="qz blk"><div class="qz-score"><span>'+hxT('hxDone')+' <b data-qa>0</b> / '+z(list.length)+'</span></div>'+
   '<div class="hx-bar"><span dir="ltr">'+e(hxName(sec))+'</span><span class="hx-prog"><i style="width:0%"></i></span><span>'+hxT('hxQ')+'</span></div>'+
   items+'<div class="hx-review" hidden></div><div class="hx-foot"><button type="button" class="hx-go hx-fin">'+hxT('hxFin')+'</button><button type="button" class="hx-go hx-again">'+hxT('hxAgain')+'</button></div></section>'}
@@ -648,7 +706,9 @@ function route(keep){
  var raw=(location.hash||'#/').slice(2);var qi=raw.indexOf('?');if(qi>-1)raw=raw.slice(0,qi);
  var h=raw.split('/'),r=h[0]||'home',html;
  if(r==='revision'&&!C.revision){app.innerHTML='<p class="loading">'+t('loading')+'</p>';if(!keep)window.scrollTo(0,0);loadRev(function(){route()});return}
+ HXCTX=(r==='bio')?'bio':'histo';
  if(r==='histo'&&!C.hist){app.innerHTML='<p class="loading">'+t('loading')+'</p>';if(!keep)window.scrollTo(0,0);loadHist(function(){route()});return}
+ if(r==='bio'&&!C.figures){app.innerHTML='<p class="loading">'+t('loading')+'</p>';if(!keep)window.scrollTo(0,0);loadFigs(function(){route()});return}
  if(r==='home')html=home();
  else if(r==='subjects')html=subjects();
  else if(r==='s')html=subject(decodeURIComponent(h[1]||''));
@@ -659,6 +719,7 @@ function route(keep){
  else if(r==='contact')html=contact();
  else if(r==='fasciola')html=(window.FASCIOLA?window.FASCIOLA.render(L):home());
  else if(r==='histo')html=hstpage(h.slice(1));
+ else if(r==='bio')html=hstpage(h.slice(1));
  else if(r==='timer')html=timerview();
  else html=home();
  /* the canvas is about to leave the page: shut the model down first so no renderer

@@ -1141,4 +1141,17 @@ html[data-theme=dark] .hx-rvall{color:#9BC98A}
 
 /* the option he picked reads as picked, and an answered figure carries a filled number */
 .hx-q .qz-o.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.qz-o.qz-chain{display:block;text-align:start;white-space:normal;line-height:1.55;font-size:13px;font-weight:600;padding:9px 12px}
+.qz-o.qz-chain span{display:block}
+.hx-rvch{display:block;font-size:12.5px;font-weight:600;line-height:1.6}
+.hx-rvch span{display:block}
+@media(max-width:640px){
+ .hx-rv:has(.hx-rvch){flex-wrap:wrap;align-items:flex-start}
+ .hx-rv:has(.hx-rvch)>img{width:84px}
+ .hx-rv:has(.hx-rvch) .hx-rvt{flex:1 1 100%;grid-template-columns:1fr;gap:1px 0;margin-top:6px}
+ .hx-rv:has(.hx-rvch) .hx-rvl{margin-top:7px}
+ .hx-rv:has(.hx-rvch) .hx-rvl:first-child{margin-top:0}
+}
+.hx-in-chain{font-size:13.5px;letter-spacing:.01em;flex:1 1 100%;width:100%;min-height:104px;line-height:1.55;padding-top:10px;resize:vertical;font-family:inherit}
+.hx-in-chain::placeholder{font-size:12.5px;line-height:1.5}
 .hx-q h3 .tag.tag-done{background:var(--ink);color:var(--card);border-color:var(--ink)}

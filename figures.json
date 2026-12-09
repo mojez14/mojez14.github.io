@@ -6,7 +6,7 @@
    "n": 1,
    "title": "اليوجلينا",
    "title_en": "Euglena",
-   "img": "files/biology/figures/fig-1.svg",
+   "img": "files/biology/figures/fig-1-book.jpg?v=36",
    "cls_ar": [
     "المملكة الطلائعيات",
     "الشعبة الأوليات",
@@ -184,10 +184,6 @@
    ],
    "note": "لو مش عاوز ترسم الـ life cycle، ارسم دول",
    "extra": [
-    {
-     "img": "files/biology/figures/fig-8b.svg?v=35",
-     "label": "تشريح مقرّب"
-    },
     {
      "img": "files/biology/figures/fig-8c.svg?v=35",
      "label": "بويضات وسيركاريا"
