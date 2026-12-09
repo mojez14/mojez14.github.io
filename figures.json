@@ -146,7 +146,8 @@
      "img": "files/biology/figures/fig-7b.svg?v=35",
      "label": "ميراسيديوم/سيركاريا وبويضة فاشيولا"
     }
-   ]
+   ],
+   "nb": "files/biology/figures/nb-fasciola-adult.jpg?v=42"
   },
   {
    "subject": "biology",
@@ -173,7 +174,8 @@
      "label": "بويضات وسيركاريا"
     }
    ],
-   "title_en": "Schistosoma"
+   "title_en": "Schistosoma",
+   "nb": "files/biology/figures/nb-schistosoma-adult.jpg?v=42"
   },
   {
    "subject": "biology",
@@ -201,7 +203,7 @@
    "n": 10,
    "title": "سيركاريا الفاشيولا",
    "title_en": "Cercaria of Fasciola",
-   "img": "files/biology/figures/fig-10.jpg?v=38",
+   "img": "files/biology/figures/book-fasciola-cercaria.jpg?v=42",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -213,7 +215,8 @@
     "Phylum Platyhelminthes",
     "Class Trematoda",
     "Genus Fasciola"
-   ]
+   ],
+   "nb": "files/biology/figures/nb-fasciola-cercaria.jpg?v=42"
   },
   {
    "subject": "biology",
@@ -221,7 +224,7 @@
    "n": 11,
    "title": "بويضة الفاشيولا والريديا",
    "title_en": "Fasciola egg + Redia",
-   "img": "files/biology/figures/fig-11.jpg?v=37",
+   "img": "files/biology/figures/book-fasciola-egg.jpg?v=42",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -233,7 +236,8 @@
     "Phylum Platyhelminthes",
     "Class Trematoda",
     "Genus Fasciola"
-   ]
+   ],
+   "nb": "files/biology/figures/nb-fasciola-egg.jpg?v=42"
   },
   {
    "subject": "biology",
@@ -241,7 +245,7 @@
    "n": 12,
    "title": "سيركاريا البلهارسيا",
    "title_en": "Cercaria of Schistosoma",
-   "img": "files/biology/figures/fig-12.jpg?v=37",
+   "img": "files/biology/figures/book-schistosoma-cercaria.jpg?v=42",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -253,7 +257,8 @@
     "Phylum Platyhelminthes",
     "Class Trematoda",
     "Genus Schistosoma"
-   ]
+   ],
+   "nb": "files/biology/figures/nb-schistosoma-cercaria.jpg?v=42"
   },
   {
    "subject": "biology",
@@ -261,7 +266,7 @@
    "n": 13,
    "title": "بويضة البلهارسيا",
    "title_en": "Schistosoma egg",
-   "img": "files/biology/figures/fig-13.jpg?v=37",
+   "img": "files/biology/figures/book-schistosoma-egg.jpg?v=42",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -273,7 +278,8 @@
     "Phylum Platyhelminthes",
     "Class Trematoda",
     "Genus Schistosoma"
-   ]
+   ],
+   "nb": "files/biology/figures/nb-schistosoma-egg.jpg?v=42"
   },
   {
    "subject": "biology",
@@ -281,7 +287,7 @@
    "n": 14,
    "title": "القطعة الحبلى في التينيا",
    "title_en": "Gravid proglottid of Taenia",
-   "img": "files/biology/figures/fig-14.jpg?v=37",
+   "img": "files/biology/figures/book-taenia-adult.jpg?v=42",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة المفلطحات",
@@ -293,7 +299,8 @@
     "Phylum Platyhelminthes",
     "Class Cestoda",
     "Genus Taenia"
-   ]
+   ],
+   "nb": "files/biology/figures/nb-taenia-adult.jpg?v=42"
   },
   {
    "subject": "biology",
@@ -301,7 +308,7 @@
    "n": 15,
    "title": "ذكر الأسكارس",
    "title_en": "Male Ascaris",
-   "img": "files/biology/figures/fig-15.jpg?v=37",
+   "img": "files/biology/figures/book-ascaris-male.jpg?v=42",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة الخيطيات",
@@ -310,10 +317,11 @@
    ],
    "cls_en": [
     "Kingdom Animalia",
-    "Phylum Nemathelminthes",
+    "Phylum Nemathelminthes (Aschelminthes)",
     "Class Nematoda",
     "Genus Ascaris"
-   ]
+   ],
+   "nb": "files/biology/figures/nb-ascaris-male.jpg?v=42"
   },
   {
    "subject": "biology",
@@ -321,7 +329,7 @@
    "n": 16,
    "title": "أنثى الأسكارس",
    "title_en": "Female Ascaris",
-   "img": "files/biology/figures/fig-16.jpg?v=38",
+   "img": "files/biology/figures/book-ascaris-female.jpg?v=42",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة الخيطيات",
@@ -330,10 +338,11 @@
    ],
    "cls_en": [
     "Kingdom Animalia",
-    "Phylum Nemathelminthes",
+    "Phylum Nemathelminthes (Aschelminthes)",
     "Class Nematoda",
     "Genus Ascaris"
-   ]
+   ],
+   "nb": "files/biology/figures/nb-ascaris-female.jpg?v=42"
   },
   {
    "subject": "biology",
@@ -341,7 +350,7 @@
    "n": 17,
    "title": "النهاية الخلفية للأسكارس",
    "title_en": "Ascaris posterior end",
-   "img": "files/biology/figures/fig-17.jpg?v=38",
+   "img": "files/biology/figures/book-ascaris-posterior.jpg?v=42",
    "cls_ar": [
     "المملكة الحيوانية",
     "الشعبة الخيطيات",
@@ -350,10 +359,11 @@
    ],
    "cls_en": [
     "Kingdom Animalia",
-    "Phylum Nemathelminthes",
+    "Phylum Nemathelminthes (Aschelminthes)",
     "Class Nematoda",
     "Genus Ascaris"
-   ]
+   ],
+   "nb": "files/biology/figures/nb-ascaris-posterior.jpg?v=42"
   }
  ]
 }

@@ -1168,17 +1168,24 @@ html[data-theme=dark] .hx-rvall{color:#9BC98A}
 /* one organism, several forms: the card holds them together */
 
 /* biology figure review: one block per organism, its forms and his four lines */
+
 .hx-rvlink{display:inline-flex;align-items:center;margin-top:12px;padding:10px 20px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;font-size:14.5px}
 .hx-rvlink:hover{background:var(--ink);color:var(--card)}
 .figrv{margin-top:6px}
 .figrv-g{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 12px;box-shadow:var(--shadow)}
 .figrv-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .figrv-h h2{margin:0;font-size:17px;font-weight:800}
-.figrv-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.figrv-f{display:grid;grid-template-columns:1fr;gap:10px;justify-content:start;align-items:start}
+.figrv-f figure{max-width:220px}
 .figrv-f figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .figrv-f img{display:block;width:100%;height:auto;max-height:150px;object-fit:contain;background:#fff}
 .figrv-f figcaption{font-size:11px;line-height:1.25;text-align:center;color:var(--muted);padding:3px 4px;border-top:1px solid var(--line)}
-.figrv-c{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:700}
+.figrv-p{display:flex;gap:6px;align-items:flex-start;min-width:0}
+.figrv-p figure{flex:1 1 0;min-width:0;max-width:none}
+.figrv-p2 figure{flex:1 1 50%}
+.figrv-p .figrv-nbf{outline:1px dashed var(--line);outline-offset:-1px}
+.figrv-p .figrv-nbf figcaption{color:var(--ink);font-weight:700}
+.figrv-c{display:flex;flex-direction:column;gap:3px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:700}
 body.dark .figrv-f figure{background:#1d2b2b;border-color:#3a4d4d}
 body.dark .figrv-f figcaption{color:#9fb3b3;border-color:#3a4d4d}
 .hx-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
@@ -1200,3 +1207,20 @@ body.dark .hx-imgs figcaption{color:#9fb3b3;border-color:#3a4d4d}
 html[data-theme=dark] .hx-lok,html[data-theme=dark] .hx-lright{color:#A9D8B9}
 html[data-theme=dark] .hx-lbad{color:#F0B4A2}
 @media(max-width:330px){.hx-lopts{grid-template-columns:1fr}}
+
+/* wide screens: figure and his four lines side by side in one card, two cards a row */
+@media(min-width:900px){
+ .figrv{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;margin-top:6px}
+ .figrv-g{display:grid;grid-template-columns:minmax(150px,196px) 1fr;grid-template-rows:auto auto;grid-template-areas:"h f" "c f";align-content:center;align-items:start;gap:4px 18px;margin:0;padding:14px}
+ .figrv-g.figrv-m{grid-column:1/-1}
+ .figrv-h{grid-area:h;display:block;margin:0}
+ .figrv-h h2{font-size:18px}
+ .figrv-g[data-n="1"] .figrv-h .tag{display:none}
+ .figrv-c{grid-area:c;display:block;margin:4px 0 0;padding:0;border-top:0;font-size:12.5px}
+ .figrv-c span{display:block;margin:3px 0}
+ .figrv-f{grid-area:f;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-self:center}
+ .figrv-f figure{max-width:none}
+ .figrv-f img{height:190px;max-height:190px;object-fit:contain}
+ .figrv-p{gap:10px}
+ .figrv-p img{height:190px;max-height:190px;object-fit:contain}
+}
