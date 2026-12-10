@@ -1107,7 +1107,9 @@ html[data-theme=dark] .hx-rvall{color:#9BC98A}
 /* the picker takes a set of parts, not one, so its controls stay on the phone too */
 .hx-side.hx-pick{display:block}
 .hx-multi{margin:12px 0 0;max-width:62ch}
-@media(max-width:767px){.hx-side.hx-pick{margin-top:26px}.hx-side.hx-pick .sh{display:block;margin-bottom:12px}.hx-side.hx-pick .sh .tag{display:inline-block;margin-top:8px}.hx-side.hx-pick .hx-mode{display:block;text-align:center;margin:0 0 10px}}
+@media(max-width:767px){.hx-side.hx-pick{margin-top:26px}
+/* phone: the progress bar gets its own row instead of collapsing to a sliver between the two labels */
+@media(max-width:767px){.hx-bar{flex-wrap:wrap;gap:4px 10px}.hx-bar .hx-prog{order:3;flex:1 0 100%;margin-top:6px}}.hx-side.hx-pick .sh{display:block;margin-bottom:12px}.hx-side.hx-pick .sh .tag{display:inline-block;margin-top:8px}.hx-side.hx-pick .hx-mode{display:block;text-align:center;margin:0 0 10px}}
 .hx-all.on{box-shadow:inset 0 0 0 2px #F2E5C3}
 .hx-ctl{margin:0 0 10px}
 .hx-ctl .hx-count{margin:0}
