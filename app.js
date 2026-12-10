@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261209C177';window.__VER=VER;
+var VER='20261209C179';window.__VER=VER;
 var STR={
 en:{video:'Video',calendarTitle:'Dates',subjEmpty:'No files here yet.',h3dAlt:'3D cross-section model of Fasciola, the liver fluke',h3dHint:'Drag to turn it',h3dBtn:'Open the Fasciola page',h3dName:'Fasciola',h3dFail:'The model could not load. Here is the drawing instead.',h3dWhy:'The 3D model did not run on this device, so here is the drawing.',subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',pfTitle:"Files you'll need in the practical",pfsHint:'Swipe for more files',prevCard:'Previous files',nextCard:'Next files',openIt:'Open',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',cfH:'Or send a message',cfName:'Your name (optional)',cfReach:'How can I reach you?',cfReachPh:'Email, WhatsApp number or Instagram',cfSubj:'Subject',cfMsg:'Your message',cfSend:'Send',cfSending:'Sending…',cfOk:'Sent. Thank you, I will reply as soon as I can.',cfBad:'Fill in how to reach you and your message.',cfFail:'Could not send it. Please email me directly using the button above.',cfAns:'I answer as soon as I can.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',figures:'Drawings',figure:'Figure',figOpen:'Open drawings',figBack:'Back to revision',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',music:'Music',timer:'Timer',tmTitle:'Study timer',tmStreakLine:'Work 30 min a day to start a streak',tmStart:'START',tmPause:'PAUSE',tmResume:'RESUME',tmReset:'RESET',tmFocus:'FOCUS',tmBreak:'BREAK',tmIdle:'READY',tmSess:'Sessions today',tmStreak:'Streak',tmDays:'days',tmPreview:'PREVIEW ONLY',tmNice:'NICE',tmCustom:'min…',tmSet:'SET',tmDone:'DONE!',tmGame:'Game',tmOffer:'Break started',search:'Search',srchPh:'Search lectures, maps, summaries…',srchNone:'No results. Try other words.',srchMap:'MAP',srchSum:'SUMMARY',srchTerm:'TERM'},
 ar:{video:'فيديو',calendarTitle:'المواعيد',subjEmpty:'لسه مفيش ملفات هنا.',h3dAlt:'مقطع تشريحي ثلاثي الأبعاد للفاشيولا (الدودة الكبدية)',h3dHint:'اسحب وصّفّ النموذج',h3dBtn:['افتح صفحة شرح الفاشيولا','افتحي صفحة شرح الفاشيولا'],h3dName:'فاشيولا',h3dFail:'النموذج مفتحش. دي الرسمة بدله.',h3dWhy:'النموذج مشتغلش على الجهاز ده — دي الرسمة.',subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',pfTitle:'ملفات هتحتاجها فى العملي',pfsHint:'اسحب لبقية الملفات',prevCard:'الملفات السابقة',nextCard:'الملفات التالية',openIt:'افتح',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',cfH:'أو ابعتلي رسالة',cfName:'اسمك (اختياري)',cfReach:['أرد عليك إزاي؟','أرد عليكي إزاي؟'],cfReachPh:'إيميل أو رقم واتساب أو إنستجرام',cfSubj:'الموضوع',cfMsg:['رسالتك','رسالتك'],cfSend:'ابعت',cfSending:'جاري الإرسال…',cfOk:'اتبعتت. شكراً ليك، هرد عليك في أقرب وقت أقدر عليه.',cfBad:['اكتب طريقة أرد بيها عليك ورسالتك.','اكتبي طريقة أرد بيها عليكي ورسالتك.'],cfFail:'مقدرناش نبعتها. ابعتلي إيميل مباشرة من الزرار اللي فوق.',cfAns:'بردّ في أقرب وقت أقدر عليه.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',figures:'الرسومات',figure:'رسمة',figOpen:['افتح الرسومات','افتحي الرسومات'],figBack:'رجوع لصفحة المراجعة',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],music:'موسيقى',timer:'مؤقت',tmTitle:'مؤقت المذاكرة',tmStreakLine:'ذاكر ٣٠ دقيقة النهاردة عشان تبدأ سلسلة',tmStart:'ابدأ',tmPause:'وقفة',tmResume:'كمّل',tmReset:'من الأول',tmFocus:'مذاكرة',tmBreak:'بريك',tmIdle:'جاهز؟',tmSess:'جلسات النهاردة',tmStreak:'سلسلة',tmDays:'يوم',tmPreview:'بريفيو بس',tmNice:'جميل',tmCustom:'دقايق…',tmSet:'ظبط',tmDone:'خلصت!',tmGame:'اللعبة',tmOffer:'البريك بدأ',search:'دوّر',srchPh:'دوّر في المحاضرات والخرايط والملخصات…',srchNone:'مفيش نتايج. جرّب كلمات تانية.',srchMap:'خريطة',srchSum:'ملخص',srchTerm:'مصطلح'}};
@@ -483,8 +483,8 @@ function anchorFig(id){
  setTimeout(go,250);setTimeout(go,700);setTimeout(go,1500);
  if(document.readyState!=='complete')window.addEventListener('load',go,{once:true})}
 /* ===== histology practical figures: an exam over the book's plates ===== */
-var HXS={en:{hxTitle:'Practical histology exam',hxSub:'The plates of the practical book, printed names kept in English',hxPick:'Pick a part',hxAll:'All the figures together',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right name and three close ones',hxModeT:'Type the name',hxModeTD:'Write it in English',hxBack:'All parts',hxQ:'What is this structure?',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No figures here yet.',hxNote:'Names stay in English exactly as the book prints them.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} figures, so all of them are used.',hxN:'questions',hxOrder:'Figure order',hxRand:'Random',hxBook:'Book order',hxMiss:'Missed it this time',hxYours:'Your answer',hxSaved:'Answer saved',hxRight:'Correct name',hxResult:'Your result',hxAllRight:'Every figure right',hxDone:'Answered',hxShort1:'a letter short',hxShortN:'letters short',hxFin:'Done'},
-ar:{hxTitle:'اختبار عملي الهيستولوجي',hxSub:'رسومات كتاب العملي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'اختار الجزء',hxAll:'كل الرسومات مع بعض',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'اسم صح وتلاتة قريبين منه',hxModeT:'كتابة الاسم',hxModeTD:'اكتبه بالإنجليزي',hxBack:'كل الأجزاء',hxQ:'إيه اسم التركيب ده؟',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'الأسماء بالإنجليزي زي ما الكتاب طابعها بالظبط.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال',hxOrder:'ترتيب الرسومات',hxRand:'عشوائي',hxBook:'ترتيب الكتاب',hxMiss:'فلتت منك المرة دي',hxYours:'إجابتك',hxSaved:'تم تسجيل الإجابة',hxRight:'الاسم الصح',hxResult:'نتيجتك',hxAllRight:'كل الرسومات صح',hxDone:'جاوبت',hxShort1:'ناقص حرف',hxShortN:'ناقص حروف',hxFin:'خلصت'}};
+var HXS={en:{hxTitle:'Practical histology exam',hxSub:'The plates of the practical book, printed names kept in English',hxPick:'Pick the parts',hxMulti:'You can pick more than one part and answer them together.',hxAll:'All the figures together',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right name and three close ones',hxModeT:'Type the name',hxModeTD:'Write it in English',hxBack:'All parts',hxQ:'What is this structure?',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No figures here yet.',hxNote:'Names stay in English exactly as the book prints them.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} figures, so all of them are used.',hxN:'questions',hxOrder:'Figure order',hxRand:'Random',hxBook:'Book order',hxMiss:'Missed it this time',hxYours:'Your answer',hxSaved:'Answer saved',hxRight:'Correct name',hxResult:'Your result',hxAllRight:'Every figure right',hxDone:'Answered',hxShort1:'a letter short',hxShortN:'letters short',hxFin:'Done'},
+ar:{hxTitle:'اختبار عملي الهيستولوجي',hxSub:'رسومات كتاب العملي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'اختار الأجزاء',hxMulti:'تقدر تختار أكتر من جزء وتجاوبهم مع بعض.',hxAll:'كل الرسومات مع بعض',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'اسم صح وتلاتة قريبين منه',hxModeT:'كتابة الاسم',hxModeTD:'اكتبه بالإنجليزي',hxBack:'كل الأجزاء',hxQ:'إيه اسم التركيب ده؟',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'الأسماء بالإنجليزي زي ما الكتاب طابعها بالظبط.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال',hxOrder:'ترتيب الرسومات',hxRand:'عشوائي',hxBook:'ترتيب الكتاب',hxMiss:'فلتت منك المرة دي',hxYours:'إجابتك',hxSaved:'تم تسجيل الإجابة',hxRight:'الاسم الصح',hxResult:'نتيجتك',hxAllRight:'كل الرسومات صح',hxDone:'جاوبت',hxShort1:'ناقص حرف',hxShortN:'ناقص حروف',hxFin:'خلصت'}};
 /* the biology drawings get the same exam: one more set of words, and the same page code */
 var HXB={en:{hxRevFig:'Review the drawings and classification',hxTitle:'Biology drawings exam',hxSub:'The drawings of the biology book, printed names kept in English',hxPick:'What do you want to answer?',hxAll:'All the drawings together',hxScopeName:'Name only',hxScopeFull:'Name + classification',hxMode:'How do you want to answer?',hxModeC:'Pick from four',hxModeCD:'One right answer and three close ones',hxModeT:'Type the answer',hxModeTD:'Write it in English',hxModeL:'Line by line',hxModeLD:'Kingdom given, phylum, class and genus picked',hxQLine:'Fill the classification',hxLvK:'Kingdom',hxLvP:'Phylum',hxLvC:'Class',hxLvG:'Genus',hxBack:'All the drawings',hxQ:'What is this organism?',hxQName:'What is this organism?',hxQChain:'What is the full classification of this organism?',hxChain:'Printed classification',hxNameLbl:'Name',hxHint:'Type the whole chain in English, kingdom to genus',hxCheck:'Check',hxCorrect:'Correct',hxWrong:'Not quite. The answer is',hxScore:'correct of',hxAgain:'Start again',hxEmpty:'No drawings here yet.',hxNote:'The classification stays in English exactly as the book prints it. Order and spelling count, capitals and commas do not, and the level names such as Kingdom and Phylum are optional.',hxChoose:'Your answer',hxCount:'How many questions?',hxAllN:'All',hxCap:'This part has only {n} drawings, so all of them are used.',hxN:'questions',hxOrder:'Drawing order',hxRand:'Random',hxBook:'Book order',hxMiss:'Missed it this time',hxYours:'Your answer',hxSaved:'Answer saved',hxRight:'Correct name',hxResult:'Your result',hxAllRight:'Every drawing right',hxDone:'Answered',hxShort1:'a letter short',hxShortN:'letters short',hxFin:'Done'},
 ar:{hxRevFig:'راجع الرسومات والتصنيف',hxTitle:'اختبار رسومات البيولوجي',hxSub:'رسومات البيولوجي، والأسماء زي ما هي مطبوعة بالإنجليزي',hxPick:'عايز تجاوب إيه؟',hxAll:'كل الرسومات مع بعض',hxScopeName:'الاسم بس',hxScopeFull:'الاسم + التصنيف',hxMode:'عايز تجاوب إزاي؟',hxModeC:'اختيار من ٤',hxModeCD:'إجابة صح وتلاتة قريبين منها',hxModeT:'كتابة الإجابة',hxModeTD:'اكتبها بالإنجليزي',hxModeL:'سطر سطر',hxModeLD:'المملكة ثابتة، والشعبة والطائفة والجنس اختيار',hxQLine:'كمّل التصنيف',hxLvK:'المملكة',hxLvP:'الشعبة',hxLvC:'الطائفة',hxLvG:'الجنس',hxBack:'كل الرسومات',hxQ:'إيه اسم الكائن ده؟',hxQName:'إيه اسم الكائن ده؟',hxQChain:'إيه التصنيف الكامل للكائن ده؟',hxChain:'التصنيف المطبوع',hxNameLbl:'الاسم',hxHint:'اكتب السلسلة كاملة بالإنجليزي، من المملكة للجنس',hxCheck:'تحقق',hxCorrect:'صح',hxWrong:'مش أوي. الإجابة هي',hxScore:'صح من',hxAgain:'ابدأ من الأول',hxEmpty:'لسه مفيش رسومات هنا.',hxNote:'التصنيف بالإنجليزي زي ما الكتاب طابعه بالظبط. الترتيب مهم والإملاء مهم، والحروف الكبيرة أو الصغيرة والفواصل مش بتفرق، وأسماء المستويات مثل Kingdom و Phylum اختيارية.',hxChoose:'إجابتك',hxCount:'عدد الأسئلة؟',hxAllN:'الكل',hxCap:'الجزء ده فيه {n} رسمة بس، فهياخدهم كلهم.',hxN:'سؤال',hxOrder:'ترتيب الرسومات',hxRand:'عشوائي',hxBook:'ترتيب الكتاب',hxMiss:'فلتت منك المرة دي',hxYours:'إجابتك',hxSaved:'تم تسجيل الإجابة',hxRight:'الاسم الصح',hxResult:'نتيجتك',hxAllRight:'كل الرسومات صح',hxDone:'جاوبت',hxShort1:'ناقص حرف',hxShortN:'ناقص حروف',hxFin:'خلصت'}};
@@ -561,9 +561,13 @@ function loadHist(cb){
  fetch('histfigs.json?v='+VER).then(function(x){return x.json()}).then(function(j){C.hist=j||{sections:[],plates:[]};fin()}).catch(function(){C.hist={sections:[],plates:[]};fin()})}
 function hxPlates(sec){
  if(HXCTX==='bio')return bioPlates();
- return arr((C.hist||{}).plates).filter(function(p){return !p.noquiz&&(!sec||sec==='all'||p.sec===sec)})}
+ var keys=(sec&&sec.indexOf(',')>=0)?sec.split(','):null;
+ return arr((C.hist||{}).plates).filter(function(p){return !p.noquiz&&(!sec||sec==='all'||(keys?keys.indexOf(p.sec)>=0:p.sec===sec))})}
 function hxSections(){return (HXCTX==='bio')?[{key:'all',name:hxT('hxScopeName')},{key:'full',name:hxT('hxScopeFull')}]:arr((C.hist||{}).sections)}
-function hxName(sec){var s=hxSections().filter(function(x){return x.key===sec})[0];return s?s.name:(sec==='all'?hxT('hxAll'):'')}
+function hxName(sec){
+ var all=hxSections(),keys=(sec&&sec.indexOf(',')>=0)?sec.split(','):null;
+ if(keys)return keys.map(function(k){var s=all.filter(function(x){return x.key===k})[0];return s?s.name:k}).join(' + ');
+ var s=all.filter(function(x){return x.key===sec})[0];return s?s.name:(sec==='all'?hxT('hxAll'):'')}
 function hxRnd(seed){var x=seed*9301+49297;return function(){x=(x*9301+49297)%233280;return x/233280}}
 function hxShuffle(a,rnd){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t2=b[i];b[i]=b[j];b[j]=t2}return b}
 function hxOpts(list,i,ans,seed){
@@ -687,7 +691,7 @@ function hxReview(sec,quiet){
 }
 function hxCtl(sec,size,n,ord,inline){
  /* a single part carries its own figures, so the number picker only belongs to the all-figures choice */
- var HXROOT=hxRoot(),all=(sec==='all'),nn=all?n:0;
+ var HXROOT=hxRoot(),all=(sec==='all'||String(sec).indexOf(',')>=0),nn=all?n:0;
  var chips=(all&&size>=10)?[10,20,30,0].map(function(k){return '<button type="button" class="hx-chip'+(k===nn?' on':'')+'" data-hxn="'+k+'">'+(k?z(k):hxT('hxAllN'))+'</button>'}).join(''):'';
  var ords=[['r',hxT('hxRand')],['b',hxT('hxBook')]].map(function(o){return '<button type="button" class="hx-chip'+(o[0]===ord?' on':'')+'" data-hxo="'+o[0]+'">'+o[1]+'</button>'}).join('');
  var m=inline?'<div class="hx-modes">'+
@@ -701,14 +705,25 @@ function hxSync(box){
  if(!box)return;
  var HXROOT=hxRoot();
  var n=+box.getAttribute('data-hxn'),size=+box.getAttribute('data-hxsize'),sec=box.getAttribute('data-hxsec'),ord=box.getAttribute('data-hxord')||'r';
- var all=(sec==='all'),nn=all?n:0;
+ var all=(sec==='all'||String(sec).indexOf(',')>=0),nn=all?n:0;
  var cb=box.querySelector('[data-hxcnt]');if(cb)cb.hidden=!all;
  [].forEach.call(box.querySelectorAll('.hx-chip[data-hxn]'),function(c){c.classList.toggle('on',+c.getAttribute('data-hxn')===nn)});
  [].forEach.call(box.querySelectorAll('.hx-chip[data-hxo]'),function(c){c.classList.toggle('on',c.getAttribute('data-hxo')===ord)});
  var sc=box.closest('section')||box.parentNode;
  [].forEach.call(sc.querySelectorAll('.hx-mode'),function(a){a.setAttribute('href',HXROOT+'/'+sec+'/'+a.getAttribute('data-hxmode')+'/'+nn+'/'+ord)});
  var nt=box.parentNode.querySelector('[data-hxnote]');if(nt)nt.textContent=(nn&&nn>size)?hxT('hxCap').replace('{n}',size):'';
- var sl=box.parentNode.querySelector('[data-hxsel]');if(sl)sl.textContent=hxName(sec)}
+ var sl=box.parentNode.querySelector('[data-hxsel]');if(sl)sl.textContent=hxName(sec)+(sec.indexOf(',')>=0?(' · '+z(size)+' '+(L==='ar'?'رسمة':'figures')):'')}
+/* the picker keeps a set of parts, not one: the set lives on the control as a comma list */
+function hxPick(keys){
+ var side=document.querySelector('.hx-side'),bx=side&&side.querySelector('.hx-ctl');if(!bx)return;
+ var sel=(keys&&keys.length)?keys.join(','):'all';
+ var tot=(sel==='all')?hxPlates(null).length:keys.reduce(function(a,k){return a+hxPlates(k).length},0);
+ bx.setAttribute('data-hxsec',sel);bx.setAttribute('data-hxsize',tot);
+ bx.setAttribute('data-hxn',(tot>=10&&(sel==='all'||sel.indexOf(',')>=0))?10:0);
+ [].forEach.call(document.querySelectorAll('.hx-grid .hx-card'),function(c){
+  var k=c.getAttribute('data-hxkey');
+  c.classList.toggle('on',sel==='all'?k==='all':sel.split(',').indexOf(k)>=0)});
+ hxSync(bx)}
 function hstpage(h){
  var HXROOT=hxRoot();
  var sec=h[0]?decodeURIComponent(h[0]):'',mode=h[1]||'';
@@ -717,12 +732,13 @@ function hstpage(h){
  if(!sec){
   var tot=hxPlates(null).length;
   var hxCard=function(key,name,n,cls){return '<a class="hx-card'+(cls||'')+'" data-hxkey="'+e(key)+'" data-hxsize="'+n+'" href="'+HXROOT+'/'+e(key)+'"><span dir="ltr"><b>'+e(name)+'</b></span><span class="hx-n">'+z(n)+' '+(L==='ar'?'رسمة':'figures')+'</span></a>'};
-  var cards=secs.map(function(x){return hxCard(x.key,x.name,hxPlates(x.key).length,(HXCTX==='bio'&&x.key==='all')?' on':'')}).join('')+(HXCTX==='bio'?'':hxCard('all',hxT('hxAll'),tot,' hx-all on'));
+  var cards=secs.map(function(x){return hxCard(x.key,x.name,hxPlates(x.key).length,(HXCTX==='bio'&&x.key==='all')?' on':'')}).join('')+(HXCTX==='bio'?'':hxCard('all',hxT('hxAll'),tot,' hx-all hx-plain on'));
   var dn=tot>=10?10:0;
   var rvlink=(HXCTX==='bio')?'<a class="hx-rvlink" href="#/revision/biology/figures">'+hxT('hxRevFig')+'</a>':'';
   return head+'<div class="hx-wrap"><section class="sec"><div class="sh"><h2 class="hbox c-white">'+hxT('hxPick')+'</h2><span class="tag">'+z(tot)+'</span></div><div class="hx-grid">'+cards+'</div>'+
+   (HXCTX==='bio'?'':'<p class="hx-note hx-multi">'+hxT('hxMulti')+'</p>')+
    rvlink+'</section>'+
-   '<section class="sec hx-side"><div class="sh"><h2 class="hbox c-white">'+hxT('hxMode')+'</h2><span class="tag" data-hxsel>'+e(hxT('hxAll'))+'</span></div>'+
+   '<section class="sec hx-side hx-pick"><div class="sh"><h2 class="hbox c-white">'+hxT('hxMode')+'</h2><span class="tag" data-hxsel>'+e(hxT('hxAll'))+'</span></div>'+
    hxCtl('all',tot,dn,'r',true)+
    '<p class="hx-note" data-hxnote></p></section></div>'}
  var list=hxPlates(sec==='all'?null:sec);
@@ -784,13 +800,22 @@ document.addEventListener('click',function(ev){
    else box.setAttribute('data-hxn',+chip.getAttribute('data-hxn'));
    hxSync(box)}return}
  var hc=ev.target.closest&&ev.target.closest('.hx-card[data-hxkey]');
- if(hc&&window.innerWidth>=768&&document.querySelector('.hx-side .hx-ctl')){
+ if(hc&&document.querySelector('.hx-side .hx-ctl')&&(HXCTX!=='bio'||window.innerWidth>=768)){
   ev.preventDefault();
-  var side=document.querySelector('.hx-side'),bx=side.querySelector('.hx-ctl'),sz=+hc.getAttribute('data-hxsize');
-  bx.setAttribute('data-hxsec',hc.getAttribute('data-hxkey'));bx.setAttribute('data-hxsize',sz);bx.setAttribute('data-hxn',sz>=10?10:0);
-  [].forEach.call(document.querySelectorAll('.hx-grid .hx-card'),function(c){c.classList.toggle('on',c===hc)});
-  hxSync(bx);
-  try{if(side.getBoundingClientRect().bottom>window.innerHeight)side.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(x){}
+  var side=document.querySelector('.hx-side'),bx=side.querySelector('.hx-ctl'),k=hc.getAttribute('data-hxkey');
+  if(HXCTX==='bio'){
+   var sz=+hc.getAttribute('data-hxsize');
+   bx.setAttribute('data-hxsec',k);bx.setAttribute('data-hxsize',sz);bx.setAttribute('data-hxn',sz>=10?10:0);
+   [].forEach.call(document.querySelectorAll('.hx-grid .hx-card'),function(c){c.classList.toggle('on',c===hc)});
+   hxSync(bx);
+  }else{
+   var cur=bx.getAttribute('data-hxsec')||'all',keys=(cur==='all')?[]:cur.split(','),i=keys.indexOf(k);
+   if(k==='all')keys=[];
+   else if(i>=0)keys.splice(i,1);
+   else keys.push(k);
+   hxPick(keys);
+  }
+  if(window.innerWidth>=768){try{if(side.getBoundingClientRect().bottom>window.innerHeight)side.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(x){}}
   return}
  if(ev.target.closest&&ev.target.closest('.hx-again')){route();return}
  if(ev.target.closest&&ev.target.closest('.hx-fin')){var fs=ev.target.closest('.qz');if(fs)hxReview(fs);return}
