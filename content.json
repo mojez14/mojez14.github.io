@@ -37,13 +37,13 @@
       "note_en": "Chemistry sections"
     },
     {
-      "name": "Practical_Animal_biology.pdf",
+      "name": "mojez-lab-notebook-biology.pdf",
       "type": "pdf",
-      "href": "files/biology/book/02-Practical_Animal_biology.pdf",
-      "title": "سكاشن البيولوجي كاملة",
-      "title_en": "Biology sections",
-      "note": "سكاشن البيولوجي كاملة",
-      "note_en": "Biology sections"
+      "href": "files/biology/practical/mojez-lab-notebook-biology.pdf",
+      "title": "رسومات البيولوجي للعملي",
+      "title_en": "Biology practical drawings",
+      "note": "كل رسومات العملي في ملف واحد",
+      "note_en": "All the practical drawings in one file"
     },
     {
       "name": "Practical_Biophysics_Lab_Manual.pdf",
@@ -736,5 +736,17 @@
     }
   ],
   "notes": [],
-  "subjectFiles": {}
+  "subjectFiles": {
+    "biology": [
+      {
+        "name": "mojez-lab-notebook-biology.pdf",
+        "type": "pdf",
+        "href": "files/biology/practical/mojez-lab-notebook-biology.pdf",
+        "title": "رسومات البيولوجي للعملي",
+        "title_en": "Biology practical drawings",
+        "note": "كل رسومات العملي في ملف واحد",
+        "note_en": "All the practical drawings in one file"
+      }
+    ]
+  }
 }
