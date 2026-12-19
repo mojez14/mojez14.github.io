@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261211C181';window.__VER=VER;
+var VER='20261219C183';window.__VER=VER;
 var STR={
 en:{video:'Video',calendarTitle:'Dates',subjEmpty:'No files here yet.',h3dAlt:'3D cross-section model of Fasciola, the liver fluke',h3dHint:'Drag to turn it',h3dBtn:'Open the Fasciola page',h3dName:'Fasciola',h3dFail:'The model could not load. Here is the drawing instead.',h3dWhy:'The 3D model did not run on this device, so here is the drawing.',subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',pfTitle:"Files you'll need in the practical",pfsHint:'Swipe for more files',prevCard:'Previous files',nextCard:'Next files',openIt:'Open',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',cfH:'Or send a message',cfName:'Your name (optional)',cfReach:'How can I reach you?',cfReachPh:'Email, WhatsApp number or Instagram',cfSubj:'Subject',cfMsg:'Your message',cfSend:'Send',cfSending:'Sending…',cfOk:'Sent. Thank you, I will reply as soon as I can.',cfBad:'Fill in how to reach you and your message.',cfFail:'Could not send it. Please email me directly using the button above.',cfAns:'I answer as soon as I can.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',figures:'Drawings',figure:'Figure',figOpen:'Open drawings',figBack:'Back to revision',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',important:'Important',deadline:'Deadline',openMail:'Contact us by email',music:'Music',timer:'Timer',tmTitle:'Study timer',tmStreakLine:'Work 30 min a day to start a streak',tmStart:'START',tmPause:'PAUSE',tmResume:'RESUME',tmReset:'RESET',tmFocus:'FOCUS',tmBreak:'BREAK',tmIdle:'READY',tmSess:'Sessions today',tmStreak:'Streak',tmDays:'days',tmPreview:'PREVIEW ONLY',tmNice:'NICE',tmCustom:'min…',tmSet:'SET',tmDone:'DONE!',tmGame:'Game',tmOffer:'Break started',search:'Search',srchPh:'Search lectures, maps, summaries…',srchNone:'No results. Try other words.',srchMap:'MAP',srchSum:'SUMMARY',srchTerm:'TERM'},
 ar:{video:'فيديو',calendarTitle:'المواعيد',subjEmpty:'لسه مفيش ملفات هنا.',h3dAlt:'مقطع تشريحي ثلاثي الأبعاد للفاشيولا (الدودة الكبدية)',h3dHint:'اسحب وصّفّ النموذج',h3dBtn:['افتح صفحة شرح الفاشيولا','افتحي صفحة شرح الفاشيولا'],h3dName:'فاشيولا',h3dFail:'النموذج مفتحش. دي الرسمة بدله.',h3dWhy:'النموذج مشتغلش على الجهاز ده — دي الرسمة.',subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',pfTitle:'ملفات هتحتاجها فى العملي',pfsHint:'اسحب لبقية الملفات',prevCard:'الملفات السابقة',nextCard:'الملفات التالية',openIt:'افتح',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',cfH:'أو ابعتلي رسالة',cfName:'اسمك (اختياري)',cfReach:['أرد عليك إزاي؟','أرد عليكي إزاي؟'],cfReachPh:'إيميل أو رقم واتساب أو إنستجرام',cfSubj:'الموضوع',cfMsg:['رسالتك','رسالتك'],cfSend:'ابعت',cfSending:'جاري الإرسال…',cfOk:'اتبعتت. شكراً ليك، هرد عليك في أقرب وقت أقدر عليه.',cfBad:['اكتب طريقة أرد بيها عليك ورسالتك.','اكتبي طريقة أرد بيها عليكي ورسالتك.'],cfFail:'مقدرناش نبعتها. ابعتلي إيميل مباشرة من الزرار اللي فوق.',cfAns:'بردّ في أقرب وقت أقدر عليه.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',figures:'الرسومات',figure:'رسمة',figOpen:['افتح الرسومات','افتحي الرسومات'],figBack:'رجوع لصفحة المراجعة',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],music:'موسيقى',timer:'مؤقت',tmTitle:'مؤقت المذاكرة',tmStreakLine:'ذاكر ٣٠ دقيقة النهاردة عشان تبدأ سلسلة',tmStart:'ابدأ',tmPause:'وقفة',tmResume:'كمّل',tmReset:'من الأول',tmFocus:'مذاكرة',tmBreak:'بريك',tmIdle:'جاهز؟',tmSess:'جلسات النهاردة',tmStreak:'سلسلة',tmDays:'يوم',tmPreview:'بريفيو بس',tmNice:'جميل',tmCustom:'دقايق…',tmSet:'ظبط',tmDone:'خلصت!',tmGame:'اللعبة',tmOffer:'البريك بدأ',search:'دوّر',srchPh:'دوّر في المحاضرات والخرايط والملخصات…',srchNone:'مفيش نتايج. جرّب كلمات تانية.',srchMap:'خريطة',srchSum:'ملخص',srchTerm:'مصطلح'}};
@@ -172,9 +172,11 @@ function home(){
  '<section class="cta blk"><h2>'+e(sv('cta')||t('contactCta'))+'</h2><a class="btn dark" href="#/contact">'+t('contact')+ARR+'</a></section></div>'+
  '<aside class="hg-side">'+pfiles(C.practicalFiles)+pexams()+'</aside></div>'}
 function pexams(){
- return '<section class="sec pf"><div class="sh"><h2 class="hbox">'+(L==='ar'?'اختبارات عملي':'Practical exams')+'</h2><span class="tag">'+z(1)+'</span></div>'+
+ return '<section class="sec pf"><div class="sh"><h2 class="hbox">'+(L==='ar'?'اختبارات عملي':'Practical exams')+'</h2><span class="tag">'+z(2)+'</span></div>'+
   '<div class="pf-row"><div class="pf-c pf-solo"><span class="pf-t"><b>'+(L==='ar'?'هيستولوجي':'Histology')+'</b></span>'+
-  '<a class="dl" href="#/histo"><span class="tx">'+(L==='ar'?'افتح':'Open')+'</span>'+ARR+'</a></div></div></section>'}
+  '<a class="dl" href="#/histo"><span class="tx">'+(L==='ar'?'افتح':'Open')+'</span>'+ARR+'</a></div>'+
+  '<div class="pf-c pf-solo"><span class="pf-t"><b>'+(L==='ar'?'بيولوجي':'Biology')+'</b></span>'+
+  '<a class="dl" href="#/bio"><span class="tx">'+(L==='ar'?'افتح':'Open')+'</span>'+ARR+'</a></div></div></section>'}
 function visitorName(){try{return localStorage.getItem('briefy-name')||''}catch(x){return ''}}
 function visitorGenderRaw(){try{return localStorage.getItem('briefy-gender')||''}catch(x){return ''}}
 function visitorGender(){try{return localStorage.getItem('briefy-gender')||'b'}catch(x){return 'b'}}
@@ -221,9 +223,10 @@ function subject(id){
  if(!n)h+='<section class="sec mm-sec"><p class="mm-empty">'+t('subjEmpty')+'</p></section>';
  /* the drawings of this subject belong to the subject, not to the revision section */
  var figs=arr((C.figures||{})[s.id]);
- if(figs.length)h+='<section class="sec" id="figs"><div class="sh"><h2 class="hbox c-white">'+t('figures')+'</h2><span class="tag">'+z(figs.length)+'</span></div>'+figgrid(s.id)+(s.id==='biology'?'<a class="fsp-link blk" href="#/fasciola"><b>'+(L==='ar'?'صفحة الفاشيولا: التصنيف ودورة الحياة والأعراض والتشخيص والعلاج':'The Fasciola page: classification, life cycle, symptoms, diagnosis and treatment')+'</b>'+ARR+'</a>':'')+'</section>';
+ if(figs.length)h+='<section class="sec" id="figs"><div class="sh"><h2 class="hbox c-white">'+t('labures')+'</h2><span class="tag">'+z(figs.length)+'</span></div>'+figgrid(s.id)+(s.id==='biology'?'<a class="fsp-link blk" href="#/fasciola"><b>'+(L==='ar'?'صفحة الفاشيولا: التصنيف ودورة الحياة والأعراض والتشخيص والعلاج':'The Fasciola page: classification, life cycle, symptoms, diagnosis and treatment')+'</b>'+ARR+'</a>':'')+'</section>';
  else if(s.id==='biology')loadFigs(function(){if((location.hash||'').indexOf('/s/'+s.id)>-1)route(true)});
  if(s.id==='histology')h+='<section class="sec"><a class="fsp-link blk" href="#/histo"><b>'+hxT('hxTitle')+'</b>'+ARR+'</a></section>';
+ if(s.id==='biology')h+='<section class="sec"><a class="fsp-link blk" href="#/bio"><b>'+bixT('biTitle')+'</b>'+ARR+'</a></section>';
  h+=pfiles((C.subjectFiles||{})[s.id]);
  return h}
 function mbil(n,cls){return '<span class="mn-en" dir="ltr">'+e(n.t)+'</span>'+(n.a?'<span class="mn-ar" dir="rtl" lang="ar">'+e(n.a)+'</span>':'')}
@@ -318,7 +321,7 @@ function figitem(f){
  var ar=arr(f.cls_ar).join(' \u00b7 '),en=arr(f.cls_en).join(' / ');
  return '<a class="fig-card" id="'+e(f.id)+'" href="'+e(f.img)+'" data-fig="'+e(f.img)+'" data-ft="'+e(ti)+'">'+
   '<span class="fig-imgw"><img src="'+e(f.img)+'" alt="'+e(ti)+'" loading="lazy" decoding="async"></span>'+
-  '<span class="fig-hd"><span class="fig-num">'+t('figure')+' '+e(String(f.n))+'</span><b class="fig-t">'+e(ti)+'</b>'+
+  '<span class="fig-hd"><span class="fig-num">'+t('labure')+' '+e(String(f.n))+'</span><b class="fig-t">'+e(ti)+'</b>'+
   ((f.title_en&&L!=='en')?'<span class="fig-en">'+e(f.title_en)+'</span>':'')+'</span>'+
   (ar?'<span class="fig-ca">'+e(ar)+'</span>':'')+
   (en?'<span class="fig-ce" dir="ltr">'+e(en)+'</span>':'')+(f.note?'<span class="fig-note"'+(arr(f.extra).length?' data-x="1" role="button" tabindex="0" style="cursor:pointer"':'')+'>'+e(f.note)+(arr(f.extra).length?' \u25be':'')+'</span>':'')+(arr(f.extra).length?'<span class="fig-extra" style="display:none">'+arr(f.extra).map(function(x){return '<span class="fig-th" data-fig="'+e(x.img)+'" data-ft="'+e(x.label||ti)+'" style="display:block;margin-top:8px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);cursor:zoom-in"><img src="'+e(x.img)+'" alt="'+e(x.label||ti)+'" loading="lazy" decoding="async" style="width:100%;height:auto;display:block"></span>'}).join('')+'</span>':'')+'</a>'}
@@ -329,17 +332,17 @@ function figcard(sid){
  var list=arr((C.figures||{})[sid]);
  if(!list.length)return '';
  var cnt=z(list.length)+' '+(L==='ar'?'رسمة':'drawings');
- return '<section class="sec mm-sec" id="figs"><div class="sh"><h2 class="hbox c-white">'+t('figures')+'</h2><span class="tag">'+z(list.length)+'</span></div>'+'<div class="mm-list"><a class="mm" href="#/revision/'+e(sid)+'/figures"><span class="mm-ic">'+FIGIC+'</span><span class="mm-tx"><b>'+t('figOpen')+'</b><span class="mm-ty">'+cnt+'</span></span>'+ARR+'</a></div></section>'}
+ return '<section class="sec mm-sec" id="figs"><div class="sh"><h2 class="hbox c-white">'+t('labures')+'</h2><span class="tag">'+z(list.length)+'</span></div>'+'<div class="mm-list"><a class="mm" href="#/revision/'+e(sid)+'/figures"><span class="mm-ic">'+FIGIC+'</span><span class="mm-tx"><b>'+t('labOpen')+'</b><span class="mm-ty">'+cnt+'</span></span>'+ARR+'</a></div></section>'}
 function figpage(sid){
  var s=sub(sid);if(!s)return ph('404',t('notFound'),'pink')+'<a class="btn" href="#/revision">'+t('revision')+ARR+'</a>';
  var i=C.subjects.indexOf(s),list=arr((C.figures||{})[sid]);
  return '<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revBack')+'</a><a class="tag t-'+col(i)+'" href="#/revision/'+e(sid)+'">'+e(nm(s))+'</a></nav>'+
- '<header class="sh2 blk c-'+col(i)+'"><h1>'+t('figures')+'</h1><span class="en">'+z(list.length)+' '+(L==='ar'?'رسمة':'drawings')+'</span></header>'+
+ '<header class="sh2 blk c-'+col(i)+'"><h1>'+t('labures')+'</h1><span class="en">'+z(list.length)+' '+(L==='ar'?'رسمة':'drawings')+'</span></header>'+
  figgrid(sid)+(sid==='biology'?'<section class="sec"><a class="fsp-link blk" href="#/fasciola"><b>'+(L==='ar'?'صفحة الفاشيولا: التصنيف ودورة الحياة والأعراض والتشخيص والعلاج':'The Fasciola page: classification, life cycle, symptoms, diagnosis and treatment')+'</b>'+ARR+'</a></section>':'')+(list.length?'':'<section class="sec mm-sec"><p class="mm-empty">'+t('mmEmpty')+'</p></section>')+
- '<div style="margin-top:18px;display:flex;justify-content:center"><a class="btn" href="#/revision/'+e(sid)+'">'+t('figBack')+ARR+'</a></div>'}
+ '<div style="margin-top:18px;display:flex;justify-content:center"><a class="btn" href="#/revision/'+e(sid)+'">'+t('labBack')+ARR+'</a></div>'}
 function figshow(src,title){
- var d=document.getElementById('fig-lb');
- if(!d){d=document.createElement('div');d.id='fig-lb';document.body.appendChild(d);
+ var d=document.getElementById('lab-lb');
+ if(!d){d=document.createElement('div');d.id='lab-lb';document.body.appendChild(d);
   d.addEventListener('click',function(){d.className='';d.innerHTML='';document.body.style.overflow=''});}
  d.innerHTML='<figure><img src="'+e(src)+'" alt="'+e(title||'')+'"><figcaption>'+e(title||'')+'</figcaption></figure><button type="button" class="fig-x" aria-label="close">&times;</button>';
  d.className='on';document.body.style.overflow='hidden'}
@@ -577,7 +580,7 @@ function hxSync(box){
  var sc=box.closest('section')||box.parentNode;
  [].forEach.call(sc.querySelectorAll('.hx-mode'),function(a){a.setAttribute('href',HXROOT+'/'+sec+'/'+a.getAttribute('data-hxmode')+'/'+nn+'/'+ord)});
  var nt=box.parentNode.querySelector('[data-hxnote]');if(nt)nt.textContent=(nn&&nn>size)?hxT('hxCap').replace('{n}',size):'';
- var sl=box.parentNode.querySelector('[data-hxsel]');if(sl)sl.textContent=hxName(sec)+(sec.indexOf(',')>=0?(' · '+z(size)+' '+(L==='ar'?'رسمة':'figures')):'')}
+ var sl=box.parentNode.querySelector('[data-hxsel]');if(sl)sl.textContent=hxName(sec)+(sec.indexOf(',')>=0?(' · '+z(size)+' '+(L==='ar'?'رسمة':'labures')):'')}
 /* the picker keeps a set of parts, not one: the set lives on the control as a comma list */
 function hxPick(keys){
  var side=document.querySelector('.hx-side'),bx=side&&side.querySelector('.hx-ctl');if(!bx)return;
@@ -596,7 +599,7 @@ function hstpage(h){
  var secs=hxSections();
  if(!sec){
   var tot=hxPlates(null).length;
-  var hxCard=function(key,name,n,cls){return '<a class="hx-card'+(cls||'')+'" data-hxkey="'+e(key)+'" data-hxsize="'+n+'" href="'+HXROOT+'/'+e(key)+'"><span dir="ltr"><b>'+e(name)+'</b></span><span class="hx-n">'+z(n)+' '+(L==='ar'?'رسمة':'figures')+'</span></a>'};
+  var hxCard=function(key,name,n,cls){return '<a class="hx-card'+(cls||'')+'" data-hxkey="'+e(key)+'" data-hxsize="'+n+'" href="'+HXROOT+'/'+e(key)+'"><span dir="ltr"><b>'+e(name)+'</b></span><span class="hx-n">'+z(n)+' '+(L==='ar'?'رسمة':'labures')+'</span></a>'};
    var cards=secs.map(function(x){return hxCard(x.key,x.name,hxPlates(x.key).length)}).join('')+hxCard('all',hxT('hxAll'),tot,' hx-all hx-plain on');
   var dn=tot>=10?10:0;
   return head+'<div class="hx-wrap"><section class="sec"><div class="sh"><h2 class="hbox c-white">'+hxT('hxPick')+'</h2><span class="tag">'+z(tot)+'</span></div><div class="hx-grid">'+cards+'</div>'+
@@ -670,6 +673,147 @@ document.addEventListener('keydown',function(ev){
  var sec=qd.closest('.qz');if(!sec)return;
  var qs=[].slice.call(sec.querySelectorAll('.hx-q'));
  if(qs.indexOf(qd)===qs.length-1)hxReview(sec);else hxAdvance(qd,sec)});
+/* ===== biology practical figures: his lab photos, the names cut away, name only or full classification ===== */
+var BIX={en:{biTitle:'Biology drawings exam',biSub:'Your own lab photos, with nothing written on them',biScopeQ:'What do you want to answer?',biScopeName:'Name only',biScopeFull:'Name + classification',biCountQ:'How many questions?',biAllN:'All',biN:'questions',biOrderQ:'Order',biRand:'Random',biBook:'Book order',biModeQ:'How do you want to answer?',biModeC:'Pick from four',biModeCD:'One right answer and three close ones',biModeT:'Type the answer',biModeTD:'Write it in English',biBack:'All the drawings',biQName:'What is this organism?',biQFull:'What is the full classification?',biPh:'Phylum',biCl:'Class',biGe:'Genus',biChoose:'Your answer',biHintName:'Type the name in English',biHintFull:'Type the three in order: phylum, class, genus',biNote:'The answers stay in English. Capitals, commas and the level names such as Phylum are optional; the order and the spelling count.',biNote2:'Every photo here is yours from the lab, with the name cut away.',biFin:'Done',biAgain:'Start again',biResult:'Your result',biAllRight:'Every one right',biRight:'Correct answer',biYours:'Your answer',biDone:'Answered',biMiss:'Missed it this time',biEmpty:'Nothing here yet.'},
+ar:{biTitle:'اختبار رسومات البيولوجي',biSub:'صورك إنت من المعمل، ومن غير أي اسم عليها',biScopeQ:'عايز تجاوب إيه؟',biScopeName:'الاسم بس',biScopeFull:'الاسم + التصنيف',biCountQ:'عدد الأسئلة؟',biAllN:'الكل',biN:'سؤال',biOrderQ:'الترتيب',biRand:'عشوائي',biBook:'ترتيب الكتاب',biModeQ:'عايز تجاوب إزاي؟',biModeC:'اختيار من ٤',biModeCD:'إجابة صح وتلاتة قريبين منها',biModeT:'كتابة الإجابة',biModeTD:'اكتبها بالإنجليزي',biBack:'كل الرسومات',biQName:'إيه اسم الكائن ده؟',biQFull:'إيه التصنيف الكامل؟',biPh:'الشعبة',biCl:'الطائفة',biGe:'الجنس',biChoose:'إجابتك',biHintName:'اكتب الاسم بالإنجليزي',biHintFull:'اكتب التلاتة بالترتيب: الشعبة، الطائفة، الجنس',biNote:'الإجابات كلها بالإنجليزي. الحروف الكبيرة والفواصل وأسماء المستويات زي Phylum مش بتفرق، لكن الترتيب والإملاء مهمين.',biNote2:'كل الصور هنا صورك إنت من المعمل، والاسم متشال منها.',biFin:'خلصت',biAgain:'ابدأ من الأول',biResult:'نتيجتك',biAllRight:'كلهم صح',biRight:'الإجابة الصح',biYours:'إجابتك',biDone:'جاوبت',biMiss:'فلتت منك المرة دي',biEmpty:'لسه مفيش حاجة هنا.'}};
+function bixT(k){var d=BIX[L]||BIX.ar;return d[k]!=null?d[k]:(BIX.en[k]||'')}
+/* his lab photos, one entry per organism; every form of it sits in the same question */
+var BIOLAB=[
+ {key:'Euglena',name:'Euglena',ar:'اليوجلينا',ph:'Protozoa',cl:'Mastigophora',ge:'Euglena',imgs:['lab01']},
+ {key:'Trypanosoma',name:'Trypanosoma',ar:'التريبانوسوما',ph:'Protozoa',cl:'Mastigophora',ge:'Trypanosoma',imgs:['lab02']},
+ {key:'Amoeba',name:'Amoeba',ar:'الأميبا',ph:'Protozoa',cl:'Sarcodina',ge:'Amoeba',imgs:['lab03','lab20']},
+ {key:'Entamoeba',name:'Entamoeba',ar:'الإنتاميبا',ph:'Protozoa',cl:'Sarcodina',ge:'Entamoeba',imgs:['lab04']},
+ {key:'Plasmodium',name:'Plasmodium',ar:'البلازموديوم',ph:'Protozoa',cl:'Sporozoa',ge:'Plasmodium',imgs:['lab05']},
+ {key:'Paramecium',name:'Paramecium',ar:'البراميسيوم',ph:'Protozoa',cl:'Ciliata',ge:'Paramecium',imgs:['lab06']},
+ {key:'Fasciola',name:'Fasciola',ar:'الفاشيولا',ph:'Platyhelminthes',cl:'Trematoda',ge:'Fasciola',imgs:['lab07','lab08','lab09','lab10']},
+ {key:'Schistosoma',name:'Schistosoma',ar:'البلهارسيا',ph:'Platyhelminthes',cl:'Trematoda',ge:'Schistosoma',imgs:['lab11','lab12','lab13','lab14','lab15']},
+ {key:'Taenia',name:'Taenia',ar:'التينيا',ph:'Platyhelminthes',cl:'Cestoda',ge:'Taenia',imgs:['lab16']},
+ {key:'Ascaris',name:'Ascaris',ar:'الأسكارس',ph:'Nemathelminthes (Aschelminthes)',cl:'Nematoda',ge:'Ascaris',imgs:['lab17','lab18','lab19']}];
+function bixByKey(k){for(var i=0;i<BIOLAB.length;i++)if(BIOLAB[i].key===k)return BIOLAB[i];return null}
+function bixImg(id){return 'files/biology/lab/'+id+'.jpg?v='+VER}
+function bixScope(h){return h==='full'?'full':'name'}
+function bixPick(root){
+ var tot=BIOLAB.length;
+ return '<nav class="crumbs"><a class="tag t-white" href="#/revision">'+t('revision')+'</a><h1 class="hx-h1">'+bixT('biTitle')+'</h1></nav>'+
+  '<div class="hx-wrap"><section class="sec"><div class="sh"><h2 class="hbox c-white">'+bixT('biScopeQ')+'</h2><span class="tag">'+z(tot)+' '+(L==='ar'?'كائن':'organisms')+'</span></div>'+
+  '<div class="hx-count">'+
+   '<button type="button" class="hx-chip bi-chip on" data-biscope="name">'+bixT('biScopeName')+'</button>'+
+   '<button type="button" class="hx-chip bi-chip" data-biscope="full">'+bixT('biScopeFull')+'</button></div>'+
+  '<div class="hx-count"><span class="hx-cl">'+bixT('biCountQ')+'</span>'+
+   '<button type="button" class="hx-chip bi-chip" data-bicount="5">'+z(5)+'</button>'+
+   '<button type="button" class="hx-chip bi-chip" data-bicount="10">'+z(10)+'</button>'+
+   '<button type="button" class="hx-chip bi-chip on" data-bicount="0">'+bixT('biAllN')+'</button></div>'+
+  '<div class="hx-count"><span class="hx-cl">'+bixT('biOrderQ')+'</span>'+
+   '<button type="button" class="hx-chip bi-chip on" data-biord="r">'+bixT('biRand')+'</button>'+
+   '<button type="button" class="hx-chip bi-chip" data-biord="b">'+bixT('biBook')+'</button></div>'+
+  '<p class="hx-note">'+bixT('biNote2')+'</p></section>'+
+  '<section class="sec hx-side hx-pick"><div class="sh"><h2 class="hbox c-white">'+bixT('biModeQ')+'</h2><span class="tag" data-bisel>'+bixT('biScopeName')+' · '+bixT('biAllN')+'</span></div>'+
+  '<div class="hx-modes"><a class="hx-mode bi-mode" data-bimode="choice" href="#/bio/name/choice/0/r">'+bixT('biModeC')+'<span>'+bixT('biModeCD')+'</span></a>'+
+  '<a class="hx-mode bi-mode" data-bimode="type" href="#/bio/name/type/0/r">'+bixT('biModeT')+'<span>'+bixT('biModeTD')+'</span></a></div></section></div>'}
+function bixSync(){
+ var box=document.querySelector('.bi-ctl');if(!box)box=document.body;
+ var sc='name',n=0,od='r';
+ [].forEach.call(document.querySelectorAll('.bi-chip'),function(c){
+  if(c.getAttribute('data-biscope'))sc=c.getAttribute('data-biscope');
+  else if(c.getAttribute('data-bicount')!=null)n=+c.getAttribute('data-bicount');
+  else if(c.getAttribute('data-biord'))od=c.getAttribute('data-biord')});
+ [].forEach.call(document.querySelectorAll('.bi-mode'),function(a){a.setAttribute('href','#/bio/'+sc+'/'+a.getAttribute('data-bimode')+'/'+n+'/'+od)});
+ var sel=document.querySelector('[data-bisel]');
+ if(sel)sel.textContent=(sc==='full'?bixT('biScopeFull'):bixT('biScopeName'))+' · '+(n?z(n):bixT('biAllN'))}
+function bixOpts(list,i,scope,seed){
+ var ans=list[i],pool=list.filter(function(x,k){return k!==i});
+ var near=pool.filter(function(x){return x.ph===ans.ph});
+ var pick=hxShuffle(near.length>=3?near:pool,hxRnd(((seed||0)+i*17+11)%233279)).slice(0,3);
+ if(pick.length<3)pick=pick.concat(hxShuffle(pool.filter(function(x){return pick.indexOf(x)<0}),hxRnd(((seed||0)*7+i+3)%233279)).slice(0,3-pick.length));
+ var all=[ans].concat(pick);
+ return {opts:hxShuffle(all,hxRnd(((seed||0)*3+i+31)%233279)),ans:ans}}
+function bixLbl(o,scope){
+ if(scope==='full')return '<span>'+bixT('biPh')+' '+e(o.ph)+'</span><span>'+bixT('biCl')+' '+e(o.cl)+'</span><span>'+bixT('biGe')+' '+e(o.ge)+'</span>';
+ return e(o.name)}
+function bixNorm(s){
+ return String(s||'').toLowerCase().replace(/[^a-z]+/g,' ').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'')}
+function bixAlts(o){
+ var a=[bixNorm(o.ph)];if(o.key==='Ascaris')a=['nemathelminthes aschelminthes','nemathelminthes','aschelminthes'];return a}
+function bixSeqOk(got,o){
+ if(!o)return false;
+ var txt=bixNorm(got).replace(/\b(phylum|class|genus|kingdom|subphylum|subclass|order|family)\b/g,' ').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
+ if(!txt)return false;
+ var al=bixAlts(o),cl=bixNorm(o.cl),ge=bixNorm(o.ge);
+ for(var i=0;i<al.length;i++){
+  var ph=al[i],p=txt.indexOf(ph);if(p<0)continue;
+  var c=txt.indexOf(cl,p+ph.length);if(c<0)continue;
+  var g=txt.indexOf(ge,c+cl.length);if(g>=0)return true}
+ return false}
+function bixOk(q){
+ if(q.getAttribute('data-mode')==='type'){
+  var got=q.getAttribute('data-got')||'';if(!got.replace(/\s+/g,''))return false;
+  if(q.getAttribute('data-full')==='1')return bixSeqOk(got,bixByKey(q.getAttribute('data-key')));
+  return hxNorm(got)===hxNorm(q.getAttribute('data-nm')||'')}
+ return q.getAttribute('data-ok')==='1'}
+function bixReview(sec){
+ var box=sec.querySelector('.bi-review');if(!box)return;
+ var qs=[].slice.call(sec.querySelectorAll('.hx-q'));
+ var cr=qs.filter(bixOk).length;
+ var rows=qs.filter(function(q){return !bixOk(q)}).map(function(q){
+  var o=bixByKey(q.getAttribute('data-key'))||{},full=q.getAttribute('data-full')==='1';
+  var ims=arr((q.getAttribute('data-imgs')||'').split(',')).map(function(id){return '<img src="'+e(bixImg(id))+'" alt="" loading="lazy">'}).join('');
+  var right=full?'<b class="hx-rvch" dir="ltr"><span>'+bixT('biPh')+' '+e(o.ph)+'</span><span>'+bixT('biCl')+' '+e(o.cl)+'</span><span>'+bixT('biGe')+' '+e(o.ge)+'</span></b>':'<b dir="ltr">'+e(o.name||'')+'</b>';
+  var gh='';
+  if(q.getAttribute('data-mode')==='type'){
+   var got=q.getAttribute('data-got')||'';
+   gh=full?e(got):(got?hxMark(got,o.name||'').gh:'')}
+  else{
+   var so=q.querySelector('.qz-o.sel'),gk=so?so.getAttribute('data-val'):'';
+   if(gk){var go=bixByKey(gk);gh=full?e([go.ph,go.cl,go.ge].join(' · ')):e(go.name)}}
+  return '<div class="hx-rv hx-rvb"><div class="hx-rvimgs">'+ims+'</div><div class="hx-rvt">'+
+   '<span class="hx-rvl">'+bixT('biRight')+'</span>'+right+
+   '<span class="hx-rvl">'+bixT('biYours')+'</span><b dir="ltr" class="hx-bad">'+(gh||'–')+'</b></div></div>'}).join('');
+ box.innerHTML='<div class="hx-rvh"><b>'+bixT('biResult')+'</b><span dir="ltr"><b>'+z(cr)+'</b> / '+z(qs.length)+'</span></div>'+
+  (rows?'<div class="hx-rvs">'+rows+'</div>':'<p class="hx-rvall">'+bixT('biAllRight')+'</p>');
+ box.hidden=false;
+ try{box.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(x){}}
+function bixExam(h,root){
+ var scope=bixScope(h[0]),mode=(h[1]==='type')?'type':'choice';
+ var ord=(h[3]==='b')?'b':'r';
+ var seed=Math.floor(Math.random()*1000000000);
+ var list=BIOLAB.slice();
+ if(ord==='r')list=hxShuffle(list,hxRnd(seed));
+ var want=h[2]?parseInt(h[2],10):0;
+ if(want>0&&want<list.length)list=list.slice(0,want);
+ if(!list.length)return '<nav class="crumbs"><a class="tag t-white" href="'+root+'">'+bixT('biBack')+'</a></nav><section class="sec mm-sec"><p class="mm-empty">'+bixT('biEmpty')+'</p></section>';
+ var full=(scope==='full');
+ var items=list.map(function(o,i){
+  var qtxt=full?bixT('biQFull'):bixT('biQName');
+  var icls=o.imgs.length===1?' one':(o.imgs.length===2?' two':'');
+  var imgs='<div class="hx-imgs'+icls+'">'+o.imgs.map(function(id){return '<figure><img src="'+e(bixImg(id))+'" alt="" loading="lazy" decoding="async"></figure>'}).join('')+'</div>';
+  var body,ai=-1;
+  if(mode==='choice'){
+   var oo=bixOpts(list,i,scope,seed);ai=oo.opts.indexOf(o);
+   body='<div class="qz-opts" dir="ltr">'+oo.opts.map(function(x,oi){return '<button type="button" class="qz-o'+(full?' qz-chain':'')+'" data-o="'+oi+'" data-val="'+e(x.key)+'">'+bixLbl(x,scope)+'</button>'}).join('')+'</div>'}
+  else body='<div class="hx-type">'+(full
+   ?'<textarea class="hx-in hx-in-chain" rows="3" dir="ltr" autocomplete="off" spellcheck="false" placeholder="'+e(bixT('biHintFull'))+'"></textarea>'
+   :'<input class="hx-in" type="text" dir="ltr" autocomplete="off" spellcheck="false" enterkeyhint="next" placeholder="'+e(bixT('biHintName'))+'">')+'</div>';
+  return '<article class="qz-q hx-q" data-a="'+ai+'" data-mode="'+e(mode)+'" data-nm="'+e(o.name)+'" data-key="'+e(o.key)+'" data-full="'+(full?'1':'0')+'" data-imgs="'+e(o.imgs.join(','))+'">'+
+   '<h3 dir="ltr"><span class="tag">'+e(String(i+1))+'</span><span dir="auto">'+e(qtxt)+'</span></h3>'+imgs+body+'</article>'}).join('');
+ var tag=full?bixT('biScopeFull'):bixT('biScopeName');
+ return '<nav class="crumbs"><a class="tag t-white" href="'+root+'">'+bixT('biBack')+'</a><a class="tag" href="'+root+'">'+bixT('biModeQ')+'</a><span class="tag tag-on" dir="auto">'+e(tag)+'</span></nav>'+
+  '<section class="qz blk"><div class="qz-score"><span>'+bixT('biDone')+' <b data-qa>0</b> / '+z(list.length)+'</span></div>'+
+  '<div class="hx-bar"><span dir="auto">'+e(tag)+'</span><span class="hx-prog"><i style="width:0%"></i></span><span>'+bixT('biTitle')+'</span></div>'+
+  items+'<p class="hx-note">'+bixT('biNote')+'</p>'+
+  '<div class="bi-review" hidden></div><div class="hx-foot"><button type="button" class="hx-go bi-fin">'+bixT('biFin')+'</button><button type="button" class="hx-go hx-again">'+bixT('biAgain')+'</button></div></section>'}
+function bixPage(h){
+ var root='#/bio';
+ if(!h[0])return bixPick(root);
+ return bixExam(h,root)}
+document.addEventListener('click',function(ev){
+ var c=ev.target.closest&&ev.target.closest('.bi-chip');
+ if(c){
+  var grp=c.getAttribute('data-biscope')?'biscope':(c.getAttribute('data-bicount')!=null?'bicount':'biord');
+  [].forEach.call(document.querySelectorAll('.bi-chip'),function(x){if(x.getAttribute('data-'+grp)!=null)x.classList.remove('on')});
+  c.classList.add('on');bixSync();return}
+ var f=ev.target.closest&&ev.target.closest('.bi-fin');
+ if(f){var sc=f.closest('.qz');if(sc)bixReview(sc);return}});
+
 function route(keep){
  keep=(keep===true);
  try{if(window.MojezRoom&&window.MojezRoom.isOpen&&window.MojezRoom.isOpen())window.MojezRoom.close()}catch(x){}
@@ -683,10 +827,11 @@ function route(keep){
  else if(r==='calendar')html='<div class="calpage">'+cal()+exlist()+'</div>';
  else if(r==='doctors')html=doctors();
 
- else if(r==='revision')html=h[2]?(h[2]==='figures'?figpage(decodeURIComponent(h[1])):revmap(decodeURIComponent(h[1]),decodeURIComponent(h[2]))):h[1]?revsubject(decodeURIComponent(h[1])):revision();
+ else if(r==='revision')html=h[2]?(h[2]==='labures'?figpage(decodeURIComponent(h[1])):revmap(decodeURIComponent(h[1]),decodeURIComponent(h[2]))):h[1]?revsubject(decodeURIComponent(h[1])):revision();
  else if(r==='contact')html=contact();
  else if(r==='fasciola')html=(window.FASCIOLA?window.FASCIOLA.render(L):home());
  else if(r==='histo')html=hstpage(h.slice(1));
+ else if(r==='bio')html=bixPage(h.slice(1));
  else if(r==='timer')html=timerview();
  else html=home();
  /* the canvas is about to leave the page: shut the model down first so no renderer
@@ -694,7 +839,7 @@ function route(keep){
  if(document.getElementById('hero3d')){try{if(window.Mojez3D&&window.Mojez3D.stop)window.Mojez3D.stop()}catch(x){}}
  app.innerHTML=html;if(!keep)window.scrollTo(0,0);
  if(r==='revision'&&h[2]&&h[3])anchorRev(decodeURIComponent(h[3]));
- if(r==='revision'&&h[2]==='figures'&&h[3])anchorFig(decodeURIComponent(h[3]));
+ if(r==='revision'&&h[2]==='labures'&&h[3])anchorFig(decodeURIComponent(h[3]));
  if(r==='home'||r==='fasciola')arm3d();else stop3d();
  if(r==='timer')TMR.mount(keep);else TMR.unmount();
  document.body.classList.toggle('on-timer',r==='timer');
@@ -1227,11 +1372,11 @@ function timerview(){
  '<div class="tm-tools tm-tools-low"><button type="button" class="tm-tbtn" id="tm-histbtn" aria-expanded="false" aria-controls="tm-hist"><span>'+(L==='ar'?'السجل':'History')+'</span><b>'+(L==='ar'?'٧ أيام':'7 days')+'</b></button></div><div class="tm-panel tm-hist" id="tm-hist" hidden></div></section>'+''}
 
 function loadFigs(cb){if(C.figures)return cb&&cb();if(C._figLoad){if(cb)setTimeout(function(){loadFigs(cb)},200);return}
- C._figLoad=1;fetch('figures.json?v='+VER).then(function(x){return x.json()}).then(function(j){C.figures=j||{};C._figLoad=0;if(cb)cb()}).catch(function(){C.figures={};C._figLoad=0;if(cb)cb()})}
+ C._figLoad=1;fetch('labures.json?v='+VER).then(function(x){return x.json()}).then(function(j){C.figures=j||{};C._figLoad=0;if(cb)cb()}).catch(function(){C.figures={};C._figLoad=0;if(cb)cb()})}
 function loadRev(cb){if(C.revision&&C.figures)return cb&&cb();if(C._revLoad){if(cb)setTimeout(function(){loadRev(cb)},300);return}
  C._revLoad=1;var dn=0;function fin(){if(++dn<2)return;C._revLoad=0;if(cb)cb()}
  if(!C.revision){fetch('revision.json?v='+VER).then(function(x){return x.json()}).then(function(j){C.revision=j||{};fin()}).catch(function(){C.revision={};fin()})}else fin();
- if(!C.figures){fetch('figures.json?v='+VER).then(function(x){return x.json()}).then(function(j){C.figures=j||{};fin()}).catch(function(){C.figures={};fin()})}else fin()}
+ if(!C.figures){fetch('labures.json?v='+VER).then(function(x){return x.json()}).then(function(j){C.figures=j||{};fin()}).catch(function(){C.figures={};fin()})}else fin()}
 fetch('content.json?v='+VER).then(function(r){return r.json()}).then(function(j){C=N(j);shell();
  window.addEventListener('hashchange',route);route();if(!visitorName())askName();
  /* warm the revision index only on wide screens and fast links; on phones it loads when search or revision opens */
@@ -1239,7 +1384,7 @@ fetch('content.json?v='+VER).then(function(r){return r.json()}).then(function(j)
 
 document.addEventListener('click',function(ev){var n=ev.target&&ev.target.closest?ev.target.closest('.fig-note[data-x]'):null;if(!n)return;ev.preventDefault();ev.stopPropagation();var b=n.parentNode.querySelector('.fig-extra');if(b)b.style.display=(b.style.display==='none'?'block':'none')},true);
 document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('[data-fig]'):null;if(!a)return;ev.preventDefault();figshow(a.getAttribute('data-fig'),a.getAttribute('data-ft'))});
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var d=document.getElementById('fig-lb');if(d&&d.className==='on'){d.className='';d.innerHTML='';document.body.style.overflow=''}}});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var d=document.getElementById('lab-lb');if(d&&d.className==='on'){d.className='';d.innerHTML='';document.body.style.overflow=''}}});
 })();
 
 /* practical files row: mouse drag, wheel and arrows on desktop (touch swipe unchanged) */

@@ -1152,3 +1152,27 @@ html[data-theme=dark] .hx-rvall{color:#9BC98A}
 /* the option he picked reads as picked, and an answered figure carries a filled number */
 .hx-q .qz-o.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .hx-q h3 .tag.tag-done{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+/* ---- biology practical exam: his lab photos, name only or full classification ---- */
+.qz-o.qz-chain{display:block;text-align:start;white-space:normal;line-height:1.5;font-size:13px;font-weight:600;padding:9px 12px}
+.qz-o.qz-chain span{display:block}
+.hx-imgs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:flex-start}
+.hx-imgs.one img{max-height:44vh}
+.hx-imgs.two img{max-height:34vh}
+.hx-imgs figure{margin:0;flex:0 1 auto;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hx-imgs img{display:block;width:auto;max-width:100%;height:auto;max-height:26vh;object-fit:contain;background:#fff}
+.hx-rvs .hx-rv{box-sizing:border-box}
+.hx-rvb{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;width:100%;max-width:100%}
+.hx-rvb .hx-rvt{flex:1 1 240px;min-width:0}
+.hx-rvb .hx-rvimgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 auto;min-width:0;justify-content:flex-start}
+.hx-rvb .hx-rvimgs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff}
+.hx-rvch{display:block;font-size:12.5px;font-weight:600;line-height:1.6}
+.hx-rvch span{display:block}
+.hx-in-chain{flex:1 1 100%;width:100%;min-height:96px;line-height:1.55;padding-top:10px;resize:vertical;font-family:inherit}
+body.dark .hx-imgs figure{background:#1d2b2b;border-color:#3a4d4d}
+@media(max-width:640px){
+ .hx-rvb{gap:8px;align-items:flex-start}
+ .hx-rvb .hx-rvt{order:-1;flex:1 1 100%;grid-template-columns:auto 1fr;gap:2px 8px}
+ .hx-rvb .hx-rvimgs{flex:1 1 100%}
+ .hx-rvb .hx-rvimgs img{width:56px;height:56px}
+}
