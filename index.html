@@ -1,47 +1,41 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-<head>
-<meta charset="utf-8">
-<script>try{var _lg0=localStorage.getItem('briefy-lang'),_lg1='';if(_lg0==='ar'||_lg0==='en'){_lg1=_lg0}else{var _ls=navigator.languages||[navigator.language||''];for(var _i=0;_i<_ls.length;_i++){var _t=String(_ls[_i]||'').toLowerCase();if(_t.indexOf('ar')===0){_lg1='ar';break}if(_t.indexOf('en')===0){_lg1='en';break}}if(!_lg1)_lg1='en'}window.__LANG=_lg1;document.documentElement.lang=_lg1;document.documentElement.dir=(_lg1==='ar'?'rtl':'ltr')}catch(e){}</script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mojez — مذكرات بيطري السادات الأهلية | أسئلة أناتومي وهستولوجي</title>
-<meta name="description" content="موجز (Mojez): مذكرات ومحاضرات وسكاشن كلية الطب البيطري بالسادات الأهلية، ومساعد يجاوب على أسئلة الأناتومي والهستولوجي وغيرها مع مصدر كل إجابة.">
-<meta name="theme-color" content="#17181f">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="Mojez — مذكرات بيطري السادات الأهلية | أسئلة أناتومي وهستولوجي">
-<meta property="og:description" content="موجز (Mojez): مذكرات ومحاضرات وسكاشن كلية الطب البيطري بالسادات الأهلية، ومساعد يجاوب على أسئلة الأناتومي والهستولوجي وغيرها مع مصدر كل إجابة.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://mojez14.github.io/og.png?v=20261219C189">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mojez — موجز">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mojez14.github.io/og.png?v=20261219C189">
-<link rel="canonical" href="https://mojez14.github.io/">
-<link rel="preload" href="assets/cairo.woff" as="font" type="font/woff" crossorigin>
-<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("mojez-theme")==="dark"?"dark":"light")}catch(e){}</script>
-<link rel="stylesheet" href="style-v2.css?v=20261219C189" id="css">
-</head>
-<body>
-<header class="top">
-  <a class="brand" href="#/"><span class="dot"></span>Mojez</a>
-  <nav id="nav">
-    <a href="#/subjects" data-r="subjects">المواد</a>
-    <a href="#/calendar" data-r="calendar">المواعيد</a>
-    <a href="#/doctors" data-r="doctors">روشتة</a>
-    <a href="#/contact" data-r="contact">تواصل</a>
-  </nav>
-</header>
-<main id="app"><p class="loading">جاري التحميل…</p></main>
-<footer class="foot" id="foot"></footer>
-<script src="hussein.js?v=20261219C189" defer></script>
-<script src="fasciola.js?v=20261219C189" defer></script>
-<script src="app.js?v=20261219C189" defer onerror="document.getElementById('app').innerHTML='<p class=loading>الصفحة ماتحملتش صح، جرب تحديث الصفحة.</p>'"></script>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mojez</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:#111;font-family:"Helvetica Neue",Helvetica,Arial,"Inter",sans-serif}
+.lock{position:fixed;top:26px;right:30px;width:34px;height:34px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.lock svg{width:24px;height:24px}
+.lock:hover svg{opacity:.6}
+.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 40px}
+.sentence{margin:0;max-width:20ch;font-size:clamp(22px,4.4vw,54px);line-height:1.2;font-weight:400;letter-spacing:-.005em;word-spacing:.16em}
 
-</body>
-</html>
+
+
+.gate{position:fixed;left:50%;bottom:13%;transform:translateX(-50%);display:none;align-items:center;gap:0;border-bottom:2px solid #111;padding-bottom:6px;background:#fff}
+.gate input{border:0;outline:none;background:none;font:inherit;font-size:clamp(16px,2vw,24px);letter-spacing:.04em;width:min(300px,52vw);padding:4px 2px;color:#111}
+.gate input::placeholder{color:#999}
+.gate button{border:0;background:none;font:inherit;font-size:clamp(13px,1.4vw,16px);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:#111}
+.err{position:fixed;left:50%;bottom:9%;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#111;opacity:.5;display:none}
+@media (max-width:620px){
+.sentence{font-size:clamp(20px,6.4vw,30px)}
+
+.stage{padding:70px 26px}
+}
+</style></head><body>
+<button class="lock" id="lock" aria-label="password">
+<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4"><rect x="4.5" y="10.5" width="15" height="9.5" rx="1.6"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg>
+</button>
+<div class="stage"><div>
+<p class="sentence">studying starts here but we didn't really get the help we needed.</p>
+</div></div>
+<div class="gate" id="gate"><input id="pw" type="password" placeholder="password" autocomplete="off"><button type="button" id="go">enter</button></div>
+<div class="err" id="err">wrong password</div>
+<script>
+var PW="226688##";
+var lock=document.getElementById('lock'),gate=document.getElementById('gate'),pw=document.getElementById('pw'),err=document.getElementById('err');
+lock.onclick=function(){gate.style.display='flex';pw.focus();};
+function check(){ if(pw.value.trim()===PW){location.href='home.html';} else {err.style.display='block';pw.value='';} }
+document.getElementById('go').onclick=check;
+pw.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+</script></body></html>
