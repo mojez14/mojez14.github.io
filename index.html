@@ -35,7 +35,7 @@ html,body{margin:0;height:100%;background:#fff;color:#111;font-family:"Helvetica
 var PW="226688##";
 var lock=document.getElementById('lock'),gate=document.getElementById('gate'),pw=document.getElementById('pw'),err=document.getElementById('err');
 lock.onclick=function(){gate.style.display='flex';pw.focus();};
-function check(){ if(pw.value.trim()===PW){location.href='home.html';} else {err.style.display='block';pw.value='';} }
+function check(){ if(pw.value.trim()===PW){try{localStorage.setItem('mojezUnlocked','1')}catch(e){}try{document.cookie='mojezUnlocked=1;path=/;SameSite=Lax'}catch(e){}location.href='home.html';} else {err.style.display='block';pw.value='';} }
 document.getElementById('go').onclick=check;
 pw.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
 </script></body></html>
