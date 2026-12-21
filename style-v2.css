@@ -295,6 +295,7 @@ main{max-width:1180px}
 .sec.first{margin-top:0}
 @media(min-width:961px){
 .home-grid{display:grid;grid-template-columns:1fr 330px;align-items:start}
+.home-grid.solo{grid-template-columns:1fr}
 .hg-side{order:0;position:sticky;top:16px}
 }
 /* name gate overlay */

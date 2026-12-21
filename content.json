@@ -333,17 +333,6 @@
             }
           ],
           "e": "Practical book"
-        },
-        {
-          "title": "مراجعة العملي",
-          "e": "Practical revision",
-          "files": [
-            {
-              "name": "Revision of Practical Cytology & Histology A (First Semester).pdf",
-              "type": "pdf",
-              "path": "files/histology/practical/revision-practical-cytology-histology-a.pdf"
-            }
-          ]
         }
       ],
       "lectures": [],
@@ -1003,16 +992,18 @@
   ],
   "notes": [],
   "subjectFiles": {
-    "biology": [
+    "histology": [
       {
-        "name": "Practical_Animal_biology.pdf",
+        "name": "Revision of Practical Cytology & Histology A (First Semester).pdf",
         "type": "pdf",
-        "href": "files/biology/book/02-Practical_Animal_biology.pdf",
-        "title": "سكاشن البيولوجي كاملة",
-        "title_en": "Biology sections",
-        "note": "سكاشن البيولوجي كاملة",
-        "note_en": "Biology sections"
-      },
+        "href": "files/histology/practical/revision-practical-cytology-histology-a.pdf",
+        "title": "مراجعة عملي الهيستولوجي",
+        "title_en": "Revision of practical Histology",
+        "note": "هتحتاجه فى العملي",
+        "note_en": "You will need it in the practical"
+      }
+    ],
+    "biology": [
       {
         "name": "mojez-lab-notebook-biology.pdf",
         "type": "pdf",
