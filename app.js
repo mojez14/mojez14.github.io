@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261221A019';window.__VER=VER;
+var VER='20261221A010';window.__VER=VER;
 var STR={
 en:{video:'Video',calendarTitle:'Dates',subjEmpty:'No files here yet.',h3dAlt:'3D cross-section model of Fasciola, the liver fluke',h3dHint:'Drag to turn it',h3dBtn:'Open the Fasciola page',h3dName:'Fasciola',h3dFail:'The model could not load. Here is the drawing instead.',h3dWhy:'The 3D model did not run on this device, so here is the drawing.',subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',pfTitle:"Files you'll need",pfsHint:'Swipe for more files',prevCard:'Previous files',nextCard:'Next files',openIt:'Open',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',cfH:'Or send a message',cfName:'Your name (optional)',cfReach:'How can I reach you?',cfReachPh:'Email, WhatsApp number or Instagram',cfSubj:'Subject',cfMsg:'Your message',cfSend:'Send',cfSending:'Sending…',cfOk:'Sent. Thank you, I will reply as soon as I can.',cfBad:'Fill in how to reach you and your message.',cfFail:'Could not send it. Please email me directly using the button above.',cfAns:'I answer as soon as I can.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',figures:'Drawings',figure:'Figure',figOpen:'Open drawings',figBack:'Back to revision',figBackSub:'Back to the subject',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',exams:'Exams',important:'Important',deadline:'Deadline',openMail:'Contact us by email',music:'Music',timer:'Timer',tmTitle:'Study timer',tmStreakLine:'Work 30 min a day to start a streak',tmStart:'START',tmPause:'PAUSE',tmResume:'RESUME',tmReset:'RESET',tmFocus:'FOCUS',tmBreak:'BREAK',tmIdle:'READY',tmSess:'Sessions today',tmStreak:'Streak',tmDays:'days',tmPreview:'PREVIEW ONLY',tmNice:'NICE',tmCustom:'min…',tmSet:'SET',tmDone:'DONE!',tmGame:'Game',tmOffer:'Break started',search:'Search',srchPh:'Search lectures, maps, summaries…',srchNone:'No results. Try other words.',srchMap:'MAP',srchSum:'SUMMARY',srchTerm:'TERM'},
 ar:{video:'فيديو',calendarTitle:'المواعيد',subjEmpty:'لسه مفيش ملفات هنا.',h3dAlt:'مقطع تشريحي ثلاثي الأبعاد للفاشيولا (الدودة الكبدية)',h3dHint:'اسحب وصّفّ النموذج',h3dBtn:['افتح صفحة شرح الفاشيولا','افتحي صفحة شرح الفاشيولا'],h3dName:'فاشيولا',h3dFail:'النموذج مفتحش. دي الرسمة بدله.',h3dWhy:'النموذج مشتغلش على الجهاز ده — دي الرسمة.',subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',pfTitle:'ملفات هتحتاجها',pfsHint:'اسحب لبقية الملفات',prevCard:'الملفات السابقة',nextCard:'الملفات التالية',openIt:'افتح',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',cfH:'أو ابعتلي رسالة',cfName:'اسمك (اختياري)',cfReach:['أرد عليك إزاي؟','أرد عليكي إزاي؟'],cfReachPh:'إيميل أو رقم واتساب أو إنستجرام',cfSubj:'الموضوع',cfMsg:['رسالتك','رسالتك'],cfSend:'ابعت',cfSending:'جاري الإرسال…',cfOk:'اتبعتت. شكراً ليك، هرد عليك في أقرب وقت أقدر عليه.',cfBad:['اكتب طريقة أرد بيها عليك ورسالتك.','اكتبي طريقة أرد بيها عليكي ورسالتك.'],cfFail:'مقدرناش نبعتها. ابعتلي إيميل مباشرة من الزرار اللي فوق.',cfAns:'بردّ في أقرب وقت أقدر عليه.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',figures:'الرسومات',figure:'رسمة',figOpen:['افتح الرسومات','افتحي الرسومات'],figBack:'رجوع لصفحة المراجعة',figBackSub:'رجوع للمادة',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',exams:'اختبارات',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],music:'موسيقى',timer:'مؤقت',tmTitle:'مؤقت المذاكرة',tmStreakLine:'ذاكر ٣٠ دقيقة النهاردة عشان تبدأ سلسلة',tmStart:'ابدأ',tmPause:'وقفة',tmResume:'كمّل',tmReset:'من الأول',tmFocus:'مذاكرة',tmBreak:'بريك',tmIdle:'جاهز؟',tmSess:'جلسات النهاردة',tmStreak:'سلسلة',tmDays:'يوم',tmPreview:'بريفيو بس',tmNice:'جميل',tmCustom:'دقايق…',tmSet:'ظبط',tmDone:'خلصت!',tmGame:'اللعبة',tmOffer:'البريك بدأ',search:'دوّر',srchPh:'دوّر في المحاضرات والخرايط والملخصات…',srchNone:'مفيش نتايج. جرّب كلمات تانية.',srchMap:'خريطة',srchSum:'ملخص',srchTerm:'مصطلح'}};
@@ -37,7 +37,6 @@ var COL=['t1','t2','t3','t4','t5','t6','t7'];
 function col(i){return COL[i%COL.length]}
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function z(n){n=Number(n);return n<10?'0'+n:String(n)}
-function arz(n){n=String(n);return L==='ar'?n.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}):n}
 function sub(id){return C.subjects.filter(function(s){return s.id===id})[0]}
 function countFiles(s){var n=0;['books','lectures','sections','banks'].forEach(function(k){(s[k]||[]).forEach(function(i){n+=(i.files||[]).length})});return n}
 function stat(){var f=0;C.subjects.forEach(function(s){f+=countFiles(s)});return {s:C.subjects.length,f:f}}
@@ -160,177 +159,41 @@ function pflist(src){
    return '<div class="it"><span class="t">'+e(ti)+'</span><div class="files">'+dl({url:f.href,name:nm,type:ty})+'</div></div>'}).join('')+'</section>'}
 
 function nextExam(){
- var up=btUpcoming();
- if(!up.length)return null;
- var x=up[0].ev;
- return {title:evT(x),dtxt:dtxt(x.date),time:x.time||'',place:evP(x)||''}}
+ var ev=(C.events||[]).filter(function(x){return x&&x.date}),now=new Date();
+ var td=now.getFullYear()+'-'+z(now.getMonth()+1)+'-'+z(now.getDate());
+ ev=ev.filter(function(x){return x.date>=td}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+ if(!ev.length)return null;
+ return {title:evT(ev[0]),dtxt:dtxt(ev[0].date),time:ev[0].time||'',place:evP(ev[0])||''}}
 function row(s,i){
  return '<a class="rowc blk" data-n="'+e(s.name+' '+s.english)+'" href="#/s/'+e(s.id)+'"><span class="ric c-'+col(i)+'">'+sicn(s.id)+'</span><span class="rtt"><b>'+e(nm(s))+'</b>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'</span><span class="rmt">'+countFiles(s)+' '+t('files')+'</span><span class="rgo">'+t('openSubject')+ARR+'</span></a>'}
 var SIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
-/* ===== home: neo-brutalist bento ===== */
-function btD(n){n=Number(n)||0;return n<10?'0'+n:String(n)}
-var BTK={anatomy:['تشريح','أناتومي','anatomy'],histology:['أنسجة','هيستولوج','خلية','histolog'],biology:['بيولوج','biolog'],biophysics:['فيزياء','biophys'],'general-chemistry':['كيمياء','chem'],terminology:['مصطلح','terminolog'],community:['قضايا','مجتمع','communit']};
-function btTimes(s){var m=String(s||'').match(/\d{1,2}[:.]\d{2}/g);if(!m)return null;
- var a=m.map(function(t){var p=t.split(/[:.]/);return (+p[0])*60+(+p[1])});
- return [Math.min.apply(null,a),Math.max.apply(null,a)]}
-/* an exam is upcoming while its own day (and the later of the two times on the row) has not passed */
-function btUpcoming(){
- var now=Date.now(),out=[];
- arr(C.events).filter(function(x){return x&&x.date}).forEach(function(x){
-  var d=new Date(x.date+'T00:00:00');if(isNaN(d.getTime()))return;
-  var t=btTimes(x.time),base=d.getTime();
-  var at=base+(t?t[0]*60000:0),end=base+(t?t[1]*60000:86400000-1);
-  if(now>end)return;
-  out.push({ev:x,at:at,end:end})});
- out.sort(function(a,b){return a.at-b.at});return out}
-function btSubjOf(ev){var s=(String(ev.title||'')+' '+String(ev.title_en||'')).toLowerCase(),hit='';
- Object.keys(BTK).forEach(function(id){if(hit)return;BTK[id].forEach(function(k){if(!hit&&s.indexOf(k.toLowerCase())>-1)hit=id})});return hit}
-function btLast(){try{return localStorage.getItem('mojez-last')||''}catch(e){return ''}}
-function btHref(f){return f?encodeURI(f.url||f.path||f.href||''):''}
-function btBook(s){var b=arr(s.books)[0];if(!b||!arr(b.files).length)b=arr(s.lectures)[0];return b&&arr(b.files)[0]?b.files[0]:null}
-function btPrac(id){var l=arr(C.practicalFiles);for(var i=0;i<l.length;i++){if(String(l[i].href||'').indexOf('/'+id+'/')>-1)return l[i]}return null}
-/* rescue = the subject he opened last, else the subject of the nearest exam, else the first subject */
-function btRescue(){
- var up=btUpcoming(),id=btLast(),s=id?sub(id):null;
- if(!s&&up.length){var g=btSubjOf(up[0].ev);s=g?sub(g):null;if(s)id=g}
- if(!s){s=arr(C.subjects)[0];id=s?s.id:''}
- if(!s)return '';
- var bk=btBook(s),pr=btPrac(id),main=bk?btHref(bk):(pr?encodeURI(pr.href):'#/s/'+e(id));
- return '<a class="bt-btn" id="btRescue" href="'+main+'" download>'+(L==='ar'?'نجدة قبل المحاضرة':'Pre-lecture rescue')+' · '+e(nm(s))+'</a>'}
-function btTiles(){
- return arr(C.subjects).map(function(s){
-  return '<a class="bt-tile" href="#/s/'+e(s.id)+'" data-n="'+e(anorm(nm(s)+' '+nm2(s)+' '+s.id))+'"><b>'+e(nm(s))+'</b><span class="c">'+btD(countFiles(s))+' '+t('files')+'</span></a>'}).join('')}
-function btExamCard(){
- var up=btUpcoming(),ar=L==='ar';
- var link='<a class="bt-link" href="#/calendar">'+(ar?'الجدول الكامل':'Full schedule')+'</a>';
- var k='<span class="bt-ex-k">'+(ar?'أقرب امتحان':'Next exam')+'</span>';
- if(!up.length)return '<section class="bt-card bt-exam"><div class="bt-ex-row">'+k+'<span class="bt-ex-line">'+(ar?'مفيش امتحانات قادمة':'No exams coming up')+'</span>'+link+'</div></section>';
- var x=up[0].ev,d=new Date(x.date+'T00:00:00'),dd=btD(d.getDate())+'.'+btD(d.getMonth()+1);
- return '<section class="bt-card bt-exam"><div class="bt-ex-row">'+k+
-  '<span class="bt-ex-line"><span class="bt-ex-d">'+dd+'</span><b>'+e(evT(x))+'</b>'+
-  (x.time?'<span class="bt-ex-w" dir="ltr">'+e(x.time)+'</span>':'')+'</span>'+link+'</div></section>'}
-function btFactIx(){try{return Number(localStorage.getItem('mojez-fact')||0)||0}catch(e){return 0}}
-function btFactAt(i){
- var F=arr(C.quickFacts);if(!F.length)return '';
- var f=F[((i%F.length)+F.length)%F.length];
- var link='#/revision/'+encodeURIComponent(f.s)+'/'+encodeURIComponent(f.id);
- var q=(L==='ar'?f.q:f.qe)||'',tx=(L==='ar'?f.a:f.ae)||'',src=(L==='ar'?f.src:f.src_en)||'',sn=(function(){var s=sub(f.s);return s?nm(s):f.s})();
- return '<p class="bt-fact-t"><b>'+e(q)+':</b> '+e(tx)+'</p><p class="bt-fact-s">'+(L==='ar'?'المصدر: ':'Source: ')+'<a href="'+link+'">'+e(src)+' — '+e(sn)+'</a></p>'}
-function btFactCard(){
- var ar=L==='ar';
- return '<section class="sec" id="quickfact"><div class="sh"><h2 class="hbox c-white">'+(ar?'معلومة سريعة في ١٠ ثواني':'A fact in 10 seconds')+'</h2></div>'+
-  '<div class="qf-card"><div id="btFactBox">'+btFactAt(btFactIx())+'</div>'+
-  '<button type="button" class="btn qf-more" id="btFactBtn">'+(ar?'معلومة تانية':'Another')+'</button></div></section>'}
-function armFact(){
- var fb=document.getElementById('btFactBtn');if(!fb||fb.__b)return;fb.__b=1;
- fb.addEventListener('click',function(){
-  var i=btFactIx()+1;try{localStorage.setItem('mojez-fact',i)}catch(e){}
-  var box=document.getElementById('btFactBox');if(box)box.innerHTML=btFactAt(i)})}
-function btToolsCard(){
- var tabs=[['rev',t('revision')],['doc',t('doctors')],['tim',(L==='ar'?'مؤقت ٢٥ د':'Timer 25 min')]];
- return '<section class="bt-card bt-tools"><div class="bt-h"><h2>'+(L==='ar'?'أدوات المذاكرة':'Study tools')+'</h2></div><div class="tools">'+
-  '<div class="tools-tabs">'+tabs.map(function(x,i){return '<button type="button" class="tool-tab'+(i===0?' on':'')+'" data-t="'+x[0]+'">'+e(x[1])+'</button>'}).join('')+'</div>'+
-  '<div class="tool-pane on" data-t="rev"><p>'+(L==='ar'?'خرائط ذهنية وملخصات واختبارات لكل مادة.':'Mind maps, summaries and quizzes for every subject.')+'</p><a class="bt-btn sm ghost" href="#/revision">'+(L==='ar'?'افتح':'Open')+'</a></div>'+
-  '<div class="tool-pane" data-t="doc"><p>'+(L==='ar'?'الدكاترة والمعيدين وروشتة كل مادة، وشروحات يوتيوب مرشحة.':'Doctors, TAs and the guide for every subject.')+'</p><a class="bt-btn sm ghost" href="#/doctors">'+(L==='ar'?'افتح':'Open')+'</a></div>'+
-  '<div class="tool-pane" data-t="tim"><p>'+(L==='ar'?'٢٥ دقيقة مذاكرة و٥ بريك، وبيحسب جلساتك وسلسلتك كل يوم.':'25 minutes of focus, 5 off, with your daily sessions and streak.')+'</p><a class="bt-btn sm ghost" href="#/timer">'+(L==='ar'?'افتح':'Open')+'</a></div>'+
-  '</div></section>'}
-function btFoot(){
- var ab=sv('about')||'',mail='motoon144@gmail.com';
- return '<footer class="bt-foot">'+
-  '<div class="bt-cell bt-ab"><h3>'+(L==='ar'?'عن مُوجز':'About Mojez')+'</h3><p title="'+e(ab)+'">'+e(ab)+'</p></div>'+
-  '<div class="bt-cell"><h3>'+(L==='ar'?'الحقوق والإزالة':'Rights & removal')+'</h3><p>'+(L==='ar'?'لو حاجة من حقك وعاوزها تتشال، كلّمنا على':'If something of yours should come down, write to')+' <a href="mailto:'+mail+'">'+mail+'</a></p></div>'+
-  '<div class="bt-cell"><h3>'+e(t('contact'))+'</h3><p>'+(L==='ar'?'عندك سؤال أو حاجة ناقصة؟ ابعتلنا.':'A question or something missing? Tell us.')+'</p><a class="bt-btn sm" href="#/contact">'+t('contact')+'</a></div>'+
-  '</footer>'}
 function home(){
- var st=stat();
- return '<div class="bt-wrap">'+
-  '<section class="bt-hero">'+
-   '<h1 class="bt-h1">'+e(L==='ar'?'مواد الفرقة الأولى — بيطري السادات الأهلية':'First-year subjects — Sadat City Veterinary Medicine')+'</h1>'+
-   '<p class="bt-sub">'+e(L==='ar'?'محاضرات، سكاشن، وملخصات في مكان واحد':'Lectures, sections and summaries in one place')+'</p>'+
-   '<div class="bt-hero-row">'+
-    '<div class="bt-search"><input id="btQ" type="search" autocomplete="off" placeholder="'+e(L==='ar'?'دوّر على مادة أو ملف…':'Search a subject or a file…')+'" aria-label="'+e(t('search'))+'" onkeydown="if(event.key===\'Enter\'){heroSearch(this.value)}"><span class="bt-qn" id="btQN"></span><button type="button" class="bt-btn sm" onclick="heroSearch(document.getElementById(\'btQ\').value)" aria-label="'+e(t('search'))+'">'+SIC+'</button></div>'+
-    '<div class="bt-rescue">'+btRescue()+'</div>'+
-   '</div>'+
-  '</section>'+
-  '<div class="bt-grid">'+
-   '<section class="bt-card bt-subj"><div class="bt-h"><h2>'+e(t('subjects'))+'</h2><span class="bt-tag">'+btD(st.s)+'</span></div><div class="bt-tiles" id="btTiles">'+btTiles()+'</div><p class="bt-none" id="btNone">'+(L==='ar'?'مفيش مادة بالاسم ده.':'No subject by that name.')+'</p></section>'+
-   btExamCard()+btToolsCard()+
-  '</div>'+
-  btFoot()+'</div>'}
-function btTick(){
- var el=document.getElementById('btCd');if(!el||!window.__btAt)return;
- var d=window.__btAt-Date.now();if(d<0)d=0;
- var s=Math.floor(d/1000),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
- [].forEach.call(el.querySelectorAll('b'),function(b,i){b.textContent=btD(v[i])})}
-function armHome(){
- var q=document.getElementById('btQ'),tiles=document.getElementById('btTiles'),qn=document.getElementById('btQN'),none=document.getElementById('btNone');
- if(q&&tiles&&!q.__b){q.__b=1;q.addEventListener('input',function(){
-  var v=anorm(q.value),n=0;
-  [].forEach.call(tiles.querySelectorAll('.bt-tile'),function(a){
-   var ok=!v||(a.getAttribute('data-n')||'').indexOf(v)>-1;a.style.display=ok?'':'none';if(ok)n++});
-  if(qn){qn.textContent=btD(n);qn.className='bt-qn'+(v?' on':'')}if(none)none.style.display=n?'none':'block'})}
- armFact();
- var side=document.querySelector('.hd-side');
- if(side&&!side.querySelector('.bt-name')){var nb=document.createElement('button');nb.type='button';nb.className='bt-name';
-  nb.textContent=visitorName()||(L==='ar'?'الاسم':'Name');nb.onclick=function(){askName(1)};side.appendChild(nb)}
- var up=btUpcoming();window.__btAt=up.length?up[0].at:0;
- if(window.__btTimer){clearInterval(window.__btTimer);window.__btTimer=null}
- btTick();window.__btTimer=setInterval(btTick,1000)}
-window.armHome=armHome;
-function subjcard(s,i){
- var n=countFiles(s);
- return '<a class="scard blk" href="#/s/'+e(s.id)+'"><span class="sc-ic c-'+col(i)+'">'+sicn(s.id)+'</span>'+
-  '<b class="sc-n">'+e(nm(s))+'</b>'+(nm2(s)?'<span class="sc-e">'+e(nm2(s))+'</span>':'')+
-  '<span class="sc-m">'+(n?n+' '+t('files'):'<span class="tag t-pink">'+(L==='ar'?'قريباً':'Soon')+'</span>')+'</span></a>'}
-/* the dates strip: one card for the nearest exam, one quiet line for the week */
-function datesStrip(){
- var nx=nextExam(),ev=(C.events||[]).filter(function(x){return x&&x.date}),now=new Date();
- var td=now.getFullYear()+'-'+z(now.getMonth()+1)+'-'+z(now.getDate());
- var later=new Date(now.getTime()+7*864e5);
- var wend=later.getFullYear()+'-'+z(later.getMonth()+1)+'-'+z(later.getDate());
- var week=ev.filter(function(x){return x.date>=td&&x.date<=wend}).sort(function(a,b){return a.date<b.date?-1:1});
- return '<section class="sec" id="dates"><div class="sh"><h2 class="hbox c-white">'+(L==='ar'?'المواعيد والامتحانات':'Dates and exams')+'</h2><a class="btn white sm" href="#/calendar">'+(L==='ar'?'جدول المواعيد':'Full schedule')+ARR+'</a></div>'+
-  '<div class="dates">'+
-   '<div class="exam-card blk">'+(nx?'<span class="exam-k">'+t('nextExam')+'</span><b class="exam-t">'+e(nx.title)+'</b><span class="exam-m">'+e(nx.dtxt)+(nx.time?' · '+e(nx.time):'')+(nx.place?' · '+e(nx.place):'')+'</span>':'<span class="exam-k">'+t('nextExam')+'</span><b class="exam-t">'+(L==='ar'?'لا توجد امتحانات قادمة':'No exams coming up')+'</b>')+'</div>'+
-   '<div class="week blk"><span class="exam-k">'+(L==='ar'?'الأسبوع الجاي':'This week')+'</span><b class="exam-t">'+z(week.length)+(L==='ar'?' امتحان':' exam')+'</b>'+
-    (week.length?'<span class="exam-m">'+week.slice(0,2).map(function(x){return e(evT(x))+' · '+e(dtxt(x.date))}).join('<br>')+(week.length>2?'<br>…':'')+'</span>':'<span class="exam-m">'+(L==='ar'?'مفيش امتحانات الأسبوع ده':'Nothing this week')+'</span>')+'</div>'+
-  '</div></section>'}
-/* the study-tools hub: one tab in view at a time */
-function toolsHub(){
- var rn=0;C.subjects.forEach(function(s){rn+=revcount(s.id)});
- var tabs=[['rev',t('revision')],['doc',t('doctors')],['tim',L==='ar'?'مؤقت ٢٥ د':'Timer 25 min']];
- return '<section class="sec" id="tools"><div class="sh"><h2 class="hbox c-white">'+(L==='ar'?'أدوات المذاكرة':'Study tools')+'</h2></div><div class="tools">'+
-  '<div class="tools-tabs">'+tabs.map(function(x,i){return '<button type="button" class="tool-tab'+(i===0?' on':'')+'" data-t="'+x[0]+'">'+e(x[1])+'</button>'}).join('')+'</div>'+
-  '<div class="tool-pane on" data-t="rev"><p>'+(L==='ar'?'خرائط ذهنية وملخصات واختبارات لكل مادة.':'Mind maps, summaries and quizzes for every subject.')+'</p><a class="btn" href="#/revision">'+t('openIt')+ARR+'</a></div>'+
-  '<div class="tool-pane" data-t="doc"><p>'+(L==='ar'?'الدكاترة والمعيدين وروشتة كل مادة، وشروحات يوتيوب مرشحة.':'Doctors, TAs and the guide for every subject.')+'</p><a class="btn" href="#/doctors">'+t('openIt')+ARR+'</a></div>'+
-  '<div class="tool-pane" data-t="tim"><p>'+(L==='ar'?'٢٥ دقيقة مذاكرة و٥ بريك، وبيحسب جلساتك وسلسلتك كل يوم.':'25 minutes of focus, 5 off, with your daily sessions and streak.')+'</p><a class="btn" href="#/timer">'+t('openIt')+ARR+'</a></div>'+
- '</div></section>'+btFactCard()}
-function aboutFoot(){
- var ab=sv('about')||'';
- var mail='motoon144@gmail.com';
- return '<section class="sec" id="about"><div class="about3">'+
-  '<div class="abox"><h2>'+(L==='ar'?'عن مُوجز':'About Mojez')+'</h2><p>'+e(ab)+'</p></div>'+
-  '<div class="abox"><h2>'+(L==='ar'?'الحقوق والإزالة':'Rights and removal')+'</h2><p>'+(L==='ar'?'لو حاجة من حقك وعاوزها تتشال، كلّمنا على':'If something of yours should come down, write to')+' <a href="mailto:'+mail+'">'+mail+'</a>.</p></div>'+
-  '<div class="abox"><h2>'+t('contact')+'</h2><p>'+(L==='ar'?'عندك سؤال أو حاجة ناقصة؟ ابعتلنا.':'A question or something missing? Tell us.')+'</p><a class="btn white" href="#/contact">'+t('contact')+ARR+'</a></div>'+
- '</div></section>'}
-window.heroSearch=function(v){
- openSearch();
- if(v)setTimeout(function(){var i=document.getElementById('srch-in');if(i){i.value=v;try{srchRender(v)}catch(x){}}},140)};
+ var st=stat(),n=visitorName(),fig=visitorGender()==='g'?FIGG:FIG;
+ var h1=L==='ar'?(t('hello')+(n?' يا '+e(n):'')):(t('hello')+(n?' '+e(n):'')+'!');
+ return '<div class="toprow">'+
+ '<section class="greet blk"><div class="greet-t"><h1>'+h1+'</h1><b class="gline">'+e(sv('hero'))+'</b>'+'<div class="btns"><button type="button" class="btn" style="font-family:inherit;cursor:pointer" onclick="var e=document.getElementById(\'msubj\');if(e)e.scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+t('goSubjects')+ARR+'</button><span class="gchip"><b class="mono">'+z(st.s)+'</b> '+t('statsA')+'</span></div><button type="button" class="gedit" onclick="askName(1)">'+t('changeName')+'</button></div>'+fig+'</section>'+h3d()+
+ cal()+'</div>'+
+ '<div class="home-grid solo"><div class="hg-main">'+
+ '<section class="sec first" id="msubj"><div class="sh"><h2 class="hbox">'+t('subjects')+'</h2><span class="tag">'+z(st.s)+' / '+z(st.s)+'</span></div><div class="rows" id="rows">'+C.subjects.map(row).join('')+'</div></section>'+
+ '<div class="home-2"><section class="cta blk"><h2>'+(L==='ar'?'جدول الامتحانات':'Exam schedule')+'</h2><p>'+(L==='ar'?'مواعيد النظري والعملي كلها في مكان واحد، وأقرب امتحان ظاهر على طول.':'Theory and practical dates in one place, with the next exam always in view.')+'</p><a class="btn dark" href="#/calendar">'+(L==='ar'?'شوف المواعيد':'See the dates')+ARR+'</a></section>'+
+ '<section class="cta blk"><h2>'+(L==='ar'?'المراجعة':'Revision')+'</h2><p>'+(L==='ar'?'خرائط ذهنية وملخصات واختبارات لكل مادة، تفتحها وتذاكر منها على طول.':'Mind maps, summaries and quizzes for every subject, ready to study from.')+'</p><a class="btn dark" href="#/revision">'+(L==='ar'?'افتح المراجعة':'Open revision')+ARR+'</a></section>'+
+ '<section class="cta blk"><h2>'+t('doctors')+'</h2><p>'+(L==='ar'?'الدكاترة والمعيدين وروشتة كل مادة، وشروحات يوتيوب مرشحة لكل واحدة.':'Doctors, TAs and the guide for every subject, with recommended explainers.')+'</p><a class="btn dark" href="#/doctors">'+t('doctors')+ARR+'</a></section>'+
+ '<section class="cta blk"><h2>'+t('tmTitle')+'</h2><p>'+(L==='ar'?'مؤقت مذاكرة ببريك، بيحسب جلساتك وسلسلتك كل يوم.':'A study timer with breaks. It counts your sessions and your daily streak, ')+'</p><a class="btn dark" href="#/timer">'+t('timer')+ARR+'</a></section></div>'+
+ '<section class="two"><div class="note-wrap c-purple blk"><span class="tag t-white">ABOUT</span><div class="polaroid"><h2>'+t('about')+'</h2><p>'+e(sv('about'))+'</p></div></div>'+
+ '<div class="rights c-lime blk"><span class="tag t-white">RIGHTS</span><div class="rbox"><h2>'+t('rights')+'</h2><p>'+e((L==='ar'?sv('disclaimer').replace(/^الحقوق والأمانة:\s*/,''):sv('disclaimer').replace(/^Rights & honesty:\s*/,'')))+'</p></div></div></section>'+
+ '<section class="cta blk"><h2>'+e(sv('cta')||t('contactCta'))+'</h2><a class="btn dark" href="#/contact">'+t('contact')+ARR+'</a></section></div>'+
+ '</div>'}
 function pexams(){
  return '<section class="sec pf"><div class="sh"><h2 class="hbox">'+(L==='ar'?'اختبارات عملي':'Practical exams')+'</h2><span class="tag">'+z(2)+'</span></div>'+
   '<div class="pf-row"><div class="pf-c pf-solo"><span class="pf-t"><b>'+(L==='ar'?'هيستولوجي':'Histology')+'</b></span>'+
   '<a class="dl" href="#/histo"><span class="tx">'+(L==='ar'?'افتح':'Open')+'</span>'+ARR+'</a></div>'+
   '<div class="pf-c pf-solo"><span class="pf-t"><b>'+(L==='ar'?'بيولوجي':'Biology')+'</b></span>'+
   '<a class="dl" href="#/bio"><span class="tx">'+(L==='ar'?'افتح':'Open')+'</span>'+ARR+'</a></div></div></section>'}
-function visitorName(){try{var v=localStorage.getItem('briefy-name')||'';if(phName(v)){try{localStorage.removeItem('briefy-name')}catch(x){}return ''}return v}catch(x){return ''}}
+function visitorName(){try{return localStorage.getItem('briefy-name')||''}catch(x){return ''}}
 function visitorGenderRaw(){try{return localStorage.getItem('briefy-gender')||''}catch(x){return ''}}
 function visitorGender(){try{return localStorage.getItem('briefy-gender')||'b'}catch(x){return 'b'}}
-function phName(v){
- var s=String(v||'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'').toLowerCase();
- return /^(test|tests|testing|test test|user|admin|name|your name|اسم|اسمك|تجربة|تجريبي|تجريبى|تجربه)$/.test(s)}
 function badName(v){
  var s=v.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
- if(phName(s))return true;
  if(!/^[A-Za-z\u0621-\u063A\u0641-\u064A\u0671-\u06D3\u0640 ]+$/.test(s))return true;
  if(s.replace(/ /g,'').length<3)return true;
  return false}
@@ -346,7 +209,7 @@ function sendName(n){
 window.askName=function(edit){
  var ov=document.createElement('div');ov.className='ng-ov';
  var g=visitorGenderRaw(),sel=g;
- ov.innerHTML='<form class="ng-card blk" id="ngf"><button type="button" class="ng-x" id="ngx" aria-label="'+(L==='ar'?'اقفل':'Close')+'">&times;</button><span class="wm">Mojez</span><p>'+(edit?t('ngEdit'):t('ngAsk'))+'</p><input id="ngi" type="text" autocomplete="name" maxlength="40" placeholder="'+t('ngPh')+'" value=""><p class="ng-err" id="ngerr" role="alert" style="display:none">'+t('ngErr')+'</p><button class="btn" id="nggo" type="submit" disabled>'+t('ngGo')+ARR+'</button></form>';
+ ov.innerHTML='<form class="ng-card blk" id="ngf"><button type="button" class="ng-x" id="ngx" aria-label="'+(L==='ar'?'اقفل':'Close')+'">&times;</button><span class="wm">Mojez</span><p>'+(edit?t('ngEdit'):t('ngAsk'))+'</p><input id="ngi" type="text" autocomplete="name" maxlength="40" placeholder="'+t('ngPh')+'" value="'+e(visitorName())+'"><p class="ng-err" id="ngerr" role="alert" style="display:none">'+t('ngErr')+'</p><button class="btn" id="nggo" type="submit" disabled>'+t('ngGo')+ARR+'</button></form>';
  document.body.appendChild(ov);document.getElementById('ngx').onclick=function(){try{ov.parentNode.removeChild(ov)}catch(x){}};var i=document.getElementById('ngi');i.focus();
  var er=document.getElementById('ngerr'),go=document.getElementById('nggo');
  function ready(){var ok=!badName(i.value);go.disabled=!ok;go.classList.toggle('off',!ok);return ok}
@@ -569,16 +432,8 @@ function shell(){
  var hd=document.createElement('header');hd.className='hd';
  var MENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
  var ML=(L==='ar'?'القائمة':'Menu');
- var navItem=function(href,key,label){return '<a href="'+href+'" data-r="'+key+'">'+label+'</a>'};
- hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">'+ARNAME+'</span><span class="logo"></span></a>'+
-  '<nav id="nav" class="hd-nav">'+navItem('#/subjects','subjects',t('subjects'))+navItem('#/calendar','calendar',(L==='ar'?'المواعيد':'Dates'))+navItem('#/tools','tools',(L==='ar'?'الأدوات':'Tools'))+'</nav>'+
-  '<span class="hd-side">'+lseg()+tsw()+
-  '<button type="button" class="hd-cta icn" onclick="openSearch()" aria-label="'+t('search')+'" title="'+t('search')+'">'+IC.s+'</button>'+
-  '<button type="button" class="hd-menu" id="hdMenu" aria-label="'+ML+'" aria-expanded="false">'+MENU+'</button></span>'+
- '<div id="hdPanel" hidden><div class="hp-scrim"></div><div class="hp-sheet"><div class="hp-head"><b>'+ARNAME+'</b><button type="button" class="hp-x" id="hdX" aria-label="x">&times;</button></div>'+
-  '<div class="hp-list">'+navItem('#/subjects','subjects',t('subjects'))+navItem('#/calendar','calendar',(L==='ar'?'المواعيد':'Dates'))+navItem('#/tools','tools',(L==='ar'?'الأدوات':'Tools'))+navItem('#/revision','revision',t('revision'))+navItem('#/doctors','doctors',t('doctors'))+navItem('#/timer','timer',t('timer'))+navItem('#/contact','contact',t('contact'))+
-  '<button type="button" class="hp-link" onclick="document.getElementById(\'hdPanel\').hidden=true;askName(1)">'+t('changeName')+'</button></div>'+
-  '<div class="hp-foot">'+lseg()+tsw()+'</div></div></div>';
+ hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">'+ARNAME+'</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/calendar" data-r="calendar">'+IC.cal+'<span>'+(L==='ar'?'المواعيد':'Dates')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a><a href="#/revision" data-r="revision">'+IC.r+'<span>'+t('revision')+'</span></a><a href="#/timer" data-r="timer">'+IC.t+'<span>'+t('timer')+'</span></a></nav><span class="hd-side"><button type="button" class="hd-cta icn" onclick="openSearch()" aria-label="'+t('search')+'" title="'+t('search')+'">'+IC.s+'</button><button type="button" class="hd-menu" id="hdMenu" aria-label="'+ML+'" aria-expanded="false">'+MENU+'</button>'+lseg()+tsw()+'</span>'+
+ '<div id="hdPanel" hidden><div class="hp-scrim"></div><div class="hp-sheet"><div class="hp-head"><b>'+ARNAME+'</b><button type="button" class="hp-x" id="hdX" aria-label="x">&times;</button></div><div class="hp-list"><a href="#/calendar" data-r="calendar">'+IC.cal+'<span>'+(L==='ar'?'المواعيد':'Dates')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a><a href="#/revision" data-r="revision">'+IC.r+'<span>'+t('revision')+'</span></a><a href="#/timer" data-r="timer">'+IC.t+'<span>'+t('timer')+'</span></a></div><div class="hp-foot">'+lseg()+tsw()+'<a class="hp-link" href="#/contact" data-r="contact">'+t('contact')+'</a></div></div></div>';
  if(!window.__hdMenuBound){window.__hdMenuBound=1;
   document.addEventListener('click',function(e){
    var hp=document.getElementById('hdPanel');if(!hp)return;
@@ -977,19 +832,18 @@ document.addEventListener('click',function(ev){
  if(f){var sc=f.closest('.qz');if(sc)bixReview(sc);return}});
 
 function route(keep){
- keep=(keep===true);var homeShown=false;
+ keep=(keep===true);
  try{if(window.MojezRoom&&window.MojezRoom.isOpen&&window.MojezRoom.isOpen())window.MojezRoom.close()}catch(x){}
  var raw=(location.hash||'#/').slice(2);var qi=raw.indexOf('?');if(qi>-1)raw=raw.slice(0,qi);
  var h=raw.split('/'),r=h[0]||'home',html;
  if(r==='revision'&&!C.revision){app.innerHTML='<p class="loading">'+t('loading')+'</p>';if(!keep)window.scrollTo(0,0);loadRev(function(){route()});return}
  if(r==='histo'&&!C.hist){app.innerHTML='<p class="loading">'+t('loading')+'</p>';if(!keep)window.scrollTo(0,0);loadHist(function(){route()});return}
  if(r==='s'&&h[2]==='figures'&&!C.figures){app.innerHTML='<p class="loading">'+t('loading')+'</p>';if(!keep)window.scrollTo(0,0);loadFigs(function(){route()});return}
- if(r==='home'){html=home();homeShown=true}
+ if(r==='home')html=home();
  else if(r==='subjects')html=subjects();
  else if(r==='s')html=(h[2]==='figures')?figpage(decodeURIComponent(h[1]||''),1):subject(decodeURIComponent(h[1]||''));
  else if(r==='calendar')html='<div class="calpage">'+cal()+exlist()+'</div>';
  else if(r==='doctors')html=doctors();
- else if(r==='tools')html=ph((L==='ar'?'الأدوات':'Tools'),(L==='ar'?'الأدوات':'Tools'),'yellow')+toolsHub();
 
  else if(r==='revision')html=h[2]?(h[2]==='labures'?figpage(decodeURIComponent(h[1])):revmap(decodeURIComponent(h[1]),decodeURIComponent(h[2]))):h[1]?revsubject(decodeURIComponent(h[1])):revision();
  else if(r==='contact')html=contact();
@@ -997,22 +851,16 @@ function route(keep){
  else if(r==='histo')html=hstpage(h.slice(1));
  else if(r==='bio')html=bixPage(h.slice(1));
  else if(r==='timer')html=timerview();
- else {html=home();homeShown=true}
+ else html=home();
  /* the canvas is about to leave the page: shut the model down first so no renderer
   or animation loop is left running behind the new page */
  if(document.getElementById('hero3d')){try{if(window.Mojez3D&&window.Mojez3D.stop)window.Mojez3D.stop()}catch(x){}}
  app.innerHTML=html;if(!keep)window.scrollTo(0,0);
- if(homeShown&&window.armHome)armHome();
- if(r==='tools'&&window.armFact)armFact();
  if(r==='revision'&&h[2]&&h[3])anchorRev(decodeURIComponent(h[3]));
  if(r==='revision'&&h[2]==='labures'&&h[3])anchorFig(decodeURIComponent(h[3]));
  if(r==='home'||r==='fasciola')arm3d();else stop3d();
  if(r==='timer')TMR.mount(keep);else TMR.unmount();
  document.body.classList.toggle('on-timer',r==='timer');
- document.body.classList.toggle('on-home',homeShown);
- document.documentElement.classList.toggle('on-home',homeShown);
- if(!homeShown){if(window.__btTimer){clearInterval(window.__btTimer);window.__btTimer=null}var _nb=document.querySelector('.bt-name');if(_nb)_nb.parentNode.removeChild(_nb)}
- if(r==='s'&&h[1]){try{localStorage.setItem('mojez-last',decodeURIComponent(h[1]))}catch(x){}}
  document.body.classList.toggle('on-contact',r==='contact');
  var act=r==='s'?'subjects':r;
  [].forEach.call(document.querySelectorAll('[data-r]'),function(a){a.classList.toggle('on',a.getAttribute('data-r')===act)});
@@ -1620,12 +1468,3 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var d=doc
   var row=rowOf(e.target); if(row)sync(secOf(row));
  },true);
 })();
-
-/* study-tools tabs on the home page */
-document.addEventListener('click',function(ev){
- var b=ev.target&&ev.target.closest?ev.target.closest('.tool-tab'):null;if(!b)return;
- var box=b.closest('.tools');if(!box)return;
- var k=b.getAttribute('data-t');
- [].forEach.call(box.querySelectorAll('.tool-tab'),function(x){x.classList.toggle('on',x===b)});
- [].forEach.call(box.querySelectorAll('.tool-pane'),function(x){x.classList.toggle('on',x.getAttribute('data-t')===k)});
-},true);
