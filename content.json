@@ -1014,5 +1014,137 @@
         "note_en": "All the practical drawings in one file"
       }
     ]
-  }
+  },
+  "quickFacts": [
+    {
+      "s": "anatomy",
+      "id": "lecture-1",
+      "q": "كلمة تشريح",
+      "qe": "The word anatomy",
+      "a": "كلمة \"تشريح\" تعني لغةً التقطيع أو القطع (to cut apart).",
+      "ae": "The word anatomy means to cut apart.",
+      "src": "خريطة المحاضرة الأولى",
+      "src_en": "Lecture 1 map"
+    },
+    {
+      "s": "anatomy",
+      "id": "lecture-2",
+      "q": "أصل الكلمة",
+      "qe": "Origin of the term",
+      "a": "كلمة skeleton مشتقة من كلمة يونانية معناها \"الجاف\".",
+      "ae": "The term skeleton comes from a Greek word meaning \"dried up\".",
+      "src": "خريطة المحاضرة الثانية",
+      "src_en": "Lecture 2 map"
+    },
+    {
+      "s": "anatomy",
+      "id": "lecture-3",
+      "q": "ملحوظة: البادئة \"Syn-\"",
+      "qe": "N.B. The prefix \"Syn-\"",
+      "a": "البادئة Syn معناها \"معاً\"، ولما بتتضاف لنوع المفصل بتوضح تركيبه.",
+      "ae": "\"Syn\" is a prefix meaning \"together\"; added to the joint type it explains its structure.",
+      "src": "خريطة المحاضرة الثالثة",
+      "src_en": "Lecture 3 map"
+    },
+    {
+      "s": "histology",
+      "id": "lecture-1",
+      "q": "علم الخلية مقابل علم الأنسجة",
+      "qe": "Cytology vs histology",
+      "a": "علم الخلية (cytology) بيدرس خلايا الجسم منفردة، أما علم الأنسجة (histology) فبيدرس التركيب المجهري للأنسجة. والخلية هي أصغر وحدة بنائية ووظيفية في أنسجة الجسم.",
+      "ae": "Cytology is the study of individual cells of the body, while histology is the study of the microscopic structure of the tissues. The cell is the smallest structural and functional unit of body tissues.",
+      "src": "خريطة المحاضرة الأولى",
+      "src_en": "Lecture 1 map"
+    },
+    {
+      "s": "histology",
+      "id": "lecture-2",
+      "q": "الأنواع الأربعة الأساسية",
+      "qe": "The four basic types",
+      "a": "١. النسيج الظهاري (epithelial). ٢. النسيج الضام (connective). ٣. النسيج العضلي (muscular). ٤. النسيج العصبي (nervous).",
+      "ae": "1. Epithelial tissue. 2. Connective tissue. 3. Muscular tissue. 4. Nervous tissue.",
+      "src": "خريطة المحاضرة التانية",
+      "src_en": "Lecture 2 map"
+    },
+    {
+      "s": "biology",
+      "id": "lecture-2",
+      "q": "شعبة الأوليات (Protista)",
+      "qe": "Phylum Protozoa (Protista)",
+      "a": "من اليونانية protos (الأول) و zoan (حيوانات).",
+      "ae": "From the Greek protos (first) and zoan (animals).",
+      "src": "خريطة المحاضرة الثانية",
+      "src_en": "Lecture 2 map"
+    },
+    {
+      "s": "biology",
+      "id": "lecture-3",
+      "q": "مسار المية",
+      "qe": "Water path",
+      "a": "المية بتدخل من ملايين الثقوب الصغيرة (ostia) في جدار الجسم لتجويف مركزي (spongocoel)، ومنه بتخرج من الفتحة الكبيرة (osculum).",
+      "ae": "Water enters through millions of minute pores (ostia) in the body wall into a central cavity (spongocoel), from where it goes out through the osculum.",
+      "src": "خريطة المحاضرة الثالثة",
+      "src_en": "Lecture 3 map"
+    },
+    {
+      "s": "biophysics",
+      "id": "lecture-1",
+      "q": "الميكانيكا الحيوية (Biomechanics)",
+      "qe": "Biomechanics",
+      "a": "بتدرس تطبيق المبادئ الميكانيكية والفيزيائية على الكائنات الحية. مبنية على قوانين نيوتن، وبتدرس حركة الأجسام الحية والعلاقات بين القوى المؤثرة عليها.",
+      "ae": "Studies the application of mechanical and physical principles to biological organisms. Based on Newton's laws; involves the study of the motion of living bodies and the interrelationships among the forces acting on them.",
+      "src": "خريطة المحاضرة الأولى",
+      "src_en": "Lecture 1 map"
+    },
+    {
+      "s": "biophysics",
+      "id": "lecture-2",
+      "q": "طاقة الحركة",
+      "qe": "Kinetic energy",
+      "a": "الطاقة الناتجة عن حركة جسم كتلته m، بتتناسب مع مربع السرعة: E = 1/2 m v².",
+      "ae": "Energy due to the movement of an object with mass m, proportional to the square of the speed: E = 1/2 m v2.",
+      "src": "خريطة المحاضرة الثانية",
+      "src_en": "Lecture 2 map"
+    },
+    {
+      "s": "general-chemistry",
+      "id": "lecture-1",
+      "q": "فوهلر، 1828",
+      "qe": "Wohler, 1828",
+      "a": "فريدريك فوهلر اكتشف إن المركب العضوي يوريا (مكون من مكونات البول) ممكن يتعمل بتبخير محلول مائي من مركب غير عضوي هو سيانات الأمونيوم. وده بداية الكيمياء العضوية كعلم.",
+      "ae": "Friedrich Wohler found that the organic compound urea (a constituent of urine) could be made by evaporating an aqueous solution of the inorganic compound ammonium cyanate. This started organic chemistry as a scientific discipline.",
+      "src": "خريطة المحاضرة الأولى",
+      "src_en": "Lecture 1 map"
+    },
+    {
+      "s": "general-chemistry",
+      "id": "lecture-2",
+      "q": "مبدأ أوفباو (Aufbau)",
+      "qe": "Aufbau principle",
+      "a": "الأوربيتالات بتتمتلئ بحيث إن الأقل طاقة يتملى الأول. كلمة Aufbau ألماني معناها \"البناء\".",
+      "ae": "Orbitals are filled so that those of lowest energy are filled first. Aufbau is German for \"building up\".",
+      "src": "خريطة المحاضرة التانية",
+      "src_en": "Lecture 2 map"
+    },
+    {
+      "s": "terminology",
+      "id": "lecture-1",
+      "q": "الأصل",
+      "qe": "Origin",
+      "a": "مبنية في معظمها على جذور وبادئات ولواحق يونانية ولاتينية.",
+      "ae": "It is based largely on Greek and Latin roots, prefixes, and suffixes.",
+      "src": "خريطة المحاضرة الأولى",
+      "src_en": "Lecture 1 map"
+    },
+    {
+      "s": "terminology",
+      "id": "lecture-2",
+      "q": "إمتى منستخدمهاش",
+      "qe": "When it is NOT used",
+      "a": "مبتتستخدمش لما اللاحقة تبدأ بحرف متحرك (A، E، I، O، U وحرف Y)، زي -itis: الـ gastritis التهاب المعدة. وكمان مبتتستخدمش بين البادئة والجذر (subcutaneous).",
+      "ae": "Not used when the suffix begins with a vowel (A, E, I, O, U, with the letter Y), as in -itis: gastritis is inflammation of the stomach. Also not used between a prefix and the root word (subcutaneous).",
+      "src": "خريطة المحاضرة التانية",
+      "src_en": "Lecture 2 map"
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 (function(){
 var app=document.getElementById('app'),C;
-var VER='20261221A014';window.__VER=VER;
+var VER='20261221A015';window.__VER=VER;
 var STR={
 en:{video:'Video',calendarTitle:'Dates',subjEmpty:'No files here yet.',h3dAlt:'3D cross-section model of Fasciola, the liver fluke',h3dHint:'Drag to turn it',h3dBtn:'Open the Fasciola page',h3dName:'Fasciola',h3dFail:'The model could not load. Here is the drawing instead.',h3dWhy:'The 3D model did not run on this device, so here is the drawing.',subjects:'Subjects',doctors:'Guide',contact:'Contact us',hello:'Hello',changeName:'Change name',goSubjects:'Go to subjects',searchPh:'Search subjects…',statsA:'subjects',statsB:'files ready to download',files:'files',pfTitle:"Files you'll need",pfsHint:'Swipe for more files',prevCard:'Previous files',nextCard:'Next files',openIt:'Open',openSubject:'Open subject',nextExam:'Next exam:',about:'Why this site?',rights:'Rights & honesty',contactTitle:'Contact us',contactCta:'Got a question or something is missing? Email us and we will sort it out.',ngAsk:"What's your name?",ngEdit:'Change your name',ngPh:'Type your name here',ngGo:'Continue',ngBoy:'Boy',ngGirl:'Girl',ngNote:'We email the site owner your name and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.',cfH:'Or send a message',cfName:'Your name (optional)',cfReach:'How can I reach you?',cfReachPh:'Email, WhatsApp number or Instagram',cfSubj:'Subject',cfMsg:'Your message',cfSend:'Send',cfSending:'Sending…',cfOk:'Sent. Thank you, I will reply as soon as I can.',cfBad:'Fill in how to reach you and your message.',cfFail:'Could not send it. Please email me directly using the button above.',cfAns:'I answer as soon as I can.',ngErr:'Write your real name, letters only, no numbers or symbols.',revision:'Revision',mindmaps:'Mind maps',summaries:'Summaries',quizzes:'Quizzes',figures:'Drawings',figure:'Figure',figOpen:'Open drawings',figBack:'Back to revision',figBackSub:'Back to the subject',mmEmpty:'Nothing here yet.',mindmap:'Mind map',mmHint:'Tap a branch to open or close it.',mmOpen:'Open all',mmClose:'Close all',revIntro:'Pick a subject to see its mind maps, summaries and quizzes.',revItems:'items',revItem:'item',revBack:'Revision',notFound:'Subject not found',allSubjects:'All subjects',profTAs:'Professors & TAs',yt:'Recommended YouTube explainers',empty:'No file yet',download:'Download',loading:'Loading…',loadErr:'Could not load the content. Refresh the page and try again.',prevM:'Previous month',nextM:'Next month',books:'Books',lectures:'Lectures',sections:'Sections',banks:'Question banks',pinned:'Pinned',exam:'Exam',exams:'Exams',important:'Important',deadline:'Deadline',openMail:'Contact us by email',music:'Music',timer:'Timer',tmTitle:'Study timer',tmStreakLine:'Work 30 min a day to start a streak',tmStart:'START',tmPause:'PAUSE',tmResume:'RESUME',tmReset:'RESET',tmFocus:'FOCUS',tmBreak:'BREAK',tmIdle:'READY',tmSess:'Sessions today',tmStreak:'Streak',tmDays:'days',tmPreview:'PREVIEW ONLY',tmNice:'NICE',tmCustom:'min…',tmSet:'SET',tmDone:'DONE!',tmGame:'Game',tmOffer:'Break started',search:'Search',srchPh:'Search lectures, maps, summaries…',srchNone:'No results. Try other words.',srchMap:'MAP',srchSum:'SUMMARY',srchTerm:'TERM'},
 ar:{video:'فيديو',calendarTitle:'المواعيد',subjEmpty:'لسه مفيش ملفات هنا.',h3dAlt:'مقطع تشريحي ثلاثي الأبعاد للفاشيولا (الدودة الكبدية)',h3dHint:'اسحب وصّفّ النموذج',h3dBtn:['افتح صفحة شرح الفاشيولا','افتحي صفحة شرح الفاشيولا'],h3dName:'فاشيولا',h3dFail:'النموذج مفتحش. دي الرسمة بدله.',h3dWhy:'النموذج مشتغلش على الجهاز ده — دي الرسمة.',subjects:'المواد',doctors:'روشتة',contact:'تواصل',hello:['أهلاً بيك','أهلاً بيكي'],changeName:['غيّر الاسم','غيّري الاسم'],goSubjects:['روح للمواد','روحي للمواد'],searchPh:['دوّر على مادة…','دوّري على مادة…'],statsA:'مواد',statsB:'ملف جاهز للتحميل',files:'ملف',pfTitle:'ملفات هتحتاجها',pfsHint:'اسحب لبقية الملفات',prevCard:'الملفات السابقة',nextCard:'الملفات التالية',openIt:'افتح',openSubject:['افتح المادة','افتحي المادة'],nextExam:'أقرب امتحان:',about:'ليه الموقع ده؟',rights:'الحقوق والأمانة',contactTitle:['تواصل معنا','تواصلي معنا'],contactCta:['عندك سؤال أو حاجة ناقصة؟ ابعتلنا إيميل وهنظبطها.','عندك سؤال أو حاجة ناقصة؟ ابعتيلنا إيميل وهنظبطها.'],ngAsk:'إيه اسمك؟',ngEdit:['غيّر اسمك','غيّري اسمك'],ngPh:['اكتب اسمك هنا','اكتبي اسمك هنا'],ngGo:['كمّل','كمّلي'],ngBoy:'ولد',ngGirl:'بنت',ngNote:'بنبعت لصاحب الموقع بالإيميل اسمك ولغة الموقع اللي بتستخدمها. مش بنطلب حاجة تانية. واسمك بيتحفظ كمان على جهازك للمرة الجاية.',cfH:'أو ابعتلي رسالة',cfName:'اسمك (اختياري)',cfReach:['أرد عليك إزاي؟','أرد عليكي إزاي؟'],cfReachPh:'إيميل أو رقم واتساب أو إنستجرام',cfSubj:'الموضوع',cfMsg:['رسالتك','رسالتك'],cfSend:'ابعت',cfSending:'جاري الإرسال…',cfOk:'اتبعتت. شكراً ليك، هرد عليك في أقرب وقت أقدر عليه.',cfBad:['اكتب طريقة أرد بيها عليك ورسالتك.','اكتبي طريقة أرد بيها عليكي ورسالتك.'],cfFail:'مقدرناش نبعتها. ابعتلي إيميل مباشرة من الزرار اللي فوق.',cfAns:'بردّ في أقرب وقت أقدر عليه.',ngErr:'اكتب اسمك الحقيقي بالحروف، من غير أرقام أو رموز.',revision:'مراجعة',mindmaps:'خرائط ذهنية',summaries:'ملخصات',quizzes:'اختبارات',figures:'الرسومات',figure:'رسمة',figOpen:['افتح الرسومات','افتحي الرسومات'],figBack:'رجوع لصفحة المراجعة',figBackSub:'رجوع للمادة',mmEmpty:'لسه مفيش حاجة هنا.',mindmap:'خريطة ذهنية',mmHint:'دوس على أي فرع يفتح أو يقفل.',mmOpen:'افتح الكل',mmClose:'اقفل الكل',revIntro:['اختار المادة وشوف الخرائط الذهنية والملخصات والاختبارات بتاعتها.','اختاري المادة وشوفي الخرائط الذهنية والملخصات والاختبارات بتاعتها.'],revItems:'عنصر',revItem:'عنصر',revBack:'مراجعة',notFound:'المادة مش موجودة',allSubjects:'كل المواد',profTAs:'الدكاترة والمعيدين',yt:'شروحات يوتيوب مرشحة',empty:'لسه مفيش ملف',download:'تحميل',loading:'جاري التحميل…',loadErr:['مش قادر أحمّل المحتوى. افتح الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.','مش قادر أحمّل المحتوى. افتحي الموقع من استضافة أو سيرفر محلي مش من الملف مباشرة.'],prevM:'الشهر اللي فات',nextM:'الشهر الجاي',books:'الكتب',lectures:'المحاضرات',sections:'السكاشن',banks:'بنوك الأسئلة',pinned:'مثبت',exam:'امتحان',exams:'اختبارات',important:'مهم',deadline:'تسليم',openMail:['تواصل معنا بالإيميل','تواصلي معنا بالإيميل'],music:'موسيقى',timer:'مؤقت',tmTitle:'مؤقت المذاكرة',tmStreakLine:'ذاكر ٣٠ دقيقة النهاردة عشان تبدأ سلسلة',tmStart:'ابدأ',tmPause:'وقفة',tmResume:'كمّل',tmReset:'من الأول',tmFocus:'مذاكرة',tmBreak:'بريك',tmIdle:'جاهز؟',tmSess:'جلسات النهاردة',tmStreak:'سلسلة',tmDays:'يوم',tmPreview:'بريفيو بس',tmNice:'جميل',tmCustom:'دقايق…',tmSet:'ظبط',tmDone:'خلصت!',tmGame:'اللعبة',tmOffer:'البريك بدأ',search:'دوّر',srchPh:'دوّر في المحاضرات والخرايط والملخصات…',srchNone:'مفيش نتايج. جرّب كلمات تانية.',srchMap:'خريطة',srchSum:'ملخص',srchTerm:'مصطلح'}};
@@ -168,80 +168,113 @@ function nextExam(){
 function row(s,i){
  return '<a class="rowc blk" data-n="'+e(s.name+' '+s.english)+'" href="#/s/'+e(s.id)+'"><span class="ric c-'+col(i)+'">'+sicn(s.id)+'</span><span class="rtt"><b>'+e(nm(s))+'</b>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'</span><span class="rmt">'+countFiles(s)+' '+t('files')+'</span><span class="rgo">'+t('openSubject')+ARR+'</span></a>'}
 var SIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
-/* ===== home: file-system / editorial HUD ===== */
-function fsDate(){var d=new Date();return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()}
-function fsD(n){n=Number(n)||0;return n<10?'0'+n:String(n)}
-function fsPrev(s,i){
- var K=[['books',t('books')],['lectures',t('lectures')],['sections',t('sections')],['banks',t('banks')]];
- var rows=K.map(function(k){
-  var it=s[k[0]]||[],nf=0;it.forEach(function(x){nf+=(x.files||[]).length});
-  return '<tr><th scope="row">'+e(k[1])+'</th><td class="fs-d">'+fsD(nf)+'</td></tr>'}).join('');
- return '<div class="fs-prev-h"><span class="fs-idx">'+fsD(i+1)+'</span><h2 class="fs-prev-n">'+e(nm(s))+'</h2>'+(nm2(s)?'<span class="fs-prev-e" dir="ltr">'+e(nm2(s))+'</span>':'')+'</div>'+
-  '<table class="fs-kv"><thead><tr><th scope="col">'+(L==='ar'?'النوع':'Kind')+'</th><th scope="col">'+t('files')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-  '<div class="fs-prev-b"><a class="fs-btn" href="#/s/'+e(s.id)+'">'+t('openSubject')+ARR+'</a><span class="fs-tot">'+fsD(countFiles(s))+' '+t('files')+'</span></div>'}
-function fsRows(){
- return C.subjects.map(function(s,i){
-  return '<a class="fs-row'+(i===0?' on':'')+'" data-i="'+i+'" href="#/s/'+e(s.id)+'"><span class="fs-n">'+fsD(i+1)+'</span><span class="fs-nm"><b>'+e(nm(s))+'</b>'+(nm2(s)?'<span class="fs-e" dir="ltr">'+e(nm2(s))+'</span>':'')+'</span><span class="fs-f">'+fsD(countFiles(s))+'</span></a>'}).join('')}
-function fsExams(){
- var ev=(C.events||[]).filter(function(x){return x&&x.date}),now=new Date();
- var td=now.getFullYear()+'-'+z(now.getMonth()+1)+'-'+z(now.getDate());
- ev=ev.filter(function(x){return x.date>=td}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
- var wk=new Date(now.getTime()+7*864e5),wend=wk.getFullYear()+'-'+z(wk.getMonth()+1)+'-'+z(wk.getDate());
- var nw=ev.filter(function(x){return x.date<=wend}).length;
- var rows=ev.slice(0,6).map(function(x){
-  return '<a class="fs-ex" href="#/calendar"><span class="fs-ex-d">'+e(x.date.slice(8,10))+'.'+e(x.date.slice(5,7))+'</span><span class="fs-ex-t">'+e(evT(x))+'</span><span class="fs-ex-m">'+e(x.time||'')+'</span></a>'}).join('');
- return '<div class="fs-bar"><span class="fs-lab">'+(L==='ar'?'الامتحانات القادمة':'Upcoming exams')+'</span><span class="fs-count">'+fsD(ev.length)+'</span></div>'+
-  '<div class="fs-exs">'+(rows||'<p class="fs-none">'+(L==='ar'?'لا توجد امتحانات قادمة':'No exams coming up')+'</p>')+'</div>'+
-  '<div class="fs-bar fs-bar-sub"><span class="fs-lab">'+(L==='ar'?'هذا الأسبوع':'This week')+'</span><span class="fs-count">'+fsD(nw)+'</span><a class="fs-mini" href="#/calendar">'+(L==='ar'?'الجدول الكامل':'Full schedule')+'</a></div>'}
-function fsTools(){
+/* ===== home: neo-brutalist bento ===== */
+function btD(n){n=Number(n)||0;return n<10?'0'+n:String(n)}
+var BTK={anatomy:['تشريح','أناتومي','anatomy'],histology:['أنسجة','هيستولوج','خلية','histolog'],biology:['بيولوج','biolog'],biophysics:['فيزياء','biophys'],'general-chemistry':['كيمياء','chem'],terminology:['مصطلح','terminolog'],community:['قضايا','مجتمع','communit']};
+function btTimes(s){var m=String(s||'').match(/\d{1,2}[:.]\d{2}/g);if(!m)return null;
+ var a=m.map(function(t){var p=t.split(/[:.]/);return (+p[0])*60+(+p[1])});
+ return [Math.min.apply(null,a),Math.max.apply(null,a)]}
+/* an exam is upcoming while its own day (and the later of the two times on the row) has not passed */
+function btUpcoming(){
+ var now=Date.now(),out=[];
+ arr(C.events).filter(function(x){return x&&x.date}).forEach(function(x){
+  var d=new Date(x.date+'T00:00:00');if(isNaN(d.getTime()))return;
+  var t=btTimes(x.time),base=d.getTime();
+  var at=base+(t?t[0]*60000:0),end=base+(t?t[1]*60000:86400000-1);
+  if(now>end)return;
+  out.push({ev:x,at:at,end:end})});
+ out.sort(function(a,b){return a.at-b.at});return out}
+function btSubjOf(ev){var s=(String(ev.title||'')+' '+String(ev.title_en||'')).toLowerCase(),hit='';
+ Object.keys(BTK).forEach(function(id){if(hit)return;BTK[id].forEach(function(k){if(!hit&&s.indexOf(k.toLowerCase())>-1)hit=id})});return hit}
+function btLast(){try{return localStorage.getItem('mojez-last')||''}catch(e){return ''}}
+function btHref(f){return f?encodeURI(f.url||f.path||f.href||''):''}
+function btBook(s){var b=arr(s.books)[0];if(!b||!arr(b.files).length)b=arr(s.lectures)[0];return b&&arr(b.files)[0]?b.files[0]:null}
+function btPrac(id){var l=arr(C.practicalFiles);for(var i=0;i<l.length;i++){if(String(l[i].href||'').indexOf('/'+id+'/')>-1)return l[i]}return null}
+/* rescue = the subject he opened last, else the subject of the nearest exam, else the first subject */
+function btRescue(){
+ var up=btUpcoming(),id=btLast(),s=id?sub(id):null;
+ if(!s&&up.length){var g=btSubjOf(up[0].ev);s=g?sub(g):null;if(s)id=g}
+ if(!s){s=arr(C.subjects)[0];id=s?s.id:''}
+ if(!s)return '';
+ var bk=btBook(s),pr=btPrac(id),main=bk?btHref(bk):(pr?encodeURI(pr.href):'#/s/'+e(id)),extra=[];
+ if(bk)extra.push('<a href="'+btHref(bk)+'" download title="'+e(bk.name)+'">'+(L==='ar'?'كتاب المادة':'Course book')+'</a>');
+ if(pr)extra.push('<a href="'+encodeURI(pr.href)+'" download title="'+e(pr.name)+'">'+e(L==='ar'?(pr.title||'سكاشن العملي'):(pr.title_en||'Practical'))+'</a>');
+ return '<a class="bt-btn" id="btRescue" href="'+main+'" download>'+(L==='ar'?'نجدة قبل المحاضرة':'Pre-lecture rescue')+' · '+e(nm(s))+'</a>'+
+  (extra.length?'<div class="bt-rescue-s">'+extra.join('<span>·</span>')+'</div>':'')}
+function btTiles(){
+ return arr(C.subjects).map(function(s){
+  return '<a class="bt-tile" href="#/s/'+e(s.id)+'" data-n="'+e(anorm(nm(s)+' '+nm2(s)+' '+s.id))+'"><b>'+e(nm(s))+'</b><span class="e">'+e(nm2(s)||s.id)+'</span><span class="c">'+btD(countFiles(s))+' '+t('files')+'</span></a>'}).join('')}
+function btExamCard(){
+ var up=btUpcoming();
+ if(!up.length)return '<section class="bt-card bt-exam"><div class="bt-h"><h2>'+(L==='ar'?'أقرب امتحان':'Next exam')+'</h2></div><p class="bt-ex-t">'+(L==='ar'?'مفيش امتحانات قادمة':'No exams coming up')+'</p><a class="bt-link" href="#/calendar">'+(L==='ar'?'الجدول الكامل':'Full schedule')+'</a></section>';
+ var x=up[0].ev,d=new Date(x.date+'T00:00:00'),dd=btD(d.getDate())+'.'+btD(d.getMonth()+1);
+ var cd='<div class="bt-cd" id="btCd"><div><b>--</b><i>'+(L==='ar'?'يوم':'D')+'</i></div><div><b>--</b><i>'+(L==='ar'?'ساعة':'H')+'</i></div><div><b>--</b><i>'+(L==='ar'?'دقيقة':'M')+'</i></div><div><b>--</b><i>'+(L==='ar'?'ثانية':'S')+'</i></div></div>';
+ return '<section class="bt-card bt-exam"><div class="bt-h"><h2>'+(L==='ar'?'أقرب امتحان':'Next exam')+'</h2><span class="bt-tag acc">'+dd+'</span></div>'+cd+
+  '<p class="bt-ex-t">'+e(evT(x))+'</p>'+
+  '<p class="bt-ex-m">'+(x.time?'<bdi dir="ltr">'+e(x.time)+'</bdi>':'')+(x.place?' · '+e(evP(x)):'')+'</p>'+
+  '<a class="bt-link" href="#/calendar">'+(L==='ar'?'الجدول الكامل':'Full schedule')+'</a></section>'}
+function btFactIx(){try{return Number(localStorage.getItem('mojez-fact')||0)||0}catch(e){return 0}}
+function btFactAt(i){
+ var F=arr(C.quickFacts);if(!F.length)return '';
+ var f=F[((i%F.length)+F.length)%F.length];
+ var link='#/revision/'+encodeURIComponent(f.s)+'/'+encodeURIComponent(f.id);
+ var q=(L==='ar'?f.q:f.qe)||'',tx=(L==='ar'?f.a:f.ae)||'',src=(L==='ar'?f.src:f.src_en)||'',sn=(function(){var s=sub(f.s);return s?nm(s):f.s})();
+ return '<p class="bt-fact-t"><b>'+e(q)+':</b> '+e(tx)+'</p><p class="bt-fact-s">'+(L==='ar'?'المصدر: ':'Source: ')+'<a href="'+link+'">'+e(src)+' — '+e(sn)+'</a></p>'}
+function btFactCard(){
+ return '<section class="bt-card bt-fact"><div class="bt-h"><h2>'+(L==='ar'?'معلومة سريعة في ١٠ ثواني':'A fact in 10 seconds')+'</h2><button type="button" class="bt-btn sm ghost" id="btFactBtn">'+(L==='ar'?'معلومة تانية':'Another')+'</button></div><div id="btFactBox">'+btFactAt(btFactIx())+'</div></section>'}
+function btToolsCard(){
  var tabs=[['rev',t('revision')],['doc',t('doctors')],['tim',(L==='ar'?'مؤقت ٢٥ د':'Timer 25 min')]];
- return '<div class="tools fs-tools"><div class="tools-tabs">'+tabs.map(function(x,i){return '<button type="button" class="tool-tab'+(i===0?' on':'')+'" data-t="'+x[0]+'">'+e(x[1])+'</button>'}).join('')+'</div>'+
-  '<div class="tool-pane on" data-t="rev"><p>'+(L==='ar'?'خرائط ذهنية وملخصات واختبارات لكل مادة.':'Mind maps, summaries and quizzes for every subject.')+'</p><a class="fs-btn ghost" href="#/revision">'+t('revision')+ARR+'</a></div>'+
-  '<div class="tool-pane" data-t="doc"><p>'+(L==='ar'?'الدكاترة والمعيدين وروشتة كل مادة، وشروحات يوتيوب مرشحة.':'Doctors, TAs and the guide for every subject.')+'</p><a class="fs-btn ghost" href="#/doctors">'+t('doctors')+ARR+'</a></div>'+
-  '<div class="tool-pane" data-t="tim"><p>'+(L==='ar'?'٢٥ دقيقة مذاكرة و٥ بريك، وبيحسب جلساتك وسلسلتك كل يوم.':'25 minutes of focus, 5 off, with your daily sessions and streak.')+'</p><a class="fs-btn ghost" href="#/timer">'+(L==='ar'?'افتح المؤقت':'Open the timer')+ARR+'</a></div>'+
- '</div>'}
-function fsFoot(){
+ return '<section class="bt-card bt-tools"><div class="bt-h"><h2>'+(L==='ar'?'أدوات المذاكرة':'Study tools')+'</h2></div><div class="tools">'+
+  '<div class="tools-tabs">'+tabs.map(function(x,i){return '<button type="button" class="tool-tab'+(i===0?' on':'')+'" data-t="'+x[0]+'">'+e(x[1])+'</button>'}).join('')+'</div>'+
+  '<div class="tool-pane on" data-t="rev"><p>'+(L==='ar'?'خرائط ذهنية وملخصات واختبارات لكل مادة.':'Mind maps, summaries and quizzes for every subject.')+'</p><a class="bt-btn sm ghost" href="#/revision">'+t('revision')+'</a></div>'+
+  '<div class="tool-pane" data-t="doc"><p>'+(L==='ar'?'الدكاترة والمعيدين وروشتة كل مادة، وشروحات يوتيوب مرشحة.':'Doctors, TAs and the guide for every subject.')+'</p><a class="bt-btn sm ghost" href="#/doctors">'+t('doctors')+'</a></div>'+
+  '<div class="tool-pane" data-t="tim"><p>'+(L==='ar'?'٢٥ دقيقة مذاكرة و٥ بريك، وبيحسب جلساتك وسلسلتك كل يوم.':'25 minutes of focus, 5 off, with your daily sessions and streak.')+'</p><a class="bt-btn sm ghost" href="#/timer">'+(L==='ar'?'افتح المؤقت':'Open the timer')+'</a></div>'+
+  '</div></section>'}
+function btFoot(){
  var ab=sv('about')||'',mail='motoon144@gmail.com';
- return '<div class="fs-foot">'+
-  '<div class="fs-cell fs-cell-ab"><span class="fs-lab">'+(L==='ar'?'عن مُوجز':'About Mojez')+'</span><p title="'+e(ab)+'">'+e(ab)+'</p></div>'+
-  '<div class="fs-cell"><span class="fs-lab">'+(L==='ar'?'الحقوق والإزالة':'Rights & removal')+'</span><p>'+(L==='ar'?'لو حاجة من حقك وعاوزها تتشال، كلّمنا على':'If something of yours should come down, write to')+' <a href="mailto:'+mail+'">'+mail+'</a></p></div>'+
-  '<div class="fs-cell"><span class="fs-lab">'+t('contact')+'</span><p>'+(L==='ar'?'عندك سؤال أو حاجة ناقصة؟ ابعتلنا.':'A question or something missing? Tell us.')+'</p><a class="fs-btn ghost" href="#/contact">'+t('contact')+ARR+'</a></div>'+
-  '<div class="fs-cell fs-cell-id"><span class="fs-lab lat">IDENT</span><p><button type="button" class="fs-mini" onclick="askName(1)">'+t('changeName')+'</button></p><span class="fs-sig">MOJEZ / 2026</span></div>'+
- '</div>'}
+ return '<footer class="bt-foot">'+
+  '<div class="bt-cell bt-ab"><h3>'+(L==='ar'?'عن مُوجز':'About Mojez')+'</h3><p title="'+e(ab)+'">'+e(ab)+'</p></div>'+
+  '<div class="bt-cell"><h3>'+(L==='ar'?'الحقوق والإزالة':'Rights & removal')+'</h3><p>'+(L==='ar'?'لو حاجة من حقك وعاوزها تتشال، كلّمنا على':'If something of yours should come down, write to')+' <a href="mailto:'+mail+'">'+mail+'</a></p></div>'+
+  '<div class="bt-cell"><h3>'+e(t('contact'))+'</h3><p>'+(L==='ar'?'عندك سؤال أو حاجة ناقصة؟ ابعتلنا.':'A question or something missing? Tell us.')+'</p><a class="bt-btn sm" href="#/contact">'+t('contact')+'</a></div>'+
+  '</footer>'}
 function home(){
  var st=stat();
- return '<div class="fs-wrap">'+
-  '<div class="fs-top"><span class="fs-lab lat">MOJEZ / '+(L==='ar'?'الفهرس':'INDEX')+'</span><span class="fs-meta"><b>'+fsD(st.s)+'</b> '+(L==='ar'?'مواد':'subjects')+' · <b>'+fsD(st.f)+'</b> '+t('files')+' · '+fsDate()+'</span></div>'+
-  '<header class="fs-title"><h1 class="fs-h1">'+(L==='ar'?'مواد الفرقة الأولى — بيطري السادات الأهلية':'First-year subjects — Sadat City Veterinary Medicine')+'</h1>'+
-   '<p class="fs-sub">'+(L==='ar'?'محاضرات، سكاشن، وملخصات في مكان واحد':'Lectures, sections and summaries in one place')+'</p>'+
-   '<div class="fs-quick"><a class="fs-btn ghost" href="#/subjects">'+(L==='ar'?'تصفح المواد':'Browse subjects')+'</a><a class="fs-btn ghost" href="#/calendar">'+(L==='ar'?'أقرب امتحان':'Nearest exam')+'</a></div></header>'+
-  '<div class="fs-grid">'+
-   '<section class="fs-col-a">'+
-    '<div class="fs-bar fs-bar-search"><span class="fs-lab lat">SEARCH</span><input id="heroQ" type="search" autocomplete="off" placeholder="'+(L==='ar'?'دوّر على مادة أو ملف…':'Search a subject or a file…')+'" aria-label="'+t('search')+'" onkeydown="if(event.key===\'Enter\'){heroSearch(this.value)}"><button type="button" class="fs-go" onclick="heroSearch(document.getElementById(\'heroQ\').value)" aria-label="'+t('search')+'">'+SIC+'</button></div>'+
-    '<div class="fs-bar"><span class="fs-lab">'+t('subjects')+'</span><span class="fs-count">'+fsD(st.s)+'</span></div>'+
-    '<div class="fs-thr"><span class="fs-lab lat">N&ordm;</span><span class="fs-lab">'+(L==='ar'?'المادة':'Subject')+'</span><span class="fs-lab lat">FILES</span></div><div class="fs-table" id="fsSubj">'+fsRows()+'</div>'+
-    '<div class="fs-bar"><span class="fs-lab">'+(L==='ar'?'أدوات المذاكرة':'Study tools')+'</span></div>'+
-    fsTools()+
-   '</section>'+
-   '<aside class="fs-col-b">'+
-    '<div class="fs-bar"><span class="fs-lab">'+(L==='ar'?'معاينة':'Preview')+'</span><span class="fs-count" id="fsPrevN">'+fsD(1)+'</span></div>'+
-    '<div class="fs-prev" id="fsPrev">'+fsPrev(C.subjects[0],0)+'</div>'+
-    fsExams()+
-   '</aside>'+
-  '</div>'+fsFoot()+'</div>'}
+ return '<div class="bt-wrap">'+
+  '<section class="bt-hero">'+
+   '<h1 class="bt-h1">'+e(L==='ar'?'مواد الفرقة الأولى — بيطري السادات الأهلية':'First-year subjects — Sadat City Veterinary Medicine')+'</h1>'+
+   '<p class="bt-sub">'+e(L==='ar'?'محاضرات، سكاشن، وملخصات في مكان واحد':'Lectures, sections and summaries in one place')+'</p>'+
+   '<div class="bt-hero-row">'+
+    '<div class="bt-search"><input id="btQ" type="search" autocomplete="off" placeholder="'+e(L==='ar'?'دوّر على مادة أو ملف…':'Search a subject or a file…')+'" aria-label="'+e(t('search'))+'" onkeydown="if(event.key===\'Enter\'){heroSearch(this.value)}"><span class="bt-qn" id="btQN"></span><button type="button" class="bt-btn sm" onclick="heroSearch(document.getElementById(\'btQ\').value)" aria-label="'+e(t('search'))+'">'+SIC+'</button></div>'+
+    '<div class="bt-rescue">'+btRescue()+'</div>'+
+   '</div>'+
+  '</section>'+
+  '<div class="bt-grid">'+
+   '<section class="bt-card bt-subj"><div class="bt-h"><h2>'+e(t('subjects'))+'</h2><span class="bt-tag">'+btD(st.s)+'</span></div><div class="bt-tiles" id="btTiles">'+btTiles()+'</div><p class="bt-none" id="btNone">'+(L==='ar'?'مفيش مادة بالاسم ده.':'No subject by that name.')+'</p></section>'+
+   btExamCard()+btFactCard()+btToolsCard()+
+  '</div>'+
+  btFoot()+'</div>'}
+function btTick(){
+ var el=document.getElementById('btCd');if(!el||!window.__btAt)return;
+ var d=window.__btAt-Date.now();if(d<0)d=0;
+ var s=Math.floor(d/1000),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+ [].forEach.call(el.querySelectorAll('b'),function(b,i){b.textContent=btD(v[i])})}
 function armHome(){
- var box=document.getElementById('fsSubj'),pv=document.getElementById('fsPrev');
- if(!box||!pv)return;
- function act(row){
-  var i=+row.getAttribute('data-i'),s=C.subjects[i];if(!s)return;
-  [].forEach.call(box.querySelectorAll('.fs-row'),function(r){r.classList.toggle('on',r===row)});
-  pv.innerHTML=fsPrev(s,i);
-  var n=document.getElementById('fsPrevN');if(n)n.textContent=fsD(i+1)}
- if(box.__bound)return;
- box.__bound=1;
- box.addEventListener('pointerover',function(ev){var r=ev.target&&ev.target.closest?ev.target.closest('.fs-row'):null;if(r)act(r)});
- box.addEventListener('focusin',function(ev){var r=ev.target&&ev.target.closest?ev.target.closest('.fs-row'):null;if(r)act(r)});
-}
+ var q=document.getElementById('btQ'),tiles=document.getElementById('btTiles'),qn=document.getElementById('btQN'),none=document.getElementById('btNone');
+ if(q&&tiles&&!q.__b){q.__b=1;q.addEventListener('input',function(){
+  var v=anorm(q.value),n=0;
+  [].forEach.call(tiles.querySelectorAll('.bt-tile'),function(a){
+   var ok=!v||(a.getAttribute('data-n')||'').indexOf(v)>-1;a.style.display=ok?'':'none';if(ok)n++});
+  if(qn){qn.textContent=btD(n);qn.className='bt-qn'+(v?' on':'')}if(none)none.style.display=n?'none':'block'})}
+ var fb=document.getElementById('btFactBtn');
+ if(fb&&!fb.__b){fb.__b=1;fb.addEventListener('click',function(){
+  var i=btFactIx()+1;try{localStorage.setItem('mojez-fact',i)}catch(e){}
+  var box=document.getElementById('btFactBox');if(box)box.innerHTML=btFactAt(i)})}
+ var side=document.querySelector('.hd-side');
+ if(side&&!side.querySelector('.bt-name')){var nb=document.createElement('button');nb.type='button';nb.className='bt-name';
+  nb.textContent=visitorName()||(L==='ar'?'الاسم':'Name');nb.onclick=function(){askName(1)};side.appendChild(nb)}
+ var up=btUpcoming();window.__btAt=up.length?up[0].at:0;
+ if(window.__btTimer){clearInterval(window.__btTimer);window.__btTimer=null}
+ btTick();window.__btTimer=setInterval(btTick,1000)}
 window.armHome=armHome;
 function subjcard(s,i){
  var n=countFiles(s);
@@ -976,6 +1009,8 @@ function route(keep){
  document.body.classList.toggle('on-timer',r==='timer');
  document.body.classList.toggle('on-home',homeShown);
  document.documentElement.classList.toggle('on-home',homeShown);
+ if(!homeShown){if(window.__btTimer){clearInterval(window.__btTimer);window.__btTimer=null}var _nb=document.querySelector('.bt-name');if(_nb)_nb.parentNode.removeChild(_nb)}
+ if(r==='s'&&h[1]){try{localStorage.setItem('mojez-last',decodeURIComponent(h[1]))}catch(x){}}
  document.body.classList.toggle('on-contact',r==='contact');
  var act=r==='s'?'subjects':r;
  [].forEach.call(document.querySelectorAll('[data-r]'),function(a){a.classList.toggle('on',a.getAttribute('data-r')===act)});
