@@ -159,11 +159,79 @@
           "e": "Complete anatomy dissections"
         }
       ],
-      "lectures": [],
+      "lectures": [
+        {
+          "title": "المحاضرة الأولى",
+          "e": "Lecture 1",
+          "files": [
+            {
+              "name": "lecture 1 1st year 1st term.pdf",
+              "type": "pdf",
+              "path": "files/anatomy/lecture/01-lecture_1_1st_year_1st_term.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة الثانية",
+          "e": "Lecture 2",
+          "files": [
+            {
+              "name": "lecture 2 osteology.pdf",
+              "type": "pdf",
+              "path": "files/anatomy/lecture/02-lecture_2_osteology.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة الثالثة",
+          "e": "Lecture 3",
+          "files": [
+            {
+              "name": "lecture 3 arthrology.pdf",
+              "type": "pdf",
+              "path": "files/anatomy/lecture/03-lecture_3_arthrology.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة الرابعة",
+          "e": "Lecture 4",
+          "files": [
+            {
+              "name": "lecture 4 Myology.pdf",
+              "type": "pdf",
+              "path": "files/anatomy/lecture/04-lecture_4_Myology.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة الخامسة",
+          "e": "Lecture 5",
+          "files": [
+            {
+              "name": "urgenital system.pdf",
+              "type": "pdf",
+              "path": "files/anatomy/lecture/05-urgenital_system.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة السادسة",
+          "e": "Lecture 6",
+          "files": [
+            {
+              "name": "heart.pdf",
+              "type": "pdf",
+              "path": "files/anatomy/lecture/06-heart.pdf"
+            }
+          ]
+        }
+      ],
       "sections": [],
       "banks": [
         {
-          "title": "MCQ",
+          "title": "الأناتومي العامة",
+          "e": "General anatomy",
           "files": [
             {
               "name": "General anatomy MCQ .docx",
@@ -171,8 +239,29 @@
               "path": "files/anatomy/bank/01-General_anatomy_MCQ_.docx",
               "url": "https://mojez.odoo.com/web/content/996?unique=fa425afcc37b77e29a6e4b1be1cbeb6e068916fe&download=true"
             }
-          ],
-          "e": "MCQ"
+          ]
+        },
+        {
+          "title": "القلب والأوعية",
+          "e": "Cardiovascular",
+          "files": [
+            {
+              "name": "cardiovascular QB.docx",
+              "type": "docx",
+              "path": "files/anatomy/bank/02-cardiovascular_QB.docx"
+            }
+          ]
+        },
+        {
+          "title": "المفاصل والجهاز البولي التناسلي",
+          "e": "Joints & urogenital system",
+          "files": [
+            {
+              "name": "joints  & urogenital system MCQ.docx",
+              "type": "docx",
+              "path": "files/anatomy/bank/03-joints_urogenital_MCQ.docx"
+            }
+          ]
         }
       ]
     },
@@ -259,7 +348,63 @@
       ],
       "lectures": [],
       "sections": [],
-      "banks": []
+      "banks": [
+        {
+          "title": "سيتولوجي",
+          "e": "Cytology",
+          "files": [
+            {
+              "name": "MCQs bank  Cytology Nat. USC 1 .pdf",
+              "type": "pdf",
+              "path": "files/histology/bank/01-MCQs_bank_Cytology_Nat_USC_1.pdf"
+            }
+          ]
+        },
+        {
+          "title": "الأنسجة الطلائية",
+          "e": "Epithelial tissue",
+          "files": [
+            {
+              "name": "MCQs bank  Epithelium tissue 2.pdf",
+              "type": "pdf",
+              "path": "files/histology/bank/02-MCQs_bank_Epithelium_tissue_2.pdf"
+            }
+          ]
+        },
+        {
+          "title": "النسيج الضام",
+          "e": "Connective tissue",
+          "files": [
+            {
+              "name": "Q-bank connective tissue 4 .pdf",
+              "type": "pdf",
+              "path": "files/histology/bank/03-Q-bank_connective_tissue_4.pdf"
+            }
+          ]
+        },
+        {
+          "title": "القلب والأوعية",
+          "e": "Cardiovascular",
+          "files": [
+            {
+              "name": "Question Bank of Cardio 5 .pdf",
+              "type": "pdf",
+              "path": "files/histology/bank/04-Question_Bank_of_Cardio_5.pdf"
+            }
+          ]
+        },
+        {
+          "title": "العضلات والدم",
+          "e": "Muscles & blood",
+          "files": [
+            {
+              "name": "Muscle and Blood Quest Bank 6 .pdf",
+              "type": "pdf",
+              "path": "files/histology/bank/05-Muscle_and_Blood_Quest_Bank_6.pdf"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "biology",
@@ -407,7 +552,85 @@
           ]
         }
       ],
-      "lectures": [],
+      "lectures": [
+        {
+          "title": "المحاضرة الأولى",
+          "e": "Lecture 1",
+          "files": [
+            {
+              "name": "1.pdf",
+              "type": "pdf",
+              "path": "files/biophysics/lecture/01-1.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة الثانية",
+          "e": "Lecture 2",
+          "files": [
+            {
+              "name": "2.pdf",
+              "type": "pdf",
+              "path": "files/biophysics/lecture/02-2.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة الثالثة",
+          "e": "Lecture 3",
+          "files": [
+            {
+              "name": "Laser_DrSaeid.pdf",
+              "type": "pdf",
+              "path": "files/biophysics/lecture/03-Laser_DrSaeid.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة الرابعة",
+          "e": "Lecture 4",
+          "files": [
+            {
+              "name": "What is Radiation.pdf",
+              "type": "pdf",
+              "path": "files/biophysics/lecture/04-What_is_Radiation.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة الخامسة",
+          "e": "Lecture 5",
+          "files": [
+            {
+              "name": "Sound, Ultrasound, and medical applications.pdf",
+              "type": "pdf",
+              "path": "files/biophysics/lecture/05-Sound_Ultrasound_and_medical_applications.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة السادسة",
+          "e": "Lecture 6",
+          "files": [
+            {
+              "name": "Bioelectricity_part 2.pdf",
+              "type": "pdf",
+              "path": "files/biophysics/lecture/06-Bioelectricity_part_2.pdf"
+            }
+          ]
+        },
+        {
+          "title": "المحاضرة السابعة",
+          "e": "Lecture 7",
+          "files": [
+            {
+              "name": "Bioelectric Phenomena.pdf",
+              "type": "pdf",
+              "path": "files/biophysics/lecture/07-Bioelectric_Phenomena.pdf"
+            }
+          ]
+        }
+      ],
       "sections": [],
       "banks": []
     },
