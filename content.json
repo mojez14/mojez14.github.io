@@ -632,7 +632,41 @@
         }
       ],
       "sections": [],
-      "banks": []
+      "banks": [
+        {
+          "title": "ميدتيرم",
+          "e": "Midterm",
+          "files": [
+            {
+              "name": "Q-Bank Midterm 1 .pdf",
+              "type": "pdf",
+              "path": "files/biophysics/bank/01-Q-Bank_Midterm_1.pdf"
+            }
+          ]
+        },
+        {
+          "title": "الحرارة",
+          "e": "Heat",
+          "files": [
+            {
+              "name": "Heat_Question_Bank 2 .pdf",
+              "type": "pdf",
+              "path": "files/biophysics/bank/02-Heat_Question_Bank_2.pdf"
+            }
+          ]
+        },
+        {
+          "title": "امتحانات",
+          "e": "Exams",
+          "files": [
+            {
+              "name": "Biophysics for Veterinary Medicine – Exam QB 3.pdf",
+              "type": "pdf",
+              "path": "files/biophysics/bank/03-Biophysics_Exam_QB_3.pdf"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "general-chemistry",
