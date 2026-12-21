@@ -63,7 +63,7 @@ function accUI(){var st=$('rmAccSt');if(!st)return;var c=accGet(),m=Math.max(1,M
   :accWhy==='expired'?T('وقت الكود خلص. محتاج كود جديد من صاحب الموقع.','This code ran out of time. You need a new code from the site owner.')
   :accWhy==='locked'?T('الغرفة مقفولة. محتاجة كود من صاحب الموقع.','This room is locked. It needs a code from the site owner.')
   :c?T('الكود غلط أو ملغي. المكالمة محتاجة كود من صاحب الموقع.','Wrong or cancelled code. Calls need a code from the site owner.'):T('الغرفة مقفولة. محتاجة كود من صاحب الموقع.','This room is locked. It needs a code from the site owner.');
- st.style.color=accOk?'#1F7A5C':''}
+ st.style.color=accOk?'var(--ink,#141414)':''}
 function roomCode(){return String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
 function accCheck(cb){var c=accGet(),RC=roomCode();accOk=false;accWhy='';
  function done(){accUI();if(cb)cb(accOk)}
@@ -621,41 +621,42 @@ function micResume(){
 function style(){
  if($('rmStyle'))return;var s=document.createElement('style');s.id='rmStyle';s.textContent=
  '#rmOv{position:fixed;inset:0;z-index:8100;display:flex;align-items:flex-end;justify-content:center}#rmOv[hidden]{display:none}'+
- '#rmScrim{position:absolute;inset:0;background:rgba(9,32,30,.34)}'+
- '#rmSheet{position:relative;width:100%;max-width:520px;max-height:78vh;overflow-y:auto;background:var(--card,#F2E5C3);color:var(--ink,#173B36);border-radius:22px 22px 0 0;box-shadow:0 -14px 40px rgba(6,32,30,.34);padding:0 0 calc(14px + env(safe-area-inset-bottom,0px));animation:rmUp .22s ease}'+
+ '#rmScrim{position:absolute;inset:0;background:rgba(20,20,20,.34)}'+
+ '#rmSheet{position:relative;width:100%;max-width:520px;max-height:78vh;overflow-y:auto;background:var(--card,var(--card,#FFFFFF));color:var(--ink,var(--ink,#141414));border-radius:0 0;box-shadow:0 -8px 24px rgba(20,20,20,.12);padding:0 0 calc(14px + env(safe-area-inset-bottom,0px));animation:rmUp .22s ease}'+
  '@keyframes rmUp{from{transform:translateY(14px);opacity:.4}to{transform:none;opacity:1}}'+
- '#rmHead{position:sticky;top:0;z-index:3;background:var(--card,#F2E5C3);display:flex;align-items:center;gap:10px;padding:12px 14px 8px;border-bottom:1px solid rgba(23,59,54,.14);border-radius:22px 22px 0 0}#rmHead b{font-weight:1000;font-size:16px}'+
- '#rmX{margin-inline-start:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(23,59,54,.24);background:var(--card2,#F6EDD5);color:inherit;font:900 1.15rem Cairo,sans-serif;line-height:1;padding:0;cursor:pointer}'+
+ '#rmHead{position:sticky;top:0;z-index:3;background:var(--card,var(--card,#FFFFFF));display:flex;align-items:center;gap:10px;padding:12px 14px 8px;border-bottom:1px solid rgba(20,20,20,.14);border-radius:0 0}#rmHead b{font-weight:1000;font-size:16px}'+
+ '#rmX{margin-inline-start:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(20,20,20,.24);background:var(--card2,var(--card2,#F5F4F0));color:inherit;font:900 1.15rem Cairo,sans-serif;line-height:1;padding:0;cursor:pointer}'+
  '#rmBody{display:flex;flex-direction:column;gap:8px;padding:12px 14px 0}'+
  '#rmIdle,#rmLive{display:flex;flex-direction:column;gap:8px}#rmIdle[hidden],#rmLive[hidden]{display:none}'+
  '.rm-p{font-size:.78rem;opacity:.72;margin:0}'+
- '.rm-b{min-height:44px;border:0;border-radius:12px;background:#173B36;color:#F2E5C3;font:800 .88rem Cairo,sans-serif;padding:0 14px}.rm-b:active{transform:scale(.98)}'+
- '.rm-b.alt{background:var(--card2,#F6EDD5);color:var(--ink,#173B36);border:1px solid rgba(23,59,54,.2)}'+
- '.rm-join{display:flex;gap:8px}.rm-join input{flex:1;min-width:0;min-height:44px;border:1px solid rgba(23,59,54,.28);border-radius:12px;padding:0 12px;background:var(--card2,#F6EDD5);color:var(--ink,#173B36);font:900 1.05rem Cairo,system-ui,sans-serif;letter-spacing:.2em;text-align:center;text-transform:uppercase;direction:ltr}'+
+ '.rm-b{min-height:44px;border:0;border-radius:0;background:var(--ink,#141414);color:var(--card,#FFFFFF);font:800 .88rem Cairo,sans-serif;padding:0 14px}.rm-b:active{transform:scale(.98)}'+
+ '.rm-b.alt{background:var(--card2,var(--card2,#F5F4F0));color:var(--ink,var(--ink,#141414));border:1px solid rgba(20,20,20,.2)}'+
+ '.rm-join{display:flex;gap:8px}.rm-join input{flex:1;min-width:0;min-height:44px;border:1px solid rgba(20,20,20,.28);border-radius:0;padding:0 12px;background:var(--card2,var(--card2,#F5F4F0));color:var(--ink,var(--ink,#141414));font:900 1.05rem Cairo,system-ui,sans-serif;letter-spacing:.2em;text-align:center;text-transform:uppercase;direction:ltr}'+
  '.rm-join input::placeholder{letter-spacing:0;font:600 .8rem Cairo,sans-serif;text-transform:none;opacity:.6}'+
- '.rm-msg{margin:0;padding:8px 10px;border-radius:10px;background:var(--card2,#F6EDD5);font:700 .78rem Cairo,sans-serif}.rm-msg.bad{background:#F6E0D6;color:#7a3a2a}.rm-msg[hidden]{display:none}'+
- '.rm-srv{display:flex;align-items:center;gap:7px;background:none;border:0;padding:2px 0;text-align:start;color:inherit;font:700 .72rem Cairo,sans-serif;opacity:.7}.rm-srv[hidden]{display:none}.rm-srv i{width:7px;height:7px;border-radius:50%;background:#6E9A5F;flex:none}.rm-srv.bad{opacity:1;color:#7a3a2a}.rm-srv.bad i{background:#B4553F}.rm-srv.wait i{background:#C79A3E}'+
+ '.rm-msg{margin:0;padding:8px 10px;border-radius:0;background:var(--card2,var(--card2,#F5F4F0));font:700 .78rem Cairo,sans-serif}.rm-msg.bad{background:var(--card2,#F5F4F0);color:var(--ink,#141414)}.rm-msg[hidden]{display:none}'+
+ '.rm-srv{display:flex;align-items:center;gap:7px;background:none;border:0;padding:2px 0;text-align:start;color:inherit;font:700 .72rem Cairo,sans-serif;opacity:.7}.rm-srv[hidden]{display:none}.rm-srv i{width:7px;height:7px;border-radius:50%;background:var(--ink,#141414);flex:none}.rm-srv.bad{opacity:1;color:var(--ink,#141414)}.rm-srv.bad i{background:var(--ink,#141414)}.rm-srv.wait i{background:var(--mut,#5C5C57)}'+
  '.rm-code{display:flex;align-items:center;justify-content:space-between;gap:8px}.rm-code b{font-family:Cairo,system-ui,sans-serif;font-weight:900;font-size:1.18rem;letter-spacing:.12em;direction:ltr;unicode-bidi:isolate;user-select:all}'+
- '.rm-stat{font:700 .78rem Cairo,sans-serif;opacity:.85}.rm-stat.ok{color:#2f6b3a;opacity:1}.rm-stat.bad{color:#9a4a32;opacity:1}'+
+ '.rm-stat{font:700 .78rem Cairo,sans-serif;opacity:.85}.rm-stat.ok{color:var(--ink,#141414);opacity:1}.rm-stat.bad{color:var(--ink,#141414);opacity:1}'+
  '.rm-hint{font-size:.76rem;opacity:.6;margin:0}'+
  '#rmReqs{display:flex;flex-direction:column;gap:6px}'+
- '.rm-req{display:flex;align-items:center;gap:8px;background:var(--card2,#F6EDD5);border-radius:12px;padding:8px 10px;font-size:.8rem}.rm-req b{font-size:.74rem;opacity:.75}.rm-req span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}'+
- '.rm-ok{border:0;border-radius:9px;background:#173B36;color:#F2E5C3;font:800 .76rem Cairo,sans-serif;padding:7px 12px}.rm-no{border:0;border-radius:9px;background:rgba(23,59,54,.1);color:var(--ink,#173B36);font:900 .95rem Cairo,sans-serif;padding:5px 11px}'+
+ '.rm-req{display:flex;align-items:center;gap:8px;background:var(--card2,var(--card2,#F5F4F0));border-radius:0;padding:8px 10px;font-size:.8rem}.rm-req b{font-size:.74rem;opacity:.75}.rm-req span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}'+
+ '.rm-ok{border:0;border-radius:0;background:var(--ink,#141414);color:var(--card,#FFFFFF);font:800 .76rem Cairo,sans-serif;padding:7px 12px}.rm-no{border:0;border-radius:0;background:rgba(20,20,20,.1);color:var(--ink,var(--ink,#141414));font:900 .95rem Cairo,sans-serif;padding:5px 11px}'+
  '.rm-pick{text-align:start;font-weight:700;min-height:42px}'+
- '.rm-b.live{background:#2f6b3a;color:#fff}.rm-mo{background:transparent;border:0;color:var(--ink,#173B36);opacity:.7;font:700 .78rem Cairo,sans-serif;min-height:34px;text-decoration:underline}.rm-mo[hidden]{display:none}'+
+ '.rm-b.live{background:var(--ink,#141414);color:#fff}.rm-mo{background:transparent;border:0;color:var(--ink,var(--ink,#141414));opacity:.7;font:700 .78rem Cairo,sans-serif;min-height:34px;text-decoration:underline}.rm-mo[hidden]{display:none}'+
  '#rmChat{display:flex;flex-direction:column;gap:6px}'+
  '#rmChatList{display:flex;flex-direction:column;gap:5px;max-height:146px;overflow-y:auto;-webkit-overflow-scrolling:touch}'+
  '#rmChatList:empty{display:none}'+
- '.rm-sw{display:flex;flex-wrap:wrap;gap:6px}.rm-sw button{min-height:34px;border-radius:999px;border:1px solid rgba(23,59,54,.22);background:var(--card2,#F6EDD5);color:var(--ink,#173B36);font:800 .74rem Cairo,sans-serif;padding:0 11px}.rm-sw button.off{opacity:.45;text-decoration:line-through}'+
- '.rm-img{display:block;max-width:190px;max-height:190px;border-radius:10px;margin-top:4px;object-fit:cover}'+
- '.rm-play{margin-inline-start:8px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(23,59,54,.25);background:var(--card2,#F6EDD5);color:var(--ink,#173B36);font:900 .7rem Cairo,sans-serif;padding:0}'+
- '.rm-cl{align-self:flex-start;max-width:84%;background:var(--card2,#F6EDD5);border:1px solid rgba(23,59,54,.12);border-radius:11px;padding:6px 10px;font:700 .8rem Cairo,sans-serif;line-height:1.45;word-break:break-word}'+
+ '.rm-sw{display:flex;flex-wrap:wrap;gap:6px}.rm-sw button{min-height:34px;border-radius:0;border:1px solid rgba(20,20,20,.22);background:var(--card2,var(--card2,#F5F4F0));color:var(--ink,var(--ink,#141414));font:800 .74rem Cairo,sans-serif;padding:0 11px}.rm-sw button.off{opacity:.45;text-decoration:line-through}'+
+ '.rm-img{display:block;max-width:190px;max-height:190px;border-radius:0;margin-top:4px;object-fit:cover}'+
+ '.rm-play{margin-inline-start:8px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(20,20,20,.25);background:var(--card2,var(--card2,#F5F4F0));color:var(--ink,var(--ink,#141414));font:900 .7rem Cairo,sans-serif;padding:0}'+
+ '.rm-cl{align-self:flex-start;max-width:84%;background:var(--card2,var(--card2,#F5F4F0));border:1px solid rgba(20,20,20,.12);border-radius:0;padding:6px 10px;font:700 .8rem Cairo,sans-serif;line-height:1.45;word-break:break-word}'+
  '.rm-cl b{display:block;font:800 .62rem Cairo,sans-serif;opacity:.6;margin-bottom:1px}'+
- '.rm-cl.me{align-self:flex-end;background:#173B36;color:#F2E5C3;border-color:var(--ink,#173B36)}'+
+ '.rm-cl.me{align-self:flex-end;background:var(--ink,#141414);color:var(--card,#FFFFFF);border-color:var(--ink,var(--ink,#141414))}'+
  '.rm-chat-in{display:flex;gap:6px}'+
- '#rmChatIn{flex:1;min-width:0;min-height:42px;border:1px solid rgba(23,59,54,.24);border-radius:11px;padding:0 10px;background:var(--card2,#F6EDD5);color:var(--ink,#173B36);font:700 .84rem Cairo,sans-serif}'+
+ '#rmChatIn{flex:1;min-width:0;min-height:42px;border:1px solid rgba(20,20,20,.24);border-radius:0;padding:0 10px;background:var(--card2,var(--card2,#F5F4F0));color:var(--ink,var(--ink,#141414));font:700 .84rem Cairo,sans-serif}'+
  '#rmChatIn::placeholder{font-weight:600;opacity:.55}'+
- '#rmChatSend{min-height:42px;padding:0 16px}';
+ '#rmChatSend{min-height:42px;padding:0 16px}'+
+ '#rmSheet{border:1px solid var(--line,#E4E1D8)}';
  document.head.appendChild(s)}
 
 function build(){
@@ -668,7 +669,7 @@ function build(){
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
  '<div id="rmType" class="rm-hint"></div><div id="rmSw" hidden><div class="rm-sw" id="rmSwRow"></div></div><div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
  '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
- '<div class="rm-join" style="margin-top:2px"><input id="rmAcc" maxlength="9" placeholder="'+T('كود من صاحب الموقع','Code from the site owner')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmAccBtn" class="rm-b alt">'+T('اتأكد','Check')+'</button></div><p id="rmAccSt" class="rm-hint"></p><p id="rmNet" class="rm-hint" style="display:none;color:#A33B2B;font-weight:800"></p>'+
+ '<div class="rm-join" style="margin-top:2px"><input id="rmAcc" maxlength="9" placeholder="'+T('كود من صاحب الموقع','Code from the site owner')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmAccBtn" class="rm-b alt">'+T('اتأكد','Check')+'</button></div><p id="rmAccSt" class="rm-hint"></p><p id="rmNet" class="rm-hint" style="display:none;color:var(--ink,#141414);font-weight:800"></p>'+
  '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmRec" class="rm-b alt">🎤 '+T('سجل رسالة','Record a message')+'</button><button type="button" id="rmImg" class="rm-b alt">🖼 '+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden><button type="button" id="rmHear" class="rm-b" hidden>🔊 '+T('اسمع التاني','Hear the other phone')+'</button><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
  '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div></div>'+
   '<button type="button" id="rmNotif" class="rm-mo" hidden></button>'+
