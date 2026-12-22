@@ -121,6 +121,7 @@
   /* ---- shell ------------------------------------------------------------ */
   var NAV = [
     { href: '#/', key: 'home' },
+    { href: '#/subjects', key: 'subjects' },
     { href: '#/calendar', key: 'calendarTitle' },
     { href: '#/about', key: 'about' }
   ];
@@ -220,14 +221,10 @@
       '<section class="hero"><div class="hero__body">' +
       '<h1 class="hero__title">' + e(hello) + '</h1>' +
       '<p class="lead">' + e(L === 'ar' ? ((C.site && C.site.tagline) || '') : 'For first-year students at NUSC.') + '</p>' +
-      '<div class="hero__actions"><a class="btn hero__cta" href="#/subjects" data-jump="subjects" aria-controls="subjects">' + e(L === 'ar' ? 'إلى المواد' : 'To subjects') + AR + '</a></div>' +
+      '<div class="hero__actions"><a class="btn hero__cta" href="#/subjects">' + e(L === 'ar' ? 'إلى المواد' : 'To subjects') + AR + '</a></div>' +
       '</div><span class="hero__art">' + heroArt() + '</span></section>' +
       statsRow(total, files) +
-      '</div>' +
-      '<section class="section home-subjects" id="subjects">' +
-      '<div class="subjects__head"><h2 class="about__title">' + e(t('subjects')) + '</h2>' +
-      '<span class="subjects__count">' + String(total).padStart(2, '0') + ' · ' + itemsLabel(files) + '</span></div>' +
-      '<div class="cells">' + subjectCells() + '</div></section>';
+      '</div>';
   }
   function statsRow(total, files) {
     var ic = {
@@ -240,7 +237,7 @@
       '<span class="stat__top"><span class="stat__icon">' + ic.files + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
       '<b class="stat__n">' + files + '</b>' +
       '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'ملف وملخص وخريطة واختبار' : (files === 1 ? 'file, summary, map and quiz' : 'files, summaries, maps and quizzes')) + '</span></span>' +
-      '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، كلها مفتوحة من قائمة المواد اللي تحت.' : 'on the site, all open from the list below.') + '</span></a>' +
+      '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، كلها مفتوحة من صفحة المواد.' : 'on the site, all open from the subjects page.') + '</span></a>' +
       '<a class="stat stat--go" href="#/doctors">' +
       '<span class="stat__top"><span class="stat__icon">' + ic.guide + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
       '<b class="stat__n">' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</b>' +
