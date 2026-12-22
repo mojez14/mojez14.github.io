@@ -431,7 +431,7 @@
     if (next) {
       var d = daysFrom(next.date);
       var when = d === 0 ? 'Today' : (d === 1 ? 'Tomorrow' : 'In ' + d + ' days');
-      notice = '<div class="paper">' +
+      notice = '<div class="paper paper--grid">' +
         '<svg class="paper__clip" viewBox="0 0 34 62" aria-hidden="true"><path d="M13 5v39a9 9 0 0 0 18 0V13a5.5 5.5 0 0 0-11 0v34"/></svg>' +
         '<span class="paper__no">Next exam · ' + e(next.time || 'date to confirm') + '</span>' +
         '<p class="paper__name">' + e(L === 'ar' ? next.title : (next.title_en || next.title)) + '</p>' +
