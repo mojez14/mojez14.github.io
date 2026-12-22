@@ -1,0 +1,174 @@
+/* ---- radio: the stations, and a player for one person ---------------------
+   Same stations the room uses, but this block needs no room, no code and no
+   server: it streams straight from the publisher. The episode list is the
+   show's own podcast feed; no audio is copied into the site.
+   ------------------------------------------------------------------------ */
+(function () {
+  if (window.MOJ_RADIO) return;   /* loaded once: the page and the room share it */
+var KFS=[
+ {t:"راضيو كفر الشيخ الحبيبة - الحلقة الأولي",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45639724/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F6bc22b80-17fe-778e-8ed8-38728cacb426.mp3',d:480},
+ {t:"راضيو كفر الشيخ الحبيبة - الحلقة الثالثة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45640415/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F1e01fec4-6ee8-94a9-cde6-e311b4d56c25.mp3',d:1250},
+ {t:"راضيو كفر الشيخ الحبيبة - الحلقة الرابعة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45640558/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F3dd841b5-c7c3-7959-6d39-34e6485aa789.mp3',d:1120},
+ {t:"راضيو كفر الشيخ الحبيبة- الحلقة الخامسة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45640675/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2Fa3ba4a6d-2beb-36d0-7145-aa58f2692871.mp3',d:805},
+ {t:"راضيو كفر الشيخ الحبيبة - الحلقة السادسة (حلقة خاصة)",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45640830/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2Ffa011037-f95d-c773-fddc-530d90b56525.mp3',d:963},
+ {t:"راضيو كفر الشيخ الحبيبة - حلقة العيد",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45641054/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F91034a2e-618f-11ed-5b5b-0161641916a5.mp3',d:1911},
+ {t:"راضيو كفر الشيخ الحبيبة - حلقة شمّ النسيم",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45641366/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2Fb88fedeb-da38-38dc-edbe-61bcece6dc38.mp3',d:1435},
+ {t:"راضيو كفر الشيخ الحبيبة -- اللحمة في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45641787/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2Fe788c864-36ca-bfff-bfc7-b22d784a3455.mp3',d:1588},
+ {t:"راضيو كفر الشيخ الحبيبة - الصيام في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45642025/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F50c965c7-0e3e-0ce1-b6fd-edbcc5db661d.mp3',d:1980},
+ {t:"راضيو كفر الشيخ الحبيبة - حلقة التكنولوجيا في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45642845/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F7c8c79c0-4bc6-4d4b-4b7f-0841a6b2b205.mp3',d:1455},
+ {t:"راضيو كفر الشيخ الحبيبة - حلقة التجاوزات في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45643031/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2Fae6ad6f3-b962-bbe5-7df8-170c6cffa060.mp3',d:1439},
+ {t:"راضيو كفر الشيخ الحبيبة - حلقة عبكويم",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39909263/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F0fcef3d2-2acb-3aa3-c486-698b947a7534.mp3',d:1908},
+ {t:"راضيو كفر الشيخ الحبيبة - الثامنة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39910118/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2Fd2d3554f-ce83-defe-b25d-0acba2dddf18.mp3',d:1730},
+ {t:"راضيو كفر الشيخ الحبيبة - التاسعة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39910394/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F74f0c300-0b5a-b840-7dad-446cdcb9123d.mp3',d:1219},
+ {t:"كفر الشيخ الحبيبة - خطوط حمراء",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39910562/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F216960327-44100-2-a2806099df84b.m4a',d:1433},
+ {t:"كفر الشيخ الحبيبة - حلقة شمّ النسيم",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39910838/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F216961615-44100-2-e78c717dcf1f9.m4a',d:1435},
+ {t:"كفر الشيخ الحبيبة - التفاهم في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39911101/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F216962851-44100-2-d586de894efb7.m4a',d:1741},
+ {t:"كفر الشيخ الحبيبة - الصبر في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39911436/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F216964244-44100-2-95b0a1bf1d77e.m4a',d:1294},
+ {t:"كفر الشيخ الحبيبة - علي فين",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39911863/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F216965596-44100-2-17da3cdca1d0d.m4a',d:2653},
+ {t:"كفر الشيخ الحبيبة - الثانية",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557079/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240254991-44100-2-ea5b9556622ab.m4a',d:786},
+ {t:"كفر الشيخ الحبيبة - التكنولوچيا في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557194/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240255540-44100-2-042a050891127.m4a',d:1455},
+ {t:"كفر الشيخ الحبيبة - السعودية في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557359/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240255796-44100-2-c2769b762ff5f.m4a',d:3087},
+ {t:"كفر الشيخ الحبيبة - على مين",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557470/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240256179-44100-2-d7c40c7247cb.m4a',d:3221},
+ {t:"راديو كفر الشيخ الحبيبة - المستقبل في الحب الحلقة المرسحية",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557896/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240256991-44100-2-37199ab18e4f8.m4a',d:5693}
+];
+
+  var STATIONS = [
+    { id: 'quran', name: 'Quran Radio', ar: '\u0625\u0630\u0627\u0639\u0629 \u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064a\u0645', url: 'https://stream.radiojar.com/8s5u5tpdtwzuv' },
+    { id: 'kfs', name: 'Radio Kafr El-Sheikh', ar: '\u0643\u0641\u0631 \u0627\u0644\u0634\u064a\u062e \u0627\u0644\u062d\u0628\u064a\u0628\u0629', list: KFS }
+  ];
+
+  var A = null, cur = { kind: '', i: -1 }, root = null;
+
+  function audio() {
+    if (A) return A;
+    A = new Audio();
+    A.preload = 'metadata';
+    A.setAttribute('playsinline', '');
+    A.addEventListener('timeupdate', paint);
+    A.addEventListener('ended', function () {
+      if (cur.kind === 'kfs') playEpisode(cur.i + 1);
+    });
+    return A;
+  }
+  function fmt(s) { s = Math.max(0, Math.round(s || 0)); var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
+  function station(id) { for (var i = 0; i < STATIONS.length; i++) if (STATIONS[i].id === id) return STATIONS[i]; return null; }
+  function episodeTitle() { var st = station('kfs'); return st && st.list[cur.i] ? st.list[cur.i].t : ''; }
+
+  function playStation(id) {
+    var st = station(id); if (!st) return;
+    var a = audio();
+    if (st.list) { playEpisode(cur.kind === 'kfs' && cur.i >= 0 ? cur.i : 0); return; }
+    cur = { kind: id, i: -1 };
+    a.src = st.url;
+    var p = a.play(); if (p && p.catch) p.catch(blocked);
+    paint();
+  }
+  function playEpisode(i) {
+    var st = station('kfs'); if (!st || !st.list[i]) return;
+    var a = audio();
+    cur = { kind: 'kfs', i: i };
+    if (a.getAttribute('data-u') !== st.list[i].u) { a.setAttribute('data-u', st.list[i].u); a.src = st.list[i].u; }
+    var p = a.play(); if (p && p.catch) p.catch(blocked);
+    paint(); fire();
+  }
+  function blocked() { var h = root && root.querySelector('#ra-hint'); if (h) h.textContent = 'Tap play to listen'; }
+  function toggle() {
+    var a = audio();
+    if (!cur.kind) { playStation('quran'); return; }
+    if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(blocked); }
+    else a.pause();
+    paint(); fire();
+  }
+  function stop(silent) { if (A) { A.pause(); A.removeAttribute('src'); try { A.load() } catch (e) {} } cur = { kind: '', i: -1 }; if (!silent) fire(); }
+
+  function paint() {
+    if (!root) return;
+    var a = A, on = !!cur.kind, playing = !!(a && !a.paused);
+    var now = document.getElementById('ra-now');
+    if (now) {
+      var t = cur.kind === 'kfs' ? episodeTitle() : (station(cur.kind) ? station(cur.kind).name : '');
+      now.textContent = on ? (t + ' \u00b7 ' + (playing ? 'playing' : 'paused')) : 'Off';
+      now.setAttribute('dir', 'auto');
+    }
+    [].forEach.call(root.querySelectorAll('.ra-st'), function (b) {
+      var sel = b.getAttribute('data-id') === cur.kind;
+      b.classList.toggle('on', sel);
+      b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+    });
+    var pod = root.querySelector('#ra-pod');
+    if (pod) pod.hidden = cur.kind !== 'kfs';
+    if (cur.kind === 'kfs') {
+      var ti = root.querySelector('#ra-title'), tm = root.querySelector('#ra-time'), pb = root.querySelector('#ra-play');
+      var st = station('kfs');
+      if (ti) ti.textContent = episodeTitle();
+      if (tm) tm.textContent = (a && a.currentTime ? fmt(a.currentTime) + ' / ' : '') + fmt(st.list[cur.i] ? st.list[cur.i].d : 0);
+      if (pb) pb.textContent = playing ? 'Pause' : 'Play';
+      [].forEach.call(root.querySelectorAll('.ra-ep'), function (b) { b.classList.toggle('on', +b.getAttribute('data-i') === cur.i); });
+    }
+  }
+
+  function build(el) {
+    root = el;
+    el.innerHTML =
+      '<div class="ra__list" id="ra-stations"></div>' +
+      '<div class="ra__pod" id="ra-pod" hidden>' +
+        '<div class="ra__cur"><bdi id="ra-title" dir="auto"></bdi><span id="ra-time"></span></div>' +
+        '<div class="ra__ctl"><button type="button" id="ra-play" class="ra__btn">Play</button><span class="ra__hint" id="ra-hint"></span></div>' +
+        '<div class="ra__eps" id="ra-eps"></div>' +
+      '</div>';
+    var list = el.querySelector('#ra-stations');
+    STATIONS.forEach(function (st) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ra-st'; b.setAttribute('data-id', st.id); b.setAttribute('dir', 'auto');
+      b.textContent = st.name;
+      b.onclick = function () { if (cur.kind === st.id) { stop(); paint(); } else playStation(st.id); };
+      list.appendChild(b);
+    });
+    var eps = el.querySelector('#ra-eps'), st = station('kfs');
+    st.list.forEach(function (e, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ra-ep'; b.setAttribute('data-i', i);
+      b.innerHTML = '<span class="ra-ep__n">' + (i + 1) + '</span><bdi class="ra-ep__t" dir="auto">' + esc(e.t) + '</bdi><span class="ra-ep__d">' + fmt(e.d) + '</span>';
+      b.onclick = function () { playEpisode(i); };
+      eps.appendChild(b);
+    });
+    el.querySelector('#ra-play').onclick = toggle;
+    paint();
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var changeFn = null, touched = false;
+  function fire() { touched = true; if (changeFn) { try { changeFn(now()) } catch (e) {} } }
+
+  function now() {
+    var a = A;
+    return { kind: cur.kind, i: cur.i, pos: a ? a.currentTime : 0, playing: (a && !a.paused) ? 1 : 0, at: Date.now(), touched: touched ? 1 : 0 };
+  }
+  /* the room hands a state in; only act when it actually differs */
+  function apply(st) {
+    if (!st || !st.touched) return;
+    if (!st.kind) { if (cur.kind) { stop(true); paint(); } return; }
+    var a = audio();
+    var drift = Math.max(0, Math.min(900, (Date.now() - (st.at || Date.now())) / 1000));
+    var target = (st.pos || 0) + (st.playing ? drift : 0);
+    var same = cur.kind === st.kind && (st.kind !== 'kfs' || cur.i === (st.i | 0));
+    if (!same) {
+      if (st.kind === 'kfs') { playEpisode(st.i | 0); }
+      else { playStation(st.kind); }
+      a = audio();
+    }
+    if (st.kind === 'kfs' && Math.abs(a.currentTime - target) > 3 && a.readyState >= 1) { try { a.currentTime = target } catch (e) {} }
+    if (st.playing && a.paused) { var p = a.play(); if (p && p.catch) p.catch(blocked); }
+    if (!st.playing && !a.paused) a.pause();
+    paint();
+  }
+
+  window.MOJ_RADIO = {
+    STATIONS: STATIONS,
+    mount: function (el) { if (!el) return; if (el._built) { root = el; paint(); return; } el._built = 1; build(el); },
+    stop: stop,
+    now: now,
+    apply: apply,
+    onchange: function (f) { changeFn = f; }
+  };
+})();

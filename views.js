@@ -529,6 +529,8 @@
       '<div class="tm__foot"><button type="button" class="tm__nf" id="tm-nf" data-state="off">Remind me when a block ends</button>' +
       '<button type="button" class="tm__room" id="tm-room" data-state="idle" aria-pressed="false"><i class="tm__roomdot" aria-hidden="true"></i>Study room</button></div>' +
       '</section>' +
+      '<section class="tmsec"><div class="tmsec__head"><h2>Radio</h2><span class="tmsec__n" id="ra-now">Off</span></div>' +
+      '<div class="ra" id="tm-radio"></div></section>' +
       '<section class="tmsec"><div class="tmsec__head"><h2>Milestones</h2><span class="tmsec__n" id="tm-work">0 min today</span></div>' +
       '<ul class="tmlist">' + mils + '</ul></section>' +
       '<section class="tmsec"><div class="tmsec__head"><h2>Activity</h2><span class="tmsec__n" id="tm-map-n"></span></div>' +
@@ -541,13 +543,34 @@
      room.js owns the room itself (relay, sync, chat, photos). This page only
      loads it when someone asks for it, hands it the timer, and styles the sheet.
      ---------------------------------------------------------------------- */
+  /* the radio block: one file, no room and no server needed */
+  var RADIO = { loading: false, q: [] };
+  function radioBoot() {
+    var el = document.getElementById('tm-radio');
+    if (!el) return;
+    if (window.MOJ_RADIO) return window.MOJ_RADIO.mount(el);
+    RADIO.q.push(function () { try { window.MOJ_RADIO.mount(el); } catch (x) {} });
+    if (RADIO.loading) return;
+    RADIO.loading = true;
+    var s = document.createElement('script');
+    s.src = 'radio.js';
+    s.onload = function () { RADIO.loading = false; RADIO.q.splice(0).forEach(function (f) { try { f(); } catch (x) {} }); };
+    s.onerror = function () { RADIO.loading = false; };
+    document.head.appendChild(s);
+  }
+  function radioSleep() {
+    /* opening the room sheet or a re-render must not cut the radio */
+    if ((location.hash || '').indexOf('#/timer') === 0) return;
+    try { if (window.MOJ_RADIO) window.MOJ_RADIO.stop(); } catch (x) {}
+  }
+
   var ROOM = { loading: false, q: [], ready: false }, roomIv = null;
   function loadRoom(cb) {
     if (window.MojezRoom) return cb();
     ROOM.q.push(cb);
     if (ROOM.loading) return;
     ROOM.loading = true;
-    var files = ['vendor/mqtt.min.js', 'player.js', 'room.js'];
+    var files = ['radio.js', 'vendor/mqtt.min.js', 'player.js', 'room.js'];
     (function next(i) {
       if (i >= files.length) {
         ROOM.loading = false;
@@ -907,7 +930,7 @@
 
     return {
       mount: function () {
-        load(); dirty = true; bind(); paint(); nfPaint(); arm();
+        load(); dirty = true; bind(); paint(); nfPaint(); arm(); radioBoot();
         if (iv) clearInterval(iv);
         iv = setInterval(tick, 250);
         try {
@@ -917,7 +940,7 @@
         } catch (x) {}
         roomBoot();
       },
-      unmount: function () { if (iv) { clearInterval(iv); iv = null; } roomSleep(); },
+      unmount: function () { if (iv) { clearInterval(iv); iv = null; } roomSleep(); radioSleep(); },
       snapshot: snapshot,
       apply: apply,
       onchange: function (f) { chg = f; },

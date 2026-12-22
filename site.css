@@ -847,3 +847,33 @@ html[dir="ltr"] .arrow{transform:none}
   .paper__name{font-size:21px;margin:8px 0 12px}
   .paper__meta{font-size:10.5px;gap:10px}
 }
+
+/* ---- the radio block on the timer page --------------------------------- */
+.ra{margin-top:4px}
+.ra__list{display:flex;flex-direction:column}
+.ra-st{display:flex;align-items:center;gap:10px;min-height:42px;padding:0;border:0;border-bottom:1px solid var(--rule-soft);background:none;color:var(--ink);font:400 14px/1.5 var(--body);text-align:start;cursor:pointer}
+.ra-st:first-child{border-top:1px solid var(--rule-soft)}
+.ra-st::before{content:"";width:5px;height:5px;border:1px solid var(--muted);border-radius:50%;flex:none}
+.ra-st.on::before{background:var(--ink);border-color:var(--ink)}
+.ra-st.on{font-weight:600}
+.ra__pod{margin-top:14px}
+.ra__cur{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.ra__cur bdi{flex:1 1 auto;min-width:0;display:block;font:400 14px/1.5 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ra__cur span{font:400 11.5px/1.6 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.ra__ctl{display:flex;align-items:center;gap:12px;margin-top:8px}
+.ra__btn{background:none;border:1px solid var(--rule);height:40px;padding:0 20px;font:600 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.ra__btn:hover{border-color:var(--ink)}
+.ra__hint{font:400 11.5px/1.5 var(--body);color:var(--muted)}
+.ra__eps{max-height:170px;overflow-y:auto;margin-top:12px;border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);overscroll-behavior:contain}
+.ra-ep{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:34px;box-sizing:border-box;padding:0;border:0;border-bottom:1px solid var(--rule-soft);background:none;color:var(--ink);text-align:start;cursor:pointer}
+.ra-ep:last-child{border-bottom:0}
+.ra-ep__n{font:400 10.5px/1 var(--mono);color:var(--muted);text-align:end}
+.ra-ep__t{font:400 12.5px/1.35 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+.ra-ep__d{font:400 10.5px/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.ra-ep.on .ra-ep__n,.ra-ep.on .ra-ep__d{color:var(--ink)}
+.ra-ep.on .ra-ep__t{font-weight:600}
+@media (max-width:760px){
+  .ra-st{min-height:40px;font-size:13.5px}
+  .ra__cur bdi{font-size:13px}
+  .ra__eps{max-height:136px}
+}
