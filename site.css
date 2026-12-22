@@ -316,7 +316,7 @@ html[dir="rtl"] .chip{font-size:12px}
 .rowfile__n{font-family:var(--mono);font-size:11px;color:var(--muted)}
 .rowfile__main{min-width:0}
 .rowfile__title{font-size:15.5px;font-weight:500;line-height:1.6}
-.rowfile__doc{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:3px;unicode-bidi:plaintext;overflow-wrap:anywhere;line-height:1.6}
+.rowfile__doc{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:3px;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere;line-height:1.6}
 .rowfile__badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:2px 6px;justify-self:end}
 .rowfile__act{display:grid;place-items:center;width:26px;height:26px;color:var(--muted)}
 .rowfile__act svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
@@ -359,3 +359,15 @@ html[dir="rtl"] .menu__label{letter-spacing:0;text-transform:none;font-size:11px
   html[dir="rtl"] .nav__link{font-size:11px}
   .brand{font-size:14px}
 }
+
+/* phone/tablet: plate and calendar stack, never side by side */
+@media(max-width:980px){
+  .home-top{grid-template-columns:1fr}
+  .home-top>.plate,.home-top>.cal{grid-column:1;grid-row:auto}
+  .home-top>.cal{order:3}
+  .home-top>.plate{order:4}
+}
+
+/* file name sits at the row's start edge in either direction */
+html[dir="rtl"] .rowfile__doc{text-align:right}
+html[dir="ltr"] .rowfile__doc{text-align:left}

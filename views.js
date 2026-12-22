@@ -115,7 +115,7 @@
   }
   function chrome(active) {
     return '<header class="topbar"><div class="topbar__inner">' +
-      '<a class="brand" href="#/">Mojez</a>' +
+      '<a class="brand" href="#/">' + (L === 'ar' ? 'مُوجز' : 'Mojez') + '</a>' +
       '<nav class="nav">' + navLinks(active) + '</nav>' +
       '<div class="tools">' +
       '<div class="menu-wrap">' +
@@ -131,14 +131,14 @@
       '<a class="menu__link" href="#/contact">' + e(t('contact')) + '</a>' +
       '</div></div>' +
       '</div></div></header>' +
-      '<div class="sheet" id="sheet" data-open="false"><div class="sheet__head"><b class="brand">Mojez</b>' +
+      '<div class="sheet" id="sheet" data-open="false"><div class="sheet__head"><b class="brand">' + (L === 'ar' ? 'مُوجز' : 'Mojez') + '</b>' +
       '<button class="tool" type="button" data-act="close" aria-label="Close">' + icon('close') + '</button></div>' +
       '<nav class="sheet__list">' + NAV.map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
       '<a href="#/contact">' + e(t('contact')) + '</a></nav>' +
       '<div class="sheet__foot">' + seg('lang') + seg('theme') + '</div></div>';
   }
   function foot() {
-    return '<footer class="foot"><div class="wrap foot__inner"><span class="foot__mark">Mojez</span>' +
+    return '<footer class="foot"><div class="wrap foot__inner"><span class="foot__mark">' + (L === 'ar' ? 'مُوجز' : 'Mojez') + '</span>' +
       '<span>' + e((C && C.site && (L === 'ar' ? C.site.tagline : (C.site.tagline_en || C.site.tagline))) || '') + '</span>' +
       '</div></footer>';
   }
@@ -286,7 +286,7 @@
         out += '<a class="rowfile" href="' + e(h.href) + '" target="_blank" rel="noopener"' + (h.down ? ' download' : '') + '>' +
           '<span class="rowfile__n">' + String(n).padStart(2, '0') + '</span>' +
           '<span class="rowfile__main"><span class="rowfile__title">' + e(title) + '</span>' +
-          '<span class="rowfile__doc" dir="auto">' + e(f.name || '') + '</span></span>' +
+          '<span class="rowfile__doc">' + e(f.name || '') + '</span></span>' +
           '<span class="rowfile__badge">' + e(type) + '</span>' +
           '<span class="rowfile__act">' + icon(h.down ? 'down' : 'ext') + '</span></a>';
       });
