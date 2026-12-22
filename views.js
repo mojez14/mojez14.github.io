@@ -158,7 +158,7 @@
   }
   function foot() {
     return '<footer class="foot"><div class="wrap foot__inner"><span class="foot__mark">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</span>' +
-      '<span>' + e(L === 'ar' ? ((C && C.site && C.site.tagline) || '') : 'First-year students, NUSC') + '</span>' +
+      '<span>' + e(L === 'ar' ? ((C && C.site && C.site.tagline) || '') : 'For first-year veterinary students at NUSC.') + '</span>' +
       '</div></footer>';
   }
 
@@ -217,11 +217,11 @@
   function home() {
     var total = C.subjects.length;
     var files = C.subjects.reduce(function (n, s) { return n + itemCount(s); }, 0);
-    var hello = L === 'ar' ? t('hello') : 'Your first year, in one place.';
+    var hello = t('hello');
     return '<div class="home-top">' +
       '<section class="hero"><div class="hero__body">' +
       '<h1 class="hero__title">' + e(hello) + '</h1>' +
-      '<p class="lead">' + e(L === 'ar' ? ((C.site && C.site.tagline) || '') : 'For first-year students at NUSC.') + '</p>' +
+      '<p class="lead">' + e(L === 'ar' ? ((C.site && C.site.tagline) || '') : 'For first-year veterinary students at NUSC.') + '</p>' +
       '<div class="hero__actions"><a class="btn hero__cta" href="#/subjects">' + e(L === 'ar' ? 'إلى المواد' : 'To subjects') + AR + '</a></div>' +
       '</div><span class="hero__art">' + heroArt() + '</span></section>' +
       campusArchive() +
@@ -353,7 +353,7 @@
   function aboutPage() {
     var about = L === 'ar' ? ((C.site && C.site.about) || '') : EN_ABOUT;
     var rights = L === 'ar' ? ((C.site && C.site.disclaimer) || '') : EN_RIGHTS;
-    var tagline = L === 'ar' ? ((C.site && C.site.tagline) || '') : 'For first-year students at NUSC.';
+    var tagline = L === 'ar' ? ((C.site && C.site.tagline) || '') : 'For first-year veterinary students at NUSC.';
     var mail = (C.contact && C.contact.email) || 'motoon144@gmail.com';
     function paras(txt) {
       return String(txt).split(/\n+/).filter(function (x) { return x.trim(); }).map(function (p) {
