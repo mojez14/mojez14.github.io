@@ -381,7 +381,8 @@
   function langPart(str) {
     var s = String(str || ''), i = s.search(/[\u0600-\u06FF]/);
     if (i < 0) return s.trim();
-    return (L === 'ar' ? s.slice(i) : s.slice(0, i)).trim();
+    var half = (L === 'ar' ? s.slice(i) : s.slice(0, i)).trim();
+    return L === 'ar' ? half : half.replace(/[,;:]\s*$/, '');
   }
   function revTitle(m) { return (L === 'ar' ? m.title : (m.title_en || m.title)) || m.title || ''; }
   function mmTree(node) {
