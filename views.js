@@ -135,7 +135,7 @@
       '<div class="drawer__search"><span class="drawer__ic">' + icon('search') + '</span>' +
       '<input id="srch-in" type="search" autocomplete="off" spellcheck="false" aria-label="' + e(L === 'ar' ? 'بحث' : 'Search') + '" placeholder="' + e(L === 'ar' ? 'ابحث في الملفات والكتب' : 'Search files and lectures') + '"></div>' +
       '<div class="drawer__body"><div class="drawer__res srch__res" id="srch-res"></div>' +
-      '<nav class="drawer__list">' + NAV.map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
+      '<nav class="drawer__list">' + NAV.filter(function (n) { return n.key !== 'home' && n.key !== 'calendarTitle'; }).map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
       '<a href="#/contact">' + e(t('contact')) + '</a></nav></div>' +
       '</aside>';
   }
