@@ -919,3 +919,20 @@ h1,h2{display:inline;padding:0 .22em;margin-inline-start:-.22em;background:var(-
   h1,h2{padding:0 .18em;margin-inline-start:-.18em}
 }
 @media (prefers-reduced-motion:no-preference){}
+
+/* ---- subject page: one sheet holds the header, the tabs and the file list */
+.paper.phead .rows{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
+.paper.phead .tabs{margin-top:10px;border-bottom:1px solid var(--rule-soft)}
+.paper.phead .rowfile{padding:15px 2px}
+.paper.phead .rowfile:last-child{border-bottom:0}
+.paper.phead .empty{padding:18px 2px 0}
+
+/* every file is a View action: opens in the browser, the viewer downloads it */
+.rowfile__act{display:flex;align-items:center;gap:8px;width:auto;justify-self:end}
+.rowfile__view{font-family:var(--body);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rowfile:hover .rowfile__view{color:var(--ink)}
+.paper.phead .rowfile{grid-template-columns:34px minmax(0,1fr) auto auto;gap:16px}
+@media(max-width:640px){
+  .paper.phead .rowfile{grid-template-columns:22px minmax(0,1fr) auto;gap:12px}
+  .paper.phead .rowfile__badge{display:none}
+}

@@ -323,10 +323,9 @@
     { key: 'sections', ar: 'السكاشن', en: 'Sections' },
     { key: 'banks', ar: 'بنوك الأسئلة', en: 'Question banks' }
   ];
+  /* every file opens in the browser; the viewer offers its own download */
   function fileHref(f) {
-    var url = f.url || f.path || '#';
-    var forceDown = f.type === 'docx' || /download=true/.test(url);
-    return { href: url, down: forceDown };
+    return f.url || f.path || '#';
   }
   function docParts(name) {
     var s = String(name);
@@ -341,20 +340,19 @@
     list.forEach(function (it) {
       (it.files || []).forEach(function (f) {
         n++;
-        var h = fileHref(f);
+        var href = fileHref(f);
         var raw = String(f.name || '');
         var latin = !hasArabic(raw);
         var base = latin ? raw.replace(/\.[A-Za-z0-9]{1,5}$/, '') : '';
         var label = (L === 'ar' ? it.title : (it.e || it.title_en)) || base || (nm(s) + ' ' + n);
         if (hasArabic(label)) label = base || (nm(s) + ' ' + n);
         var type = String(f.type || 'pdf').toUpperCase();
-        out += '<div class="paper pcard paper--dots">' + CLIP +
-          '<a class="rowfile" href="' + e(h.href) + '" target="_blank" rel="noopener"' + (h.down ? ' download' : '') + '>' +
+        out += '<a class="rowfile" href="' + e(href) + '" target="_blank" rel="noopener">' +
           '<span class="rowfile__n">' + String(n).padStart(2, '0') + '</span>' +
           '<span class="rowfile__main"><span class="rowfile__title">' + e(label) + '</span>' +
           (latin ? '<span class="rowfile__doc">' + e(raw) + '</span>' : '') + '</span>' +
           '<span class="rowfile__badge">' + e(type) + '</span>' +
-          '<span class="rowfile__act">' + icon(h.down ? 'down' : 'ext') + '</span></a></div>';
+          '<span class="rowfile__act"><span class="rowfile__view">' + e(L === 'ar' ? 'افتح' : 'View') + '</span>' + icon('ext') + '</span></a>';
       });
     });
     return out;
@@ -381,13 +379,15 @@
     var total = fileCount(s);
     return '<div class="wrap page subject">' +
       '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span><span>' + e(nm(s)) + '</span></nav>' +
-      '<div class="paper phead paper--dots">' + CLIP + '<header class="subject__head"><div><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
+      '<div class="paper phead paper--dots">' + CLIP +
+      '<header class="subject__head"><div><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
       (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</div>' +
-      '<div class="subject__meta"><span>' + filesLabel(total) + '</span></div></header></div>' +
+      '<div class="subject__meta"><span>' + filesLabel(total) + '</span></div></header>' +
       '<div class="tabs" role="tablist">' + tabs + '</div>' +
       '<div class="rows">' + (rowsFor(s, active.key) || '<p class="empty">' + e(t('subjEmpty')) + '</p>') + '</div>' +
+      '</div>' +
       (s.id === 'histology' ? '<p class="aside-link"><a href="#/histo">Practical histology exam</a></p>' : '') +
-      (s.id === 'biology' ? '<p class="aside-link"><a href="#/bio">Biology drawings exam</a></p><p class="aside-link"><a href="#/fasciola">The Fasciola illustration</a></p>' : '') +
+      (s.id === 'biology' ? '<p class="aside-link"><a href="#/bio">Biology drawings exam</a></p>' : '') +
       '</div>';
   }
 
