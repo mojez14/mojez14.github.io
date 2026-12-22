@@ -205,7 +205,7 @@
       '<section class="hero"><div class="hero__body">' +
       '<h1 class="hero__title">' + e(hello) + '</h1>' +
       '<p class="lead">' + e(L === 'ar' ? ((C.site && C.site.tagline) || '') : 'For first-year students at NUSC.') + '</p>' +
-      '<div class="hero__actions"><a class="btn" href="#/subjects">' + e(L === 'ar' ? 'يلا نبدأ' : 'Get started') + AR + '</a></div>' +
+      '<div class="hero__actions"><a class="btn hero__cta" href="#/subjects">' + e(L === 'ar' ? 'إلى المواد' : 'To subjects') + AR + '</a></div>' +
       '</div><span class="hero__art">' + heroArt() + '</span></section>' +
       statsRow(total, files) +
       '</div>';
@@ -219,16 +219,19 @@
     return '<div class="stats">' +
       '<a class="stat stat--go" href="#/subjects">' +
       '<span class="stat__icon">' + ic.files + '</span>' +
+      AR.replace('class="arrow"', 'class="stat__go"') +
       '<b class="stat__n">' + files + '</b>' +
       '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'ملف وكتاب' : (files === 1 ? 'file and book' : 'files and books')) + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، مفتوحة كلها من صفحة المواد.' : 'on the site, all open from the subjects page.') + '</span></a>' +
       '<a class="stat stat--go" href="#/doctors">' +
       '<span class="stat__icon">' + ic.guide + '</span>' +
+      AR.replace('class="arrow"', 'class="stat__go"') +
       '<b class="stat__n">' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</b>' +
       '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'مين بيدرّس إيه، والمصادر اللي تذاكر منها.' : 'Who teaches what, and where to study from.') + '</span></a>' +
       '<a class="stat stat--go" href="#/timer">' +
       '<span class="stat__icon">' + ic.timer + '</span>' +
+      AR.replace('class="arrow"', 'class="stat__go"') +
       '<b class="stat__n">' + e(t('timer')) + '</b>' +
       '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'عدّاد بسيط لجلسة مذاكرة من غير تشتيت.' : 'A plain counter for a study session.') + '</span></a>' +
@@ -721,32 +724,61 @@
     { ms: 120 * 60000, brk: 5, name: 'Call it a day', when: 'at 2 hours' }
   ];
 
+  /* one sheet: the clock on a ruled card, centred on the page */
+  var TM_MODES = [
+    { key: 'pomodoro', label: 'Pomodoro', mins: 25, sub: 'Focus' },
+    { key: 'short', label: 'Short break', mins: 5, sub: 'Five minutes' },
+    { key: 'long', label: 'Long break', mins: 15, sub: 'Fifteen minutes' }
+  ];
+  function tmTabs() {
+    return '<div class="tmx__tabs" role="tablist" aria-label="Timer mode">' +
+      TM_MODES.map(function (m) {
+        return '<button type="button" class="tmx__tab" role="tab" data-mode="' + m.key + '" data-m="' + m.mins + '" aria-pressed="false">' +
+          '<span class="tmx__tabt">' + e(m.label) + '</span><span class="tmx__tabm">' + m.mins + '</span></button>';
+      }).join('') + '</div>';
+  }
+  function tmClock() {
+    return '<div class="tmx__clock"><span class="tm__state tmx__state" id="tm-state" data-phase="idle">Ready</span>' +
+      '<div class="tm__time tmx__time" id="tm-time" aria-live="off">25:00</div></div>';
+  }
+  function tmControls() {
+    return '<div class="tmx__ctl">' +
+      '<button type="button" class="tmx__start" id="tm-go" data-on="1">' + e('Start') + '</button>' +
+      '<button type="button" class="tmx__pause" id="tm-pause" data-on="0">' + e('Pause') + '</button>' +
+      '<button type="button" class="tmx__icon" id="tm-rs" aria-label="Reset" title="Reset">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4.5V10h-5.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button type="button" class="tmx__icon" id="tm-settings" aria-label="Block length" title="Block length" aria-expanded="false">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.4v2.2M12 18.4v2.2M4.6 12H2.4M21.6 12h-2.2M6.7 6.7 5.2 5.2M18.8 18.8l-1.5-1.5M6.7 17.3l-1.5 1.5M18.8 5.2l-1.5 1.5" stroke-linecap="round"/></svg></button>' +
+      '</div>' +
+      '<div class="tmx__set" id="tm-settings-panel" hidden>' +
+      '<label for="tm-custom">Block length</label>' +
+      '<input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="45">' +
+      '<span class="tmx__unit">min</span>' +
+      '<button type="button" class="tmx__setgo" id="tm-set">Set</button></div>';
+  }
+  function tmMeta() {
+    return '<span class="tm__meta tmx__meta">Sessions today <b id="tm-sess">0</b>' +
+      '<span class="tm__dot">\u00b7</span>Streak <b id="tm-streak">0</b> <span id="tm-days">days</span></span>';
+  }
+  function tmFoot() {
+    return '<div class="tmx__foot"><button type="button" class="tm__nf" id="tm-nf" data-state="off">Remind me when a block ends</button>' +
+      '<button type="button" class="tm__room" id="tm-room" data-state="idle" aria-pressed="false"><i class="tm__roomdot" aria-hidden="true"></i>Study room</button></div>';
+  }
   function timerPage() {
+    var v = 'a';
     var mils = TM_MILS.map(function (m, k) {
       return '<li class="tml">' +
         '<span class="tml__name">' + e(m.name) + '</span>' +
         '<span class="tml__track"><i class="tml__fill" data-mf="' + k + '" style="width:0"></i></span>' +
-        '<span class="tml__when">' + e(m.when) + ' · ' + m.brk + ' min break</span></li>';
+        '<span class="tml__when">' + e(m.when) + ' \u00b7 ' + m.brk + ' min break</span></li>';
     }).join('');
-    var presets = [25, 50, 90].map(function (m) {
-      return '<button type="button" class="tm__preset" data-m="' + m + '" aria-pressed="false">' + m + '<small>min</small></button>';
-    }).join('');
-    return '<div class="wrap page timer">' +
+    var head = '<h1 class="about__title">Study timer</h1>' +
+      '<p class="lead">Pick a block and start. The clock counts the session, and the page keeps the day for you.</p>';
+    return '<div class="wrap page timer timer--' + v + '">' +
       '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Timer</span></nav>' +
-      '<h1 class="about__title">Study timer</h1>' +
-      '<p class="lead">Pick a block and start. The clock counts the session, and the page keeps the day for you.</p>' +
-      '<section class="tm" aria-label="Study timer">' +
-      '<div class="tm__top"><span class="label" id="tm-state">Ready</span>' +
-      '<span class="tm__meta">Sessions today <b id="tm-sess">0</b><span class="tm__dot">·</span>Streak <b id="tm-streak">0</b> <span id="tm-days">days</span></span></div>' +
-      '<div class="tm__time" id="tm-time" aria-live="off">25:00</div>' +
-      '<div class="tm__presets">' + presets +
-      '<span class="tm__custom"><label for="tm-custom">Custom</label><input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="45"><span class="tm__unit">min</span><button type="button" class="tm__set" id="tm-set">Set</button></span></div>' +
-      '<div class="tm__ctrls"><button type="button" class="tm__btn" id="tm-go">Start</button>' +
-      '<button type="button" class="tm__btn" id="tm-pause">Pause</button>' +
-      '<button type="button" class="tm__btn" id="tm-rs">Reset</button></div>' +
-      '<div class="tm__foot"><button type="button" class="tm__nf" id="tm-nf" data-state="off">Remind me when a block ends</button>' +
-      '<button type="button" class="tm__room" id="tm-room" data-state="idle" aria-pressed="false"><i class="tm__roomdot" aria-hidden="true"></i>Study room</button></div>' +
-      '</section>' +
+      head +
+      '<section class="tm tm--a paper paper--rule" aria-label="Study timer">' + CLIP + tmTabs() + tmClock() + tmControls() +
+      tmMeta() + tmFoot() + '</section>' +
       '<section class="tmsec"><div class="tmsec__head"><h2>Radio</h2><span class="tmsec__n" id="ra-now">Off</span></div>' +
       '<div class="ra" id="tm-radio"></div></section>' +
       '<section class="tmsec"><div class="tmsec__head"><h2>Milestones</h2><span class="tmsec__n" id="tm-work">0 min today</span></div>' +
@@ -853,6 +885,9 @@
     var K = 'mojez-timer-v1', KS = 'mojez-timer-set', HK = 'mojez-hist-v1';
     var iv = null, st = null, dirty = true;
     var run = { phase: 'idle', dur: 25 * 60000, remain: 25 * 60000, endAt: 0, startAt: 0 };
+    var mode = 'pomodoro';
+    function modeOf(key) { for (var i = 0; i < TM_MODES.length; i++) if (TM_MODES[i].key === key) return TM_MODES[i]; return TM_MODES[0]; }
+    function modeMin() { return modeOf(mode).mins; }
 
     function dstr(t) { var d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
     function settings() {
@@ -964,6 +999,11 @@
     }
 
     function start() {
+      if (mode !== 'pomodoro') {
+        var bm = modeMin() * 60000;
+        run = { phase: 'break', dur: bm, remain: bm, endAt: Date.now() + bm, startAt: 0 };
+        save(); paint(); arm(); return;
+      }
       run.phase = 'focus'; run.dur = settings().min * 60000; run.remain = run.dur;
       run.endAt = Date.now() + run.dur; run.startAt = Date.now();
       save(); paint(); arm();
@@ -982,8 +1022,8 @@
       save(); paint(); arm();
     }
     function reset() {
-      var s = settings();
-      run = { phase: 'idle', dur: s.min * 60000, remain: s.min * 60000, endAt: 0, startAt: 0 };
+      var m = (mode === 'pomodoro' ? settings().min : modeMin()) * 60000;
+      run = { phase: 'idle', dur: m, remain: m, endAt: 0, startAt: 0 };
       save(); paint();
     }
     function addTime(ms) {
@@ -1059,7 +1099,8 @@
       if (!el('tm-time')) return;
       paintTime();
       var stt = el('tm-state');
-      stt.textContent = run.phase === 'focus' ? 'Focus' : (run.phase === 'break' ? 'Break' : 'Ready');
+      stt.textContent = run.phase === 'focus' ? 'Focus'
+        : (run.phase === 'break' ? 'Break' : (mode === 'pomodoro' ? 'Ready' : modeOf(mode).label));
       stt.setAttribute('data-phase', run.phase);
       var go = el('tm-go'), pa = el('tm-pause');
       var running = !!run.endAt;
@@ -1069,15 +1110,15 @@
         /* a stopped block that still has time on it is paused, not idle */
         pa.textContent = (!running && run.phase && run.phase !== 'idle' && run.remain > 0) ? 'Resume' : 'Pause';
       }
-      var s = settings().min;
-      app.querySelectorAll('.tm__preset').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-m')) === s));
+      app.querySelectorAll('.tmx__tab').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
       });
-      el('tm-sess').textContent = st.sess || 0;
-      el('tm-streak').textContent = st.streak || 0;
-      el('tm-days').textContent = (st.streak || 0) === 1 ? 'day' : 'days';
+      var eSess = el('tm-sess'), eStreak = el('tm-streak'), eDays = el('tm-days');
+      if (eSess) eSess.textContent = st.sess || 0;
+      if (eStreak) eStreak.textContent = st.streak || 0;
+      if (eDays) eDays.textContent = (st.streak || 0) === 1 ? 'day' : 'days';
       var work = workNow();
-      el('tm-work').textContent = mins(work) + ' min today';
+      var eWork = el('tm-work'); if (eWork) eWork.textContent = mins(work) + ' min today';
       app.querySelectorAll('.tml__fill').forEach(function (f, i) {
         var m = TM_MILS[i];
         f.style.width = Math.max(0, Math.min(100, work / m.ms * 100)).toFixed(1) + '%';
@@ -1125,13 +1166,28 @@
       rs.addEventListener('click', reset);
       set.addEventListener('click', function () {
         var v = Number(cu.value);
-        if (v) { setLen(v); cu.value = ''; }
+        if (v) { mode = 'pomodoro'; setLen(v); cu.value = ''; paint(); }
       });
       cu.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter') { var v = Number(cu.value); if (v) { setLen(v); cu.value = ''; } }
+        if (ev.key === 'Enter') { var v = Number(cu.value); if (v) { mode = 'pomodoro'; setLen(v); cu.value = ''; paint(); } }
       });
-      app.querySelectorAll('.tm__preset').forEach(function (b) {
-        b.addEventListener('click', function () { setLen(Number(b.getAttribute('data-m'))); });
+      app.querySelectorAll('.tmx__tab').forEach(function (b) {
+        b.addEventListener('click', function () {
+          mode = b.getAttribute('data-mode');
+          if (!run.endAt) {
+            var m2 = (mode === 'pomodoro' ? settings().min : modeMin()) * 60000;
+            run = { phase: 'idle', dur: m2, remain: m2, endAt: 0, startAt: 0 };
+            save();
+          }
+          paint();
+        });
+      });
+      var sb = el('tm-settings'), sp = el('tm-settings-panel');
+      if (sb && sp) sb.addEventListener('click', function () {
+        var open = sp.hidden;
+        sp.hidden = !open;
+        sb.setAttribute('aria-expanded', String(open));
+        if (open) { try { cu.focus(); } catch (x) {} }
       });
       var nfb = el('tm-nf');
       if (nfb) nfb.addEventListener('click', function () {

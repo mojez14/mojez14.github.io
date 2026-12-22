@@ -98,14 +98,13 @@ html[dir="rtl"] .drawer{transform:translateX(-102%)}
 .drawer .srch__it{grid-template-columns:minmax(0,1fr) 16px;gap:12px;padding:12px 2px}
 .drawer .srch__k{display:none}
 .drawer .srch__none{padding:18px 2px}
-.drawer 
 /* ---- buttons ----------------------------------------------------------- */
-.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);background:none;color:var(--ink);padding:12px 22px;font-family:var(--body);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;line-height:1.3}
-html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
-.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--on-ink);outline:none}
+.hero__cta{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);background:none;color:var(--ink);padding:12px 22px;font-family:var(--body);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;line-height:1.3}
+html[dir="rtl"] .hero__cta{letter-spacing:0;text-transform:none;font-size:14px}
+.hero__cta:hover,.hero__cta:focus-visible{background:var(--ink);color:var(--on-ink);outline:none}
 .btn--quiet{border-color:var(--rule);color:var(--muted)}
 .btn--quiet:hover{border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
-.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;flex:none}
+.hero__cta svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;flex:none}
 .arrow{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;flex:none}
 
 /* ---- hero -------------------------------------------------------------- */
@@ -1197,3 +1196,79 @@ body #rmOv .rm-srv{opacity:.9}
 .revrow__title .ar,.mm b .ar,.revsec h4 .ar,.revtable th .ar{font-size:14px;line-height:1.7;margin-top:2px}
 .revterms li .ar,.revsec li .ar,.revtable td .ar{font-size:14px;line-height:1.8}
 .mm p .ar{margin-top:2px}
+
+/* the three cards on the home page: a small arrow in the corner, so a visitor
+   can tell the card opens, in the same stroke as the subject cells */
+.stat{position:relative}
+.stat__go{position:absolute;top:45px;inset-inline-end:45px;width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.4;transition:stroke .18s ease,transform .18s ease}
+.stat--go:hover .stat__go{stroke:var(--ink)}
+html[dir="ltr"] .stat--go:hover .stat__go{transform:translateX(3px)}
+html[dir="rtl"] .stat--go:hover .stat__go{transform:translateX(-3px)}
+@media(max-width:900px){.stat__go{top:24px;inset-inline-end:22px}}
+
+/* ---- study timer: one clock, three layouts ------------------------------
+   the owner picks one; each is centred in the page and holds its proportion
+   from the phone to the desktop.
+   ---------------------------------------------------------------------- */
+.timer .tm{margin-inline:auto}
+.tmx__tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tmx__tab{display:inline-flex;align-items:baseline;gap:7px;border:1px solid var(--rule);background:none;border-radius:999px;padding:10px 18px;font:400 14.5px/1 var(--body);color:var(--muted);cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.tmx__tab:hover{color:var(--ink);border-color:var(--ink)}
+.tmx__tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.tmx__tabm{font-family:var(--mono);font-size:10px;letter-spacing:.06em;opacity:.65}
+.tmx__clock{display:flex;flex-direction:column;align-items:center;gap:4px;margin:30px 0 24px}
+.tmx__state{font-family:var(--body);font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.tmx__state[data-phase="focus"]{color:var(--ink)}
+.tmx__time{font-family:var(--body);font-weight:400;font-size:clamp(72px,11vw,132px);line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tmx__ctl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.tmx__start{background:var(--ink);color:var(--on-ink);border:1px solid var(--ink);height:52px;padding:0 46px;border-radius:999px;font:600 11.5px var(--body);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.tmx__start:hover{opacity:.9}
+.tmx__pause{background:none;border:1px solid var(--rule);height:52px;padding:0 24px;border-radius:999px;font:600 11.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.tmx__pause:hover{color:var(--ink);border-color:var(--ink)}
+.tmx__pause[data-on="0"]{opacity:.45}
+.tmx__icon{display:grid;place-items:center;width:52px;height:52px;border:1px solid var(--rule);border-radius:50%;background:none;color:var(--muted);cursor:pointer;padding:0}
+.tmx__icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.4}
+.tmx__icon:hover{color:var(--ink);border-color:var(--ink)}
+.tmx__set{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tmx__set[hidden]{display:none}
+.tmx__set input{width:58px;border:0;border-bottom:1px solid var(--rule);background:none;font:400 15px var(--body);color:var(--ink);padding:2px 0;text-align:center}
+.tmx__set input:focus{outline:0;border-bottom-color:var(--ink)}
+.tmx__setgo{background:none;border:0;padding:0;font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.tmx__meta{display:block;text-align:center;margin-top:20px}
+.tmx__foot{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--rule-soft)}
+.tmx__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
+
+/* a: the sheet. a centred card, the clock in the middle of it */
+.tm--a{max-width:560px;padding:34px 30px 26px}
+.tm--a .tmx__meta{margin-top:0}
+
+/* the sheet. a centred card, the clock in the middle of it */
+.tm--a{max-width:560px;padding:34px 30px 26px}
+.tm--a .tmx__meta{margin-top:0}
+.tm--a .paper__clip{inset-inline-end:26px}
+
+@media(max-width:900px){
+  .tm--a{max-width:none;padding:26px 20px 22px}
+  .tmx__time{font-size:clamp(64px,20vw,96px)}
+  .tmx__clock{margin:22px 0 18px}
+  .tmx__start{padding:0 34px}
+  .tmx__pause{padding:0 18px}
+  .tmx__tab{padding:9px 14px;font-size:13.5px}
+  .tmx__foot{gap:16px;justify-content:space-between}
+}
+@media(max-width:560px){
+  .tmx__tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .tmx__tab{justify-content:center;padding:9px 6px;font-size:12px;gap:5px}
+  .tmx__tabm{font-size:9.5px}
+  .tmx__ctl{gap:8px}
+  .tmx__start{flex:1 1 100%;padding:0 20px;height:50px}
+  .tmx__pause{flex:1 1 auto;padding:0 16px;height:50px}
+  .tmx__icon{width:50px;height:50px}
+  .tmx__time{font-size:clamp(58px,19vw,88px)}
+}
+
+/* the readout: Amiri, the site's Arabic display face, set heavy */
+.tm--a .tmx__time{font-family:Amiri,Georgia,serif;font-weight:700;letter-spacing:.01em;font-size:clamp(74px,11.9vw,152px);line-height:.98}
+@media(max-width:900px){
+  .tm--a .tmx__time{font-size:clamp(66px,19.4vw,100px)}
+}
