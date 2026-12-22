@@ -10,7 +10,8 @@ var mic='off',mStream=null,outCalls={},ac=null,peerSpk=false,micBusy=false;
 var reqs=[],link='off',lastRx=0,lastT='',lastS='',lastKick=0,rehosting=false,wdT=null;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({code:code,main:isMain?1:0}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({code:code,main:isMain?1:0,rid:radioId,
+ pod:(radioId==='kfs'&&POD.i>=0)?{i:POD.i,pos:POD.a?POD.a.currentTime:0,playing:(POD.a&&!POD.a.paused)?1:0,at:Date.now()}:null}))}catch(e){}}
 function loadSaved(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
 var CALPHA='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 function codeNew(){var u=new Uint8Array(8),s='',i;try{crypto.getRandomValues(u)}catch(e){for(i=0;i<8;i++)u[i]=Math.floor(Math.random()*256)}
@@ -380,7 +381,7 @@ function busWatch(){
  if(!mqUp){setReg('down');return}
  setReg('up');
  var n=peerCount();
- if(isMain){if(n!==lastN){lastN=n;status(n?T('متصل · ','Connected · ')+n+' '+T('جهاز','device(s)'):T('مستني حد يدخل…','Waiting for a phone…'),'ok');dot()}return}
+ if(isMain){if(n!==lastN){lastN=n;status(n?T('متصل · ','Connected · ')+n+' '+T('جهاز','device(s)'):T('مستني حد ينضم…','Waiting for someone to join…'),'ok');dot()}return}
  if(mainSeen()){setLink('ok');status(T('متصل · ','Connected · ')+n+' '+T('جهاز','device(s)'),'ok')}
  else{setLink('re');status(T('بستنى الأساسي…','Waiting for the main phone…'),'bad')}}
 
@@ -395,7 +396,7 @@ function view(){
  var idle=$('rmIdle'),live=$('rmLive');if(!idle||!live)return;
  idle.hidden=joined;live.hidden=!joined;
  if(joined){$('rmCode').textContent=String(code||'').replace(/[^A-Z0-9]/g,'');
-  status(isMain?T('انت الأساسي · الكود ده لصاحبك','You are the main phone · share the code'):T('متصل','Connected'),isMain?'ok':'');applyCfg();radioPaint();keepAwake()}
+  status(isMain?T('انت اللي عملت الغرفة · ابعت الكود','You started this room · share the code'):T('متصل','Connected'),isMain?'ok':'');applyCfg();radioPaint();keepAwake()}
  else dropAwake();
  srvRow();notifyUI();dot()}
 
@@ -413,7 +414,7 @@ function host(t,n){
  busJoin(function(res){
   if(res!=='ok'){busy=false;isMain=false;setReg('down');msg(T('مفيش اتصال بالسيرفر، جرّب تاني بعد شوية','Cannot reach the server, try again in a moment'),1);return}
   busy=false;joined=true;save();msg('');view();setLink('ok');setReg('up');hello();pub(stateMsg(),true);
-  status(T('مستني حد يدخل…','Waiting for a phone…'),'')})}
+  status(T('مستني حد ينضم…','Waiting for someone to join…'),'')})}
 
 function connectGuest(silent,n){
  n=n||0;
@@ -674,7 +675,10 @@ function radioPaint(){
   var on=!!(radioOn&&b.getAttribute('data-id')===radioId);
   b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
  var now=$('rmRadioSt');
- if(now){now.textContent=radioOn?((radioTitle||'')+' · '+T('شغال','playing')):T('مقفول','off');now.setAttribute('dir','auto')}
+ if(now){
+  var lab=radioOn?((radioTitle||'')+' · '+T('شغال','playing')):T('مقفول','off');
+  if(radioOn&&radioId==='kfs'&&POD.a&&POD.a.paused)lab=(radioTitle||'')+' · '+T('متوقف','paused');
+  now.textContent=lab;now.setAttribute('dir','auto')}
  podPaint();
 }
 function radioStop(){
@@ -793,6 +797,7 @@ function podPaint(){
  if($('rmPodT'))$('rmPodT').textContent=podTitle();
  if($('rmPodC'))$('rmPodC').textContent=(a&&a.currentTime?podFmt(a.currentTime)+' / ':'')+podFmt(st.list[POD.i]?st.list[POD.i].d:0);
  if($('rmPodB'))$('rmPodB').textContent=(a&&!a.paused)?T('إيقاف مؤقت','Pause'):T('شغّل','Play');
+ var tt=Date.now();if(joined&&tt-(POD._sv||0)>5000){POD._sv=tt;save()}
 }
 
 function style(){
@@ -844,8 +849,8 @@ function build(){
  '<div class="rm-join"><input id="rmIn" maxlength="9" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
  '<div id="rmType" class="rm-hint"></div><div id="rmSw" hidden><div class="rm-sw" id="rmSwRow"></div></div><div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p>'+
-  '<div id="rmRadio"><div class="rm-st-h"><span class="rm-st-lab">'+T('الراديو','Radio')+'</span><span class="rm-st-now" id="rmRadioSt"></span></div><div class="rm-st-list" id="rmStations"></div><div class="rm-pod" id="rmPod" hidden><div class="rm-pod__now"><bdi id="rmPodT" dir="auto"></bdi><span id="rmPodC"></span></div><div class="rm-pod__ctl"><button type="button" id="rmPodB" class="rm-b alt">Play</button><p class="rm-hint" id="rmPodHint"></p></div></div><div class="rm-eps" id="rmEps" hidden></div><div class="rm-file"><button type="button" id="rmFileBtn" class="rm-b alt">'+T('شغّل ملف من جهازك','Play a file from this device')+'</button><input id="rmFileIn" type="file" accept="audio/*" hidden><p class="rm-hint" id="rmFileSt"></p></div></div>'+
-  '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div><div class="rm-photo"><button type="button" id="rmImg" class="rm-b alt">'+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden></div></div>'+
+  '<div id="rmRadio"><div class="rm-st-h"><span class="rm-st-lab">'+T('الراديو','Radio')+'</span><span class="rm-st-now" id="rmRadioSt"></span></div><div class="rm-st-list" id="rmStations"></div><div class="rm-pod" id="rmPod" hidden><div class="rm-pod__now"><bdi id="rmPodT" dir="auto"></bdi><span id="rmPodC"></span></div><div class="rm-pod__ctl"><button type="button" id="rmPodB" class="rm-b alt">Play</button><p class="rm-hint" id="rmPodHint"></p></div></div><div class="rm-eps" id="rmEps" hidden></div></div>'+
+  '<div id="rmChat"><p class="rm-hint">'+T('شات في الغرفة','Chat in the room')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div><div class="rm-photo"><button type="button" id="rmImg" class="rm-b alt">'+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden></div></div>'+
   '<button type="button" id="rmNotif" class="rm-mo" hidden></button>'+
  '<button type="button" id="rmLeave" class="rm-b alt">'+T('خروج من الغرفة','Leave the room')+'</button></div>'+
  '<p id="rmMsg" class="rm-msg" hidden></p></div></div>';
@@ -855,8 +860,6 @@ function build(){
  $('rmImg').onclick=function(){var i=$('rmImgIn');if(i)i.click()};
  $('rmImgIn').addEventListener('change',function(){var i=this;if(i.files&&i.files[0])sendImg(i.files[0]);i.value=''});
  $('rmNew').onclick=function(){host('public')};$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
- $('rmFileBtn').onclick=function(){var i=$('rmFileIn');if(i)i.click()};
- $('rmFileIn').addEventListener('change',function(){var f=this.files&&this.files[0];if(f)radioFile(f);this.value=''});
  if($('rmPodB'))$('rmPodB').addEventListener('click',function(){var a=POD.a;if(a&&!a.paused)podPlay(POD.i,a.currentTime,0,false);else podPlay(POD.i>=0?POD.i:0,a?a.currentTime:0,true,false)});
  $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
@@ -898,6 +901,16 @@ function init(o){
   window.addEventListener('offline',function(){if(joined){setLink('re');status(T('مفيش نت','No connection'),'bad')}})}}
 
 function linkCode(){var m=/(?:[?&]r=)([A-Za-z0-9]{8})/.exec(location.hash||'');return m?m[1].toUpperCase():''}
+/* a phone that closes the page comes back to the same episode and minute */
+function podRestore(sv){
+ if(!sv||!sv.pod||sv.code!==code)return;
+ var st=stationOf('kfs');if(!st||!st.list||!st.list[sv.pod.i])return;
+ radioOn=true;radioId='kfs';radioTitle=st.list[sv.pod.i].t;
+ podLoad(sv.pod.i);
+ var a=POD.a;POD.seek=sv.pod.pos||0;
+ if(a&&a.readyState>=1){try{a.currentTime=POD.seek}catch(e){}POD.seek=null}
+ radioPaint();
+}
 function restore(){
  var lc=linkCode();
  if(lc&&!joined&&!busy){code=lc;isMain=false;joined=false;gone=false;build();ov._lang=L;ov.hidden=false;busy=true;msg(T('بجرب أدخل…','Connecting…'));view();connectGuest(false,0);return}
@@ -906,8 +919,8 @@ function restore(){
  if(sv.main){isMain=true;busy=true;setReg('wait');
   busJoin(function(r){busy=false;
    if(r!=='ok'){isMain=false;setReg('down');return}
-   joined=true;view();setLink('ok');setReg('up');hello();pub(stateMsg(),true);status(T('مستني حد يدخل…','Waiting for a phone…'),'')})}
- else{isMain=false;busy=true;joined=true;connectGuest(true,0)}}
+   joined=true;view();setLink('ok');setReg('up');podRestore(sv);hello();pub(stateMsg(),true);status(T('مستني حد ينضم…','Waiting for someone to join…'),'')})}
+ else{isMain=false;busy=true;joined=true;podRestore(sv);connectGuest(true,0)}}
 
 window.addEventListener('pagehide',function(){stopMic(true)});
 window.MojezRoom={refresh:function(){try{dot()}catch(e){}},init:init,open:open,close:close,isOpen:isOpen,restore:restore,isJoined:function(){return joined}};
