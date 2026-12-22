@@ -134,32 +134,69 @@ var KFS=[
   }
   function stop(silent) { if (A) { A.pause(); A.removeAttribute('src'); try { A.load() } catch (e) {} } cur = { kind: '', i: -1 }; if (!silent) fire(); }
 
+  /* the seek bar and the volume: an episode and a song are files, so both can
+     be dragged through; the live stream cannot, so its bar stays hidden */
+  var seeking = false;
+  function canSeek() {
+    if (cur.kind !== 'kfs' && cur.kind !== 'mojez') return 0;
+    var a = A, d = (a && isFinite(a.duration) && a.duration > 0) ? a.duration : 0;
+    if (!d && cur.kind === 'kfs') { var e = station('kfs').list[cur.i]; d = e ? (e.d || 0) : 0; }
+    return d;
+  }
+  function seekNow(broadcast) {
+    var el = root && root.querySelector('#ra-seek'); if (!el) return;
+    var a = audio(), d = canSeek();
+    if (d > 0) { try { a.currentTime = (+el.value / 1000) * d; } catch (e) {} }
+    paint(); if (broadcast) fire();
+  }
+  function setVol(v) {
+    v = Math.max(0, Math.min(100, Math.round(v || 0)));
+    var a = audio(); a.volume = v / 100;
+    try { localStorage.setItem('mojez-vol', String(v)); } catch (e) {}
+    var el = root && root.querySelector('#ra-vol'); if (el && +el.value !== v) el.value = v;
+  }
+
+  function curTitle() {
+    return cur.kind === 'kfs' ? episodeTitle()
+      : cur.kind === 'mojez' ? trackTitle()
+      : (station(cur.kind) ? station(cur.kind).name : '');
+  }
+
   function paint() {
     if (!root) return;
     var a = A, on = !!cur.kind, playing = !!(a && !a.paused);
     var now = document.getElementById('ra-now');
     if (now) {
-      var t = cur.kind === 'kfs' ? episodeTitle()
-        : cur.kind === 'mojez' ? trackTitle()
-        : (station(cur.kind) ? station(cur.kind).name : '');
-      now.textContent = on ? (t + ' \u00b7 ' + (playing ? 'playing' : 'paused')) : 'Off';
+      now.textContent = on ? (curTitle() + ' \u00b7 ' + (playing ? 'playing' : 'paused')) : 'Off';
       now.setAttribute('dir', 'auto');
     }
     [].forEach.call(root.querySelectorAll('.ra-st'), function (b) {
       var sel = b.getAttribute('data-id') === cur.kind;
       b.classList.toggle('on', sel);
       b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      var act = b.querySelector('.ra-st__act');
+      if (act) act.textContent = sel && playing ? 'Pause' : 'Play';
     });
+    /* the control belongs to every station, the two live streams included:
+       what is playing, then one button that starts or stops it */
     var pod = root.querySelector('#ra-pod');
-    if (pod) pod.hidden = cur.kind !== 'kfs';
-    if (cur.kind === 'kfs') {
-      var ti = root.querySelector('#ra-title'), tm = root.querySelector('#ra-time'), pb = root.querySelector('#ra-play');
-      var st = station('kfs');
-      if (ti) ti.textContent = episodeTitle();
-      if (tm) tm.textContent = (a && a.currentTime ? fmt(a.currentTime) + ' / ' : '') + fmt(st.list[cur.i] ? st.list[cur.i].d : 0);
-      [].forEach.call(root.querySelectorAll('.ra-ep'), function (b) { b.classList.toggle('on', +b.getAttribute('data-i') === cur.i); });
+    if (pod) pod.hidden = !on;
+    var ti = root.querySelector('#ra-title'), tm = root.querySelector('#ra-time');
+    if (ti) { ti.textContent = on ? curTitle() : ''; ti.setAttribute('dir', 'auto'); }
+    if (tm) {
+      tm.textContent = cur.kind === 'kfs'
+        ? ((a && a.currentTime ? fmt(a.currentTime) + ' / ' : '') + fmt(station('kfs').list[cur.i] ? station('kfs').list[cur.i].d : 0))
+        : cur.kind === 'mojez' ? fmt(a ? a.currentTime : 0)
+        : cur.kind ? 'Live' : '';
     }
-    /* the play button reads Pause while anything is playing, the live stream included */
+    var d = canSeek(), sr = root.querySelector('#ra-seekrow'), sk = root.querySelector('#ra-seek');
+    if (sr) sr.hidden = !(d > 0);
+    if (sk && d > 0 && !seeking) sk.value = Math.round(((a ? a.currentTime : 0) / d) * 1000);
+    var eps = root.querySelector('#ra-eps');
+    if (eps) eps.hidden = cur.kind !== 'kfs';
+    [].forEach.call(root.querySelectorAll('.ra-ep'), function (b) {
+      b.classList.toggle('on', cur.kind === 'kfs' && +b.getAttribute('data-i') === cur.i);
+    });
     var pbAny = root.querySelector('#ra-play');
     if (pbAny) pbAny.textContent = playing ? 'Pause' : 'Play';
   }
@@ -170,15 +207,20 @@ var KFS=[
       '<div class="ra__list" id="ra-stations"></div>' +
       '<div class="ra__pod" id="ra-pod" hidden>' +
         '<div class="ra__cur"><bdi id="ra-title" dir="auto"></bdi><span id="ra-time"></span></div>' +
-        '<div class="ra__ctl"><button type="button" id="ra-play" class="ra__btn">Play</button><span class="ra__hint" id="ra-hint"></span></div>' +
+        '<div class="ra__seek" id="ra-seekrow" hidden><input type="range" id="ra-seek" min="0" max="1000" step="1" value="0" aria-label="Position"></div>' +
+        '<div class="ra__ctl"><button type="button" id="ra-play" class="ra__btn">Play</button>' +
+        '<span class="ra__vol"><span class="ra__vk">Volume</span><input type="range" id="ra-vol" min="0" max="100" step="1" value="100" aria-label="Volume"></span>' +
+        '<span class="ra__hint" id="ra-hint"></span></div>' +
         '<div class="ra__eps" id="ra-eps"></div>' +
       '</div>';
     var list = el.querySelector('#ra-stations');
     STATIONS.forEach(function (st) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'ra-st'; b.setAttribute('data-id', st.id); b.setAttribute('dir', 'auto');
-      b.textContent = st.name;
-      b.onclick = function () { if (cur.kind === st.id) { stop(); paint(); } else playStation(st.id); };
+      b.textContent = '';
+      b.innerHTML = '<span class="ra-st__name" dir="auto">' + esc(st.name) + '</span>' +
+        '<span class="ra-st__act" aria-hidden="true">Play</span>';
+      b.onclick = function () { if (cur.kind === st.id) toggle(); else playStation(st.id); };
       list.appendChild(b);
     });
     var eps = el.querySelector('#ra-eps'), st = station('kfs');
@@ -190,6 +232,16 @@ var KFS=[
       eps.appendChild(b);
     });
     el.querySelector('#ra-play').onclick = toggle;
+    var sk = el.querySelector('#ra-seek');
+    sk.addEventListener('pointerdown', function () { seeking = true; });
+    sk.addEventListener('input', function () { seekNow(false); });
+    sk.addEventListener('change', function () { seeking = false; seekNow(true); });
+    sk.addEventListener('pointerup', function () { if (seeking) { seeking = false; seekNow(true); } });
+    var vol = el.querySelector('#ra-vol');
+    vol.addEventListener('input', function () { setVol(+vol.value); });
+    var sv = 100;
+    try { sv = localStorage.getItem('mojez-vol'); if (sv == null) sv = 100; } catch (e) {}
+    setVol(+sv);
     paint();
   }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
