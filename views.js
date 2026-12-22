@@ -518,8 +518,10 @@
       '</section>' +
       '<section class="tmsec"><div class="tmsec__head"><h2>Milestones</h2><span class="tmsec__n" id="tm-work">0 min today</span></div>' +
       '<ul class="tmlist">' + mils + '</ul></section>' +
-      '<section class="tmsec"><div class="tmsec__head"><h2>This week</h2><span class="tmsec__n" id="tm-week-n"></span></div>' +
-      '<div class="tmweek" id="tm-week"></div></section>' +
+      '<section class="tmsec"><div class="tmsec__head"><h2>Activity</h2><span class="tmsec__n" id="tm-map-n"></span></div>' +
+      '<div class="tmact"><div class="tmact__grid" id="tm-map"></div>' +
+      '<div class="tmact__foot"><span>Two weeks ago</span><span>Today</span></div>' +
+      '<p class="tmact__cap">Each dot is one block. The outlined column is today.</p></div></section>' +
       '</div>';
   }
 
@@ -733,27 +735,27 @@
         var m = TM_MILS[i];
         f.style.width = Math.max(0, Math.min(100, work / m.ms * 100)).toFixed(1) + '%';
       });
-      if (dirty) { paintWeek(); dirty = false; }
+      if (dirty) { paintMap(); dirty = false; }
     }
-    function paintWeek() {
-      var box = el('tm-week');
+    function paintMap() {
+      var box = el('tm-map');
       if (!box) return;
-      var h = hLoad(), rows = '', mx = 1, tot = 0, i, days = [];
-      for (i = 0; i < 7; i++) days.push(new Date(Date.now() - i * 864e5));
-      days.forEach(function (dt) { var d = h[dstr(dt.getTime())]; if (d && d.m > mx) mx = d.m; });
-      days.forEach(function (dt, k) {
-        var d = h[dstr(dt.getTime())] || { s: 0, m: 0 };
-        tot += d.m;
-        var label = k === 0 ? 'Today' : dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-        rows += '<div class="tmweek__row">' +
-          '<span class="tmweek__d">' + e(label) + '</span>' +
-          '<span class="tmweek__bar"><i style="width:' + Math.round(d.m / mx * 100) + '%"></i></span>' +
-          '<span class="tmweek__v">' + (d.s ? d.s + (d.s === 1 ? ' session' : ' sessions') + ' · ' + mins(d.m) + ' min' : '—') + '</span>' +
-          '</div>';
+      var h = hLoad(), today = dstr(Date.now()), slots = 6, days = [], i;
+      for (i = 13; i >= 0; i--) days.push(new Date(Date.now() - i * 864e5));
+      var cols = '', blocks = 0, totalMin = 0;
+      days.forEach(function (dt) {
+        var k = dstr(dt.getTime()), d = h[k] || { s: 0, m: 0 };
+        var n = Math.min(slots, d.s || 0);
+        blocks += d.s || 0;
+        totalMin += d.m || 0;
+        var dots = '';
+        for (var r = 0; r < slots; r++) dots += '<i class="dot' + (slots - r <= n ? ' on' : '') + '"></i>';
+        var label = dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        cols += '<span class="tmact__col' + (k === today ? ' is-today' : '') + '" title="' + e(label) + ' · ' + (d.s || 0) + ((d.s || 0) === 1 ? ' block' : ' blocks') + '">' + dots + '</span>';
       });
-      box.innerHTML = rows;
-      var n = el('tm-week-n');
-      if (n) n.textContent = mins(tot) + ' min in 7 days';
+      box.innerHTML = cols;
+      var n2 = el('tm-map-n');
+      if (n2) n2.textContent = blocks + (blocks === 1 ? ' block' : ' blocks') + ' · ' + mins(totalMin) + ' min in 14 days';
     }
 
     function bind() {

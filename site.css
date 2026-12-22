@@ -620,14 +620,14 @@ html[dir="ltr"] .arrow{transform:none}
 .tml__track{position:relative;height:1px;background:var(--rule-soft)}
 .tml__fill{position:absolute;inset:0 auto 0 0;height:1px;background:var(--ink);transition:width .4s linear}
 .tml__when{font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
-.tmweek{display:grid}
-.tmweek__row{display:grid;grid-template-columns:200px minmax(0,1fr) 170px;gap:22px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule-soft)}
-.tmweek__d{font-size:13px;color:var(--muted)}
-.tmweek__row:first-child .tmweek__d{color:var(--ink)}
-.tmweek__bar{position:relative;height:1px;background:var(--rule-soft)}
-.tmweek__bar i{position:absolute;inset:0 auto 0 0;height:1px;background:var(--ink)}
-.tmweek__v{font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
-
+.tmact{display:inline-block;margin-top:22px}
+.tmact__grid{display:flex;align-items:flex-end;gap:7px}
+.tmact__col{display:grid;grid-template-rows:repeat(6,1fr);gap:7px}
+.tmact .dot{display:block;width:11px;height:11px;border-radius:50%;border:1px solid var(--rule);background:none}
+.tmact .dot.on{background:var(--ink);border-color:var(--ink)}
+.tmact__col.is-today .dot{border-color:var(--muted)}
+.tmact__foot{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tmact__cap{margin-top:12px;font-size:11.5px;color:var(--muted)}
 @media(max-width:820px){
  .tm{padding:18px 18px 20px;margin-top:26px}
  .tm__top{flex-direction:column;align-items:flex-start;gap:6px}
@@ -636,7 +636,12 @@ html[dir="ltr"] .arrow{transform:none}
  .tm__custom{margin-inline-start:0;width:100%;margin-top:6px}
  .tm__ctrls{gap:18px;margin-top:18px}
  .tm__go{padding:13px 34px;flex:1}
- .tml,.tmweek__row{grid-template-columns:1fr auto;gap:2px 14px;padding:11px 0}
- .tml__track,.tmweek__bar{grid-column:1/-1;order:3;margin-top:8px}
- .tml__when,.tmweek__v{text-align:right}
+ .tml{grid-template-columns:1fr auto;gap:2px 14px;padding:11px 0}
+ .tml__track{grid-column:1/-1;order:3;margin-top:8px}
+ .tml__when{text-align:right}
+ .tmact{margin-top:18px}
+ .tmact__grid{gap:6px}
+ .tmact__col{gap:6px}
+ .tmact .dot{width:9px;height:9px}
+ .tmact__foot{font-size:9.5px;letter-spacing:.08em}
 }
