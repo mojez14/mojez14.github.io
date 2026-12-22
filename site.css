@@ -879,7 +879,7 @@ html[dir="ltr"] .arrow{transform:none}
 }
 
 /* ---- graph-paper ground and highlighted headings ----------------------- */
-html[data-variant="c"]{--hl:rgba(206,186,132,.42)}
+html[data-variant="c"]{--hl:#F8EFC6}
 body{
   background-image:
     linear-gradient(to right,color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px),
