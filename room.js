@@ -690,7 +690,7 @@ function style(){
 function build(){
  if(ov)return;style();
  ov=document.createElement('div');ov.id='rmOv';ov.hidden=true;
- ov.innerHTML='<div id="rmScrim"></div><div id="rmSheet"><svg class="paper__clip" viewBox="0 0 24 24" aria-hidden="true"><path class="paper__clipbody" d="M6.4 11.3h11.2l2.7 9.2H3.7Z"/><path class="paper__clipfold" d="M7.2 12.4h9.6"/><path class="paper__clipfold" d="M4.9 18.8h14.2"/><path d="M8.3 11.3 7.5 5.5a1.5 1.5 0 0 1 1.5-1.5h6a1.5 1.5 0 0 1 1.5 1.5l-.8 5.8"/></svg><div id="rmHead"><b>'+T('الغرفة','Room')+'</b><button type="button" id="rmX" aria-label="'+T('اقفل','Close')+'">&times;</button></div><div id="rmBody">'+
+ ov.innerHTML='<div id="rmScrim"></div><div id="rmSheet"><svg class="paper__clip" viewBox="0 0 34 62" aria-hidden="true"><path d="M13 5v39a9 9 0 0 0 18 0V13a5.5 5.5 0 0 0-11 0v34"/></svg><div id="rmHead"><b>'+T('الغرفة','Room')+'</b><button type="button" id="rmX" aria-label="'+T('اقفل','Close')+'">&times;</button></div><div id="rmBody">'+
  '<div id="rmIdle"><p class="rm-p">'+T('كل موبايلاتك على نفس المؤقت، ونفس الراديو، وشات واحد. كله اختياري.','All your phones on one clock, one radio, one chat. Fully optional.')+'</p>'+
  '<button type="button" id="rmNew" class="rm-b">'+T('اعمل غرفة','Create a room')+'</button>'+
  '<div class="rm-join"><input id="rmIn" maxlength="9" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
