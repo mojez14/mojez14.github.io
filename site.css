@@ -497,3 +497,17 @@ html[dir="ltr"] .arrow{transform:none}
 @media(max-width:900px){
  .cell__go{position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);margin:0}
 }
+
+/* the number: plain sans, large, like the reference */
+.stat--go .stat__n,html[dir="rtl"] .stat--go .stat__n{
+  font-family:var(--body);font-weight:400;font-size:42px;line-height:1.05;
+  letter-spacing:-.015em;margin-top:16px;
+}
+@media(max-width:900px){
+  .stat--go .stat__n{font-size:34px;margin-top:10px}
+}
+/* every other count in the same family */
+.subjects__count,.cell__meta,.tab__n,.section__count{font-family:var(--body);letter-spacing:0}
+.subjects__count{font-size:13px}
+.cell__meta{font-size:12.5px}
+.tab__n{font-size:11.5px}
