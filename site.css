@@ -831,7 +831,7 @@ html[dir="ltr"] .arrow{transform:none}
 }
 
 /* ---- paper and clip: the upcoming-exam card ---------------------------- */
-.paper{position:relative;border:1px solid var(--rule);padding:26px 28px 22px;margin:0 0 34px;max-width:720px;
+.paper{position:relative;border:1px solid var(--rule);padding:26px 28px 22px;margin:20px 0 34px;max-width:720px;
   background-color:var(--paper);
   background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 1px);
   background-size:14px 14px;background-position:3px 5px}
@@ -877,3 +877,17 @@ html[dir="ltr"] .arrow{transform:none}
   .ra__cur bdi{font-size:13px}
   .ra__eps{max-height:136px}
 }
+
+/* ---- graph-paper ground and highlighted headings ----------------------- */
+html[data-variant="c"]{--hl:rgba(206,186,132,.42)}
+body{
+  background-image:
+    linear-gradient(to right,color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px),
+    linear-gradient(to bottom,color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px);
+  background-size:24px 24px;background-position:-1px -1px;background-attachment:fixed}
+h1,h2{display:inline;padding:0 .22em;margin-inline-start:-.22em;background:var(--hl);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (max-width:760px){
+  body{background-size:20px 20px}
+  h1,h2{padding:0 .18em;margin-inline-start:-.18em}
+}
+@media (prefers-reduced-motion:no-preference){}
