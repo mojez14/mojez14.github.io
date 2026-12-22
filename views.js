@@ -446,6 +446,42 @@
       '</div>';
   }
 
+  /* ---- guide ------------------------------------------------------------ */
+  function guidePage() {
+    var d = C.doctorsPage || {};
+    var head = (L === 'ar' ? d.heading : (d.heading_en || d.heading)) || '';
+    var note = (L === 'ar' ? d.note : (d.note_en || d.note)) || '';
+    var rows = (C.subjects || []).map(function (s) {
+      var docs = (s.doctors || []).map(function (x) {
+        var label = L === 'ar' ? (x.title + ' ' + x.name) : ((x.te || '') + ' ' + (x.ne || '')).trim();
+        return '<span class="chip">' + e(label) + '</span>';
+      }).join('');
+      var yt = (s.youtube || []).map(function (y) {
+        var nmY = L === 'ar' ? y.name : (y.name_en || y.name);
+        var kind = L === 'ar' ? y.kind : (y.kind_en || y.kind);
+        return '<a class="exlink" href="' + e(y.url) + '" target="_blank" rel="noopener">' +
+          '<span class="exlink__name">' + e(nmY) + '</span>' +
+          '<span class="exlink__kind">' + e(kind) + '</span>' +
+          icon('ext', 'exlink__icon') + '</a>';
+      }).join('');
+      return '<div class="guide__row">' +
+        '<div class="guide__subj"><a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a>' +
+        '<span class="guide__n">' + filesLabel(fileCount(s)) + '</span></div>' +
+        '<div class="guide__body">' +
+        (docs ? '<div class="guide__label">Teaching</div><div class="chips">' + docs + '</div>' : '') +
+        (yt ? '<div class="guide__label">Where to study from</div><div class="exlinks">' + yt + '</div>' : '') +
+        (!docs && !yt ? '<p class="guide__none">' + e(L === 'ar' ? 'لا توجد ترشيحات بعد.' : 'No picks here yet.') + '</p>' : '') +
+        '</div></div>';
+    }).join('');
+    return '<div class="wrap page guide">' +
+      '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Guide</span></nav>' +
+      '<h1 class="about__title">' + e(L === 'ar' ? (d.title || 'الدليل') : (d.title_en || 'Guide')) + '</h1>' +
+      '<p class="lead">' + e(head) + '</p>' +
+      (note ? '<p class="guide__note">' + e(note) + '</p>' : '') +
+      '<div class="guidelist">' + rows + '</div>' +
+      '</div>';
+  }
+
   /* ---- routes ----------------------------------------------------------- */
   function pending(what) {
     return '<div class="wrap"><p class="pending">' + e(what) + '</p></div>';
@@ -468,7 +504,7 @@
       else if (r === 'revision') body = pending('Revision page is being rebuilt.');
       else if (r === 'timer') body = pending('Timer page is being rebuilt.');
       else if (r === 'histo' || r === 'bio') body = pending('Exam is being rebuilt.');
-      else if (r === 'doctors') body = pending('Guide page is being rebuilt.');
+      else if (r === 'doctors') body = guidePage();
       else if (r === 'contact') body = pending('Contact page is being rebuilt.');
       else if (r === 'fasciola') body = pending('Fasciola page is being rebuilt.');
       else body = '<div class="wrap page"><p class="pending">404</p></div>';
