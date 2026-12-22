@@ -503,47 +503,6 @@
     { ms: 120 * 60000, brk: 5, name: 'Call it a day', when: 'at 2 hours' }
   ];
 
-  /* the cassette: the timer's face. Two reels that turn while it counts, the
-     clock inside the middle window, SIDE A for study and SIDE B for the break. */
-  function cassette() {
-    function reel(cx) {
-      var teeth = '';
-      for (var i = 0; i < 6; i++) {
-        var a = i * Math.PI / 3;
-        teeth += '<line x1="' + (cx + Math.cos(a) * 6).toFixed(1) + '" y1="' + (192 + Math.sin(a) * 6).toFixed(1) +
-          '" x2="' + (cx + Math.cos(a) * 13).toFixed(1) + '" y2="' + (192 + Math.sin(a) * 13).toFixed(1) + '"/>';
-      }
-      return '<g class="cas__reel">' +
-        '<circle cx="' + cx + '" cy="192" r="44"/>' +
-        '<circle cx="' + cx + '" cy="192" r="37" class="cas__wound"/>' +
-        '<circle cx="' + cx + '" cy="192" r="30" class="cas__wound"/>' +
-        '<circle cx="' + cx + '" cy="192" r="23" class="cas__wound"/>' +
-        '<circle cx="' + cx + '" cy="192" r="14"/>' +
-        '<circle cx="' + cx + '" cy="192" r="2.4" class="cas__pin"/>' + teeth + '</g>';
-    }
-    return '<div class="cas" id="tm-cas" data-run="0" data-side="A">' +
-      '<svg class="cas__art" viewBox="0 0 460 270" role="img" aria-label="Cassette">' +
-      '<path class="cas__shell" d="M34 8 H426 A26 26 0 0 1 452 34 V234 A26 26 0 0 1 426 260 H34 A26 26 0 0 1 8 234 V34 A26 26 0 0 1 34 8 Z"/>' +
-      '<rect x="44" y="30" width="372" height="66" class="cas__label"/>' +
-      '<line x1="62" y1="76" x2="398" y2="76" class="cas__rule"/>' +
-      '<rect x="54" y="48" width="5" height="5" class="cas__sd cas__sd--a"/>' +
-      '<rect x="401" y="48" width="5" height="5" class="cas__sd cas__sd--b"/>' +
-      '<text class="cas__side cas__side--a" x="68" y="57">SIDE A</text>' +
-      '<text class="cas__side cas__side--b" x="392" y="57" text-anchor="end">SIDE B</text>' +
-      '<line x1="128" y1="148" x2="332" y2="148" class="cas__tape"/>' +
-      '<line x1="128" y1="236" x2="332" y2="236" class="cas__tape"/>' +
-      reel(128) + reel(332) +
-      '<rect x="176" y="160" width="108" height="64" rx="2" class="cas__win"/>' +
-      '<rect x="196" y="240" width="68" height="14" rx="1" class="cas__head"/>' +
-      '<circle cx="176" cy="247" r="4" class="cas__hole"/><circle cx="284" cy="247" r="4" class="cas__hole"/>' +
-      '<circle cx="26" cy="26" r="2.6" class="cas__screw"/><circle cx="434" cy="26" r="2.6" class="cas__screw"/>' +
-      '<circle cx="26" cy="244" r="2.6" class="cas__screw"/><circle cx="434" cy="244" r="2.6" class="cas__screw"/>' +
-      '</svg>' +
-      '<span class="cas__time" id="tm-time" aria-live="off">25:00</span>' +
-      '</div>';
-  }
-
-
   function timerPage() {
     var mils = TM_MILS.map(function (m, k) {
       return '<li class="tml">' +
@@ -561,7 +520,7 @@
       '<section class="tm" aria-label="Study timer">' +
       '<div class="tm__top"><span class="label" id="tm-state">Ready</span>' +
       '<span class="tm__meta">Sessions today <b id="tm-sess">0</b><span class="tm__dot">·</span>Streak <b id="tm-streak">0</b> <span id="tm-days">days</span></span></div>' +
-      cassette() +
+      '<div class="tm__time" id="tm-time" aria-live="off">25:00</div>' +
       '<div class="tm__presets">' + presets +
       '<span class="tm__custom"><label for="tm-custom">Custom</label><input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="45"><span class="tm__unit">min</span><button type="button" class="tm__set" id="tm-set">Set</button></span></div>' +
       '<div class="tm__ctrls"><button type="button" class="tm__btn" id="tm-go">Start</button>' +
@@ -861,14 +820,10 @@
       var stt = el('tm-state');
       stt.textContent = run.phase === 'focus' ? 'Focus' : (run.phase === 'break' ? 'Break' : 'Ready');
       stt.setAttribute('data-phase', run.phase);
-      var go = el('tm-go'), pa = el('tm-pause'), cas = el('tm-cas');
+      var go = el('tm-go'), pa = el('tm-pause');
       var running = !!run.endAt;
       if (go) go.setAttribute('data-on', running ? '0' : '1');
       if (pa) pa.setAttribute('data-on', running ? '1' : '0');
-      if (cas) {
-        cas.setAttribute('data-run', running ? '1' : '0');
-        cas.setAttribute('data-side', run.phase === 'break' ? 'B' : 'A');
-      }
       var s = settings().min;
       app.querySelectorAll('.tm__preset').forEach(function (b) {
         b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-m')) === s));
