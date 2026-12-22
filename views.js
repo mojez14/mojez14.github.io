@@ -484,7 +484,6 @@
 
 
   /* ---- study timer ------------------------------------------------------ */
-  var XMAS = '<svg class="xmas-art" viewBox="0 0 480 190" preserveAspectRatio="xMidYMax meet" focusable="false"><g class="xmas-moon"><circle cx="46" cy="34" r="15"/><circle class="xmas-crater" cx="41" cy="29" r="3.4"/><circle class="xmas-crater" cx="52" cy="38" r="2.6"/></g><path class="xmas-spark s1" d="M124 26 L125.4 30.1 L129.7 30.1 L126.3 32.7 L127.5 36.9 L124 34.4 L120.5 36.9 L121.7 32.7 L118.3 30.1 L122.6 30.1 Z"/><path class="xmas-spark s2" d="M268 22 L269.2 25.4 L272.8 25.5 L269.9 27.6 L270.9 31 L268 29 L265.1 31 L266.1 27.6 L263.2 25.5 L266.8 25.4 Z"/><path class="xmas-spark s3" d="M330 62 L330.9 64.7 L333.8 64.8 L331.5 66.5 L332.4 69.2 L330 67.6 L327.6 69.2 L328.5 66.5 L326.2 64.8 L329.1 64.7 Z"/><path class="xmas-ground" d="M0 150 Q80 143 160 149 Q240 155 320 148 Q400 141 480 149 L480 190 L0 190 Z"/><g class="xmas-tree"><rect class="xmas-trunk" x="392" y="130" width="14" height="22" rx="2"/><path class="xmas-leaf l1" d="M399 60 L352 136 L446 136 Z"/><path class="xmas-leaf l2" d="M399 40 L361 108 L437 108 Z"/><path class="xmas-leaf l3" d="M399 22 L372 82 L426 82 Z"/><path class="xmas-star" d="M399.0 3.5 L401.8 11.1 L409.9 11.4 L403.6 16.5 L405.8 24.3 L399.0 19.8 L392.2 24.3 L394.4 16.5 L388.1 11.4 L396.2 11.1 Z"/><circle class="xmas-orn o1" cx="378" cy="122" r="4.6"/><circle class="xmas-orn o2" cx="416" cy="118" r="4.6"/><circle class="xmas-orn o3" cx="399" cy="94" r="4"/><circle class="xmas-orn o4" cx="366" cy="130" r="4"/><circle class="xmas-orn o5" cx="428" cy="130" r="4"/></g><path class="xmas-pile" d="M230 151 Q240 128 254 120 Q268 112 280 128 Q288 140 292 151 Z"/><g class="xmas-gifts"><rect class="xmas-gift g1" x="312" y="122" width="32" height="28" rx="3"/><rect class="xmas-rib" x="324" y="122" width="7" height="28"/><ellipse class="xmas-bow" cx="318" cy="119" rx="6.4" ry="3.4" transform="rotate(-22 318 119)"/><ellipse class="xmas-bow" cx="337" cy="119" rx="6.4" ry="3.4" transform="rotate(22 337 119)"/><rect class="xmas-gift g2" x="286" y="132" width="24" height="18" rx="3"/><rect class="xmas-rib2" x="286" y="138" width="24" height="6"/></g><g transform="translate(-41.5 -24.7) scale(1.12)"><g class="xmas-guy"><rect class="xmas-pants" x="160" y="139" width="9" height="14" rx="2"/><rect class="xmas-pants" x="173" y="139" width="9" height="14" rx="2"/><rect class="xmas-boot" x="156" y="149" width="14" height="7" rx="3.5"/><rect class="xmas-boot" x="172" y="149" width="14" height="7" rx="3.5"/><path class="xmas-coat" d="M156 118 Q171 112 186 118 L188 143 Q171 149 154 143 Z"/><path class="xmas-trim" d="M154 141 Q171 147 188 141 L188 145 Q171 151 154 145 Z"/><path class="xmas-arm-o" d="M183 121 Q195 126 201 133"/><path class="xmas-arm" d="M183 121 Q195 126 201 133"/><path class="xmas-cap c2" d="M156.5 118 Q171 110.5 185.5 118 Q171 114.8 156.5 118 Z"/><path class="xmas-cap c3" d="M155 121 Q171 113.5 187 121 L187 128.5 Q171 134.5 155 128.5 Z"/><circle class="xmas-face" cx="171" cy="103" r="12"/><circle class="xmas-eye" cx="177" cy="101" r="1.9"/><path class="xmas-mouth" d="M174 109 Q178 112 182 109"/><g class="xmas-hatg"><rect class="xmas-fur" x="156" y="88" width="29" height="8" rx="4"/><path class="xmas-hat" d="M157 91 Q158 72 172 70 Q182 69 184 78 Q186 86 188 91 Z"/><circle class="xmas-fur" cx="189" cy="79" r="5"/><path class="xmas-cap c1" d="M159.5 83 Q161 71.5 172 70 Q182 69 184 77 Q178 73.6 172 75.6 Q165 77.6 159.5 83 Z"/></g><g class="xmas-shovel-g"><path class="xmas-handle-o" d="M201 133 L234 147"/><path class="xmas-handle" d="M201 133 L234 147"/><path class="xmas-blade" d="M226 136 L252 147 L248 165 Q237 170 226 161 Z"/><circle class="xmas-hand" cx="201" cy="133" r="4.2"/></g></g></g><circle class="xmas-puff p1" cx="262" cy="126" r="3.4"/><circle class="xmas-puff p2" cx="250" cy="120" r="2.6"/><circle class="xmas-puff p3" cx="276" cy="130" r="3"/><circle class="xmas-flake d1" cx="258" cy="112" r="2.2"/><circle class="xmas-flake d2" cx="272" cy="106" r="1.7"/><circle class="xmas-flake d3" cx="243" cy="117" r="1.5"/><g class="xmas-snowg"><path d="M0 151 Q60 145 120 150 Q190 156 250 149 Q320 142 390 150 Q440 155 480 148 L480 190 L0 190 Z"/></g><rect class="xmas-hit" x="0" y="0" width="480" height="190"/><g class="xmas-night"><circle class="xmas-sky" cx="96" cy="16" r="1.5"/><circle class="xmas-sky" cx="140" cy="40" r="1.2"/><circle class="xmas-sky" cx="180" cy="14" r="1.4"/><circle class="xmas-sky" cx="212" cy="34" r="1.1"/><circle class="xmas-sky" cx="252" cy="12" r="1.5"/><circle class="xmas-sky" cx="300" cy="40" r="1.2"/><circle class="xmas-sky" cx="340" cy="14" r="1.3"/><circle class="xmas-sky" cx="432" cy="22" r="1.2"/><circle class="xmas-sky" cx="462" cy="44" r="1.4"/><circle class="xmas-sky" cx="62" cy="58" r="1.2"/><circle class="xmas-sky" cx="150" cy="58" r="1.1"/><circle class="xmas-sky" cx="318" cy="20" r="1.3"/><path class="xmas-str" d="M399 30 L378 52 L420 66 L368 84 L428 96 L358 112 L440 124 L350 134"/><circle class="xmas-bulb" cx="399" cy="30" r="2.7"/><circle class="xmas-bulb" cx="378" cy="52" r="2.7"/><circle class="xmas-bulb" cx="420" cy="66" r="2.7"/><circle class="xmas-bulb" cx="368" cy="84" r="2.7"/><circle class="xmas-bulb" cx="428" cy="96" r="2.7"/><circle class="xmas-bulb" cx="358" cy="112" r="2.7"/><circle class="xmas-bulb" cx="440" cy="124" r="2.7"/><circle class="xmas-bulb" cx="350" cy="134" r="2.7"/></g></svg>';
 
   var TM_MILS = [
     { ms: 30 * 60000, brk: 3, name: 'Stand up', when: 'at 30 min' },
@@ -494,11 +493,6 @@
   ];
 
   function timerPage() {
-    var flakes = '', i;
-    for (i = 0; i < 18; i++) {
-      flakes += '<i style="left:' + (i * 37 % 100) + '%;animation-duration:' + ((i % 7) * 1.6 + 7).toFixed(1) +
-        's;animation-delay:-' + ((i * 13) % 19) + 's;opacity:' + (0.18 + (i % 3) * 0.12).toFixed(2) + '"></i>';
-    }
     var mils = TM_MILS.map(function (m, k) {
       return '<li class="tml">' +
         '<span class="tml__name">' + e(m.name) + '</span>' +
@@ -520,13 +514,12 @@
       '<span class="tm__custom"><label for="tm-custom">Custom</label><input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="45"><span class="tm__unit">min</span><button type="button" class="tm__set" id="tm-set">Set</button></span></div>' +
       '<div class="tm__ctrls"><button type="button" class="tm__go" id="tm-go">Start</button>' +
       '<button type="button" class="tm__rs" id="tm-rs">Reset</button></div>' +
+      '<div class="tm__foot"><button type="button" class="tm__nf" id="tm-nf" data-state="off">Remind me when a block ends</button></div>' +
       '</section>' +
       '<section class="tmsec"><div class="tmsec__head"><h2>Milestones</h2><span class="tmsec__n" id="tm-work">0 min today</span></div>' +
       '<ul class="tmlist">' + mils + '</ul></section>' +
       '<section class="tmsec"><div class="tmsec__head"><h2>This week</h2><span class="tmsec__n" id="tm-week-n"></span></div>' +
       '<div class="tmweek" id="tm-week"></div></section>' +
-      '<div class="tmscene" id="tmscene" aria-hidden="true">' + XMAS +
-      '<div class="tmscene__flakes">' + flakes + '</div></div>' +
       '</div>';
   }
 
@@ -595,28 +588,85 @@
       } catch (x) {}
     }
 
+    /* ---- end-of-block reminder (service worker notification) ---------------- */
+    var SWP = null, SWR = null;
+    function nfPerm() {
+      try { return (window.Notification && Notification.permission) || 'denied'; } catch (x) { return 'denied'; }
+    }
+    function swReg() {
+      if (SWP) return SWP;
+      if (!('serviceWorker' in navigator)) return null;
+      try {
+        SWP = navigator.serviceWorker.register('sw.js').then(function (r) {
+          return navigator.serviceWorker.ready.then(function () { SWR = r; return r; });
+        }).catch(function () { SWP = null; return null; });
+      } catch (x) { SWP = null; }
+      return SWP;
+    }
+    function nfPaint() {
+      var b = el('tm-nf');
+      if (!b) return;
+      var p = nfPerm();
+      if (p === 'granted') { b.textContent = 'Reminder on for the end of every block'; b.setAttribute('data-state', 'on'); }
+      else if (p === 'denied') { b.textContent = 'Reminders are blocked in this browser'; b.setAttribute('data-state', 'blocked'); }
+      else { b.textContent = 'Remind me when a block ends'; b.setAttribute('data-state', 'off'); }
+    }
+    function askNf() {
+      if (!('Notification' in window)) { nfPaint(); return; }
+      var done = function () { swReg(); nfPaint(); };
+      try {
+        var r = Notification.requestPermission(done);
+        if (r && r.then) r.then(done);
+      } catch (x) { done(); }
+    }
+    function nfShow(title, body, actions) {
+      if (nfPerm() !== 'granted') return;
+      var p = swReg();
+      if (!p) return;
+      p.then(function (reg) {
+        if (!reg || !reg.showNotification) return;
+        var o = {
+          body: body, tag: 'mojez-timer', icon: 'icon-192.png', badge: 'favicon-32.png',
+          requireInteraction: true, renotify: true, data: { url: './#/timer' }
+        };
+        if (actions && actions.length) o.actions = actions;
+        try { reg.showNotification(title, o); } catch (x) {}
+      });
+    }
+
     function start() {
       run.phase = 'focus'; run.dur = settings().min * 60000; run.remain = run.dur;
       run.endAt = Date.now() + run.dur; run.startAt = Date.now();
-      save(); paint();
+      save(); paint(); arm();
     }
     function pause() {
       if (!run.endAt) return;
       run.remain = Math.max(0, run.endAt - Date.now());
       if (run.phase === 'focus' && run.startAt) st.work += Math.max(0, Date.now() - run.startAt);
       run.endAt = 0; run.startAt = 0;
-      streakCheck(); save(); paint();
+      streakCheck(); save(); paint(); arm();
     }
     function resume() {
       if (run.phase === 'idle' || run.endAt) return;
       run.endAt = Date.now() + run.remain;
       if (run.phase === 'focus') run.startAt = Date.now();
-      save(); paint();
+      save(); paint(); arm();
     }
     function reset() {
       var s = settings();
       run = { phase: 'idle', dur: s.min * 60000, remain: s.min * 60000, endAt: 0, startAt: 0 };
       save(); paint();
+    }
+    function addTime(ms) {
+      if (run.phase === 'idle') { run.dur += ms; run.remain += ms; }
+      else if (run.endAt) { run.dur += ms; run.endAt += ms; run.remain = Math.max(0, run.endAt - Date.now()); }
+      else { run.dur += ms; run.remain += ms; }
+      save(); paint(); arm();
+    }
+    function togglePause() {
+      if (run.phase === 'idle') return;
+      if (run.endAt) pause(); else resume();
+      arm();
     }
     function setLen(min) {
       min = Math.max(1, Math.min(480, Math.round(min)));
@@ -633,11 +683,23 @@
         var brk = breakFor(run.dur);
         run = { phase: 'break', dur: brk, remain: brk, endAt: Date.now() + brk, startAt: 0 };
         chime();
+        nfShow('Focus block done', 'Stand up. ' + Math.round(brk / 60000) + ' minute break.',
+          [{ action: 'add5', title: '+5 min' }, { action: 'pause', title: 'Pause' }]);
       } else {
         run = { phase: 'idle', dur: run.dur, remain: settings().min * 60000, endAt: 0, startAt: 0 };
         chime();
+        nfShow('Break over', 'Back to it when you are ready.', [{ action: 'pause', title: 'Pause' }]);
       }
-      save(); paint();
+      save(); paint(); arm();
+    }
+    var endT = null;
+    function arm() {
+      if (endT) { clearTimeout(endT); endT = null; }
+      if (!run.endAt) return;
+      var left = run.endAt - Date.now();
+      if (left <= 0) { finish(); return; }
+      /* a single shot at the end, so a throttled background tab still lands on time */
+      endT = setTimeout(function () { if (run.endAt && Date.now() >= run.endAt) finish(); else arm(); }, Math.min(left, 2147000000));
     }
     function tick() {
       if (run.endAt && Date.now() >= run.endAt) { finish(); return; }
@@ -713,15 +775,36 @@
       app.querySelectorAll('.tm__preset').forEach(function (b) {
         b.addEventListener('click', function () { setLen(Number(b.getAttribute('data-m'))); });
       });
-      var sc = el('tmscene');
-      if (sc) sc.addEventListener('click', function () {
-        sc.classList.add('is-shovelling');
-        setTimeout(function () { sc.classList.remove('is-shovelling'); }, 1400);
+      var nfb = el('tm-nf');
+      if (nfb) nfb.addEventListener('click', function () {
+        if (nfPerm() === 'granted') { swReg(); return; }
+        askNf();
+      });
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.addEventListener('message', function (ev) {
+            var d = ev.data || {};
+            if (d.mojez === 'add5') addTime(5 * 60000);
+            else if (d.mojez === 'pause') togglePause();
+          });
+        }
+      } catch (x) {}
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && run.endAt && Date.now() >= run.endAt) finish();
       });
     }
 
     return {
-      mount: function () { load(); dirty = true; bind(); paint(); if (iv) clearInterval(iv); iv = setInterval(tick, 250); },
+      mount: function () {
+        load(); dirty = true; bind(); paint(); nfPaint(); arm();
+        if (iv) clearInterval(iv);
+        iv = setInterval(tick, 250);
+        try {
+          var h = location.hash || '';
+          if (/[?&]add=5/.test(h)) { addTime(5 * 60000); history.replaceState(null, '', '#/timer'); }
+          else if (/[?&]act=pause/.test(h)) { togglePause(); history.replaceState(null, '', '#/timer'); }
+        } catch (x) {}
+      },
       unmount: function () { if (iv) { clearInterval(iv); iv = null; } }
     };
   })();
