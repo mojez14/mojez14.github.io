@@ -384,7 +384,8 @@
       '<div class="subject__meta"><span>' + filesLabel(total) + '</span></div></header>' +
       '<div class="tabs" role="tablist">' + tabs + '</div>' +
       '<div class="rows">' + (rowsFor(s, active.key) || '<p class="empty">' + e(t('subjEmpty')) + '</p>') + '</div>' +
-      (s.id === 'biology' ? '<p class="aside-link"><a href="#/fasciola">' + e(L === 'ar' ? 'الرسمة التوضيحية للفاشيولا' : 'The Fasciola illustration') + '</a></p>' : '') +
+      (s.id === 'histology' ? '<p class="aside-link"><a href="#/histo">Practical histology exam</a></p>' : '') +
+      (s.id === 'biology' ? '<p class="aside-link"><a href="#/bio">Biology drawings exam</a></p><p class="aside-link"><a href="#/fasciola">The Fasciola illustration</a></p>' : '') +
       '</div>';
   }
 
@@ -747,7 +748,7 @@
       var box = el('tm-map');
       if (!box) return;
       var h = hLoad(), today = dstr(Date.now()), slots = 6, rows = '', studied = 0, totalMin = 0, i;
-      for (i = 13; i >= 0; i--) {
+      for (i = 6; i >= 0; i--) {
         var dt = new Date(Date.now() - i * 864e5);
         var k = dstr(dt.getTime());
         var rec = h[k] || { s: 0, m: 0 };
@@ -765,7 +766,7 @@
       }
       box.innerHTML = rows;
       var n2 = el('tm-map-n');
-      if (n2) n2.textContent = studied + (studied === 1 ? ' day' : ' days') + ' · ' + mins(totalMin) + ' min in 14 days';
+      if (n2) n2.textContent = studied + (studied === 1 ? ' day' : ' days') + ' · ' + mins(totalMin) + ' min in 7 days';
     }
 
     function bind() {
@@ -1128,7 +1129,9 @@
     if (!box) return;
     var qs = [].slice.call(root.querySelectorAll('.q'));
     var right = qs.filter(function (q) { return qRight(q, kind); }).length;
-    var rows = qs.filter(function (q) { return !qRight(q, kind); }).map(function (q) {
+    var rows = qs.map(function (q, qi) { return { q: q, i: qi }; })
+      .filter(function (x) { return !qRight(x.q, kind); }).map(function (x) {
+      var q = x.q, qn = (x.i + 1 < 10 ? '0' : '') + (x.i + 1);
       var want = q.getAttribute('data-nm') || '';
       var got = q.getAttribute('data-got') || '';
       var thumbs = '';
@@ -1152,13 +1155,14 @@
         var m2 = diffMark(got, want); yours = m2.gh; correct = m2.wh;
       }
       return '<div class="xmiss">' + thumbs +
-        '<div class="xmiss__t"><span class="xmiss__k">Correct answer</span><b dir="ltr">' + correct + '</b>' +
+        '<div class="xmiss__t"><span class="xmiss__k">Question ' + qn + ' · Correct answer</span><b dir="ltr">' + correct + '</b>' +
         '<span class="xmiss__k">Your answer</span><b dir="ltr" class="xmiss__bad">' + yours + '</b></div></div>';
     }).join('');
     box.innerHTML = '<div class="xscore"><b>' + right + '</b><span>/ ' + qs.length + '</span></div>' +
       '<p class="xscore__l">' + (right === qs.length ? 'Every one right.' : 'Your result. Every one you missed is below with the right answer.') + '</p>' +
       (rows ? '<div class="xmisses">' + rows + '</div>' : '');
     box.hidden = false;
+    root.classList.add('is-reviewed');
     try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {}
   }
 

@@ -707,6 +707,7 @@ html[dir="ltr"] .arrow{transform:none}
 .qin:focus{outline:0;border-color:var(--ink)}
 .qin::placeholder{color:var(--muted);opacity:.6}
 .xfoot--run{justify-content:flex-start;border-top:1px solid var(--rule);margin-top:30px;padding-top:22px}
+.exrun.is-reviewed [data-xdone]{display:none}
 .xreview{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
 .xscore{display:flex;align-items:baseline;gap:10px}
 .xscore b{font-family:var(--body);font-weight:400;font-size:46px;line-height:1;color:var(--ink)}
