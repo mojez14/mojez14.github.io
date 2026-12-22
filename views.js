@@ -236,17 +236,17 @@
       '<a class="stat stat--go" href="#/subjects">' +
       '<span class="stat__icon">' + ic.files + '</span>' +
       '<b class="stat__n">' + files + '</b>' +
-      '<span class="stat__l">' + e(L === 'ar' ? 'ملف وكتاب' : (files === 1 ? 'file and book' : 'files and books')) + '</span>' +
+      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'ملف وكتاب' : (files === 1 ? 'file and book' : 'files and books')) + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، مفتوحة كلها من صفحة المواد.' : 'on the site, all open from the subjects page.') + '</span></a>' +
       '<a class="stat stat--go" href="#/doctors">' +
       '<span class="stat__icon">' + ic.guide + '</span>' +
       '<b class="stat__n">' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</b>' +
-      '<span class="stat__l">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span>' +
+      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'مين بيدرّس إيه، والمصادر اللي تذاكر منها.' : 'Who teaches what, and where to study from.') + '</span></a>' +
       '<a class="stat stat--go" href="#/timer">' +
       '<span class="stat__icon">' + ic.timer + '</span>' +
       '<b class="stat__n">' + e(t('timer')) + '</b>' +
-      '<span class="stat__l">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span>' +
+      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'عدّاد بسيط لجلسة مذاكرة من غير تشتيت.' : 'A plain counter for a study session.') + '</span></a>' +
       '</div>';
   }
@@ -333,6 +333,7 @@
     var ar = /[\u0600-\u06FF]/.test(s);
     return '<span class="rf__name' + (ar ? ' rf__name--ar' : '') + '" dir="' + (ar ? 'rtl' : 'ltr') + '">' + e(s) + '</span>';
   }
+  var CLIP = '<svg class="paper__clip" viewBox="0 0 34 62" aria-hidden="true"><path d="M13 5v39a9 9 0 0 0 18 0V13a5.5 5.5 0 0 0-11 0v34"/></svg>';
   function rowsFor(s, key) {
     var list = s[key] || [];
     var n = 0, out = '';
@@ -347,12 +348,13 @@
         var label = (L === 'ar' ? it.title : (it.e || it.title_en)) || base || (nm(s) + ' ' + n);
         if (hasArabic(label)) label = base || (nm(s) + ' ' + n);
         var type = String(f.type || 'pdf').toUpperCase();
-        out += '<a class="rowfile" href="' + e(h.href) + '" target="_blank" rel="noopener"' + (h.down ? ' download' : '') + '>' +
+        out += '<div class="paper pcard paper--dots">' + CLIP +
+          '<a class="rowfile" href="' + e(h.href) + '" target="_blank" rel="noopener"' + (h.down ? ' download' : '') + '>' +
           '<span class="rowfile__n">' + String(n).padStart(2, '0') + '</span>' +
           '<span class="rowfile__main"><span class="rowfile__title">' + e(label) + '</span>' +
           (latin ? '<span class="rowfile__doc">' + e(raw) + '</span>' : '') + '</span>' +
           '<span class="rowfile__badge">' + e(type) + '</span>' +
-          '<span class="rowfile__act">' + icon(h.down ? 'down' : 'ext') + '</span></a>';
+          '<span class="rowfile__act">' + icon(h.down ? 'down' : 'ext') + '</span></a></div>';
       });
     });
     return out;
@@ -379,9 +381,9 @@
     var total = fileCount(s);
     return '<div class="wrap page subject">' +
       '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span><span>' + e(nm(s)) + '</span></nav>' +
-      '<header class="subject__head"><div><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
+      '<div class="paper phead paper--dots">' + CLIP + '<header class="subject__head"><div><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
       (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</div>' +
-      '<div class="subject__meta"><span>' + filesLabel(total) + '</span></div></header>' +
+      '<div class="subject__meta"><span>' + filesLabel(total) + '</span></div></header></div>' +
       '<div class="tabs" role="tablist">' + tabs + '</div>' +
       '<div class="rows">' + (rowsFor(s, active.key) || '<p class="empty">' + e(t('subjEmpty')) + '</p>') + '</div>' +
       (s.id === 'histology' ? '<p class="aside-link"><a href="#/histo">Practical histology exam</a></p>' : '') +
@@ -393,10 +395,6 @@
   function examKind(e) {
     var t = String((L === 'ar' ? e.title : (e.title_en || e.title)) || '');
     return /practical|عملي/i.test(t) ? 'practical' : 'theory';
-  }
-  function hallsOf(e) {
-    var p = String((L === 'ar' ? e.place : (e.place_en || e.place)) || '');
-    return p.replace(/^halls?\s*/i, '').split(/[,،]/).map(function (x) { return x.trim(); }).filter(Boolean);
   }
   function dayNum(iso) { return String(new Date(iso + 'T00:00:00').getDate()); }
   function monthOf(iso) {
@@ -412,12 +410,10 @@
     return Math.round((new Date(iso + 'T00:00:00') - t) / 86400000);
   }
   function exRow(ev) {
-    var halls = hallsOf(ev).map(function (h) { return '<span class="hall">' + e(h) + '</span>'; }).join('');
     return '<li class="exrow">' +
       '<span class="exrow__date"><b>' + dayNum(ev.date) + '</b><span>' + e(monthOf(ev.date)) + '</span></span>' +
       '<span class="exrow__main"><span class="exrow__title">' + e(L === 'ar' ? ev.title : (ev.title_en || ev.title)) + '</span>' +
       '<span class="exrow__meta">' + e(weekdayOf(ev.date)) + (ev.time ? ' · ' + e(ev.time) : '') + '</span></span>' +
-      (halls ? '<span class="exrow__halls">' + halls + '</span>' : '') +
       '</li>';
   }
   function calendarPage(filter) {
@@ -475,14 +471,14 @@
           '<span class="exlink__kind">' + e(kind) + '</span>' +
           icon('ext', 'exlink__icon') + '</a>';
       }).join('');
-      return '<div class="guide__row">' +
+      return '<div class="paper pcard guide__card paper--grid">' + CLIP + '<div class="guide__row">' +
         '<div class="guide__subj"><a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a>' +
         '<span class="guide__n">' + filesLabel(fileCount(s)) + '</span></div>' +
         '<div class="guide__body">' +
         (docs ? '<div class="guide__label">Teaching</div><div class="chips">' + docs + '</div>' : '') +
         (yt ? '<div class="guide__label">Where to study from</div><div class="exlinks">' + yt + '</div>' : '') +
         (!docs && !yt ? '<p class="guide__none">' + e(L === 'ar' ? 'لا توجد ترشيحات بعد.' : 'No picks here yet.') + '</p>' : '') +
-        '</div></div>';
+        '</div></div></div>';
     }).join('');
     return '<div class="wrap page guide">' +
       '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Guide</span></nav>' +
