@@ -12,7 +12,7 @@
   /* ---- language --------------------------------------------------------- */
   var L = (function () {
     try {
-      var saved = localStorage.getItem('mojez-lang') || localStorage.getItem('briefy-lang');
+      var saved = sessionStorage.getItem('mojez-lang');
       if (saved === 'ar' || saved === 'en') return saved;
       var ls = navigator.languages || [navigator.language || ''];
       for (var i = 0; i < ls.length; i++) {
@@ -23,8 +23,9 @@
     } catch (e) {}
     return 'en';
   })();
-  /* the switch below writes the choice to localStorage; on the next load the
-     saved language wins over the browser's own setting */
+  /* the site opens in the language of the device every time. The switch in the
+     drawer writes its choice to sessionStorage, so it holds for this visit and
+     a fresh visit goes back to the device's own language */
 
   document.documentElement.lang = L;
   document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
@@ -238,17 +239,17 @@
       '<a class="stat stat--go" href="#/subjects">' +
       '<span class="stat__top"><span class="stat__icon">' + ic.files + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
       '<b class="stat__n">' + files + '</b>' +
-      '<span class="stat__l">' + e(L === 'ar' ? 'ملف وملخص وخريطة واختبار' : (files === 1 ? 'file, summary, map and quiz' : 'files, summaries, maps and quizzes')) + '</span>' +
+      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'ملف وملخص وخريطة واختبار' : (files === 1 ? 'file, summary, map and quiz' : 'files, summaries, maps and quizzes')) + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، كلها مفتوحة من قائمة المواد اللي تحت.' : 'on the site, all open from the list below.') + '</span></a>' +
       '<a class="stat stat--go" href="#/doctors">' +
       '<span class="stat__top"><span class="stat__icon">' + ic.guide + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
       '<b class="stat__n">' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</b>' +
-      '<span class="stat__l">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span>' +
+      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'مين بيدرّس إيه، والمصادر اللي تذاكر منها.' : 'Who teaches what, and where to study from.') + '</span></a>' +
       '<a class="stat stat--go" href="#/timer">' +
       '<span class="stat__top"><span class="stat__icon">' + ic.timer + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
       '<b class="stat__n">' + e(t('timer')) + '</b>' +
-      '<span class="stat__l">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span>' +
+      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'عدّاد بسيط لجلسة مذاكرة من غير تشتيت.' : 'A plain counter for a study session.') + '</span></a>' +
       '</div>';
   }
@@ -267,8 +268,8 @@
       '<div><h2 class="band__title">' + e(title) + '</h2><p class="entry__text">' + e(text) + '</p></div>' +
       '<a class="btn" href="#/calendar">' + e(t('openIt')) + AR + '</a></div></section>';
   }
-  var EN_ABOUT = "I'm in the faculty with you, and the idea started for me in the middle of the struggle with the crush of sections and the length of the lectures. Why did I make this site? To save you from being scattered across group chats and to save the time that goes into hunting for a lecture or a section you are missing. Everything is in order and easy to find, without wearing out the admins and the doctors either, since they have their own commitments too.";
-  var EN_RIGHTS = "Rights and honesty: every lecture and every piece of scientific material on this site belongs to our doctors and our professors. What do I do? This site is a personal, free initiative for students. My only aim is to collect and organise the material so it is easier for our classmates to reach, nothing more. If anything needs changing: if a doctor, or any member of the teaching staff, wants to change or remove any material of theirs, they can email us at motoon144@gmail.com and we will do it within seconds.";
+  var EN_ABOUT = "I'm in the faculty with you, and the idea started for me in the middle of the struggle with the crush of sections and the length of the lectures.\nIt is to save you from being scattered across group chats, and to save the time that goes into hunting for a lecture or a section you are missing. Everything is in order and easy to find, without wearing out the admins and the doctors either, since they have their own commitments too.";
+  var EN_RIGHTS = "This site is a personal, free initiative for students. My only aim is to collect and organise the material so it is easier for our classmates to reach, nothing more.\nIf a doctor, or any member of the teaching staff, wants to change or remove any material of theirs, they can email us at motoon144@gmail.com and we will do it within seconds.";
 
   function aboutPage() {
     var about = L === 'ar' ? ((C.site && C.site.about) || '') : EN_ABOUT;
@@ -289,9 +290,8 @@
       '<article class="about__block about__info"><span class="label">03</span><h2>' + e(L === 'ar' ? 'معلومات الموقع' : 'Site information') + '</h2>' +
       '<dl class="facts">' +
       '<div><dt>' + e(L === 'ar' ? 'لمين' : 'Who it is for') + '</dt><dd>' + e(tagline) + '</dd></div>' +
-      '<div><dt>' + e(L === 'ar' ? 'المواد' : 'Material') + '</dt><dd>' + e(L === 'ar' ? 'ملك الدكاترة وأعضاء هيئة التدريس، والموقع بيجمعها وينظمها بس.' : 'Belongs to the doctors and faculty; the site only collects and organises it.') + '</dd></div>' +
       '<div><dt>' + e(L === 'ar' ? 'تواصل' : 'Contact') + '</dt><dd><a href="mailto:' + e(mail) + '">' + e(mail) + '</a></dd></div>' +
-      ((C.contact && C.contact.instagram) ? '<div><dt>Instagram</dt><dd><a href="' + e(C.contact.instagram) + '" target="_blank" rel="noopener">@hmui14</a></dd></div>' : '') +
+      ((C.contact && C.contact.instagram) ? '<div><dt>Instagram</dt><dd><a href="' + e(C.contact.instagram) + '" target="_blank" rel="noopener"><bdi dir="ltr">@hmui14</bdi></a></dd></div>' : '') +
       '</dl></article>' +
       '</div></div>';
   }
@@ -354,10 +354,12 @@
         var raw = String(f.name || '');
         var latin = !hasArabic(raw);
         var base = latin ? raw.replace(/\.[A-Za-z0-9]{1,5}$/, '') : '';
-        var label = (L === 'ar' ? it.title : (it.e || it.title_en)) || base || (nm(s) + ' ' + n);
-        if (hasArabic(label)) label = base || (nm(s) + ' ' + n);
+        /* the row carries the title the owner wrote. A file with no title of
+           its own falls back to its name, never to a made up "subject + number" */
+        var label = (L === 'ar' ? it.title : (it.e || it.title_en || it.title)) || base || raw || (nm(s) + ' ' + n);
+        var doc = (latin && base && base !== label) ? raw : '';
         var type = String(f.type || 'pdf').toUpperCase();
-        out += linkRow('file', label, latin ? raw : '', type, href);
+        out += linkRow('file', label, doc, type, href);
       });
     });
     return out;
@@ -562,17 +564,12 @@
   function lectureDrawers(s, rev, assets) {
     var out = '';
     var lects = (s.lectures || []).slice();
-    /* a subject can have summaries and maps for a lecture it has no file for:
-       the drawer is still there, with whatever that lecture does have */
-    var maxRev = 0;
-    rev.maps.concat(rev.sums).forEach(function (m) {
-      var hit = /^lecture-(\d+)/.exec(String(m.id || ''));
-      if (hit) maxRev = Math.max(maxRev, parseInt(hit[1], 10) || 0);
-    });
-    while (lects.length < maxRev) lects.push({});
+    /* only lectures that really exist get a drawer. A lecture with no file of
+       its own carries no summary, no quiz and no mind map either */
     lects.forEach(function (it, i) {
       var n = i + 1;
       var f = (it.files || [])[0];
+      if (!f) return;
       var map = revFind(rev.maps, ['lecture-' + n, 'lecture-' + n + '-map']);
       var sum = revFind(rev.sums, ['lecture-' + n + '-summary']);
       var title = (L === 'ar' ? it.title : (it.e || it.title_en)) || pick('Lecture ' + n, '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 ' + n);
@@ -592,8 +589,13 @@
     });
     return out;
   }
-  function quizDrawers(rev) {
-    return (rev.quizzes || []).map(function (q) {
+  /* a quiz belongs to its lecture, so it opens inside that lecture's drawer.
+     A quiz with no lecture of its own (the general review) sits at the end of
+     the lectures list, never in the question banks tab */
+  function looseQuizRows(rev) {
+    return (rev.quizzes || []).filter(function (q) {
+      return !/^lecture-\d+-quiz$/.test(String(q.id || ''));
+    }).map(function (q) {
       return foldRow('quiz', revTitle(q), (q.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), quizBody(q));
     }).join('');
   }
@@ -606,7 +608,7 @@
     SUBTABS.forEach(function (g) { if (g.key === tab) active = g.key; });
     var counts = {
       books: (s.books || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0) + (s.sections || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0),
-      banks: (s.banks || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0) + rev.quizzes.length,
+      banks: (s.banks || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0),
       lectures: (s.lectures || []).length
     };
     var tabs = SUBTABS.map(function (g) {
@@ -618,8 +620,8 @@
     }).join('');
     var body = '';
     if (active === 'books') body = rowsFor(s, 'books') + rowsFor(s, 'sections');
-    else if (active === 'banks') body = rowsFor(s, 'banks') + quizDrawers(rev);
-    else body = lectureDrawers(s, rev, ((C.revision || {}).assets || {})[s.id] || {});
+    else if (active === 'banks') body = rowsFor(s, 'banks');
+    else body = lectureDrawers(s, rev, ((C.revision || {}).assets || {})[s.id] || {}) + looseQuizRows(rev);
     if (!body) body = '<p class="empty">' + e(t('subjEmpty')) + '</p>';
     var total = itemCount(s);
     /* the sheet carries the name and the doctors; the tabs and the rows
@@ -2125,7 +2127,7 @@
     var scrim = document.getElementById('scrim');
     [].forEach.call(app.querySelectorAll('[data-act="lang"]'), function (langBtn) {
       langBtn.addEventListener('click', function () {
-        try { localStorage.setItem('mojez-lang', L === 'ar' ? 'en' : 'ar'); } catch (x) {}
+        try { sessionStorage.setItem('mojez-lang', L === 'ar' ? 'en' : 'ar'); } catch (x) {}
         location.reload();
       });
     });

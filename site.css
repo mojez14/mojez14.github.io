@@ -405,9 +405,9 @@ html[dir="ltr"] .rowfile__doc{text-align:left}
 .about__title{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.4vw,38px);line-height:1.3;margin:18px 0 26px}
 .about__grid{display:grid;gap:0;border-top:1px solid var(--rule)}
 .about__block{padding:26px 0;border-bottom:1px solid var(--rule);max-width:70ch}
-.about__block .label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted)}
-.about__block h2{font-family:var(--display);font-weight:400;font-size:20px;margin:8px 0 12px}
-.prose p{font-size:14.5px;line-height:1.95;color:var(--ink);margin:0 0 12px}
+.about__block .label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+.about__block h2{font-family:var(--display);font-weight:400;font-size:21px;margin:0 0 14px}
+.prose p{font-size:15px;line-height:1.95;color:var(--ink);margin:0 0 16px}
 .prose p:last-child{margin-bottom:0}
 .facts{margin:0;display:grid;gap:12px}
 .facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:baseline}
@@ -863,7 +863,7 @@ html[dir="ltr"] .arrow{transform:none}
 .paper--dots,.paper--grid,.paper--rule{
   --pb-img:repeating-linear-gradient(to bottom,transparent 0 27px,color-mix(in srgb,var(--ink) 8.5%,transparent) 27px 28px);
   --pb-size:auto;--pb-pos:0 8px}
-.paper__clip{position:absolute;top:-13px;right:22px;width:26px;height:auto;transform:none;overflow:visible;z-index:3}
+.paper__clip{position:absolute;top:-17px;right:22px;width:24px;height:auto;transform:rotate(-7deg);overflow:visible;z-index:3}
 #gate .paper__clip{right:56px;top:-14px}
 .paper__clip path{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .paper__no{position:relative;z-index:2;display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -872,7 +872,7 @@ html[dir="ltr"] .arrow{transform:none}
 .paper__when{color:var(--ink)}
 @media (max-width:760px){
   .paper{padding:22px 18px 22px;max-width:none;margin:18px 0 34px}
-  .paper__clip{right:14px;width:18px}
+  .paper__clip{right:16px;top:-15px;width:21px}
   .paper__name{font-size:21px;margin:8px 0 12px}
   .paper__meta{font-size:10.5px;gap:10px}
 }
@@ -1245,7 +1245,7 @@ html[dir="rtl"] .stat--go:hover .stat__go{transform:translateX(-3px)}
 /* the sheet. a centred card, the clock in the middle of it */
 .tm--a{max-width:560px;padding:34px 30px 26px}
 .tm--a .tmx__meta{margin-top:0}
-.tm--a .paper__clip{inset-inline-end:26px}
+.tm--a .paper__clip{right:22px}
 
 @media(max-width:900px){
   .tm--a{max-width:none;padding:26px 20px 22px}
@@ -1274,10 +1274,10 @@ html[dir="rtl"] .stat--go:hover .stat__go{transform:translateX(-3px)}
 }
 
 /* the wordmark: big enough to read as the site's name, still inside the bar */
-.topbar__inner .brand{font-size:27px;letter-spacing:-.015em}
-html[dir="rtl"] .topbar__inner .brand{font-size:25px}
-@media(max-width:980px){.topbar__inner .brand{font-size:21px}html[dir="rtl"] .topbar__inner .brand{font-size:20px}}
-@media(max-width:420px){.topbar__inner .brand{font-size:19px}html[dir="rtl"] .topbar__inner .brand{font-size:18px}}
+.topbar__inner .brand{font-size:34px;letter-spacing:-.015em;line-height:1.1}
+html[dir="rtl"] .topbar__inner .brand{font-size:33px}
+@media(max-width:980px){.topbar__inner .brand{font-size:28px}html[dir="rtl"] .topbar__inner .brand{font-size:27px}}
+@media(max-width:420px){.topbar__inner .brand{font-size:26px}html[dir="rtl"] .topbar__inner .brand{font-size:26px}}
 .amp{font-family:Amiri,serif;font-weight:400;padding-inline:.26em;font-size:1.06em;line-height:1;display:inline-block}
 .exrow__title .amp,.paper__name .amp{font-size:.95em}
 
@@ -1382,11 +1382,8 @@ details.srow>summary{width:100%}
 .subject__titlerow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .subject__titlerow .subject__files{background:var(--ground);position:relative;z-index:1}
 
-/* ---- home pass: plain headings, one marker word, three matched cards ---- */
-/* no whole line carries the marker any more; the class stays for a single word */
-h1,h2{background:none;padding:0;margin-inline-start:0}
-.hl{background:none;padding:0;margin-inline-start:0}
-.hero__mark{background:#FBF6DE;padding:0 .12em;margin-inline-start:-.02em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* ---- home pass: three matched cards, the pale marker kept ---- */
+/* the marker behind the headings and the card labels stays, as it was */
 
 /* the language switch lives in the drawer now, last item, quiet */
 .drawer__list .drawer__lang{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
