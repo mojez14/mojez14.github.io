@@ -101,7 +101,6 @@ html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
 .btn--quiet{border-color:var(--rule);color:var(--muted)}
 .btn--quiet:hover{border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
 .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;flex:none}
-html[dir="ltr"] .btn .arrow{transform:scaleX(-1)}
 .arrow{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;flex:none}
 
 /* ---- hero -------------------------------------------------------------- */
@@ -460,3 +459,41 @@ html[dir="rtl"] .stat__l{font-size:20px}
 .foot__mark{border:0;padding:0;font-family:var(--display);font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink)}
 .hero{grid-template-columns:minmax(0,1fr) 420px}
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
+
+/* arrow points the way the text reads */
+html[dir="ltr"] .arrow{transform:none}
+/* hero illustration: large, top level with the headline */
+.hero{grid-template-columns:minmax(0,1fr) 520px}
+.hero__art{align-self:start;margin-top:-6px}
+@media(max-width:1100px){.hero{grid-template-columns:minmax(0,1fr) 400px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero__art{width:170px;margin-top:0}}
+/* subjects list reads as rows on a phone */
+@media(max-width:900px){
+ .cells{grid-template-columns:1fr}
+ .cell{min-height:0;padding:18px 18px 16px}
+ .cell__icon{margin-bottom:12px}
+}
+
+/* phone: subject rows, not billboards */
+@media(max-width:900px){
+ .cell{padding:14px 16px 12px}
+ .cell__icon{margin-bottom:6px}
+ .cell__icon svg{width:20px;height:20px}
+ .cell__title{font-size:19px;line-height:1.35}
+ .cell__sub{font-size:9.5px;margin-top:2px}
+ .cell__foot{padding-top:10px}
+ .cell__meta{font-size:11px}
+}
+
+/* phone: one compact row per subject */
+@media(max-width:900px){
+ .cell{display:grid;grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"icon title go" "icon foot go";column-gap:14px;row-gap:2px;align-items:start;padding:15px 16px}
+ .cell__icon{grid-area:icon;margin:2px 0 0}
+ .cell__title{grid-area:title;font-size:19px}
+ .cell__sub{display:none}
+ .cell__foot{grid-area:foot;padding:0;border:0;justify-content:flex-start;gap:0}
+ .cell__go{grid-area:go;align-self:center}
+}
+@media(max-width:900px){
+ .cell__go{position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);margin:0}
+}

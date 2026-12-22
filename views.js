@@ -44,6 +44,10 @@
     });
   }
   function nm(s) { return L === 'ar' ? s.name : (s.english || s.name); }
+  function filesLabel(n) {
+    if (L === 'ar') return n + ' ' + t('files');
+    return n + (n === 1 ? ' file' : ' files');
+  }
   function nm2(s) { return L === 'ar' ? (s.english || '') : ''; }
   function evT(x) { return L === 'ar' ? x.title : (x.title_en || x.title); }
 
@@ -152,7 +156,7 @@
         '<span class="cell__icon">' + icon(s.id) + '</span>' +
         '<span class="cell__title">' + e(nm(s)) + '</span>' +
         '<span class="cell__sub">' + e(nm2(s)) + '</span>' +
-        '<span class="cell__foot"><span class="cell__meta">' + n + ' ' + e(t('files')) + '</span>' + AR.replace('class="arrow"', 'class="cell__go"') + '</span>' +
+        '<span class="cell__foot"><span class="cell__meta">' + filesLabel(n) + '</span>' + AR.replace('class="arrow"', 'class="cell__go"') + '</span>' +
         '</a>';
     }).join('');
   }
@@ -225,7 +229,7 @@
       '<a class="stat stat--go" href="#/subjects">' +
       '<span class="stat__icon">' + ic.files + '</span>' +
       '<b class="stat__n">' + files + '</b>' +
-      '<span class="stat__l">' + e(L === 'ar' ? 'ملف وكتاب' : 'files and books') + '</span>' +
+      '<span class="stat__l">' + e(L === 'ar' ? 'ملف وكتاب' : (files === 1 ? 'file and book' : 'files and books')) + '</span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، مفتوحة كلها من صفحة المواد.' : 'on the site, all open from the subjects page.') + '</span></a>' +
       '<a class="stat stat--go" href="#/doctors">' +
       '<span class="stat__icon">' + ic.guide + '</span>' +
@@ -244,7 +248,7 @@
     var files = C.subjects.reduce(function (n, s) { return n + fileCount(s); }, 0);
     return '<div class="wrap page"><nav class="crumbs"><a href="#/">' + e(L === 'ar' ? 'الرئيسية' : 'Home') + '</a><span class="sep">/</span><span>' + e(t('subjects')) + '</span></nav>' +
       '<header class="subjects__head"><h1 class="about__title">' + e(t('subjects')) + '</h1>' +
-      '<span class="subjects__count">' + String(total).padStart(2, '0') + ' · ' + files + ' ' + e(t('files')) + '</span></header>' +
+      '<span class="subjects__count">' + String(total).padStart(2, '0') + ' · ' + filesLabel(files) + '</span></header>' +
       '<div class="cells">' + subjectCells() + '</div></div>';
   }
   function entries() {
@@ -370,7 +374,7 @@
       '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span><span>' + e(nm(s)) + '</span></nav>' +
       '<header class="subject__head"><div><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
       (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</div>' +
-      '<div class="subject__meta"><span>' + total + ' ' + e(t('files')) + '</span></div></header>' +
+      '<div class="subject__meta"><span>' + filesLabel(total) + '</span></div></header>' +
       '<div class="tabs" role="tablist">' + tabs + '</div>' +
       '<div class="rows">' + (rowsFor(s, active.key) || '<p class="empty">' + e(t('subjEmpty')) + '</p>') + '</div>' +
       (s.id === 'biology' ? '<p class="aside-link"><a href="#/fasciola">' + e(L === 'ar' ? 'الرسمة التوضيحية للفاشيولا' : 'The Fasciola illustration') + '</a></p>' : '') +
