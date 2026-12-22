@@ -1141,13 +1141,17 @@
     }).join(' + ');
   }
   /* three close names from the same part of the book, drawn from every plate, not only the ones in this run */
+  function normName(x) { return String(x == null ? '' : x).replace(/\s+/g, ' ').replace(/^ | $/g, '').toLowerCase(); }
   function histOpts(list, i, ans, seed) {
     var all = histPlates(null).filter(function (p) { return p.name !== ans; });
     var near = all.filter(function (p) { return p.sec === list[i].sec; });
     var r = rnd(((seed || 0) + i * 13 + 7) % 233279);
     var order = shuffled(near.length >= 3 ? near : all, r), pick = [];
+    var seen = {};
+    seen[normName(ans)] = 1;
     for (var k = 0; k < order.length && pick.length < 3; k++) {
-      if (pick.indexOf(order[k].name) < 0) pick.push(order[k].name);
+      var nmk = normName(order[k].name);
+      if (nmk && !seen[nmk]) { seen[nmk] = 1; pick.push(order[k].name); }
     }
     return shuffled([ans].concat(pick), rnd(((seed || 0) * 3 + i + 31) % 233279));
   }
@@ -1359,7 +1363,7 @@
   /* --- scoring ----------------------------------------------------------- */
   function qAnswered(q) {
     if (q.getAttribute('data-mode') === 'type') return (q.getAttribute('data-got') || '').trim() !== '';
-    return q.hasAttribute('data-ok');
+    return q.hasAttribute('data-got');
   }
   function qRight(q, kind) {
     if (q.getAttribute('data-mode') === 'choice') return q.getAttribute('data-ok') === '1';
@@ -1488,8 +1492,14 @@
       var o = Number(opt.getAttribute('data-o'));
       [].forEach.call(q.querySelectorAll('.qopt'), function (x) { x.setAttribute('aria-pressed', 'false'); });
       opt.setAttribute('aria-pressed', 'true');
-      q.setAttribute('data-ok', String(o === Number(q.getAttribute('data-a'))));
-      q.setAttribute('data-got', (opt.querySelector('.qopt__t').textContent || '').trim());
+      var chosen = (opt.querySelector('.qopt__t').textContent || '').trim();
+      /* histology answers are judged on the name, so a duplicate distractor
+         can never mark a right answer wrong; biology options are objects */
+      var ok = q.hasAttribute('data-key')
+        ? o === Number(q.getAttribute('data-a'))
+        : normName(chosen) === normName(q.getAttribute('data-nm'));
+      q.setAttribute('data-ok', ok ? '1' : '0');
+      q.setAttribute('data-got', chosen);
       exProgress(q.closest('.exrun'));
       return;
     }
