@@ -1092,12 +1092,27 @@ body #rmOv .rm-srv{opacity:.9}
 /* a lecture row carries what is inside it, then opens to the three things */
 .revrow__bits{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);justify-self:end;text-align:end}
 .lecrow>summary{grid-template-columns:34px minmax(0,1fr) auto 18px}
-.lecbody{display:flex;flex-direction:column;gap:22px}
+.lecbody{display:flex;flex-direction:column;gap:0}
+/* the map and the quiz sit in the same list as the file and the summary, but
+   they open on the page instead of in a new tab */
+.subrow{border-bottom:1px solid var(--rule-soft)}
+.subrow>summary{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:center;gap:18px;padding:15px 2px;cursor:pointer;list-style:none}
+.subrow>summary::-webkit-details-marker{display:none}
+.subrow>summary:hover{background:var(--rule-soft)}
+.subrow:last-child{border-bottom:0}
+.subrow__n{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.subrow__more{font-family:var(--mono);font-size:14px;line-height:1;color:var(--muted);justify-self:end}
+.subrow__more::before{content:"+"}
+.subrow[open] .subrow__more::before{content:"\2013"}
+.subrow[open]>summary .rowfile__title{font-weight:600}
+.subrow__body{padding:4px 2px 22px 52px}
 .lecblock__k{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .lecblock .rowfile{padding:12px 0}
 .lecblock .rowfile:last-child{border-bottom:0}
 @media(max-width:640px){
   .lecrow>summary{grid-template-columns:24px minmax(0,1fr) 18px;gap:12px}
+  .subrow>summary{grid-template-columns:24px minmax(0,1fr) 18px;gap:12px;padding:13px 0}
+  .subrow__body{padding:2px 0 18px 0}
   .revrow__bits{display:none}
   .revrow__body{padding:2px 0 22px 0}
 }
