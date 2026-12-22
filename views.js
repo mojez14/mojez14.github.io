@@ -983,7 +983,11 @@
       var go = el('tm-go'), pa = el('tm-pause');
       var running = !!run.endAt;
       if (go) go.setAttribute('data-on', running ? '0' : '1');
-      if (pa) pa.setAttribute('data-on', running ? '1' : '0');
+      if (pa) {
+        pa.setAttribute('data-on', running ? '1' : '0');
+        /* a stopped block that still has time on it is paused, not idle */
+        pa.textContent = (!running && run.phase && run.phase !== 'idle' && run.remain > 0) ? 'Resume' : 'Pause';
+      }
       var s = settings().min;
       app.querySelectorAll('.tm__preset').forEach(function (b) {
         b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-m')) === s));
