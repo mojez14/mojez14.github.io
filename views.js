@@ -338,7 +338,7 @@
   /* binder clip: the tapered plate body with the wire handle loop on top, from the
      Nodo icon set (MIT) so it reads at 20-40px; drawn in the site's hairline stroke. */
   var CLIP = '<svg class="paper__clip" viewBox="0 0 24 24" aria-hidden="true">' +
-    '<path d="M6.6 11.2h10.8l2.6 9.3H4Zm1.2 0L6.6 5.4a1.6 1.6 0 0 1 1.6-1.6h5.6a1.6 1.6 0 0 1 1.6 1.6l-1.2 5.8"/>' +
+    '<path class="paper__clipbody" d="M6.4 11.3h11.2l2.7 9.2H3.7Z"/><path d="M8.3 11.3 7.5 5.5a1.5 1.5 0 0 1 1.5-1.5h6a1.5 1.5 0 0 1 1.5 1.5l-.8 5.8"/>' +
     '</svg>';
   function rowsFor(s, key) {
     var list = s[key] || [];

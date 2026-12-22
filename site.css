@@ -856,7 +856,8 @@ html[dir="ltr"] .arrow{transform:none}
   --pb-size:auto;--pb-pos:0 8px}
 .paper__clip{position:absolute;top:-41px;right:26px;width:52px;height:52px;transform:none;overflow:visible;z-index:3}
 #gate .paper__clip{right:56px;top:-41px}
-.paper__clip path{fill:none;stroke:var(--ink);stroke-opacity:.62;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.paper__clip path{fill:none;stroke:var(--ink);stroke-opacity:.7;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.paper__clip .paper__clipbody{fill:var(--ink);fill-opacity:.72;stroke:none}
 .paper__no{position:relative;z-index:2;display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .paper__name{position:relative;z-index:2;font-family:var(--display);font-size:26px;line-height:1.25;letter-spacing:-.01em;margin:10px 0 14px}
 .paper__meta{position:relative;z-index:2;display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
