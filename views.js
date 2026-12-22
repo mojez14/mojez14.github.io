@@ -50,7 +50,7 @@
   /* what a subject actually holds: its files plus the mind maps, the
      summaries and the quizzes, so one number covers everything openable */
   function itemCount(s) {
-    var r = revFor(s.id);
+    var r = revShown(s, revFor(s.id));
     return fileCount(s) + r.maps.length + r.sums.length + r.quizzes.length;
   }
   /* one word for every count on the site: Files, and ملف / ملفات in Arabic */
@@ -373,6 +373,17 @@
     (R.quizzes || []).forEach(function (m) { if (m.subject === id) out.quizzes.push(m); });
     return out;
   }
+  /* a lecture that has no file of its own is not on the page, so nothing that
+     hangs off it shows either: no summary, no quiz and no mind map */
+  function revShown(s, rev) {
+    var have = {};
+    (s.lectures || []).forEach(function (it, i) { if ((it.files || [])[0]) have[i + 1] = 1; });
+    function ok(m) {
+      var h = /^lecture-(\d+)/.exec(String(m.id || ''));
+      return !h || !!have[parseInt(h[1], 10)];
+    }
+    return { maps: rev.maps.filter(ok), sums: rev.sums.filter(ok), quizzes: rev.quizzes.filter(ok) };
+  }
   function pick(en, ar) { return L === 'ar' ? (ar || en) : (en || ar); }
   /* a few notes carry both languages in one string: take the half we show */
   function langPart(str) {
@@ -458,17 +469,17 @@
     var head = note ? '<p class="revnote">' + e(note) + '</p>' : '';
     return head + (m.questions || []).map(function (q, i) {
       var opts = (q.o || []).map(function (o, j) {
-        return '<li><button type="button" class="rq__opt" data-o="' + j + '" data-ok="' + (j === q.a ? '1' : '0') + '">' + e(o) + '</button></li>';
+        return '<li><button type="button" class="rq__opt" dir="auto" data-o="' + j + '" data-ok="' + (j === q.a ? '1' : '0') + '">' + e(o) + '</button></li>';
       }).join('');
       var ex = pick(q.ex, q.ea);
       return '<details class="rq" data-answered="0"><summary>' +
         '<span class="rq__n">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span class="rq__q">' + e(q.q) + '</span>' +
+        '<span class="rq__q" dir="auto">' + e(q.q) + '</span>' +
         '<span class="rq__more" aria-hidden="true"></span>' +
         '</summary><div class="rq__b">' +
         '<ul class="rq__o">' + opts + '</ul>' +
-        (ex ? '<p class="rq__ex" hidden>' + e(ex) + '</p>' : '') +
-        (q.src ? '<p class="rq__src">' + e(q.src) + '</p>' : '') +
+        (ex ? '<p class="rq__ex" dir="auto" hidden>' + e(ex) + '</p>' : '') +
+        (q.src ? '<p class="rq__src" dir="auto">' + e(q.src) + '</p>' : '') +
         '</div></details>';
     }).join('');
   }
@@ -603,13 +614,13 @@
     var s = null;
     (C.subjects || []).forEach(function (x) { if (x.id === id) s = x; });
     if (!s) return '<div class="wrap page"><p class="empty">' + e(t('notFound')) + '</p></div>';
-    var rev = revFor(s.id);
+    var rev = revShown(s, revFor(s.id));
     var active = SUBTABS[0].key;
     SUBTABS.forEach(function (g) { if (g.key === tab) active = g.key; });
     var counts = {
       books: (s.books || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0) + (s.sections || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0),
       banks: (s.banks || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0),
-      lectures: (s.lectures || []).length
+      lectures: (s.lectures || []).filter(function (it) { return (it.files || [])[0]; }).length
     };
     var tabs = SUBTABS.map(function (g) {
       return '<a class="tab" role="tab" aria-selected="' + (g.key === active) + '" href="#/s/' + e(s.id) + '/' + g.key + '">' +
