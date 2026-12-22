@@ -26,5 +26,19 @@
   "artist": "حسين الجسمي",
   "title_en": "Sonnat El Hayat",
   "artist_en": "Hussein El Jismi"
+ },
+ {
+  "file": "songs/05-amana-ya-donia.mp3",
+  "title": "أمانة يا دنيا أمانة",
+  "artist": "عبد الحليم حافظ",
+  "title_en": "Amana Ya Donia Amana",
+  "artist_en": "Abdel Halim Hafez"
+ },
+ {
+  "file": "songs/06-shagar-el-lemon.mp3",
+  "title": "شجر الليمون",
+  "artist": "محمد منير",
+  "title_en": "Shagar El Lemon",
+  "artist_en": "Mohamed Mounir"
  }
 ]
