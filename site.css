@@ -1381,3 +1381,101 @@ details.srow>summary{width:100%}
 /* the file count sits beside the name, never under its highlight */
 .subject__titlerow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .subject__titlerow .subject__files{background:var(--ground);position:relative;z-index:1}
+
+/* ---- home pass: plain headings, one marker word, three matched cards ---- */
+/* no whole line carries the marker any more; the class stays for a single word */
+h1,h2{background:none;padding:0;margin-inline-start:0}
+.hl{background:none;padding:0;margin-inline-start:0}
+.hero__mark{background:#FBF6DE;padding:0 .12em;margin-inline-start:-.02em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* the language switch lives in the drawer now, last item, quiet */
+.drawer__list .drawer__lang{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  padding:16px 2px;margin:0;border:0;border-top:1px solid var(--rule);background:none;cursor:pointer;
+  font:600 15.5px/1.4 var(--body);color:var(--ink);text-align:start}
+.drawer__list .drawer__lang:hover{color:var(--ink)}
+.drawer__langtag{flex:none;display:grid;place-items:center;min-width:30px;height:22px;padding:0 6px;
+  border:1px solid var(--rule);font:600 10.5px/1 var(--body);letter-spacing:.08em;color:var(--muted)}
+html[dir="rtl"] .drawer__langtag{letter-spacing:0;font-size:11.5px}
+
+/* three cards, one skeleton: icon and arrow on the top line, number, label,
+   the sentence pinned to the foot. Same in both directions. */
+.stats{grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);align-items:stretch}
+.stat{display:grid;grid-template-rows:auto auto auto auto;align-content:space-between;
+  padding:34px;min-height:250px;border:0;border-inline-end:1px solid var(--rule);gap:0}
+.stat:last-child{border-inline-end:0}
+.stat__top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px}
+.stat__icon{margin:0;display:block}
+.stat__icon svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.2}
+.stat__go{flex:none;width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:1.4;transition:stroke .15s}
+.stat--go:hover .stat__go{stroke:var(--ink)}
+html[dir="rtl"] .stat__go{transform:scaleX(-1)}
+.stat--go .stat__n{display:block;font-size:clamp(30px,3.4vw,40px);line-height:1.15;margin:0}
+html[dir="rtl"] .stat--go .stat__n{font-size:clamp(28px,3.2vw,36px);line-height:1.3}
+.stat__l{font-size:19px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink);margin:8px 0 0;line-height:1.4}
+html[dir="rtl"] .stat__l{font-size:19px}
+.stat__line{font-size:14.5px;color:var(--muted);margin:14px 0 0;line-height:1.6;max-width:32ch}
+
+@media(max-width:900px){
+  .stats{grid-template-columns:1fr;gap:0}
+  .stat{border-inline-end:0;border-bottom:1px solid var(--rule);min-height:0;padding:22px 20px;flex-direction:row}
+  .stat:last-child{border-bottom:0}
+  .stat__top{margin:0 0 12px}
+  .stat--go .stat__n{font-size:30px}
+  html[dir="rtl"] .stat--go .stat__n{font-size:28px}
+  .stat__l{font-size:17px;margin-top:6px}
+  .stat__line{margin-top:10px;font-size:13.5px}
+}
+
+/* phone header: same three words, smaller, nothing clipped */
+@media(max-width:420px){
+  .topbar__inner{gap:6px;height:56px}
+  .brand{font-size:16px}
+  .nav__link{padding-inline:7px;font-size:9.5px;letter-spacing:.02em}
+  html[dir="rtl"] .nav__link{font-size:10.5px}
+  .tool{width:32px;height:32px}
+}
+
+/* the drawer must actually arrive in Arabic: the rtl offset rule above
+   outranked the open state, so the panel opened off the screen */
+html[dir="rtl"] .drawer[data-open="true"]{transform:none}
+/* stacked cards keep their rows tight instead of spreading them down the card */
+@media(max-width:900px){
+  .stat{align-content:start}
+  .stat__top{margin-bottom:14px}
+  .stat__line{margin-top:auto;padding-top:10px}
+}
+
+/* the number hangs at the foot of the card with its label and sentence,
+   so all three cards carry the same rhythm */
+.stat{grid-template-rows:auto 1fr auto auto}
+.stat__n{align-self:end}
+@media(max-width:900px){.stat{grid-template-rows:auto auto auto auto}}
+
+/* every card reads down the same lines: icon row, number, label, then the
+   sentence resting on the foot. Numbers line up across all three. */
+.stat{grid-template-rows:auto auto auto auto;align-content:start}
+.stat__n{align-self:auto}
+.stat__line{margin-top:auto}
+
+/* the sentence rests on the foot of the card in every language, while the
+   numbers stay on one line across all three */
+.stat{grid-template-rows:auto auto auto 1fr}
+.stat__line{align-self:end;margin-top:14px}
+@media(max-width:900px){.stat__line{margin-top:auto;padding-top:10px}}
+
+/* the hero marker becomes a faint swipe under one word, not a block */
+.hero__mark{background:none;padding:0;margin:0;
+  background-image:linear-gradient(to top,rgba(233,214,148,.55) 0,rgba(233,214,148,.55) .18em,transparent .18em);
+  background-repeat:no-repeat;background-position:0 100%;background-size:100% 100%}
+
+/* every go-arrow points the way the text reads, cells and search included */
+html[dir="rtl"] .cell__go{transform:scaleX(-1)}
+@media(max-width:900px){html[dir="rtl"] .cell__go{transform:translateY(-50%) scaleX(-1)}}
+html[dir="rtl"] .srch__go svg{transform:scaleX(-1)}
+
+/* the marker hugs the word itself */
+.hero__mark{background:none;text-decoration:underline;text-decoration-color:rgba(230,209,138,.75);
+  text-decoration-thickness:.1em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+
+/* no marker on the heading at all: the hero line is plain in both languages */
+.hero__mark{background:none;text-decoration:none;padding:0;margin:0}

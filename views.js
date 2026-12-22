@@ -52,9 +52,10 @@
     var r = revFor(s.id);
     return fileCount(s) + r.maps.length + r.sums.length + r.quizzes.length;
   }
+  /* one word for every count on the site: Files, and ملف / ملفات in Arabic */
   function itemsLabel(n) {
-    if (L === 'ar') return n + ' ' + t('revItems');
-    return n + (n === 1 ? ' item' : ' items');
+    if (L === 'ar') return n + ' ' + (n === 1 ? 'ملف' : (n >= 2 && n <= 10 ? 'ملفات' : 'ملف'));
+    return n + (n === 1 ? ' File' : ' Files');
   }
   function nm2(s) { return L === 'ar' ? (s.english || '') : ''; }
   function evT(x) { return L === 'ar' ? x.title : (x.title_en || x.title); }
@@ -138,7 +139,6 @@
       '<a class="brand" href="#/">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</a>' +
       '<nav class="nav">' + navLinks(active) + '</nav>' +
       '<div class="tools">' +
-      '<button class="tool tool--lang" type="button" data-act="lang" aria-label="' + e(L === 'ar' ? 'Switch to English' : 'التبديل إلى العربية') + '" title="' + e(L === 'ar' ? 'English' : 'العربية') + '">' + (L === 'ar' ? 'EN' : 'ع') + '</button>' +
       '<button class="tool" type="button" data-act="menu" aria-haspopup="dialog" aria-expanded="false" aria-label="' + e(L === 'ar' ? 'القائمة' : 'Menu') + '">' + icon('menu') + '</button>' +
       '</div></div></header>' +
       '<div class="scrim" id="scrim" data-open="false"></div>' +
@@ -149,7 +149,8 @@
       '<input id="srch-in" type="search" autocomplete="off" spellcheck="false" aria-label="' + e(L === 'ar' ? 'بحث' : 'Search') + '" placeholder="' + e(L === 'ar' ? 'ابحث في الملفات والكتب' : 'Search files and lectures') + '"></div>' +
       '<div class="drawer__body"><div class="drawer__res srch__res" id="srch-res"></div>' +
       '<nav class="drawer__list">' + NAV.filter(function (n) { return n.key !== 'home' && n.key !== 'calendarTitle'; }).map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
-      '<a href="#/contact">' + e(t('contact')) + '</a></nav></div>' +
+      '<a href="#/contact">' + e(t('contact')) + '</a>' +
+      '<button class="drawer__lang" type="button" data-act="lang"><span>' + e(L === 'ar' ? 'English' : 'العربية') + '</span><span class="drawer__langtag">' + (L === 'ar' ? 'EN' : 'ع') + '</span></button></nav></div>' +
       '</aside>';
   }
   function foot() {
@@ -235,22 +236,19 @@
     };
     return '<div class="stats">' +
       '<a class="stat stat--go" href="#/subjects">' +
-      '<span class="stat__icon">' + ic.files + '</span>' +
-      AR.replace('class="arrow"', 'class="stat__go"') +
+      '<span class="stat__top"><span class="stat__icon">' + ic.files + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
       '<b class="stat__n">' + files + '</b>' +
-      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'ملف وملخص وخريطة واختبار' : (files === 1 ? 'file, summary, map and quiz' : 'files, summaries, maps and quizzes')) + '</span></span>' +
-      '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، كلها مفتوحة من قايمة المواد اللي تحت.' : 'on the site, all open from the list below.') + '</span></a>' +
+      '<span class="stat__l">' + e(L === 'ar' ? 'ملف وملخص وخريطة واختبار' : (files === 1 ? 'file, summary, map and quiz' : 'files, summaries, maps and quizzes')) + '</span>' +
+      '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، كلها مفتوحة من قائمة المواد اللي تحت.' : 'on the site, all open from the list below.') + '</span></a>' +
       '<a class="stat stat--go" href="#/doctors">' +
-      '<span class="stat__icon">' + ic.guide + '</span>' +
-      AR.replace('class="arrow"', 'class="stat__go"') +
+      '<span class="stat__top"><span class="stat__icon">' + ic.guide + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
       '<b class="stat__n">' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</b>' +
-      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span></span>' +
+      '<span class="stat__l">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'مين بيدرّس إيه، والمصادر اللي تذاكر منها.' : 'Who teaches what, and where to study from.') + '</span></a>' +
       '<a class="stat stat--go" href="#/timer">' +
-      '<span class="stat__icon">' + ic.timer + '</span>' +
-      AR.replace('class="arrow"', 'class="stat__go"') +
+      '<span class="stat__top"><span class="stat__icon">' + ic.timer + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
       '<b class="stat__n">' + e(t('timer')) + '</b>' +
-      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span></span>' +
+      '<span class="stat__l">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'عدّاد بسيط لجلسة مذاكرة من غير تشتيت.' : 'A plain counter for a study session.') + '</span></a>' +
       '</div>';
   }
@@ -632,7 +630,7 @@
       '<div class="paper phead paper--dots">' +
       '<header class="subject__head"><div class="subject__id">' +
       '<div class="subject__titlerow"><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
-      '<span class="subject__files">' + e(total + ' ' + (L === 'ar' ? t('files') : (total === 1 ? 'File' : 'Files'))) + '</span></div>' +
+      '<span class="subject__files">' + e(itemsLabel(total)) + '</span></div>' +
       (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + '</div>' +
       (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</header>' +
       '</div>' +
@@ -2125,10 +2123,11 @@
     }
     var drawer = document.getElementById('drawer');
     var scrim = document.getElementById('scrim');
-    var langBtn = app.querySelector('[data-act="lang"]');
-    if (langBtn) langBtn.addEventListener('click', function () {
-      try { localStorage.setItem('mojez-lang', L === 'ar' ? 'en' : 'ar'); } catch (x) {}
-      location.reload();
+    [].forEach.call(app.querySelectorAll('[data-act="lang"]'), function (langBtn) {
+      langBtn.addEventListener('click', function () {
+        try { localStorage.setItem('mojez-lang', L === 'ar' ? 'en' : 'ar'); } catch (x) {}
+        location.reload();
+      });
     });
     var menuBtn = app.querySelector('[data-act="menu"]');
     var closeBtn = app.querySelector('[data-act="close"]');
