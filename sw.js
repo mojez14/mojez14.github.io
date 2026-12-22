@@ -4,7 +4,7 @@ self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return k===CACHEx?null:caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 /* the heavy files that never change between releases (the model, three.js, the font)
    stay on the device, so a reload paints the card from disk instead of the network */
-var KEEP=/^\/(models|vendor|assets)\//;
+var KEEP=/^\/(vendor|assets)\//;
 self.addEventListener('fetch',function(e){
  var req=e.request;
  if(req.method!=='GET')return;

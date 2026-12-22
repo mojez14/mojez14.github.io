@@ -385,21 +385,32 @@
     return L === 'ar' ? half : half.replace(/[,;:]\s*$/, '');
   }
   function revTitle(m) { return (L === 'ar' ? m.title : (m.title_en || m.title)) || m.title || ''; }
+  /* the revision data carries both languages; he wants the Arabic under the
+     English, not instead of it, so every string is printed in both */
+  function ar(x) {
+    var v = String(x == null ? '' : x).trim();
+    return v ? '<span class="ar" dir="rtl" lang="ar">' + e(v) + '</span>' : '';
+  }
+  function pair(en, arText, cls) {
+    var a = ar(arText), k = String(en == null ? '' : en).trim();
+    if (!a) return k ? '<' + (cls || 'span') + '>' + e(k) + '</' + (cls || 'span') + '>' : '';
+    return '<' + (cls || 'span') + '>' + e(k) + '</' + (cls || 'span') + '>' + a;
+  }
   function mmTree(node) {
     if (!node) return '';
-    var label = pick(node.t, node.a), body = pick(node.d, node.da);
     var kids = (node.c || []).map(mmTree).join('');
-    return '<li>' + (label ? '<b>' + e(label) + '</b>' : '') +
-      (body ? '<p>' + e(body) + '</p>' : '') +
-      (kids ? '<ul>' + kids + '</ul>' : '') + '</li>';
+    var head = (node.t || node.a) ? '<b>' + pair(node.t, node.a) + '</b>' : '';
+    var body = (node.d || node.da) ? '<p>' + pair(node.d, node.da) + '</p>' : '';
+    return '<li>' + head + body + (kids ? '<ul>' + kids + '</ul>' : '') + '</li>';
   }
+  /* both languages are kept as [english, arabic] pairs, so a cell can print both */
   function normTable(t) {
     if (!t) return null;
     var head = [], rows = [];
     if (!Array.isArray(t)) {
-      (t.h || []).forEach(function (h) { head.push(pick(h[0], h[1])); });
+      (t.h || []).forEach(function (h) { head.push([h[0], h[1]]); });
       (t.r || []).forEach(function (r) {
-        rows.push(r.map(function (c) { return pick(c[0], c[1]); }));
+        rows.push(r.map(function (c) { return [c[0], c[1]]; }));
       });
       return { head: head, rows: rows };
     }
@@ -407,33 +418,35 @@
     t.forEach(function (item) {
       if (Array.isArray(item)) {
         var cells = [];
-        for (var i = 0; i < item.length; i += 2) cells.push(pick(item[i], item[i + 1]));
+        for (var i = 0; i < item.length; i += 2) cells.push([item[i], item[i + 1]]);
         rows.push(cells);
       } else {
         hdr.push(String(item));
       }
     });
-    for (var j = 0; j < hdr.length; j += 2) head.push(pick(hdr[j], hdr[j + 1]));
+    for (var j = 0; j < hdr.length; j += 2) head.push([hdr[j], hdr[j + 1]]);
     return { head: head, rows: rows };
   }
   function tableHTML(t) {
     var T = normTable(t);
     if (!T || !T.rows.length) return '';
-    var head = T.head.length ? '<thead><tr>' + T.head.map(function (h) { return '<th>' + e(h) + '</th>'; }).join('') + '</tr></thead>' : '';
+    var head = T.head.length ? '<thead><tr>' + T.head.map(function (h) {
+      return '<th>' + pair(h[0], h[1]) + '</th>';
+    }).join('') + '</tr></thead>' : '';
     var body = T.rows.map(function (r) {
-      return '<tr>' + r.map(function (c) { return '<td>' + e(c) + '</td>'; }).join('') + '</tr>';
+      return '<tr>' + r.map(function (c) { return '<td>' + pair(c[0], c[1]) + '</td>'; }).join('') + '</tr>';
     }).join('');
     return '<div class="revtable"><table>' + head + '<tbody>' + body + '</tbody></table></div>';
   }
   function sumBody(m) {
     var out = '';
     var terms = (m.terms || []).map(function (p) {
-      return '<li>' + e(pick(p[0], p[1])) + '</li>';
+      return '<li>' + pair(p[0], p[1]) + '</li>';
     }).join('');
     if (terms) out += '<ul class="revterms">' + terms + '</ul>';
     (m.sections || []).forEach(function (sc) {
-      var pts = (sc.pts || []).map(function (p) { return '<li>' + e(pick(p[0], p[1])) + '</li>'; }).join('');
-      out += '<div class="revsec"><h4>' + e(pick(sc.t, sc.a)) + '</h4>' +
+      var pts = (sc.pts || []).map(function (p) { return '<li>' + pair(p[0], p[1]) + '</li>'; }).join('');
+      out += '<div class="revsec"><h4>' + pair(sc.t, sc.a) + '</h4>' +
         (pts ? '<ul>' + pts + '</ul>' : '') + (sc.table ? tableHTML(sc.table) : '') + '</div>';
     });
     return out;
