@@ -38,7 +38,7 @@ var KFS=[
   var STATIONS = [
     { id: 'quran', name: 'Quran Radio', ar: '\u0625\u0630\u0627\u0639\u0629 \u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064a\u0645', url: 'https://stream.radiojar.com/8s5u5tpdtwzuv' },
     { id: 'kfs', name: 'Radio Kafr El-Sheikh', ar: '\u0643\u0641\u0631 \u0627\u0644\u0634\u064a\u062e \u0627\u0644\u062d\u0628\u064a\u0628\u0629', list: KFS },
-    { id: 'mojez', name: 'Mojez songs', ar: '\u0623\u063a\u0627\u0646\u064a', list: TRACKS, shuffle: true }
+    { id: 'mojez', name: 'Mojez Authentic', ar: '\u0623\u063a\u0627\u0646\u064a', list: TRACKS, shuffle: true }
   ];
   function loadTracks() {
     try {
