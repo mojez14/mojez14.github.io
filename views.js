@@ -359,12 +359,7 @@
         var label = (L === 'ar' ? it.title : (it.e || it.title_en)) || base || (nm(s) + ' ' + n);
         if (hasArabic(label)) label = base || (nm(s) + ' ' + n);
         var type = String(f.type || 'pdf').toUpperCase();
-        out += '<a class="rowfile" href="' + e(href) + '" target="_blank" rel="noopener">' +
-          '<span class="rowfile__n">' + String(n).padStart(2, '0') + '</span>' +
-          '<span class="rowfile__main"><span class="rowfile__title">' + e(label) + '</span>' +
-          (latin ? '<span class="rowfile__doc">' + e(raw) + '</span>' : '') + '</span>' +
-          '<span class="rowfile__badge">' + e(type) + '</span>' +
-          '<span class="rowfile__act"><span class="rowfile__view">' + e(L === 'ar' ? 'افتح' : 'View') + '</span>' + icon('ext') + '</span></a>';
+        out += linkRow('file', label, latin ? raw : '', type, href);
       });
     });
     return out;
@@ -512,33 +507,52 @@
     (list || []).forEach(function (x) { if (!hit && ids.indexOf(x.id) > -1) hit = x; });
     return hit;
   }
+  /* one row vocabulary for the subject pages: an icon, the name, a small type
+     badge and one open action, so every kind of item reads the same way */
+  var SICON = {
+    file: '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',
+    lecture: '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg>',
+    summary: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></svg>',
+    map: '<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/></svg>',
+    quiz: '<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 12l2.5 2.5L16 9"/></svg>',
+    three: '<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>'
+  };
+  function sIcon(k) { return '<span class="srow__ic" aria-hidden="true">' + (SICON[k] || SICON.file) + '</span>'; }
+  function sTag(k) {
+    return { lecture: pick('Lecture', '\u0645\u062d\u0627\u0636\u0631\u0629'), summary: pick('Summary', '\u0645\u0644\u062e\u0635'),
+      map: pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), quiz: pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'),
+      three: '3D', file: pick('File', '\u0645\u0644\u0641') }[k] || '';
+  }
+  /* a row that opens a file in a new tab */
+  function linkRow(kind, title, doc, tag, href) {
+    return '<a class="srow" data-kind="' + kind + '" href="' + e(href) + '" target="_blank" rel="noopener">' +
+      sIcon(kind) +
+      '<span class="srow__main"><span class="srow__title">' + e(title) + '</span>' +
+      (doc ? '<span class="srow__doc">' + e(doc) + '</span>' : '') + '</span>' +
+      '<span class="srow__tag">' + e(tag) + '</span>' +
+      '<span class="srow__view">' + e(pick('Open', '\u0627\u0641\u062a\u062d')) + '</span></a>';
+  }
+  /* a row that opens in place: a lecture, a mind map, a quiz */
+  function foldRow(kind, title, doc, body, extra) {
+    return '<details class="srow srow--fold' + (extra ? ' ' + extra : '') + '" data-kind="' + kind + '"><summary>' +
+      sIcon(kind) +
+      '<span class="srow__main"><span class="srow__title">' + e(title) + '</span>' +
+      (doc ? '<span class="srow__doc">' + e(doc) + '</span>' : '') + '</span>' +
+      '<span class="srow__tag">' + e(sTag(kind)) + '</span>' +
+      '<span class="srow__chev" aria-hidden="true"></span></summary>' +
+      '<div class="srow__body">' + body + '</div></details>';
+  }
   function oneFileRow(f, n) {
     var raw = String(f.name || '');
-    var latin = !/[\u0600-\u06FF]/.test(raw);
-    return '<a class="rowfile" href="' + e(fileHref(f)) + '" target="_blank" rel="noopener">' +
-      '<span class="rowfile__n">' + String(n).padStart(2, '0') + '</span>' +
-      '<span class="rowfile__main"><span class="rowfile__title">' + e(raw) + '</span>' +
-      '<span class="rowfile__doc">' + e(String(f.type || 'pdf').toUpperCase()) + '</span></span>' +
-      '<span class="rowfile__badge">' + e(String(f.type || 'pdf').toUpperCase()) + '</span>' +
-      '<span class="rowfile__act"><span class="rowfile__view">' + e(pick('View', '\u0627\u0641\u062a\u062d')) + '</span>' + icon('ext') + '</span></a>';
+    return linkRow('file', raw, '', String(f.type || 'pdf').toUpperCase(), fileHref(f));
   }
   function pdfRow(href, label, n) {
-    return '<a class="rowfile" href="' + e(href) + '" target="_blank" rel="noopener">' +
-      '<span class="rowfile__n">' + String(n).padStart(2, '0') + '</span>' +
-      '<span class="rowfile__main"><span class="rowfile__title">' + e(label) + '</span>' +
-      '<span class="rowfile__doc">PDF</span></span>' +
-      '<span class="rowfile__badge">PDF</span>' +
-      '<span class="rowfile__act"><span class="rowfile__view">' + e(pick('View', '\u0627\u0641\u062a\u062d')) + '</span>' + icon('ext') + '</span></a>';
+    return linkRow('summary', label, '', 'PDF', href);
   }
   /* a row that opens on press, for what the drawer holds itself: the mind map
      and the quiz. it sits in the same list as the file and summary rows */
-  function subRow(label, sub, body, n) {
-    return '<details class="subrow"><summary>' +
-      '<span class="subrow__n">' + String(n).padStart(2, '0') + '</span>' +
-      '<span class="rowfile__main"><span class="rowfile__title">' + e(label) + '</span>' +
-      '<span class="rowfile__doc">' + e(sub) + '</span></span>' +
-      '<span class="subrow__more" aria-hidden="true"></span>' +
-      '</summary><div class="subrow__body">' + body + '</div></details>';
+  function subRow(kind, label, sub, body) {
+    return foldRow(kind, label, sub, body);
   }
   function mmCount(node) {
     if (!node) return 0;
@@ -571,27 +585,18 @@
       if (sumPdf) bits.push(pick('Summary', '\u0645\u0644\u062e\u0635'));
       if (map) bits.push(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'));
       if (quiz) bits.push(pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'));
-      var rows = '', k = 0;
-      if (f) rows += oneFileRow(f, ++k);
-      if (sumPdf) rows += pdfRow(sumPdf, pick('Summary', '\u0645\u0644\u062e\u0635'), ++k);
-      if (map) rows += subRow(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), '<ul class="mm">' + mmTree(map.tree) + '</ul>', ++k);
-      if (quiz) rows += subRow(pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), quizBody(quiz), ++k);
-      out += '<details class="revrow lecrow"><summary>' +
-        '<span class="revrow__n">' + String(n).padStart(2, '0') + '</span>' +
-        '<span class="revrow__title">' + e(title) + '</span>' +
-        '<span class="revrow__bits">' + e(bits.join(' \u00b7 ')) + '</span>' +
-        '<span class="revrow__more" aria-hidden="true"></span></summary>' +
-        '<div class="revrow__body lecbody">' + rows + '</div></details>';
+      var rows = '';
+      if (f) rows += oneFileRow(f, 0);
+      if (sumPdf) rows += pdfRow(sumPdf, pick('Summary', '\u0645\u0644\u062e\u0635'), 0);
+      if (map) rows += subRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), '<ul class="mm">' + mmTree(map.tree) + '</ul>');
+      if (quiz) rows += subRow('quiz', pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), quizBody(quiz));
+      out += foldRow('lecture', title, bits.join(' \u00b7 '), rows, 'lecrow');
     });
     return out;
   }
   function quizDrawers(rev) {
     return (rev.quizzes || []).map(function (q) {
-      return '<details class="revrow"><summary>' +
-        '<span class="revrow__n">' + String((q.questions || []).length).padStart(2, '0') + '</span>' +
-        '<span class="revrow__title">' + e(revTitle(q)) + '</span>' +
-        '<span class="revrow__more" aria-hidden="true"></span>' +
-        '</summary><div class="revrow__body">' + quizBody(q) + '</div></details>';
+      return foldRow('quiz', revTitle(q), (q.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), quizBody(q));
     }).join('');
   }
   function subjectPage(id, tab) {
@@ -608,7 +613,7 @@
     };
     var tabs = SUBTABS.map(function (g) {
       return '<a class="tab" role="tab" aria-selected="' + (g.key === active) + '" href="#/s/' + e(s.id) + '/' + g.key + '">' +
-        e(L === 'ar' ? g.ar : g.en) + '<span class="tab__n">' + counts[g.key] + '</span></a>';
+        e(L === 'ar' ? g.ar : g.en) + ' <span class="tab__n">(' + counts[g.key] + ')</span></a>';
     }).join('');
     var doctors = (s.doctors || []).map(function (d) {
       return '<span class="chip">' + e(L === 'ar' ? d.title + ' ' + d.name : ((d.te || '') + ' ' + (d.ne || '')).trim()) + '</span>';
@@ -624,8 +629,10 @@
     return '<div class="wrap page subject">' +
       '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span><span>' + e(nm(s)) + '</span>' +
       '<span class="crumbs__n">' + e(itemsLabel(total)) + '</span></nav>' +
-      '<div class="paper phead paper--dots">' + CLIP +
-      '<header class="subject__head"><div class="subject__id"><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
+      '<div class="paper phead paper--dots">' +
+      '<header class="subject__head"><div class="subject__id">' +
+      '<div class="subject__titlerow"><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
+      '<span class="subject__files">' + e(total + ' ' + (L === 'ar' ? t('files') : (total === 1 ? 'File' : 'Files'))) + '</span></div>' +
       (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + '</div>' +
       (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</header>' +
       '</div>' +

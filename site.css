@@ -1311,3 +1311,73 @@ html[dir="rtl"] .tool--lang{font-size:11.5px;letter-spacing:.04em}
 .mmb[open]>summary::after{content:"–"}
 .mmb>summary:hover{color:var(--ink)}
 .mm__leaf{padding:4px 0}
+
+/* ==========================================================================
+   subject pages: one row vocabulary for every kind of item
+   ========================================================================== */
+.subject .paper.phead{padding:24px 26px 22px}
+.subject__name{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.subject__files{font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--rule);border-radius:999px;padding:3px 10px;line-height:1.6}
+html[dir="rtl"] .subject__files{letter-spacing:0;text-transform:none;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:0}
+.chip{font-size:11.5px;color:var(--ink);background:#EFECE6;border:0;border-radius:999px;padding:6px 12px;line-height:1.5}
+html[dir="rtl"] .chip{font-size:12.5px}
+
+/* tabs: one row, scrolls on a phone with no visible scrollbar */
+.subject .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+  scrollbar-width:none;-ms-overflow-style:none;border-bottom:1px solid var(--rule);margin-top:22px}
+.subject .tabs::-webkit-scrollbar{display:none;width:0;height:0}
+.subject .tab{flex:none;padding:14px 18px;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.subject .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.subject .tab__n{font-family:var(--body);font-size:12px;color:var(--muted);margin-inline-start:2px}
+.subject .tab[aria-selected="true"] .tab__n{color:var(--ink)}
+
+/* rows */
+.subject .rows{display:block}
+.srow{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:12px;
+  padding:15px 2px;border-bottom:1px solid var(--rule-soft);color:inherit;text-decoration:none}
+.srow:last-child{border-bottom:0}
+.srow:hover{background:var(--rule-soft)}
+.srow__ic{display:grid;place-items:center;width:22px;height:22px;color:var(--muted)}
+.srow__ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.srow__main{min-width:0}
+.srow__title{display:block;font-size:15px;font-weight:500;line-height:1.55;overflow-wrap:anywhere}
+.srow__doc{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px;line-height:1.6;
+  unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
+.srow__tag{font-family:var(--body);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--rule);border-radius:999px;padding:2px 8px;white-space:nowrap}
+html[dir="rtl"] .srow__tag{letter-spacing:0;text-transform:none;font-size:11px}
+.srow__view{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;padding-inline-start:6px}
+.srow__chev{width:14px;height:14px;border-inline-end:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);
+  transform:rotate(45deg);margin-inline-start:4px;transition:transform .18s ease}
+details.srow[open]>.srow__chev,details.srow[open]>summary .srow__chev{transform:rotate(-135deg)}
+details.srow>summary{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:12px;
+  cursor:pointer;list-style:none}
+details.srow>summary::-webkit-details-marker{display:none}
+details.srow[open]{background:none}
+/* the items inside a lecture sit indented behind a thin rule */
+.srow__body{padding:0 0 6px;margin-inline-start:34px;border-inline-start:2px solid var(--rule-soft);padding-inline-start:14px}
+.srow__body .srow{padding:12px 0}
+.srow__body .srow__title{font-size:14px}
+/* revision items carry a quiet 2px edge so they read apart from the files */
+.srow[data-kind="map"],.srow[data-kind="quiz"],.srow[data-kind="summary"]{border-inline-start:2px solid var(--rule);padding-inline-start:10px}
+.srow__body .srow[data-kind="map"],.srow__body .srow[data-kind="quiz"],.srow__body .srow[data-kind="summary"]{border-inline-start:0;padding-inline-start:0}
+
+@media(max-width:760px){
+  .subject .paper.phead{padding:20px 16px}
+  .subject__body{padding:0 16px}
+  .srow{padding:14px 0;gap:10px}
+  .srow__title{font-size:14.5px}
+  .srow__body{margin-inline-start:18px;padding-inline-start:12px}
+  .subject .tab{padding:12px 14px;font-size:12.5px}
+  .subject{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+
+/* the fold rows are blocks: only their summary is the grid */
+details.srow{display:block}
+details.srow>summary{width:100%}
+
+/* the file count sits beside the name, never under its highlight */
+.subject__titlerow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.subject__titlerow .subject__files{background:var(--ground);position:relative;z-index:1}
