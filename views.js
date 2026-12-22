@@ -482,6 +482,250 @@
       '</div>';
   }
 
+
+  /* ---- study timer ------------------------------------------------------ */
+  var XMAS = '<svg class="xmas-art" viewBox="0 0 480 190" preserveAspectRatio="xMidYMax meet" focusable="false"><g class="xmas-moon"><circle cx="46" cy="34" r="15"/><circle class="xmas-crater" cx="41" cy="29" r="3.4"/><circle class="xmas-crater" cx="52" cy="38" r="2.6"/></g><path class="xmas-spark s1" d="M124 26 L125.4 30.1 L129.7 30.1 L126.3 32.7 L127.5 36.9 L124 34.4 L120.5 36.9 L121.7 32.7 L118.3 30.1 L122.6 30.1 Z"/><path class="xmas-spark s2" d="M268 22 L269.2 25.4 L272.8 25.5 L269.9 27.6 L270.9 31 L268 29 L265.1 31 L266.1 27.6 L263.2 25.5 L266.8 25.4 Z"/><path class="xmas-spark s3" d="M330 62 L330.9 64.7 L333.8 64.8 L331.5 66.5 L332.4 69.2 L330 67.6 L327.6 69.2 L328.5 66.5 L326.2 64.8 L329.1 64.7 Z"/><path class="xmas-ground" d="M0 150 Q80 143 160 149 Q240 155 320 148 Q400 141 480 149 L480 190 L0 190 Z"/><g class="xmas-tree"><rect class="xmas-trunk" x="392" y="130" width="14" height="22" rx="2"/><path class="xmas-leaf l1" d="M399 60 L352 136 L446 136 Z"/><path class="xmas-leaf l2" d="M399 40 L361 108 L437 108 Z"/><path class="xmas-leaf l3" d="M399 22 L372 82 L426 82 Z"/><path class="xmas-star" d="M399.0 3.5 L401.8 11.1 L409.9 11.4 L403.6 16.5 L405.8 24.3 L399.0 19.8 L392.2 24.3 L394.4 16.5 L388.1 11.4 L396.2 11.1 Z"/><circle class="xmas-orn o1" cx="378" cy="122" r="4.6"/><circle class="xmas-orn o2" cx="416" cy="118" r="4.6"/><circle class="xmas-orn o3" cx="399" cy="94" r="4"/><circle class="xmas-orn o4" cx="366" cy="130" r="4"/><circle class="xmas-orn o5" cx="428" cy="130" r="4"/></g><path class="xmas-pile" d="M230 151 Q240 128 254 120 Q268 112 280 128 Q288 140 292 151 Z"/><g class="xmas-gifts"><rect class="xmas-gift g1" x="312" y="122" width="32" height="28" rx="3"/><rect class="xmas-rib" x="324" y="122" width="7" height="28"/><ellipse class="xmas-bow" cx="318" cy="119" rx="6.4" ry="3.4" transform="rotate(-22 318 119)"/><ellipse class="xmas-bow" cx="337" cy="119" rx="6.4" ry="3.4" transform="rotate(22 337 119)"/><rect class="xmas-gift g2" x="286" y="132" width="24" height="18" rx="3"/><rect class="xmas-rib2" x="286" y="138" width="24" height="6"/></g><g transform="translate(-41.5 -24.7) scale(1.12)"><g class="xmas-guy"><rect class="xmas-pants" x="160" y="139" width="9" height="14" rx="2"/><rect class="xmas-pants" x="173" y="139" width="9" height="14" rx="2"/><rect class="xmas-boot" x="156" y="149" width="14" height="7" rx="3.5"/><rect class="xmas-boot" x="172" y="149" width="14" height="7" rx="3.5"/><path class="xmas-coat" d="M156 118 Q171 112 186 118 L188 143 Q171 149 154 143 Z"/><path class="xmas-trim" d="M154 141 Q171 147 188 141 L188 145 Q171 151 154 145 Z"/><path class="xmas-arm-o" d="M183 121 Q195 126 201 133"/><path class="xmas-arm" d="M183 121 Q195 126 201 133"/><path class="xmas-cap c2" d="M156.5 118 Q171 110.5 185.5 118 Q171 114.8 156.5 118 Z"/><path class="xmas-cap c3" d="M155 121 Q171 113.5 187 121 L187 128.5 Q171 134.5 155 128.5 Z"/><circle class="xmas-face" cx="171" cy="103" r="12"/><circle class="xmas-eye" cx="177" cy="101" r="1.9"/><path class="xmas-mouth" d="M174 109 Q178 112 182 109"/><g class="xmas-hatg"><rect class="xmas-fur" x="156" y="88" width="29" height="8" rx="4"/><path class="xmas-hat" d="M157 91 Q158 72 172 70 Q182 69 184 78 Q186 86 188 91 Z"/><circle class="xmas-fur" cx="189" cy="79" r="5"/><path class="xmas-cap c1" d="M159.5 83 Q161 71.5 172 70 Q182 69 184 77 Q178 73.6 172 75.6 Q165 77.6 159.5 83 Z"/></g><g class="xmas-shovel-g"><path class="xmas-handle-o" d="M201 133 L234 147"/><path class="xmas-handle" d="M201 133 L234 147"/><path class="xmas-blade" d="M226 136 L252 147 L248 165 Q237 170 226 161 Z"/><circle class="xmas-hand" cx="201" cy="133" r="4.2"/></g></g></g><circle class="xmas-puff p1" cx="262" cy="126" r="3.4"/><circle class="xmas-puff p2" cx="250" cy="120" r="2.6"/><circle class="xmas-puff p3" cx="276" cy="130" r="3"/><circle class="xmas-flake d1" cx="258" cy="112" r="2.2"/><circle class="xmas-flake d2" cx="272" cy="106" r="1.7"/><circle class="xmas-flake d3" cx="243" cy="117" r="1.5"/><g class="xmas-snowg"><path d="M0 151 Q60 145 120 150 Q190 156 250 149 Q320 142 390 150 Q440 155 480 148 L480 190 L0 190 Z"/></g><rect class="xmas-hit" x="0" y="0" width="480" height="190"/><g class="xmas-night"><circle class="xmas-sky" cx="96" cy="16" r="1.5"/><circle class="xmas-sky" cx="140" cy="40" r="1.2"/><circle class="xmas-sky" cx="180" cy="14" r="1.4"/><circle class="xmas-sky" cx="212" cy="34" r="1.1"/><circle class="xmas-sky" cx="252" cy="12" r="1.5"/><circle class="xmas-sky" cx="300" cy="40" r="1.2"/><circle class="xmas-sky" cx="340" cy="14" r="1.3"/><circle class="xmas-sky" cx="432" cy="22" r="1.2"/><circle class="xmas-sky" cx="462" cy="44" r="1.4"/><circle class="xmas-sky" cx="62" cy="58" r="1.2"/><circle class="xmas-sky" cx="150" cy="58" r="1.1"/><circle class="xmas-sky" cx="318" cy="20" r="1.3"/><path class="xmas-str" d="M399 30 L378 52 L420 66 L368 84 L428 96 L358 112 L440 124 L350 134"/><circle class="xmas-bulb" cx="399" cy="30" r="2.7"/><circle class="xmas-bulb" cx="378" cy="52" r="2.7"/><circle class="xmas-bulb" cx="420" cy="66" r="2.7"/><circle class="xmas-bulb" cx="368" cy="84" r="2.7"/><circle class="xmas-bulb" cx="428" cy="96" r="2.7"/><circle class="xmas-bulb" cx="358" cy="112" r="2.7"/><circle class="xmas-bulb" cx="440" cy="124" r="2.7"/><circle class="xmas-bulb" cx="350" cy="134" r="2.7"/></g></svg>';
+
+  var TM_MILS = [
+    { ms: 30 * 60000, brk: 3, name: 'Stand up', when: 'at 30 min' },
+    { ms: 60 * 60000, brk: 5, name: 'Tea time', when: 'at 1 hour' },
+    { ms: 90 * 60000, brk: 5, name: 'Make the coffee', when: 'at 1.5 hours' },
+    { ms: 120 * 60000, brk: 5, name: 'Call it a day', when: 'at 2 hours' }
+  ];
+
+  function timerPage() {
+    var flakes = '', i;
+    for (i = 0; i < 18; i++) {
+      flakes += '<i style="left:' + (i * 37 % 100) + '%;animation-duration:' + ((i % 7) * 1.6 + 7).toFixed(1) +
+        's;animation-delay:-' + ((i * 13) % 19) + 's;opacity:' + (0.18 + (i % 3) * 0.12).toFixed(2) + '"></i>';
+    }
+    var mils = TM_MILS.map(function (m, k) {
+      return '<li class="tml">' +
+        '<span class="tml__name">' + e(m.name) + '</span>' +
+        '<span class="tml__track"><i class="tml__fill" data-mf="' + k + '" style="width:0"></i></span>' +
+        '<span class="tml__when">' + e(m.when) + ' · ' + m.brk + ' min break</span></li>';
+    }).join('');
+    var presets = [25, 50, 90].map(function (m) {
+      return '<button type="button" class="tm__preset" data-m="' + m + '" aria-pressed="false">' + m + '<small>min</small></button>';
+    }).join('');
+    return '<div class="wrap page timer">' +
+      '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Timer</span></nav>' +
+      '<h1 class="about__title">Study timer</h1>' +
+      '<p class="lead">Pick a block and start. The clock counts the session, and the page keeps the day for you.</p>' +
+      '<section class="tm" aria-label="Study timer">' +
+      '<div class="tm__top"><span class="label" id="tm-state">Ready</span>' +
+      '<span class="tm__meta">Sessions today <b id="tm-sess">0</b><span class="tm__dot">·</span>Streak <b id="tm-streak">0</b> <span id="tm-days">days</span></span></div>' +
+      '<div class="tm__time" id="tm-time" aria-live="off">25:00</div>' +
+      '<div class="tm__presets">' + presets +
+      '<span class="tm__custom"><label for="tm-custom">Custom</label><input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="45"><span class="tm__unit">min</span><button type="button" class="tm__set" id="tm-set">Set</button></span></div>' +
+      '<div class="tm__ctrls"><button type="button" class="tm__go" id="tm-go">Start</button>' +
+      '<button type="button" class="tm__rs" id="tm-rs">Reset</button></div>' +
+      '</section>' +
+      '<section class="tmsec"><div class="tmsec__head"><h2>Milestones</h2><span class="tmsec__n" id="tm-work">0 min today</span></div>' +
+      '<ul class="tmlist">' + mils + '</ul></section>' +
+      '<section class="tmsec"><div class="tmsec__head"><h2>This week</h2><span class="tmsec__n" id="tm-week-n"></span></div>' +
+      '<div class="tmweek" id="tm-week"></div></section>' +
+      '<div class="tmscene" id="tmscene" aria-hidden="true">' + XMAS +
+      '<div class="tmscene__flakes">' + flakes + '</div></div>' +
+      '</div>';
+  }
+
+  var TMR = (function () {
+    var K = 'mojez-timer-v1', KS = 'mojez-timer-set', HK = 'mojez-hist-v1';
+    var iv = null, st = null, dirty = true;
+    var run = { phase: 'idle', dur: 25 * 60000, remain: 25 * 60000, endAt: 0, startAt: 0 };
+
+    function dstr(t) { var d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+    function settings() {
+      try { var s = JSON.parse(localStorage.getItem(KS)); if (s && s.min) return s; } catch (x) {}
+      return { min: 25 };
+    }
+    function saveSettings(min) { try { localStorage.setItem(KS, JSON.stringify({ min: min })); } catch (x) {} }
+    function save() { st.run = run; try { localStorage.setItem(K, JSON.stringify(st)); } catch (x) {} }
+    function load() {
+      try { st = JSON.parse(localStorage.getItem(K)); } catch (x) { st = null; }
+      if (!st || typeof st !== 'object') st = {};
+      var today = dstr(Date.now());
+      if (st.d !== today) {
+        st = { d: today, work: 0, sess: 0, streak: st.streak || 0, streakDay: st.streakDay || '' };
+      }
+      if (st.streakDay && st.streakDay !== today && st.streakDay !== dstr(Date.now() - 864e5)) st.streak = 0;
+      if (st.run && st.run.phase && st.run.phase !== 'idle') run = st.run;
+      else { var s = settings(); run = { phase: 'idle', dur: s.min * 60000, remain: s.min * 60000, endAt: 0, startAt: 0 }; }
+      save();
+    }
+    function hLoad() { try { var h = JSON.parse(localStorage.getItem(HK)); if (h && typeof h === 'object') return h; } catch (x) {} return {}; }
+    function hAdd(ms, sess) {
+      var h = hLoad(), k = dstr(Date.now()), d = h[k] || (h[k] = { s: 0, m: 0 });
+      d.m += Math.max(0, ms); d.s += sess || 0;
+      try { localStorage.setItem(HK, JSON.stringify(h)); } catch (x) {}
+      dirty = true;
+    }
+    function workNow() {
+      return (st.work || 0) + ((run.phase === 'focus' && run.startAt && run.endAt) ? Math.max(0, Math.min(Date.now(), run.endAt) - run.startAt) : 0);
+    }
+    function streakCheck() {
+      if (workNow() >= 30 * 60000 && st.streakDay !== dstr(Date.now())) {
+        st.streak = (st.streak || 0) + 1; st.streakDay = dstr(Date.now());
+      }
+    }
+    function fmt(ms) {
+      ms = Math.max(0, Math.round(ms / 1000));
+      var h = Math.floor(ms / 3600), m = Math.floor(ms % 3600 / 60), s = ms % 60;
+      return (h > 0 ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
+    }
+    function mins(ms) { return Math.round(ms / 60000); }
+    function breakFor(ms) {
+      var brk = 5;
+      TM_MILS.forEach(function (m) { if (ms >= m.ms) brk = m.brk; });
+      return brk * 60000;
+    }
+    function chime() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
+        [0, 180, 360].forEach(function (d, i) {
+          var o = ac.createOscillator(), g = ac.createGain();
+          o.connect(g); g.connect(ac.destination);
+          o.type = 'sine'; o.frequency.value = i === 2 ? 880 : 660;
+          g.gain.setValueAtTime(0.10, ac.currentTime + d / 1000);
+          g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d / 1000 + 0.18);
+          o.start(ac.currentTime + d / 1000); o.stop(ac.currentTime + d / 1000 + 0.2);
+        });
+        setTimeout(function () { ac.close(); }, 1200);
+      } catch (x) {}
+    }
+
+    function start() {
+      run.phase = 'focus'; run.dur = settings().min * 60000; run.remain = run.dur;
+      run.endAt = Date.now() + run.dur; run.startAt = Date.now();
+      save(); paint();
+    }
+    function pause() {
+      if (!run.endAt) return;
+      run.remain = Math.max(0, run.endAt - Date.now());
+      if (run.phase === 'focus' && run.startAt) st.work += Math.max(0, Date.now() - run.startAt);
+      run.endAt = 0; run.startAt = 0;
+      streakCheck(); save(); paint();
+    }
+    function resume() {
+      if (run.phase === 'idle' || run.endAt) return;
+      run.endAt = Date.now() + run.remain;
+      if (run.phase === 'focus') run.startAt = Date.now();
+      save(); paint();
+    }
+    function reset() {
+      var s = settings();
+      run = { phase: 'idle', dur: s.min * 60000, remain: s.min * 60000, endAt: 0, startAt: 0 };
+      save(); paint();
+    }
+    function setLen(min) {
+      min = Math.max(1, Math.min(480, Math.round(min)));
+      saveSettings(min);
+      if (run.phase === 'idle') { run.dur = min * 60000; run.remain = run.dur; save(); }
+      paint();
+    }
+    function finish() {
+      if (run.phase === 'focus') {
+        st.sess = (st.sess || 0) + 1;
+        st.work = (st.work || 0) + run.dur;
+        hAdd(run.dur, 1);
+        streakCheck();
+        var brk = breakFor(run.dur);
+        run = { phase: 'break', dur: brk, remain: brk, endAt: Date.now() + brk, startAt: 0 };
+        chime();
+      } else {
+        run = { phase: 'idle', dur: run.dur, remain: settings().min * 60000, endAt: 0, startAt: 0 };
+        chime();
+      }
+      save(); paint();
+    }
+    function tick() {
+      if (run.endAt && Date.now() >= run.endAt) { finish(); return; }
+      paintTime();
+    }
+
+    var el = function (id) { return document.getElementById(id); };
+    function paintTime() {
+      var t = el('tm-time');
+      if (!t) return;
+      t.textContent = fmt(run.endAt ? run.endAt - Date.now() : run.remain);
+    }
+    function paint() {
+      if (!el('tm-time')) return;
+      paintTime();
+      var stt = el('tm-state');
+      stt.textContent = run.phase === 'focus' ? 'Focus' : (run.phase === 'break' ? 'Break' : 'Ready');
+      stt.setAttribute('data-phase', run.phase);
+      var go = el('tm-go');
+      go.textContent = run.phase === 'idle' ? 'Start' : (run.endAt ? 'Pause' : 'Resume');
+      var s = settings().min;
+      app.querySelectorAll('.tm__preset').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-m')) === s));
+      });
+      el('tm-sess').textContent = st.sess || 0;
+      el('tm-streak').textContent = st.streak || 0;
+      el('tm-days').textContent = (st.streak || 0) === 1 ? 'day' : 'days';
+      var work = workNow();
+      el('tm-work').textContent = mins(work) + ' min today';
+      app.querySelectorAll('.tml__fill').forEach(function (f, i) {
+        var m = TM_MILS[i];
+        f.style.width = Math.max(0, Math.min(100, work / m.ms * 100)).toFixed(1) + '%';
+      });
+      if (dirty) { paintWeek(); dirty = false; }
+    }
+    function paintWeek() {
+      var box = el('tm-week');
+      if (!box) return;
+      var h = hLoad(), rows = '', mx = 1, tot = 0, i, days = [];
+      for (i = 0; i < 7; i++) days.push(new Date(Date.now() - i * 864e5));
+      days.forEach(function (dt) { var d = h[dstr(dt.getTime())]; if (d && d.m > mx) mx = d.m; });
+      days.forEach(function (dt, k) {
+        var d = h[dstr(dt.getTime())] || { s: 0, m: 0 };
+        tot += d.m;
+        var label = k === 0 ? 'Today' : dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        rows += '<div class="tmweek__row">' +
+          '<span class="tmweek__d">' + e(label) + '</span>' +
+          '<span class="tmweek__bar"><i style="width:' + Math.round(d.m / mx * 100) + '%"></i></span>' +
+          '<span class="tmweek__v">' + (d.s ? d.s + (d.s === 1 ? ' session' : ' sessions') + ' · ' + mins(d.m) + ' min' : '—') + '</span>' +
+          '</div>';
+      });
+      box.innerHTML = rows;
+      var n = el('tm-week-n');
+      if (n) n.textContent = mins(tot) + ' min in 7 days';
+    }
+
+    function bind() {
+      var go = el('tm-go'), rs = el('tm-rs'), set = el('tm-set'), cu = el('tm-custom');
+      if (!go) return;
+      go.addEventListener('click', function () {
+        if (run.phase === 'idle') start();
+        else if (run.endAt) pause();
+        else resume();
+      });
+      rs.addEventListener('click', reset);
+      set.addEventListener('click', function () {
+        var v = Number(cu.value);
+        if (v) { setLen(v); cu.value = ''; }
+      });
+      cu.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { var v = Number(cu.value); if (v) { setLen(v); cu.value = ''; } }
+      });
+      app.querySelectorAll('.tm__preset').forEach(function (b) {
+        b.addEventListener('click', function () { setLen(Number(b.getAttribute('data-m'))); });
+      });
+      var sc = el('tmscene');
+      if (sc) sc.addEventListener('click', function () {
+        sc.classList.add('is-shovelling');
+        setTimeout(function () { sc.classList.remove('is-shovelling'); }, 1400);
+      });
+    }
+
+    return {
+      mount: function () { load(); dirty = true; bind(); paint(); if (iv) clearInterval(iv); iv = setInterval(tick, 250); },
+      unmount: function () { if (iv) { clearInterval(iv); iv = null; } }
+    };
+  })();
+
   /* ---- routes ----------------------------------------------------------- */
   function pending(what) {
     return '<div class="wrap"><p class="pending">' + e(what) + '</p></div>';
@@ -502,13 +746,14 @@
       else if (r === 'about') body = aboutPage();
       else if (r === 'calendar') body = calendarPage(h[1]);
       else if (r === 'revision') body = pending('Revision page is being rebuilt.');
-      else if (r === 'timer') body = pending('Timer page is being rebuilt.');
+      else if (r === 'timer') body = timerPage();
       else if (r === 'histo' || r === 'bio') body = pending('Exam is being rebuilt.');
       else if (r === 'doctors') body = guidePage();
       else if (r === 'contact') body = pending('Contact page is being rebuilt.');
       else if (r === 'fasciola') body = pending('Fasciola page is being rebuilt.');
       else body = '<div class="wrap page"><p class="pending">404</p></div>';
       app.innerHTML = chrome('#' + '/' + r) + body + foot();
+      if (r === 'timer') TMR.mount(); else TMR.unmount();
       if (r === 'home') boot3d();
       window.scrollTo(0, 0);
       wire();
