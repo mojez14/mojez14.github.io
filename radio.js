@@ -102,9 +102,11 @@ var KFS=[
       var st = station('kfs');
       if (ti) ti.textContent = episodeTitle();
       if (tm) tm.textContent = (a && a.currentTime ? fmt(a.currentTime) + ' / ' : '') + fmt(st.list[cur.i] ? st.list[cur.i].d : 0);
-      if (pb) pb.textContent = playing ? 'Pause' : 'Play';
       [].forEach.call(root.querySelectorAll('.ra-ep'), function (b) { b.classList.toggle('on', +b.getAttribute('data-i') === cur.i); });
     }
+    /* the play button reads Pause while anything is playing, the live stream included */
+    var pbAny = root.querySelector('#ra-play');
+    if (pbAny) pbAny.textContent = playing ? 'Pause' : 'Play';
   }
 
   function build(el) {
