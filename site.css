@@ -1542,3 +1542,10 @@ body.shotbox-open{overflow:hidden}
   border:1px solid rgba(248,246,242,.45);background:rgba(28,28,25,.35);color:#F8F6F2}
 .shotbox__x:hover{background:rgba(28,28,25,.6)}
 .shotbox__x svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.4}
+
+/* ---- the English welcome line -------------------------------------------
+   The sentence is longer than the 30-character cap it used to sit in, so at
+   desktop widths it broke with «NUSC.» alone on a second line. Give the
+   English line the room to hold one line. Scoped to the left-to-right page,
+   so the Arabic hero renders exactly as it does now. */
+@media(min-width:901px){html[dir="ltr"] .hero .lead{max-width:36ch}}
