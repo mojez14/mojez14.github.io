@@ -72,6 +72,13 @@
   }
 
   /* ---- data ------------------------------------------------------------- */
+  function loadHist(cb) {
+    if (C && C.hist) { cb(); return; }
+    fetch('histfigs.json', { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (d) { C.hist = d || { sections: [], plates: [] }; cb(); })
+      .catch(function () { C.hist = { sections: [], plates: [] }; cb(); });
+  }
   function load(cb) {
     if (C) { cb(); return; }
     fetch('content.json', { credentials: 'same-origin' })
@@ -519,9 +526,8 @@
       '<section class="tmsec"><div class="tmsec__head"><h2>Milestones</h2><span class="tmsec__n" id="tm-work">0 min today</span></div>' +
       '<ul class="tmlist">' + mils + '</ul></section>' +
       '<section class="tmsec"><div class="tmsec__head"><h2>Activity</h2><span class="tmsec__n" id="tm-map-n"></span></div>' +
-      '<div class="tmact"><div class="tmact__grid" id="tm-map"></div>' +
-      '<div class="tmact__foot"><span>Two weeks ago</span><span>Today</span></div>' +
-      '<p class="tmact__cap">Each dot is one block. The outlined column is today.</p></div></section>' +
+      '<div class="tmact" id="tm-map"></div>' +
+      '<p class="tmact__cap">Each dot is one block. A filled dot is a block you finished.</p></section>' +
       '</div>';
   }
 
@@ -740,22 +746,26 @@
     function paintMap() {
       var box = el('tm-map');
       if (!box) return;
-      var h = hLoad(), today = dstr(Date.now()), slots = 6, days = [], i;
-      for (i = 13; i >= 0; i--) days.push(new Date(Date.now() - i * 864e5));
-      var cols = '', blocks = 0, totalMin = 0;
-      days.forEach(function (dt) {
-        var k = dstr(dt.getTime()), d = h[k] || { s: 0, m: 0 };
-        var n = Math.min(slots, d.s || 0);
-        blocks += d.s || 0;
-        totalMin += d.m || 0;
+      var h = hLoad(), today = dstr(Date.now()), slots = 6, rows = '', studied = 0, totalMin = 0, i;
+      for (i = 13; i >= 0; i--) {
+        var dt = new Date(Date.now() - i * 864e5);
+        var k = dstr(dt.getTime());
+        var rec = h[k] || { s: 0, m: 0 };
+        var n = rec.s || 0;
+        if (n > 0) { studied++; totalMin += rec.m || 0; }
+        var total = Math.max(slots, n);
         var dots = '';
-        for (var r = 0; r < slots; r++) dots += '<i class="dot' + (slots - r <= n ? ' on' : '') + '"></i>';
-        var label = dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-        cols += '<span class="tmact__col' + (k === today ? ' is-today' : '') + '" title="' + e(label) + ' · ' + (d.s || 0) + ((d.s || 0) === 1 ? ' block' : ' blocks') + '">' + dots + '</span>';
-      });
-      box.innerHTML = cols;
+        for (var d2 = 0; d2 < total; d2++) dots += '<i class="dot' + (d2 < n ? ' on' : '') + '"></i>';
+        var label = k === today ? 'Today' : dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        rows += '<div class="tmday' + (k === today ? ' is-today' : '') + '">' +
+          '<span class="tmday__d">' + e(label) + '</span>' +
+          '<span class="tmday__dots">' + dots + '</span>' +
+          '<span class="tmday__v">' + (n ? n + (n === 1 ? ' block' : ' blocks') + ' · ' + mins(rec.m || 0) + ' min' : '—') + '</span>' +
+          '</div>';
+      }
+      box.innerHTML = rows;
       var n2 = el('tm-map-n');
-      if (n2) n2.textContent = blocks + (blocks === 1 ? ' block' : ' blocks') + ' · ' + mins(totalMin) + ' min in 14 days';
+      if (n2) n2.textContent = studied + (studied === 1 ? ' day' : ' days') + ' · ' + mins(totalMin) + ' min in 14 days';
     }
 
     function bind() {
@@ -811,6 +821,444 @@
     };
   })();
 
+  /* ---- exam screens: practical histology + biology drawings ------------- */
+  var BIOLAB = [
+    { key: 'Euglena', name: 'Euglena', ph: 'Protozoa', cl: 'Mastigophora', ge: 'Euglena', imgs: ['lab01'] },
+    { key: 'Trypanosoma', name: 'Trypanosoma', ph: 'Protozoa', cl: 'Mastigophora', ge: 'Trypanosoma', imgs: ['lab02'] },
+    { key: 'Amoeba', name: 'Amoeba', ph: 'Protozoa', cl: 'Sarcodina', ge: 'Amoeba', imgs: ['lab03', 'lab20'] },
+    { key: 'Balantidium', name: 'Balantidium', ph: 'Protozoa', cl: 'Ciliata', ge: 'Balantidium', imgs: ['lab04'] },
+    { key: 'Monocystis', name: 'Monocystis', ph: 'Protozoa', cl: 'Sporozoa', ge: 'Monocystis', imgs: ['lab05'] },
+    { key: 'Fasciola', name: 'Fasciola', ph: 'Platyhelminthes', cl: 'Trematoda', ge: 'Fasciola', imgs: ['lab06', 'lab07', 'lab08'] },
+    { key: 'Schistosoma', name: 'Schistosoma', ph: 'Platyhelminthes', cl: 'Trematoda', ge: 'Schistosoma', imgs: ['lab11', 'lab12', 'lab13'] },
+    { key: 'Taenia', name: 'Taenia', ph: 'Platyhelminthes', cl: 'Cestoda', ge: 'Taenia', imgs: ['lab16'] },
+    { key: 'Ascaris', name: 'Ascaris', ph: 'Nemathelminthes (Aschelminthes)', cl: 'Nematoda', ge: 'Ascaris', imgs: ['lab17', 'lab18', 'lab19'] }
+  ];
+
+  var EXST = (function () {
+    var def = {
+      histo: { secs: ['all'], n: 10, ord: 'r', mode: 'choice' },
+      bio: { scope: 'name', n: 0, ord: 'r', mode: 'choice' }
+    };
+    try {
+      var s = JSON.parse(sessionStorage.getItem('mojez-ex') || 'null');
+      if (s && s.histo && s.bio && s.histo.secs && s.bio.scope) return s;
+    } catch (x) {}
+    return def;
+  })();
+  function exSave() { try { sessionStorage.setItem('mojez-ex', JSON.stringify(EXST)); } catch (x) {} }
+
+  function rnd(seed) { var x = seed * 9301 + 49297; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  function shuffled(a, r) {
+    var b = a.slice();
+    for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = b[i]; b[i] = b[j]; b[j] = t; }
+    return b;
+  }
+  function nrm(s) { return String(s || '').toLowerCase().replace(/[^a-z]+/g, ''); }
+  function nrmSp(s) { return String(s || '').toLowerCase().replace(/[^a-z]+/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+  /* where a typed answer went wrong: the stretch that differs from the printed name */
+  function diffMark(got, want) {
+    var a = String(got || '').trim(), b = String(want || '').trim();
+    var la = a.toLowerCase(), lb = b.toLowerCase();
+    var m = Math.min(la.length, lb.length), i = 0, j = 0;
+    while (i < m && la.charAt(i) === lb.charAt(i)) i++;
+    while (j < m - i && la.charAt(la.length - 1 - j) === lb.charAt(lb.length - 1 - j)) j++;
+    var d = { a1: a.slice(0, i), a2: a.slice(i, a.length - j), a3: a.slice(a.length - j), b1: b.slice(0, i), b2: b.slice(i, b.length - j), b3: b.slice(b.length - j) };
+    var len = Math.max(b.length, a.length) || 1;
+    var small = (d.a2.length + d.b2.length) <= Math.max(4, Math.round(len * 0.5));
+    return {
+      gh: small ? e(d.a1) + (d.a2 ? '<s>' + e(d.a2) + '</s>' : '') + e(d.a3) : e(got),
+      wh: small ? e(d.b1) + (d.b2 ? '<i>' + e(d.b2) + '</i>' : '') + e(d.b3) : e(want)
+    };
+  }
+
+  /* --- histology data ---------------------------------------------------- */
+  function histPlates(sec) {
+    var all = (C.hist && C.hist.plates) || [];
+    var keys = (sec && sec.indexOf(',') >= 0) ? sec.split(',') : null;
+    return all.filter(function (p) {
+      return !p.noquiz && (!sec || sec === 'all' || (keys ? keys.indexOf(p.sec) >= 0 : p.sec === sec));
+    });
+  }
+  function histSecs() { return (C.hist && C.hist.sections) || []; }
+  function histName(sec) {
+    if (!sec || sec === 'all') return 'All the figures';
+    var keys = sec.indexOf(',') >= 0 ? sec.split(',') : [sec];
+    return keys.map(function (k) {
+      var s = histSecs().filter(function (x) { return x.key === k; })[0];
+      return s ? s.name : k;
+    }).join(' + ');
+  }
+  function histOpts(list, i, ans, seed) {
+    var pool = list.filter(function (p) { return p.name !== ans; });
+    var near = pool.filter(function (p) { return p.sec === list[i].sec; });
+    var r = rnd(((seed || 0) + i * 13 + 7) % 233279);
+    var pick = shuffled(near.length >= 3 ? near : pool, r).slice(0, 3).map(function (p) { return p.name; });
+    if (pick.length < 3) {
+      pick = pick.concat(shuffled(histPlates(null).filter(function (p) { return p.name !== ans && pick.indexOf(p.name) < 0; }), r).slice(0, 3 - pick.length).map(function (p) { return p.name; }));
+    }
+    return shuffled([ans].concat(pick), rnd(((seed || 0) * 3 + i + 31) % 233279));
+  }
+
+  /* --- biology data ------------------------------------------------------ */
+  function bioByKey(k) { for (var i = 0; i < BIOLAB.length; i++) if (BIOLAB[i].key === k) return BIOLAB[i]; return null; }
+  function bioImg(id) { return 'files/biology/lab/' + id + '.jpg'; }
+  function bioOpts(list, i, seed) {
+    var ans = list[i], pool = list.filter(function (x, k) { return k !== i; });
+    var near = pool.filter(function (x) { return x.ph === ans.ph; });
+    var pick = shuffled(near.length >= 3 ? near : pool, rnd(((seed || 0) + i * 17 + 11) % 233279)).slice(0, 3);
+    if (pick.length < 3) pick = pick.concat(shuffled(pool.filter(function (x) { return pick.indexOf(x) < 0; }), rnd(((seed || 0) * 7 + i + 3) % 233279)).slice(0, 3 - pick.length));
+    return shuffled([ans].concat(pick), rnd(((seed || 0) * 3 + i + 31) % 233279));
+  }
+  function bioAlts(o) {
+    var a = [nrmSp(o.ph)];
+    if (o.key === 'Ascaris') a = ['nemathelminthes aschelminthes', 'nemathelminthes', 'aschelminthes'];
+    return a;
+  }
+  function bioSeqOk(got, o) {
+    if (!o) return false;
+    var txt = nrmSp(got).replace(/\b(phylum|class|genus|kingdom|subphylum|subclass|order|family)\b/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (!txt) return false;
+    var al = bioAlts(o), cl = nrmSp(o.cl), ge = nrmSp(o.ge);
+    for (var i = 0; i < al.length; i++) {
+      var ph = al[i], p = txt.indexOf(ph);
+      if (p < 0) continue;
+      var c = txt.indexOf(cl, p + ph.length);
+      if (c < 0) continue;
+      if (txt.indexOf(ge, c + cl.length) >= 0) return true;
+    }
+    return false;
+  }
+
+  /* --- shared pieces ----------------------------------------------------- */
+  function xOptsHtml(opts, labels, full) {
+    return '<div class="qopts">' + opts.map(function (o, oi) {
+      return '<button type="button" class="qopt" data-o="' + oi + '" aria-pressed="false">' +
+        '<span class="qopt__dot" aria-hidden="true"></span>' +
+        '<span class="qopt__t">' + (full ? labels(o) : e(labels(o))) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function xChip(label, attr, val, on) {
+    return '<button type="button" class="xchip" ' + attr + '="' + e(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + e(label) + '</button>';
+  }
+  function xModeRow(val, title, hint, on, kind) {
+    return '<button type="button" class="xmode" data-mode="' + e(val) + '" data-kind="' + e(kind) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="xmode__t">' + e(title) + '</span><span class="xmode__h">' + e(hint) + '</span></button>';
+  }
+  function xCrumbs(parts) {
+    return '<nav class="crumbs">' + parts.map(function (p, i) {
+      var sep = i ? '<span class="sep">/</span>' : '';
+      return sep + (p.href ? '<a href="' + e(p.href) + '">' + e(p.t) + '</a>' : '<span>' + e(p.t) + '</span>');
+    }).join('') + '</nav>';
+  }
+  function xStartHref(kind) {
+    if (kind === 'histo') {
+      var st = EXST.histo;
+      var sec = st.secs.indexOf('all') >= 0 ? 'all' : st.secs.join(',');
+      return '#/histo/' + encodeURIComponent(sec) + '/' + st.mode + '/' + st.n + '/' + st.ord;
+    }
+    var b = EXST.bio;
+    return '#/bio/' + b.scope + '/' + b.mode + '/' + b.n + '/' + b.ord;
+  }
+
+
+  /* --- histology: setup -------------------------------------------------- */
+  function histoSetup() {
+    var st = EXST.histo, tot = histPlates(null).length;
+    var allOn = st.secs.indexOf('all') >= 0;
+    var parts = '<button type="button" class="xpart" data-part="all" aria-pressed="' + allOn + '">All the figures<span>' + tot + '</span></button>' +
+      histSecs().map(function (s) {
+        var on = !allOn && st.secs.indexOf(s.key) >= 0;
+        return '<button type="button" class="xpart" data-part="' + e(s.key) + '" aria-pressed="' + on + '">' + e(s.name) + '<span>' + histPlates(s.key).length + '</span></button>';
+      }).join('');
+    var counts = [10, 20, 30, 0].map(function (k) { return xChip(k ? String(k) : 'All', 'data-n', k, st.n === k); }).join('');
+    var ords = xChip('Random', 'data-ord', 'r', st.ord === 'r') + xChip('Book order', 'data-ord', 'b', st.ord === 'b');
+    var modes = xModeRow('choice', 'Pick from four', 'One right name and three close ones', st.mode === 'choice', 'histo') +
+      xModeRow('type', 'Type the name', 'Write it in English', st.mode === 'type', 'histo');
+    return '<div class="wrap page exset">' +
+      xCrumbs([{ t: 'Home', href: '#/' }, { t: 'Practical histology exam' }]) +
+      '<h1 class="about__title">Practical histology exam</h1>' +
+      '<p class="lead">The plates of the practical book. The names stay in English exactly as the book prints them.</p>' +
+      '<div class="xbox" data-kind="histo">' +
+      '<div class="xrow"><span class="xrow__k">Parts</span><div class="xparts">' + parts + '</div></div>' +
+      '<div class="xrow"><span class="xrow__k">Questions</span><div class="xchips">' + counts + '</div></div>' +
+      '<div class="xrow"><span class="xrow__k">Figure order</span><div class="xchips">' + ords + '</div></div>' +
+      '<div class="xrow"><span class="xrow__k">Answer with</span><div class="xmodes">' + modes + '</div></div>' +
+      '<div class="xfoot"><a class="xgo" id="xstart" href="' + xStartHref('histo') + '">Start</a>' +
+      '<span class="xnote" data-xnote>You can pick more than one part and answer them together.</span></div>' +
+      '</div></div>';
+  }
+
+  /* --- biology: setup ---------------------------------------------------- */
+  function bioSetup() {
+    var st = EXST.bio, tot = BIOLAB.length;
+    var scopes = xChip('Name only', 'data-scope', 'name', st.scope === 'name') + xChip('Name + classification', 'data-scope', 'full', st.scope === 'full');
+    var counts = xChip('5', 'data-n', 5, st.n === 5) + xChip('10', 'data-n', 10, st.n === 10) + xChip('All', 'data-n', 0, st.n === 0);
+    var ords = xChip('Random', 'data-ord', 'r', st.ord === 'r') + xChip('Book order', 'data-ord', 'b', st.ord === 'b');
+    var modes = xModeRow('choice', 'Pick from four', 'One right answer and three close ones', st.mode === 'choice', 'bio') +
+      xModeRow('type', 'Type the answer', 'Write it in English', st.mode === 'type', 'bio');
+    return '<div class="wrap page exset">' +
+      xCrumbs([{ t: 'Home', href: '#/' }, { t: 'Biology drawings exam' }]) +
+      '<h1 class="about__title">Biology drawings exam</h1>' +
+      '<p class="lead">Your own photos from the lab, with the name cut away. ' + tot + ' organisms, ' + 20 + ' photos.</p>' +
+      '<div class="xbox" data-kind="bio">' +
+      '<div class="xrow"><span class="xrow__k">What to answer</span><div class="xchips">' + scopes + '</div></div>' +
+      '<div class="xrow"><span class="xrow__k">Questions</span><div class="xchips">' + counts + '</div></div>' +
+      '<div class="xrow"><span class="xrow__k">Order</span><div class="xchips">' + ords + '</div></div>' +
+      '<div class="xrow"><span class="xrow__k">Answer with</span><div class="xmodes">' + modes + '</div></div>' +
+      '<div class="xfoot"><a class="xgo" id="xstart" href="' + xStartHref('bio') + '">Start</a>' +
+      '<span class="xnote" data-xnote>The answers stay in English. Capitals, commas and words such as Phylum are optional; the order and the spelling count.</span></div>' +
+      '</div></div>';
+  }
+
+  /* --- histology: the run ------------------------------------------------ */
+  function histoRun(sec, mode, n, ord) {
+    var sel = sec || 'all';
+    var list = histPlates(sel === 'all' ? null : sel);
+    var seed = Math.floor(Math.random() * 1e9);
+    if (ord !== 'b') list = shuffled(list, rnd(seed));
+    if (n > 0 && n < list.length) list = list.slice(0, n);
+    var head = xCrumbs([{ t: 'Home', href: '#/' }, { t: 'Practical histology exam', href: '#/histo' }, { t: histName(sel) }]);
+    if (!list.length) {
+      return '<div class="wrap page exrun">' + head + '<p class="empty">No figures here yet.</p></div>';
+    }
+    var items = list.map(function (p, i) {
+      var body, ai = -1;
+      if (mode === 'choice') {
+        var opts = histOpts(list, i, p.name, seed);
+        ai = opts.indexOf(p.name);
+        body = '<div class="qopts">' + opts.map(function (nm, oi) {
+          return '<button type="button" class="qopt" data-o="' + oi + '" aria-pressed="false">' +
+            '<span class="qopt__dot" aria-hidden="true"></span><span class="qopt__t">' + e(nm) + '</span></button>';
+        }).join('') + '</div>';
+      } else {
+        body = '<input class="qin" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="Your answer">';
+      }
+      return '<article class="q" data-a="' + ai + '" data-mode="' + e(mode) + '" data-nm="' + e(p.name) + '" data-img="' + e(p.img) + '">' +
+        '<div class="q__head"><span class="q__n">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
+        '<span class="q__q">What is this structure?</span></div>' +
+        '<img class="q__img" src="' + e(p.img) + '" alt="' + e(p.name) + '" loading="lazy" decoding="async">' +
+        body + '</article>';
+    }).join('');
+    return '<div class="wrap page exrun">' + head +
+      '<h1 class="about__title">Practical histology exam</h1>' +
+      '<div class="exbar"><span class="exbar__c">Answered <b data-qa>0</b> of ' + list.length + '</span>' +
+      '<span class="exbar__track"><i class="exbar__fill" data-fill style="width:0"></i></span>' +
+      '<span class="exbar__k">' + e(histName(sel)) + '</span></div>' +
+      items +
+      '<div class="xreview" hidden></div>' +
+      '<div class="xfoot xfoot--run"><button type="button" class="xgo" data-xdone="histo">Done</button>' +
+      '<a class="xrs" href="#/histo">Start again</a></div>' +
+      '</div>';
+  }
+
+  /* --- biology: the run -------------------------------------------------- */
+  function bioRun(scope, mode, n, ord) {
+    var full = scope === 'full';
+    var list = BIOLAB.slice();
+    var seed = Math.floor(Math.random() * 1e9);
+    if (ord !== 'b') list = shuffled(list, rnd(seed));
+    if (n > 0 && n < list.length) list = list.slice(0, n);
+    var tag = full ? 'Name + classification' : 'Name only';
+    var head = xCrumbs([{ t: 'Home', href: '#/' }, { t: 'Biology drawings exam', href: '#/bio' }, { t: tag }]);
+    if (!list.length) return '<div class="wrap page exrun">' + head + '<p class="empty">Nothing here yet.</p></div>';
+    var items = list.map(function (o, i) {
+      var body, ai = -1;
+      var imgs = '<div class="q__imgs n' + o.imgs.length + '">' + o.imgs.map(function (id) {
+        return '<figure><img src="' + e(bioImg(id)) + '" alt="" loading="lazy" decoding="async"></figure>';
+      }).join('') + '</div>';
+      if (mode === 'choice') {
+        var opts = bioOpts(list, i, seed);
+        ai = opts.indexOf(o);
+        body = '<div class="qopts">' + opts.map(function (x, oi) {
+          var lab = full
+            ? '<span class="qopt__t"><span>Phylum ' + e(x.ph) + '</span><span>Class ' + e(x.cl) + '</span><span>Genus ' + e(x.ge) + '</span></span>'
+            : '<span class="qopt__t">' + e(x.name) + '</span>';
+          return '<button type="button" class="qopt" data-o="' + oi + '" aria-pressed="false">' +
+            '<span class="qopt__dot" aria-hidden="true"></span>' + lab + '</button>';
+        }).join('') + '</div>';
+      } else if (full) {
+        body = '<textarea class="qin qin--area" rows="3" dir="ltr" autocomplete="off" spellcheck="false" placeholder="Phylum, class, genus"></textarea>';
+      } else {
+        body = '<input class="qin" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="Your answer">';
+      }
+      return '<article class="q" data-a="' + ai + '" data-mode="' + e(mode) + '" data-nm="' + e(o.name) + '" data-key="' + e(o.key) + '" data-full="' + (full ? '1' : '0') + '" data-imgs="' + e(o.imgs.join(',')) + '">' +
+        '<div class="q__head"><span class="q__n">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
+        '<span class="q__q">' + (full ? 'What is the full classification?' : 'What is this organism?') + '</span></div>' +
+        imgs + body + '</article>';
+    }).join('');
+    return '<div class="wrap page exrun">' + head +
+      '<h1 class="about__title">Biology drawings exam</h1>' +
+      '<div class="exbar"><span class="exbar__c">Answered <b data-qa>0</b> of ' + list.length + '</span>' +
+      '<span class="exbar__track"><i class="exbar__fill" data-fill style="width:0"></i></span>' +
+      '<span class="exbar__k">' + e(tag) + '</span></div>' +
+      items +
+      '<p class="xnote">The answers stay in English. Capitals, commas and words such as Phylum are optional; the order and the spelling count.</p>' +
+      '<div class="xreview" hidden></div>' +
+      '<div class="xfoot xfoot--run"><button type="button" class="xgo" data-xdone="bio">Done</button>' +
+      '<a class="xrs" href="#/bio">Start again</a></div>' +
+      '</div>';
+  }
+
+  /* --- scoring ----------------------------------------------------------- */
+  function qAnswered(q) {
+    if (q.getAttribute('data-mode') === 'type') return (q.getAttribute('data-got') || '').trim() !== '';
+    return q.hasAttribute('data-ok');
+  }
+  function qRight(q, kind) {
+    if (q.getAttribute('data-mode') === 'choice') return q.getAttribute('data-ok') === '1';
+    var got = q.getAttribute('data-got') || '';
+    if (!got.replace(/\s+/g, '')) return false;
+    if (kind === 'bio') {
+      if (q.getAttribute('data-full') === '1') return bioSeqOk(got, bioByKey(q.getAttribute('data-key')));
+      return nrm(got) === nrm(q.getAttribute('data-nm') || '');
+    }
+    return nrm(got) === nrm(q.getAttribute('data-nm') || '');
+  }
+  function exProgress(root) {
+    if (!root) return;
+    var qs = [].slice.call(root.querySelectorAll('.q'));
+    var n = qs.filter(qAnswered).length;
+    var a = root.querySelector('[data-qa]');
+    if (a) a.textContent = n;
+    var f = root.querySelector('[data-fill]');
+    if (f) f.style.width = Math.round(n / qs.length * 100) + '%';
+  }
+  function exReview(root, kind) {
+    var box = root.querySelector('.xreview');
+    if (!box) return;
+    var qs = [].slice.call(root.querySelectorAll('.q'));
+    var right = qs.filter(function (q) { return qRight(q, kind); }).length;
+    var rows = qs.filter(function (q) { return !qRight(q, kind); }).map(function (q) {
+      var want = q.getAttribute('data-nm') || '';
+      var got = q.getAttribute('data-got') || '';
+      var thumbs = '';
+      if (kind === 'histo') {
+        thumbs = '<img src="' + e(q.getAttribute('data-img') || '') + '" alt="" loading="lazy">';
+      } else {
+        thumbs = '<span class="xmiss__ims">' + (q.getAttribute('data-imgs') || '').split(',').filter(Boolean).map(function (id) {
+          return '<img src="' + e(bioImg(id)) + '" alt="" loading="lazy">';
+        }).join('') + '</span>';
+      }
+      var correct = e(want), yours = e(got) || '&ndash;';
+      if (kind === 'bio') {
+        var o = bioByKey(q.getAttribute('data-key')) || {};
+        if (q.getAttribute('data-full') === '1') {
+          correct = 'Phylum ' + e(o.ph) + ' · Class ' + e(o.cl) + ' · Genus ' + e(o.ge);
+        }
+        if (q.getAttribute('data-mode') === 'type' && q.getAttribute('data-full') !== '1' && got) {
+          var m1 = diffMark(got, want); yours = m1.gh; correct = m1.wh;
+        }
+      } else if (q.getAttribute('data-mode') === 'type' && got) {
+        var m2 = diffMark(got, want); yours = m2.gh; correct = m2.wh;
+      }
+      return '<div class="xmiss">' + thumbs +
+        '<div class="xmiss__t"><span class="xmiss__k">Correct answer</span><b dir="ltr">' + correct + '</b>' +
+        '<span class="xmiss__k">Your answer</span><b dir="ltr" class="xmiss__bad">' + yours + '</b></div></div>';
+    }).join('');
+    box.innerHTML = '<div class="xscore"><b>' + right + '</b><span>/ ' + qs.length + '</span></div>' +
+      '<p class="xscore__l">' + (right === qs.length ? 'Every one right.' : 'Your result. Every one you missed is below with the right answer.') + '</p>' +
+      (rows ? '<div class="xmisses">' + rows + '</div>' : '');
+    box.hidden = false;
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {}
+  }
+
+  /* --- setup interactions ------------------------------------------------ */
+  function exSync(kind) {
+    var box = app.querySelector('.xbox');
+    if (!box) return;
+    var st = EXST[kind];
+    if (kind === 'histo') {
+      var allOn = st.secs.indexOf('all') >= 0;
+      [].forEach.call(box.querySelectorAll('.xpart'), function (b) {
+        var k = b.getAttribute('data-part');
+        b.setAttribute('aria-pressed', String(k === 'all' ? allOn : (!allOn && st.secs.indexOf(k) >= 0)));
+      });
+    }
+    [].forEach.call(box.querySelectorAll('.xchip'), function (b) {
+      var on = false;
+      if (b.hasAttribute('data-n')) on = Number(b.getAttribute('data-n')) === st.n;
+      else if (b.hasAttribute('data-ord')) on = b.getAttribute('data-ord') === st.ord;
+      else if (b.hasAttribute('data-scope')) on = b.getAttribute('data-scope') === st.scope;
+      b.setAttribute('aria-pressed', String(on));
+    });
+    [].forEach.call(box.querySelectorAll('.xmode'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === st.mode));
+    });
+    var go = box.querySelector('#xstart');
+    if (go) go.setAttribute('href', xStartHref(kind));
+    var note = box.querySelector('[data-xnote]');
+    if (note && kind === 'histo') {
+      var size = st.secs.indexOf('all') >= 0 ? histPlates(null).length : histPlates(st.secs.join(',')).length;
+      note.textContent = (st.n && st.n > size)
+        ? 'That part has only ' + size + ' figures, so all of them are used.'
+        : 'You can pick more than one part and answer them together.';
+    }
+    exSave();
+  }
+  document.addEventListener('click', function (ev) {
+    var box = ev.target.closest ? ev.target.closest('.xbox') : null;
+    if (box) {
+      var kind = box.getAttribute('data-kind');
+      var part = ev.target.closest('.xpart');
+      if (part) {
+        var k = part.getAttribute('data-part');
+        if (k === 'all') EXST[kind].secs = ['all'];
+        else {
+          var cur = EXST[kind].secs.filter(function (x) { return x !== 'all'; });
+          var i = cur.indexOf(k);
+          if (i >= 0) cur.splice(i, 1); else cur.push(k);
+          EXST[kind].secs = cur.length ? cur : ['all'];
+        }
+        exSync(kind); return;
+      }
+      var chip = ev.target.closest('.xchip');
+      if (chip) {
+        if (chip.hasAttribute('data-n')) EXST[kind].n = Number(chip.getAttribute('data-n'));
+        else if (chip.hasAttribute('data-ord')) EXST[kind].ord = chip.getAttribute('data-ord');
+        else if (chip.hasAttribute('data-scope')) EXST[kind].scope = chip.getAttribute('data-scope');
+        exSync(kind); return;
+      }
+      var md = ev.target.closest('.xmode');
+      if (md) { EXST[kind].mode = md.getAttribute('data-mode'); exSync(kind); return; }
+      return;
+    }
+    var opt = ev.target.closest ? ev.target.closest('.qopt') : null;
+    if (opt) {
+      var q = opt.closest('.q');
+      var o = Number(opt.getAttribute('data-o'));
+      [].forEach.call(q.querySelectorAll('.qopt'), function (x) { x.setAttribute('aria-pressed', 'false'); });
+      opt.setAttribute('aria-pressed', 'true');
+      q.setAttribute('data-ok', String(o === Number(q.getAttribute('data-a'))));
+      q.setAttribute('data-got', (opt.querySelector('.qopt__t').textContent || '').trim());
+      exProgress(q.closest('.exrun'));
+      return;
+    }
+    var done = ev.target.closest ? ev.target.closest('[data-xdone]') : null;
+    if (done) { exReview(done.closest('.exrun'), done.getAttribute('data-xdone')); return; }
+  });
+  document.addEventListener('input', function (ev) {
+    var inp = ev.target;
+    if (!inp || !inp.classList || !inp.classList.contains('qin')) return;
+    var q = inp.closest('.q');
+    if (!q) return;
+    q.setAttribute('data-got', inp.value.trim());
+    exProgress(q.closest('.exrun'));
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter') return;
+    var inp = ev.target.closest ? ev.target.closest('.qin') : null;
+    if (!inp) return;
+    ev.preventDefault();
+    var q = inp.closest('.q'), root = inp.closest('.exrun');
+    if (!q || !root) return;
+    var qs = [].slice.call(root.querySelectorAll('.q')), i = qs.indexOf(q);
+    var nx = qs[i + 1];
+    if (nx) {
+      var ni = nx.querySelector('.qin');
+      if (ni) { try { ni.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {} try { ni.focus({ preventScroll: true }); } catch (x) {} }
+    }
+  });
+
   /* ---- routes ----------------------------------------------------------- */
   function pending(what) {
     return '<div class="wrap"><p class="pending">' + e(what) + '</p></div>';
@@ -824,6 +1272,11 @@
     var h = parse();
     var r = h[0] || 'home';
     load(function () {
+      if ((h[0] || '') === 'histo' && !C.hist) {
+        app.innerHTML = '<p class="pending">Loading…</p>';
+        loadHist(function () { route(); });
+        return;
+      }
       var body = '';
       if (r === 'home') body = '<div class="wrap page">' + home() + '</div>';
       else if (r === 'subjects') body = subjectsPage();
@@ -832,7 +1285,8 @@
       else if (r === 'calendar') body = calendarPage(h[1]);
       else if (r === 'revision') body = pending('Revision page is being rebuilt.');
       else if (r === 'timer') body = timerPage();
-      else if (r === 'histo' || r === 'bio') body = pending('Exam is being rebuilt.');
+      else if (r === 'histo') body = h[1] ? histoRun(decodeURIComponent(h[1]), h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : histoSetup();
+      else if (r === 'bio') body = h[1] ? bioRun(h[1] === 'full' ? 'full' : 'name', h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : bioSetup();
       else if (r === 'doctors') body = guidePage();
       else if (r === 'contact') body = pending('Contact page is being rebuilt.');
       else if (r === 'fasciola') body = pending('Fasciola page is being rebuilt.');
