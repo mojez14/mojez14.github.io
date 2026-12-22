@@ -125,37 +125,31 @@
       return '<a class="nav__link" href="' + n.href + '"' + (n.href === active ? ' aria-current="page"' : '') + '>' + e(navLabel(n)) + '</a>';
     }).join('');
   }
-  function seg(kind) {
-    if (kind === 'lang') {
-      return '<div class="seg" role="group" aria-label="Language">' +
-        '<button type="button" data-lang="ar" aria-pressed="' + (L === 'ar') + '">A</button>' +
-        '<button type="button" data-lang="en" aria-pressed="' + (L === 'en') + '">E</button></div>';
-    }
-    return '<div class="seg theme" role="group" aria-label="Theme">' +
-      '<button type="button" data-theme-set="light" aria-pressed="' + (THEME === 'light') + '">☀</button>' +
-      '<button type="button" data-theme-set="dark" aria-pressed="' + (THEME === 'dark') + '">☾</button></div>';
+  /* the colour switch: two modes, both of them real, and it lives in the
+     menu drawer with the search field, the links and the contact link */
+  function colourSeg() {
+    return '<div class="seg theme" role="group" aria-label="Colour">' +
+      '<button type="button" data-theme-set="light" aria-pressed="' + (THEME === 'light') + '">' + (L === 'ar' ? 'نهاري' : 'Day') + '</button>' +
+      '<button type="button" data-theme-set="dark" aria-pressed="' + (THEME === 'dark') + '">' + (L === 'ar' ? 'ليلي' : 'Night') + '</button></div>';
   }
   function chrome(active) {
     return '<header class="topbar"><div class="topbar__inner">' +
       '<a class="brand" href="#/">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</a>' +
       '<nav class="nav">' + navLinks(active) + '</nav>' +
       '<div class="tools">' +
-      '<button class="tool" type="button" data-act="search" aria-label="Search" title="Search">' + icon('search') + '</button>' +
-      '<div class="menu-wrap">' +
-      '<button class="tool" type="button" data-act="settings" aria-haspopup="true" aria-expanded="false" aria-label="' + e(L === 'ar' ? 'إعدادات' : 'Settings') + '">' + icon('menu') + '</button>' +
-      '<div class="menu" id="settingsMenu" hidden>' +
-      '<span class="menu__label">' + e(L === 'ar' ? 'اللون' : 'Colour') + '</span>' +
-      '<button type="button" data-set="palette" data-value="day"' + (PAL === 'day' ? ' aria-pressed="true"' : '') + '>' + e(L === 'ar' ? 'نهاري' : 'Day') + '</button>' +
-      '<button type="button" data-set="palette" data-value="night"' + (PAL === 'night' ? ' aria-pressed="true"' : '') + '>' + e(L === 'ar' ? 'ليلي' : 'Night') + '</button>' +
-      '<button type="button" data-set="palette" data-value="olive"' + (PAL === 'olive' ? ' aria-pressed="true"' : '') + '>' + e(L === 'ar' ? 'زيتوني' : 'Olive') + '</button>' +
-      '<a class="menu__link" href="#/contact">' + e(t('contact')) + '</a>' +
-      '</div></div>' +
+      '<button class="tool" type="button" data-act="menu" aria-haspopup="dialog" aria-expanded="false" aria-label="' + e(L === 'ar' ? 'القائمة' : 'Menu') + '">' + icon('menu') + '</button>' +
       '</div></div></header>' +
-      '<div class="sheet" id="sheet" data-open="false"><div class="sheet__head"><b class="brand">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</b>' +
-      '<button class="tool" type="button" data-act="close" aria-label="Close">' + icon('close') + '</button></div>' +
-      '<nav class="sheet__list">' + NAV.map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
-      '<a href="#/contact">' + e(t('contact')) + '</a></nav>' +
-      '<div class="sheet__foot">' + seg('lang') + seg('theme') + '</div></div>';
+      '<div class="scrim" id="scrim" data-open="false"></div>' +
+      '<aside class="drawer" id="drawer" data-open="false" data-searching="false" role="dialog" aria-modal="true" aria-label="' + e(L === 'ar' ? 'القائمة' : 'Menu') + '">' +
+      '<div class="drawer__head"><b class="brand">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</b>' +
+      '<button class="tool" type="button" data-act="close" aria-label="' + e(L === 'ar' ? 'إغلاق' : 'Close') + '">' + icon('close') + '</button></div>' +
+      '<div class="drawer__search"><span class="drawer__ic">' + icon('search') + '</span>' +
+      '<input id="srch-in" type="search" autocomplete="off" spellcheck="false" aria-label="' + e(L === 'ar' ? 'بحث' : 'Search') + '" placeholder="' + e(L === 'ar' ? 'ابحث في الملفات والكتب' : 'Search files and lectures') + '"></div>' +
+      '<div class="drawer__body"><div class="drawer__res srch__res" id="srch-res"></div>' +
+      '<nav class="drawer__list">' + NAV.map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
+      '<a href="#/contact">' + e(t('contact')) + '</a></nav></div>' +
+      '<div class="drawer__foot"><span class="label">' + e(L === 'ar' ? 'اللون' : 'Colour') + '</span>' + colourSeg() + '</div>' +
+      '</aside>';
   }
   function foot() {
     return '<footer class="foot"><div class="wrap foot__inner"><span class="foot__mark">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</span>' +
@@ -1724,44 +1718,11 @@
     el.innerHTML = searchRows(list);
   }
 
-  function searchClose() {
-    var d = document.getElementById('srch');
-    if (d && d.parentNode) d.parentNode.removeChild(d);
-    document.body.classList.remove('srch-open');
-  }
-  function searchOpen() {
-    var d = document.getElementById('srch');
-    if (!d) {
-      d = document.createElement('div');
-      d.id = 'srch';
-      d.className = 'srch';
-      d.setAttribute('role', 'dialog');
-      d.setAttribute('aria-modal', 'true');
-      d.setAttribute('aria-label', 'Search');
-      d.innerHTML = '<div class="srch__panel">' +
-        '<div class="srch__top"><span class="srch__ic">' + icon('search') + '</span>' +
-        '<input id="srch-in" type="search" autocomplete="off" spellcheck="false" aria-label="Search" placeholder="Search files, books and lectures">' +
-        '<button type="button" class="srch__x" aria-label="Close">Esc</button></div>' +
-        '<div class="srch__res" id="srch-res"></div></div>';
-      document.body.appendChild(d);
-      document.body.classList.add('srch-open');
-      d.addEventListener('click', function (ev) { if (ev.target === d) searchClose(); });
-      d.querySelector('.srch__x').addEventListener('click', searchClose);
-      var inp = d.querySelector('#srch-in');
-      inp.addEventListener('input', function () { searchRender(inp.value); });
-      inp.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter') {
-          var f = d.querySelector('.srch__it');
-          if (f) { f.click(); searchClose(); }
-        }
-      });
-      d.addEventListener('click', function (ev) {
-        if (ev.target.closest && ev.target.closest('.srch__it')) searchClose();
-      });
-    }
-    searchRender('');
-    setTimeout(function () { var i = document.getElementById('srch-in'); if (i) i.focus(); }, 40);
-  }
+  /* one drawer, opened by the menu button: the search field at the top,
+     the links under it, the colour switch at the foot */
+  var drawerCtl = null;
+  function drawerOpen() { if (drawerCtl) drawerCtl(true); }
+  function searchClose() { if (drawerCtl) drawerCtl(false); }
 
   /* ---- entry name gate --------------------------------------------------- */
   var GATED = false;
@@ -1947,36 +1908,53 @@
     if (selTab && selTab.parentNode && selTab.parentNode.scrollWidth > selTab.parentNode.clientWidth + 2) {
       selTab.parentNode.scrollLeft = Math.max(0, selTab.offsetLeft - 2);
     }
-    var sb = app.querySelector('[data-act="search"]');
-    if (sb) sb.addEventListener('click', searchOpen);
-    wireContact();
-    var btn = app.querySelector('[data-act="settings"]');
-    var menu = document.getElementById('settingsMenu');
-    if (btn && menu) {
-      btn.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        var open = menu.hidden;
-        menu.hidden = !open;
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var drawer = document.getElementById('drawer');
+    var scrim = document.getElementById('scrim');
+    var menuBtn = app.querySelector('[data-act="menu"]');
+    var closeBtn = app.querySelector('[data-act="close"]');
+    var inp = document.getElementById('srch-in');
+    function setDrawer(open) {
+      if (!drawer) return;
+      drawer.setAttribute('data-open', open ? 'true' : 'false');
+      if (scrim) scrim.setAttribute('data-open', open ? 'true' : 'false');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('drawer-open', open);
+      if (open) {
+        searchRender(inp ? inp.value : '');
+        setTimeout(function () { var i = document.getElementById('srch-in'); if (i) i.focus(); }, 40);
+      }
+    }
+    drawerCtl = setDrawer;
+    if (menuBtn) menuBtn.addEventListener('click', function () {
+      setDrawer(!drawer || drawer.getAttribute('data-open') !== 'true');
+    });
+    if (scrim) scrim.addEventListener('click', function () { setDrawer(false); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+    if (inp) {
+      inp.addEventListener('input', function () {
+        var q = inp.value;
+        if (drawer) drawer.setAttribute('data-searching', anorm(q) ? 'true' : 'false');
+        searchRender(q);
+      });
+      inp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') {
+          var f = document.querySelector('#srch-res .srch__it');
+          if (f) { f.click(); setDrawer(false); }
+        }
       });
     }
-    document.addEventListener('click', function (ev) {
-      var m = document.getElementById('settingsMenu');
-      var b = app.querySelector('[data-act="settings"]');
-      if (m && !m.hidden && !m.contains(ev.target) && !(b && b.contains(ev.target))) {
-        m.hidden = true;
-        if (b) b.setAttribute('aria-expanded', 'false');
-      }
+    if (drawer) drawer.addEventListener('click', function (ev) {
+      if (ev.target.closest && ev.target.closest('.srch__it')) setDrawer(false);
     });
-    app.querySelectorAll('[data-set]').forEach(function (b) {
+    app.querySelectorAll('[data-theme-set]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var kind = b.getAttribute('data-set');
-        var val = b.getAttribute('data-value');
-        try {
-          if (kind === 'lang') { localStorage.setItem('mojez-lang', val); localStorage.setItem('briefy-lang', val); }
-          else { localStorage.setItem('mojez-palette', val); }
-        } catch (x) {}
-        location.reload();
+        var want = b.getAttribute('data-theme-set') === 'dark' ? 'dark' : 'light';
+        try { localStorage.setItem('mojez-palette', want === 'dark' ? 'night' : 'day'); } catch (x) {}
+        document.documentElement.setAttribute('data-variant', 'c');
+        document.documentElement.setAttribute('data-theme', want);
+        app.querySelectorAll('[data-theme-set]').forEach(function (o) {
+          o.setAttribute('aria-pressed', o.getAttribute('data-theme-set') === want ? 'true' : 'false');
+        });
       });
     });
   }
@@ -1986,12 +1964,12 @@
     if (ev.key === 'Escape') { searchClose(); return; }
     if ((ev.key === 'k' || ev.key === 'K') && (ev.metaKey || ev.ctrlKey)) {
       ev.preventDefault();
-      searchOpen();
+      drawerOpen();
       return;
     }
     if (ev.key === '/' && !/^(INPUT|TEXTAREA)$/.test(tag)) {
       ev.preventDefault();
-      searchOpen();
+      drawerOpen();
     }
   });
 

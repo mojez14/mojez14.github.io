@@ -1,8 +1,8 @@
 /* ==========================================================================
    Mojez — rebuilt from scratch on the editorial design.
-   One stylesheet, one component vocabulary. Two palettes, same structure.
-     variant a  Sage      ground #B2B59C  ink #3B3C36
-     variant b  Cool Ash  ground #E2E5E8  ink #1E2A38
+   One stylesheet, one component vocabulary. One palette, two modes:
+     day    warm cream ground, near-black ink
+     night  neutral near-black ground, warm off-white ink
    ========================================================================== */
 
 @font-face{font-family:"Playfair Display";src:url(assets/fonts/playfair.woff2) format("woff2");font-weight:400 600;font-display:swap}
@@ -12,22 +12,6 @@
 @font-face{font-family:Cairo;src:url(assets/cairo.woff) format("woff");font-weight:200 1000;font-display:swap}
 
 /* ---- palettes ---------------------------------------------------------- */
-html[data-variant="a"]{
-  --ground:#B2B59C;--ink:#3B3C36;--muted:#44453F;--paper:#F5F4EC;
-  --on-ink:#B2B59C;--rule:rgba(59,60,54,.34);--rule-soft:rgba(59,60,54,.16);
-}
-html[data-variant="b"]{
-  --ground:#E2E5E8;--ink:#1E2A38;--muted:#516781;--paper:#FFFFFF;
-  --on-ink:#E2E5E8;--rule:rgba(30,42,56,.26);--rule-soft:rgba(30,42,56,.12);
-}
-html[data-variant="a"][data-theme="dark"]{
-  --ground:#232420;--ink:#C9CBB6;--muted:#8B8D80;--paper:#16170F;
-  --on-ink:#232420;--rule:rgba(201,203,182,.30);--rule-soft:rgba(201,203,182,.15);
-}
-html[data-variant="b"][data-theme="dark"]{
-  --ground:#16202B;--ink:#DCE0E4;--muted:#8B98A5;--paper:#0E151C;
-  --on-ink:#16202B;--rule:rgba(220,224,228,.26);--rule-soft:rgba(220,224,228,.13);
-}
 :root{
   --display:"Playfair Display",Amiri,Georgia,serif;
   --body:Cairo,system-ui,sans-serif;
@@ -78,21 +62,50 @@ html[dir="rtl"] .nav__link{letter-spacing:0;text-transform:none;font-size:13.5px
 .seg button+button{border-inline-start:1px solid var(--rule)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
 .burger{display:none}
-.sheet{position:fixed;inset:0;z-index:60;background:var(--ground);display:none;flex-direction:column;padding:18px var(--gut) 28px}
-.sheet[data-open="true"]{display:flex}
-.sheet__head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:16px}
-.sheet__list{display:flex;flex-direction:column;margin-top:8px}
-.sheet__list a{padding:16px 2px;border-bottom:1px solid var(--rule-soft);font-size:16px}
-.sheet__foot{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--rule)}
-
 @media(max-width:860px){
   .nav{display:none}
   .burger{display:grid}
   .topbar__inner{gap:12px;height:64px}
   .brand{font-size:20px}
   .tools{gap:8px}
-  .seg,.theme{display:none}
 }
+
+/* ---- the menu drawer: search, links, colour ---------------------------- */
+/* one panel from the edge, opened by the menu button. The search field is
+   the first thing in it; the links follow; the colour switch sits at the
+   foot. Nothing here is a popup: it slides, it is the whole menu. */
+body.drawer-open{overflow:hidden}
+.scrim{position:fixed;inset:0;z-index:110;background:rgba(18,18,16,.34);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.scrim[data-open="true"]{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:120;width:min(400px,92vw);display:flex;flex-direction:column;
+  background:var(--ground);border-inline-start:1px solid var(--rule);padding:14px var(--gut) 20px;
+  transform:translateX(102%);visibility:hidden;transition:transform .26s cubic-bezier(.22,.7,.2,1),visibility .26s}
+html[dir="rtl"] .drawer{transform:translateX(-102%)}
+.drawer[data-open="true"]{transform:none;visibility:visible}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+.drawer__head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.drawer__search{display:flex;align-items:center;gap:10px;height:44px;margin-top:14px;padding:0 12px;border:1px solid var(--rule)}
+.drawer__search:focus-within{border-color:var(--ink)}
+.drawer__ic{display:grid;place-items:center;flex:none}
+.drawer__ic svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.4}
+.drawer__search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:400 14.5px/1.5 var(--body);padding:0;outline:none;-webkit-appearance:none;appearance:none}
+.drawer__search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.drawer__search input::placeholder{color:var(--muted)}
+.drawer__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:4px}
+.drawer__list{display:flex;flex-direction:column}
+.drawer__list a{padding:15px 2px;border-bottom:1px solid var(--rule-soft);font-size:15.5px}
+.drawer__list a:last-child{border-bottom:0}
+.drawer[data-searching="false"] .drawer__res{display:none}
+.drawer[data-searching="true"] .drawer__list{display:none}
+/* the same search results, sized for the narrow panel */
+.drawer .srch__res{overflow:visible;padding-bottom:0}
+.drawer .srch__hint{padding:14px 2px 4px}
+.drawer .srch__grp{padding:16px 2px 6px}
+.drawer .srch__it{grid-template-columns:minmax(0,1fr) 16px;gap:12px;padding:12px 2px}
+.drawer .srch__k{display:none}
+.drawer .srch__none{padding:18px 2px}
+.drawer__foot{margin-top:10px;padding-top:14px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.drawer .seg button{width:auto;min-width:58px;padding:0 12px}
 
 /* ---- buttons ----------------------------------------------------------- */
 .btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);background:none;color:var(--ink);padding:12px 22px;font-family:var(--body);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;line-height:1.3}
@@ -269,8 +282,8 @@ html[data-variant="c"]{
   --on-ink:#F8F6F2;--rule:rgba(59,60,54,.22);--rule-soft:rgba(59,60,54,.11);
 }
 html[data-variant="c"][data-theme="dark"]{
-  --ground:#1B1B18;--ink:#EDEAE2;--muted:#A6A69B;--paper:#101010;
-  --on-ink:#1B1B18;--rule:rgba(237,234,226,.24);--rule-soft:rgba(237,234,226,.12);
+  --ground:#131313;--ink:#ECEBE8;--muted:#A0A09C;--paper:#0A0A0A;
+  --on-ink:#131313;--rule:rgba(236,235,232,.24);--rule-soft:rgba(236,235,232,.12);
 }
 /* hero drawing: transparent line art, no edge */
 .hero__art img{width:100%;height:auto;display:block}
@@ -358,15 +371,6 @@ html[dir="rtl"] .chip{font-size:12px}
 .rowfile__title,.rowfile__doc{display:block}
 
 /* header: one small settings button with a quiet dropdown */
-.menu-wrap{position:relative}
-.menu{position:absolute;inset-inline-end:0;top:calc(100% + 10px);min-width:196px;background:var(--ground);border:1px solid var(--rule);padding:8px 0;z-index:50;display:flex;flex-direction:column}
-.menu[hidden]{display:none}
-.menu__label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 14px 4px}
-html[dir="rtl"] .menu__label{letter-spacing:0;text-transform:none;font-size:11px}
-.menu button,.menu__link{border:0;background:none;text-align:start;padding:8px 14px;font-family:var(--body);font-size:13.5px;color:var(--ink);cursor:pointer}
-.menu button:hover,.menu__link:hover{background:var(--rule-soft)}
-.menu button[aria-pressed="true"]{font-weight:600}
-.menu__link{border-top:1px solid var(--rule-soft);margin-top:6px;padding-top:12px}
 
 /* phone: the two nav words stay, only smaller */
 @media(max-width:980px){
@@ -921,6 +925,8 @@ html[dir="ltr"] .arrow{transform:none}
 html[data-variant="c"]{--hl:#F8EFC6}
 body{background-image:none;background-size:auto;background-attachment:scroll}
 h1,h2{display:inline;padding:0 .22em;margin-inline-start:-.22em;background:var(--hl);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* the highlight is pale in both modes, so the text on it stays dark in both */
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] .hl{color:#1F1F1B}
 @media (max-width:760px){
   h1,h2{padding:0 .18em;margin-inline-start:-.18em}
 }
