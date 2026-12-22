@@ -889,13 +889,14 @@
       return s ? s.name : k;
     }).join(' + ');
   }
+  /* three close names from the same part of the book, drawn from every plate, not only the ones in this run */
   function histOpts(list, i, ans, seed) {
-    var pool = list.filter(function (p) { return p.name !== ans; });
-    var near = pool.filter(function (p) { return p.sec === list[i].sec; });
+    var all = histPlates(null).filter(function (p) { return p.name !== ans; });
+    var near = all.filter(function (p) { return p.sec === list[i].sec; });
     var r = rnd(((seed || 0) + i * 13 + 7) % 233279);
-    var pick = shuffled(near.length >= 3 ? near : pool, r).slice(0, 3).map(function (p) { return p.name; });
-    if (pick.length < 3) {
-      pick = pick.concat(shuffled(histPlates(null).filter(function (p) { return p.name !== ans && pick.indexOf(p.name) < 0; }), r).slice(0, 3 - pick.length).map(function (p) { return p.name; }));
+    var order = shuffled(near.length >= 3 ? near : all, r), pick = [];
+    for (var k = 0; k < order.length && pick.length < 3; k++) {
+      if (pick.indexOf(order[k].name) < 0) pick.push(order[k].name);
     }
     return shuffled([ans].concat(pick), rnd(((seed || 0) * 3 + i + 31) % 233279));
   }
@@ -903,8 +904,9 @@
   /* --- biology data ------------------------------------------------------ */
   function bioByKey(k) { for (var i = 0; i < BIOLAB.length; i++) if (BIOLAB[i].key === k) return BIOLAB[i]; return null; }
   function bioImg(id) { return 'files/biology/lab/' + id + '.jpg'; }
+  /* distractors come from every organism, the same phylum first, not only from the ones in this run */
   function bioOpts(list, i, seed) {
-    var ans = list[i], pool = list.filter(function (x, k) { return k !== i; });
+    var ans = list[i], pool = BIOLAB.filter(function (x) { return x.key !== ans.key; });
     var near = pool.filter(function (x) { return x.ph === ans.ph; });
     var pick = shuffled(near.length >= 3 ? near : pool, rnd(((seed || 0) + i * 17 + 11) % 233279)).slice(0, 3);
     if (pick.length < 3) pick = pick.concat(shuffled(pool.filter(function (x) { return pick.indexOf(x) < 0; }), rnd(((seed || 0) * 7 + i + 3) % 233279)).slice(0, 3 - pick.length));
