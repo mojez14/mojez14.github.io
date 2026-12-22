@@ -132,7 +132,8 @@
     return t(n.key);
   }
   function navLinks(active) {
-    return NAV.map(function (n) {
+    /* the top bar leaves Subjects out: it lives in the side menu only */
+    return NAV.filter(function (n) { return n.key !== 'subjects'; }).map(function (n) {
       return '<a class="nav__link" href="' + n.href + '"' + (n.href === active ? ' aria-current="page"' : '') + '>' + e(navLabel(n)) + '</a>';
     }).join('');
   }
