@@ -95,7 +95,8 @@ function load(){if(idxP)return idxP;idxP=Promise.all(['books-index.json','lectur
  var fgs=os[3]||{};
  Object.keys(fgs).forEach(function(sub){(fgs[sub]||[]).forEach(function(fg1){
   if(!fg1)return;var tx=[fg1.title||'',fg1.title_en||'','رسمة '+(fg1.n||''),(fg1.cls_ar||[]).join(' › '),(fg1.cls_en||[]).join(' › ')].filter(Boolean).join('\n');
-  if(tx)j.push({s:fg1.subject||sub,b:'قسم الرسومات — '+(fg1.title||fg1.title_en||''),f:'fig',p:'رسمة '+(fg1.n||''),k:'fig',t:tx})})});
+  if(tx)j.push({s:fg1.subject||sub,b:'قسم الرسومات — '+(fg1.title||fg1.title_en||''),f:'fig',p:'رسمة '+(fg1.n||''),k:'fig',t:tx});
+  if(fg1.title&&fg1.title_en)pairs.push([fg1.title,fg1.title_en])})});
  (rv.quizzes||[]).forEach(function(qz){(qz.questions||[]).forEach(function(q){
    var tx=[q.q||'',(q.o||[]).join(' | '),q.ex||'',q.ea||''].filter(Boolean).join('\n');
    if(tx)j.push({s:qz.subject,b:qz.title,f:'quiz',p:q.n?('سؤال '+q.n):'',k:'quiz',t:tx})})});
@@ -135,6 +136,22 @@ function search(q,n,mins){var qt=toks(q),k1=1.4,b=.75,sc=[],sb=subjOf(q),pb=sb?n
  for(var i=0;i<sc.length&&out.length<n;i++){if(sc[i][0]<lim)break;if(dup(out,sc[i][1]))continue;out.push(sc[i][1])}
  if(out.length<2){for(var j=0;j<sc.length&&out.length<n;j++){if(sc[j][0]<1.2)break;if(out.indexOf(sc[j][1])>=0)continue;
   var cc=sc[j][1],bad=false;for(var k2=0;k2<out.length;k2++)if(out[k2].b==cc.b&&out[k2].k&&out[k2].k==cc.k)bad=true;if(bad)continue;out.push(cc)}}
+ var add=[];
+ /* عنوان في خريطة محاضرة من غير التفاصيل: نجيب أقوى فرع تحته، لأن التفاصيل (قوائم وأنواع) بتبقى في الفروع */
+ for(var i3=0;i3<Math.min(3,out.length);i3++){var P=out[i3];if(!P||P.f!=='map'||String(P.t).length>700)continue;
+  var bp=null,bs=0;for(var i4=0;i4<sc.length;i4++){var C=sc[i4][1];if(!C||C===P)continue;
+   if(String(C.p).indexOf(String(P.p)+' › ')!==0)continue;
+   if(sc[i4][0]>bs){bs=sc[i4][0];bp=C}}
+  if(bp&&out.indexOf(bp)<0&&add.indexOf(bp)<0)add.push(bp)}
+ /* كلمة نادرة في السؤال (اسم كائن أو مرض): لازم الجزء اللي بيذكرها فعلاً يدخل، حتى لو ترتيبه واطي */
+ var rare=null,rdf=1e9;
+ qt.forEach(function(w){var d0=idx.df[w]||0;if(w.length<4||!d0)return;var cap=Math.max(4,idx.N*.012);if(d0<=cap&&d0<rdf){rdf=d0;rare=w}});
+ if(rare){var rt={};rt[rare]=1;var gg=idx.gl[rare];if(gg)Object.keys(gg).forEach(function(x){if(x.length>3)rt[x]=1});
+  var be=null,bv=0;for(var i5=0;i5<sc.length;i5++){var C2=sc[i5][1];if(!C2||out.indexOf(C2)>=0||add.indexOf(C2)>=0)continue;
+   var f2=0;for(var t2 in rt){f2+=((C2._tf&&C2._tf[t2])||0)}if(!f2)continue;var v2=sc[i5][0]+f2*3;if(C2.k==='quiz')v2*=.5;if(v2>bv){bv=v2;be=C2}}
+  if(be)add.push(be)}
+ add=add.filter(function(C3){return out.indexOf(C3)<0});
+ if(add.length){out=out.slice(0,Math.max(1,n-add.length)).concat(add)}
  return out}
 function pick(qq,n){return search(qq,n,2.5)}
 function ttl(c){return c.k?(c.b+' — '+c.p):(c.b+' ('+(/\.pptx$/.test(c.f)?T.sl:T.pg)+' '+c.p+')')}
@@ -154,6 +171,7 @@ function srcLinks(ans,ctx){var used={};var re=/\[(\d+)\]/g,m;while((m=re.exec(an
  var keys=Object.keys(used).map(Number).filter(function(i){return i>=1&&i<=ctx.length});return keys}
 function setLeft(n){left=n;if(leftEl)leftEl.textContent=T.left(n);if(inp){inp.disabled=n<=0;go.disabled=n<=0||busy}}
 var SRCG=EN?'From the site content':'من محتوى الموقع';
+var NOTE=EN?'\n\n(When you answer: list every item the text above lists, do not state a count unless the text states it, and do not add details that are not in the text.)':'\n\n(وانت بتجاوب: اذكر كل عنصر مكتوب في النص فوق، ومتقولش عدد إلا لو النص قاله، ومتضيفش تفاصيل مش موجودة في النص.)';
 var PARTIAL=EN?'The answer was cut off before it finished. Check it, or try again.':'الرد اتقطع قبل ما يكمل. راجعه أو جرّب تاني.';
 var GLOS2=[['تينيا','تنيا'],['تينيا','taenia'],['تنيا','taenia'],['cestoda','سيستودا'],['cestoda','شريطيه'],['taenia','دوده شريطيه'],['سيستودا','شريطيه']];
 function wikiFetch(q,lang){var u='https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts&exintro=1&explaintext=1&redirects=1&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=1';
@@ -212,7 +230,7 @@ function askNow(q){if(left!==null&&left<=0){add('u',q);add('a',T.limit);return}
   if(!k.ok&&(k.error=='limit')){return {r:k,ctx:[]}}
   var qq=q,ctx=pick(q,5),qt=toks(q);
   var SN='';try{SN=localStorage.getItem('briefy-name')||''}catch(e){}
- var body={q:q,nm:SN,who:GIRL?'g':'b',lang:EN?'en':'ar',stream:1,ctx:ctx.map(function(c,i){return{title:(i+1)+'. '+ttl(c),text:win(c,qt,1400)}}),hist:hist.slice(-2),id:DID};
+ var body={q:q,nm:SN,who:GIRL?'g':'b',lang:EN?'en':'ar',stream:1,ctx:ctx.map(function(c,i){return{title:(i+1)+'. '+ttl(c),text:win(c,qt,c.f==='map'?2200:1400)+(i===ctx.length-1?NOTE:'')}}),hist:hist.slice(-2),id:DID};
   return sse(body,function(raw){if(wait.firstChild){wait.textContent='';wait.appendChild(live)}live.textContent=show(raw);log.scrollTop=log.scrollHeight}).then(function(r){if(r.error==='fallback')return postPlain(body).then(function(p){return{r:p,ctx:ctx}});return{r:r,ctx:ctx}})}).then(function(o){
   busy=false;go.disabled=left!==null&&left<=0;window.__hsLast=o;
   var r=o.r||{};if(r.left!=null)setLeft(r.left);
