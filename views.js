@@ -497,8 +497,17 @@
       '<span class="rowfile__badge">' + e(String(f.type || 'pdf').toUpperCase()) + '</span>' +
       '<span class="rowfile__act"><span class="rowfile__view">' + e(pick('View', '\u0627\u0641\u062a\u062d')) + '</span>' + icon('ext') + '</span></a>';
   }
-  /* every lecture opens in place: its own file, then its summary, then its map */
-  function lectureDrawers(s, rev) {
+  function pdfRow(href, label, n) {
+    return '<a class="rowfile" href="' + e(href) + '" target="_blank" rel="noopener">' +
+      '<span class="rowfile__n">' + String(n).padStart(2, '0') + '</span>' +
+      '<span class="rowfile__main"><span class="rowfile__title">' + e(label) + '</span>' +
+      '<span class="rowfile__doc">PDF</span></span>' +
+      '<span class="rowfile__badge">PDF</span>' +
+      '<span class="rowfile__act"><span class="rowfile__view">' + e(pick('View', '\u0627\u0641\u062a\u062d')) + '</span>' + icon('ext') + '</span></a>';
+  }
+  /* every lecture opens in place: its own file, then its summary PDF, then its
+     mind map on the page, then that lecture's quiz */
+  function lectureDrawers(s, rev, assets) {
     var out = '';
     var lects = (s.lectures || []).slice();
     /* a subject can have summaries and maps for a lecture it has no file for:
@@ -515,10 +524,13 @@
       var map = revFind(rev.maps, ['lecture-' + n, 'lecture-' + n + '-map']);
       var sum = revFind(rev.sums, ['lecture-' + n + '-summary']);
       var title = (L === 'ar' ? it.title : (it.e || it.title_en)) || pick('Lecture ' + n, '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 ' + n);
+      var sumPdf = ((assets || {}).summary || {})['lecture-' + n];
+      var quiz = revFind(rev.quizzes, ['lecture-' + n + '-quiz']);
       var bits = [];
       if (f) bits.push(pick('File', '\u0645\u0644\u0641'));
-      if (sum) bits.push(pick('Summary', '\u0645\u0644\u062e\u0635'));
+      if (sumPdf) bits.push(pick('Summary', '\u0645\u0644\u062e\u0635'));
       if (map) bits.push(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'));
+      if (quiz) bits.push(pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'));
       out += '<details class="revrow lecrow"><summary>' +
         '<span class="revrow__n">' + String(n).padStart(2, '0') + '</span>' +
         '<span class="revrow__title">' + e(title) + '</span>' +
@@ -526,8 +538,9 @@
         '<span class="revrow__more" aria-hidden="true"></span></summary>' +
         '<div class="revrow__body lecbody">' +
         (f ? '<div class="lecblock"><span class="lecblock__k">' + e(pick('File', '\u0645\u0644\u0641')) + '</span>' + oneFileRow(f, n) + '</div>' : '') +
-        (sum ? '<div class="lecblock"><span class="lecblock__k">' + e(pick('Summary', '\u0645\u0644\u062e\u0635')) + '</span>' + sumBody(sum) + '</div>' : '') +
+        (sumPdf ? '<div class="lecblock"><span class="lecblock__k">' + e(pick('Summary', '\u0645\u0644\u062e\u0635')) + '</span>' + pdfRow(sumPdf, title + ' ' + pick('summary', '\u0645\u0644\u062e\u0635'), n) + '</div>' : '') +
         (map ? '<div class="lecblock"><span class="lecblock__k">' + e(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629')) + '</span><ul class="mm">' + mmTree(map.tree) + '</ul></div>' : '') +
+        (quiz ? '<div class="lecblock"><span class="lecblock__k">' + e(pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631')) + '</span>' + quizBody(quiz) + '</div>' : '') +
         '</div></details>';
     });
     return out;
@@ -563,7 +576,7 @@
     var body = '';
     if (active === 'books') body = rowsFor(s, 'books') + rowsFor(s, 'sections');
     else if (active === 'banks') body = rowsFor(s, 'banks') + quizDrawers(rev);
-    else body = lectureDrawers(s, rev);
+    else body = lectureDrawers(s, rev, ((C.revision || {}).assets || {})[s.id] || {});
     if (!body) body = '<p class="empty">' + e(t('subjEmpty')) + '</p>';
     var total = fileCount(s);
     /* the sheet carries the name and the doctors; the tabs and the rows
