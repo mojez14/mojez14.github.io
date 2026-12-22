@@ -738,3 +738,52 @@ html[dir="ltr"] .arrow{transform:none}
  .xmiss{grid-template-columns:76px minmax(0,1fr);gap:14px}
  .xscore b{font-size:38px}
 }
+
+/* ---- study room: the quiet button on the timer, and room.js's sheet ------ */
+.tm__foot{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+.tm__room{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:0;font:400 12.5px/1.6 var(--body);color:var(--muted);cursor:pointer;border-bottom:1px solid var(--rule)}
+.tm__room:hover{color:var(--ink)}
+.tm__roomdot{width:5px;height:5px;border:1px solid var(--muted);border-radius:50%;display:inline-block;flex:none}
+.tm__room[data-state="joined"]{color:var(--ink);border-bottom-color:transparent;cursor:default}
+.tm__room[data-state="joined"] .tm__roomdot{background:var(--ink);border-color:var(--ink)}
+.tm__room[data-state="opening"],.tm__room[data-state="failed"]{opacity:.55}
+
+#rmOv #rmScrim{background:rgba(35,36,32,.26)}
+#rmOv #rmSheet{background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-bottom:0;border-radius:0;box-shadow:none;max-width:560px;max-height:82vh;animation:none}
+#rmOv #rmHead{background:var(--paper);border-bottom:1px solid var(--rule);border-radius:0;padding:15px 20px 13px}
+#rmOv #rmHead b{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:-.01em}
+#rmOv #rmX{border-radius:0;border:1px solid var(--rule);background:transparent;width:34px;height:34px;font:400 17px/1 var(--body);color:var(--muted)}
+#rmOv #rmBody{padding:16px 20px 0;gap:10px}
+#rmOv .rm-p,#rmOv .rm-hint{font:400 12px/1.75 var(--body);color:var(--muted);opacity:1;margin:0}
+#rmOv .rm-b{border-radius:0;background:var(--ink);color:var(--on-ink);font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;min-height:40px;padding:0 16px}
+#rmOv .rm-b.alt{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+#rmOv .rm-join input{border-radius:0;border:1px solid var(--rule);background:transparent;color:var(--ink);font:600 15px/1 var(--body);letter-spacing:.24em;min-height:42px}
+#rmOv .rm-join input::placeholder{letter-spacing:0;font:400 12px/1 var(--body);color:var(--muted);opacity:1;text-transform:none}
+#rmOv .rm-code span{font:400 9.5px/1.8 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+#rmOv .rm-code b{font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:.22em}
+#rmOv .rm-stat{font:400 12px/1.7 var(--body);opacity:1;color:var(--muted)}
+#rmOv .rm-stat.ok{color:var(--ink)}
+#rmOv .rm-stat.bad{color:#9a4a32}
+#rmOv .rm-msg{border-radius:0;background:transparent;border:1px solid var(--rule);font:400 12px/1.7 var(--body)}
+#rmOv .rm-msg.bad{border-color:#c9a79c;color:#9a4a32}
+#rmOv .rm-srv{font:400 11.5px/1.6 var(--body);opacity:1;color:var(--muted)}
+#rmOv .rm-srv i{width:5px;height:5px;background:var(--ink)}
+#rmOv .rm-srv.bad{color:#9a4a32}
+#rmOv .rm-srv.bad i{background:#9a4a32}
+#rmOv .rm-srv.wait i{background:transparent;border:1px solid var(--muted)}
+#rmOv .rm-sw button{border-radius:0;border:1px solid var(--rule);background:transparent;font:400 11.5px/1 var(--body);padding:0 12px;min-height:32px}
+#rmOv .rm-sw button.off{opacity:.4;text-decoration:line-through}
+#rmOv .rm-req{border-radius:0;background:transparent;border:1px solid var(--rule-soft);font:400 12px/1.6 var(--body)}
+#rmOv .rm-ok{border-radius:0;background:var(--ink);color:var(--on-ink);font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
+#rmOv .rm-no{border-radius:0;background:transparent;border:1px solid var(--rule);color:var(--ink)}
+#rmOv .rm-pick{text-align:start;font:400 12.5px/1.5 var(--body);text-transform:none;letter-spacing:0;min-height:38px}
+#rmOv #rmChatIn{border-radius:0;border:1px solid var(--rule);background:transparent;color:var(--ink);font:400 13px/1.6 var(--body);min-height:40px}
+#rmOv .rm-cl{border-radius:0;background:transparent;border:1px solid var(--rule-soft);font:400 13px/1.6 var(--body)}
+#rmOv .rm-cl.me{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+#rmOv .rm-cl b{font:400 9.5px/1.6 var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+#rmOv .rm-mo{font:400 11.5px/1.6 var(--body);color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule);min-height:30px}
+#rmOv .rm-img{border-radius:0}
+@media (min-width:900px){
+  body #rmOv{align-items:center}
+  #rmOv #rmSheet{border-bottom:1px solid var(--rule);max-height:76vh}
+}

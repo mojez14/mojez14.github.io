@@ -522,7 +522,8 @@
       '<span class="tm__custom"><label for="tm-custom">Custom</label><input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="45"><span class="tm__unit">min</span><button type="button" class="tm__set" id="tm-set">Set</button></span></div>' +
       '<div class="tm__ctrls"><button type="button" class="tm__go" id="tm-go">Start</button>' +
       '<button type="button" class="tm__rs" id="tm-rs">Reset</button></div>' +
-      '<div class="tm__foot"><button type="button" class="tm__nf" id="tm-nf" data-state="off">Remind me when a block ends</button></div>' +
+      '<div class="tm__foot"><button type="button" class="tm__nf" id="tm-nf" data-state="off">Remind me when a block ends</button>' +
+      '<button type="button" class="tm__room" id="tm-room" data-state="idle" aria-pressed="false"><i class="tm__roomdot" aria-hidden="true"></i>Study room</button></div>' +
       '</section>' +
       '<section class="tmsec"><div class="tmsec__head"><h2>Milestones</h2><span class="tmsec__n" id="tm-work">0 min today</span></div>' +
       '<ul class="tmlist">' + mils + '</ul></section>' +
@@ -530,6 +531,77 @@
       '<div class="tmact" id="tm-map"></div>' +
       '<p class="tmact__cap">Each dot is one block. A filled dot is a block you finished.</p></section>' +
       '</div>';
+  }
+
+  /* ---- study room ---------------------------------------------------------
+     room.js owns the room itself (relay, sync, chat, photos). This page only
+     loads it when someone asks for it, hands it the timer, and styles the sheet.
+     ---------------------------------------------------------------------- */
+  var ROOM = { loading: false, q: [], ready: false }, roomIv = null;
+  function loadRoom(cb) {
+    if (window.MojezRoom) return cb();
+    ROOM.q.push(cb);
+    if (ROOM.loading) return;
+    ROOM.loading = true;
+    var files = ['vendor/mqtt.min.js', 'player.js', 'room.js'];
+    (function next(i) {
+      if (i >= files.length) {
+        ROOM.loading = false;
+        ROOM.q.splice(0).forEach(function (f) { try { f(); } catch (x) {} });
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = files[i];
+      s.onload = function () { next(i + 1); };
+      s.onerror = function () { next(i + 1); };
+      document.head.appendChild(s);
+    })(0);
+  }
+  function roomPaint(state) {
+    var b = document.getElementById('tm-room');
+    if (!b) return;
+    b.setAttribute('data-state', state || 'idle');
+    b.setAttribute('aria-pressed', state === 'joined' ? 'true' : 'false');
+  }
+  function roomInit(cb) {
+    loadRoom(function () {
+      if (!window.MojezRoom) { roomPaint('failed'); return; }
+      if (!ROOM.ready) {
+        ROOM.ready = true;
+        try { window.MojezRoom.init({ lang: 'en', timer: TMR, songs: window.SongsPlayer || null }); } catch (x) {}
+        try { window.MojezRoom.refresh(); } catch (x) {}
+      }
+      cb();
+    });
+  }
+  function roomWatch() {
+    if (roomIv) return;
+    roomIv = setInterval(function () {
+      var j = false;
+      try { j = !!(window.MojezRoom && window.MojezRoom.isJoined && window.MojezRoom.isJoined()); } catch (x) {}
+      roomPaint(j ? 'joined' : 'idle');
+    }, 2000);
+  }
+  function openRoom() {
+    roomPaint('opening');
+    roomInit(function () {
+      if (!window.MojezRoom) return;
+      try { window.MojezRoom.open(); } catch (x) {}
+      roomWatch();
+    });
+  }
+  function roomBoot() {
+    var lc = /[?&]r=([A-Za-z0-9]{8})/.exec(location.hash || ''), saved = '';
+    try { saved = localStorage.getItem('mojez-room-v1') || ''; } catch (x) {}
+    if (!lc && !saved) return;
+    roomInit(function () {
+      try { window.MojezRoom.restore(); } catch (x) {}
+      roomWatch();
+    });
+  }
+  function roomSleep() {
+    if (roomIv) { clearInterval(roomIv); roomIv = null; }
+    try { if (window.MojezRoom) window.MojezRoom.close(); } catch (x) {}
   }
 
   var TMR = (function () {
@@ -543,7 +615,10 @@
       return { min: 25 };
     }
     function saveSettings(min) { try { localStorage.setItem(KS, JSON.stringify({ min: min })); } catch (x) {} }
-    function save() { st.run = run; try { localStorage.setItem(K, JSON.stringify(st)); } catch (x) {} }
+    function save() { st.run = run; try { localStorage.setItem(K, JSON.stringify(st)); } catch (x) {} notify(); }
+    /* the room listens here: any local timer change is pushed to the other phone */
+    var chg = null;
+    function notify() { if (!chg) return; try { chg(); } catch (x) {} }
     function load() {
       try { st = JSON.parse(localStorage.getItem(K)); } catch (x) { st = null; }
       if (!st || typeof st !== 'object') st = {};
@@ -701,6 +776,20 @@
       }
       save(); paint(); arm();
     }
+    /* ---- room bridge: the same contract the old timer exposed --------------- */
+    function snapshot() {
+      return { run: { phase: run.phase, dur: run.dur, remain: run.remain, endAt: run.endAt, startAt: run.startAt }, min: settings().min };
+    }
+    function apply(x) {
+      if (!st || !x || !x.run || !x.run.phase) return;
+      var r = x.run;
+      run = { phase: r.phase, dur: +r.dur || run.dur, remain: +r.remain || 0, endAt: +r.endAt || 0, startAt: +r.startAt || 0 };
+      if (x.min && run.phase === 'idle') saveSettings(+x.min);
+      var c = chg; chg = null;
+      save(); paint(); arm();
+      chg = c;
+    }
+
     var endT = null;
     function arm() {
       if (endT) { clearTimeout(endT); endT = null; }
@@ -793,6 +882,8 @@
         if (nfPerm() === 'granted') { swReg(); return; }
         askNf();
       });
+      var rmb = el('tm-room');
+      if (rmb) rmb.addEventListener('click', function () { openRoom(); });
       try {
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.addEventListener('message', function (ev) {
@@ -817,8 +908,14 @@
           if (/[?&]add=5/.test(h)) { addTime(5 * 60000); history.replaceState(null, '', '#/timer'); }
           else if (/[?&]act=pause/.test(h)) { togglePause(); history.replaceState(null, '', '#/timer'); }
         } catch (x) {}
+        roomBoot();
       },
-      unmount: function () { if (iv) { clearInterval(iv); iv = null; } }
+      unmount: function () { if (iv) { clearInterval(iv); iv = null; } roomSleep(); },
+      snapshot: snapshot,
+      apply: apply,
+      onchange: function (f) { chg = f; },
+      addTime: addTime,
+      togglePause: togglePause
     };
   })();
 
