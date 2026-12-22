@@ -253,7 +253,7 @@
   function subjectsPage() {
     var total = C.subjects.length;
     var files = C.subjects.reduce(function (n, s) { return n + itemCount(s); }, 0);
-    return '<div class="wrap page"><nav class="crumbs"><a href="#/">' + e(L === 'ar' ? 'الرئيسية' : 'Home') + '</a><span class="sep">/</span><span>' + e(t('subjects')) + '</span></nav>' +
+    return '<div class="wrap page">' +
       '<header class="subjects__head"><h1 class="about__title">' + e(t('subjects')) + '</h1>' +
       '<span class="subjects__count">' + String(total).padStart(2, '0') + ' · ' + itemsLabel(files) + '</span></header>' +
       '<div class="cells">' + subjectCells() + '</div></div>';
@@ -279,7 +279,6 @@
       }).join('');
     }
     return '<div class="wrap page about">' +
-      '<nav class="crumbs"><a href="#/">' + e(L === 'ar' ? 'الرئيسية' : 'Home') + '</a><span class="sep">/</span><span>' + e(L === 'ar' ? 'من نحن' : 'About') + '</span></nav>' +
       '<h1 class="about__title">' + e(L === 'ar' ? 'من نحن' : 'About us') + '</h1>' +
       '<div class="about__grid">' +
       '<article class="about__block"><span class="label">01</span><h2>' + e(t('about')) + '</h2><div class="prose">' + paras(about) + '</div></article>' +
@@ -715,7 +714,6 @@
     var upRows = pick(up).map(exRow).join('');
     var doneRows = pick(done).map(exRow).join('');
     return '<div class="wrap page exams">' +
-      '<nav class="crumbs"><a href="#/">' + e(L === 'ar' ? 'الرئيسية' : 'Home') + '</a><span class="sep">/</span><span>' + e(L === 'ar' ? 'جدول الامتحانات' : 'Exam dates') + '</span></nav>' +
       '<h1 class="about__title">' + e(L === 'ar' ? 'جدول الامتحانات' : 'Exam dates') + '</h1>' +
       notice +
       '<div class="filters" role="tablist">' + filters + '</div>' +
