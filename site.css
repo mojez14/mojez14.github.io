@@ -1113,3 +1113,10 @@ body #rmOv .rm-srv{opacity:.9}
   .q__b{padding-left:0}
   .q__o li{padding:8px 10px}
 }
+.revtable{margin:10px 0 0;overflow-x:auto}
+.revtable table{border-collapse:collapse;width:100%;min-width:420px}
+.revtable th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:start;font-weight:400;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+.revtable td{font-size:13px;line-height:1.65;padding:9px 10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+.revtable th+th,.revtable td+td{border-left:1px solid var(--rule-soft)}
+.revnote{margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+@media (max-width:640px){ .revtable table{min-width:380px} }

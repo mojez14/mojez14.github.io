@@ -386,6 +386,38 @@
       (body ? '<p>' + e(body) + '</p>' : '') +
       (kids ? '<ul>' + kids + '</ul>' : '') + '</li>';
   }
+  function normTable(t) {
+    if (!t) return null;
+    var head = [], rows = [];
+    if (!Array.isArray(t)) {
+      (t.h || []).forEach(function (h) { head.push(pick(h[0], h[1])); });
+      (t.r || []).forEach(function (r) {
+        rows.push(r.map(function (c) { return pick(c[0], c[1]); }));
+      });
+      return { head: head, rows: rows };
+    }
+    var hdr = [];
+    t.forEach(function (item) {
+      if (Array.isArray(item)) {
+        var cells = [];
+        for (var i = 0; i < item.length; i += 2) cells.push(pick(item[i], item[i + 1]));
+        rows.push(cells);
+      } else {
+        hdr.push(String(item));
+      }
+    });
+    for (var j = 0; j < hdr.length; j += 2) head.push(pick(hdr[j], hdr[j + 1]));
+    return { head: head, rows: rows };
+  }
+  function tableHTML(t) {
+    var T = normTable(t);
+    if (!T || !T.rows.length) return '';
+    var head = T.head.length ? '<thead><tr>' + T.head.map(function (h) { return '<th>' + e(h) + '</th>'; }).join('') + '</tr></thead>' : '';
+    var body = T.rows.map(function (r) {
+      return '<tr>' + r.map(function (c) { return '<td>' + e(c) + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    return '<div class="revtable"><table>' + head + '<tbody>' + body + '</tbody></table></div>';
+  }
   function sumBody(m) {
     var out = '';
     var terms = (m.terms || []).map(function (p) {
@@ -395,12 +427,14 @@
     (m.sections || []).forEach(function (sc) {
       var pts = (sc.pts || []).map(function (p) { return '<li>' + e(pick(p[0], p[1])) + '</li>'; }).join('');
       out += '<div class="revsec"><h4>' + e(pick(sc.t, sc.a)) + '</h4>' +
-        (pts ? '<ul>' + pts + '</ul>' : '') + '</div>';
+        (pts ? '<ul>' + pts + '</ul>' : '') + (sc.table ? tableHTML(sc.table) : '') + '</div>';
     });
     return out;
   }
   function quizBody(m) {
-    return (m.questions || []).map(function (q, i) {
+    var note = pick(m.note, m.note_ar);
+    var head = note ? '<p class="revnote">' + e(note) + '</p>' : '';
+    return head + (m.questions || []).map(function (q, i) {
       var opts = (q.o || []).map(function (o, j) {
         return '<li' + (j === q.a ? ' class="is-ok"' : '') + '>' + e(o) + '</li>';
       }).join('');
@@ -431,7 +465,9 @@
       out += '</div>';
     }
     group(pick('Mind maps', 'خرائط ذهنية'), rev.maps, function (m) {
-      return '<ul class="mm">' + mmTree(m.tree) + '</ul>';
+      var credit = pick(m.credit, m.credit_ar);
+      return '<ul class="mm">' + mmTree(m.tree) + '</ul>' +
+        (credit ? '<p class="revnote">' + e(credit) + '</p>' : '');
     });
     group(pick('Summaries', 'ملخصات'), rev.sums, sumBody);
     group(pick('Quizzes', 'اختبارات'), rev.quizzes, quizBody);
@@ -1865,6 +1901,10 @@
 
   /* ---- interactions ------------------------------------------------------ */
   function wire() {
+    var selTab = app.querySelector('.tab[aria-selected="true"]');
+    if (selTab && selTab.parentNode && selTab.parentNode.scrollWidth > selTab.parentNode.clientWidth + 2) {
+      selTab.parentNode.scrollLeft = Math.max(0, selTab.offsetLeft - 2);
+    }
     var sb = app.querySelector('[data-act="search"]');
     if (sb) sb.addEventListener('click', searchOpen);
     wireContact();
