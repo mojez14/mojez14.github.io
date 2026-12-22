@@ -1,7 +1,7 @@
 /* ==========================================================================
    Mojez — rebuilt views. New markup, new CSS, same data and same behaviour.
    Route map: #/  #/subjects  #/s/<id>  #/revision  #/calendar  #/timer
-              #/histo  #/bio  #/doctors  #/contact  #/fasciola
+              #/histo  #/bio  #/doctors  #/contact
    ========================================================================== */
 (function () {
   'use strict';
@@ -62,6 +62,8 @@
     terminology: '<path d="M4.6 6.4A2 2 0 016.6 5h11.2a2 2 0 012 2v11.6a1 1 0 01-1.5.9l-3-1.7H6.6a2 2 0 01-2-2z"/><path d="M8.4 9.4h7.2M8.4 12.8h4.6"/>',
     community: '<circle cx="9" cy="9.4" r="3"/><circle cx="16.4" cy="10.4" r="2.3"/><path d="M3.6 19.4c0-3 2.4-5 5.4-5s5.4 2 5.4 5"/><path d="M15.2 14.8c2.6 0 4.6 1.7 4.6 4.2"/>',
     search: '<circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20 20" stroke-linecap="round"/>',
+    arrow2: '<path d="M5 12h13M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>',
+    mail: '<rect x="3" y="5.5" width="18" height="13" rx="1.6"/><path d="M3.6 7.2L12 13l8.4-5.8"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>',
     close: '<path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>',
     down: '<path d="M12 4v11M7.5 11.2L12 15.6l4.5-4.4M5 19.4h14" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -133,6 +135,7 @@
       '<a class="brand" href="#/">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</a>' +
       '<nav class="nav">' + navLinks(active) + '</nav>' +
       '<div class="tools">' +
+      '<button class="tool" type="button" data-act="search" aria-label="Search" title="Search">' + icon('search') + '</button>' +
       '<div class="menu-wrap">' +
       '<button class="tool" type="button" data-act="settings" aria-haspopup="true" aria-expanded="false" aria-label="' + e(L === 'ar' ? 'إعدادات' : 'Settings') + '">' + icon('menu') + '</button>' +
       '<div class="menu" id="settingsMenu" hidden>' +
@@ -206,12 +209,6 @@
       (next ? '<div class="cal__next"><span class="label">' + e(t('nextExam')) + '</span><b>' + e(evT(next)) + '</b>' +
         '<span>' + e([next.time, next.place ? (L === 'ar' ? next.place : (next.place_en || next.place)) : ''].filter(Boolean).join(' · ')) + '</span></div>' : '') +
       '</section>';
-  }
-  function plate() {
-    return '<div class="plate" id="hero3d" data-src="models/fasciola">' +
-      '<div class="plate__stage h3d-w"><canvas aria-label="' + e(t('h3dAlt')) + '"></canvas></div>' +
-      '<div class="plate__label"><span>' + e(t('h3dName')) + '</span>' +
-      '<a href="#/fasciola">' + e(t('h3dBtn')) + '</a></div></div>';
   }
   function home() {
     var total = C.subjects.length;
@@ -323,9 +320,14 @@
     { key: 'sections', ar: 'السكاشن', en: 'Sections' },
     { key: 'banks', ar: 'بنوك الأسئلة', en: 'Question banks' }
   ];
-  /* every file opens in the browser; the viewer offers its own download */
+  /* every file opens in the browser; the viewer offers its own download.
+     view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   function fileHref(f) {
-    return f.url || f.path || '#';
+    var pick = [f.view, f.url, f.path];
+    for (var i = 0; i < pick.length; i++) {
+      if (typeof pick[i] === 'string' && pick[i]) return pick[i];
+    }
+    return '#';
   }
   function docParts(name) {
     var s = String(name);
@@ -1388,6 +1390,362 @@
     }
   });
 
+  /* ---- site search ------------------------------------------------------ */
+  /* Arabic is matched loosely: hamza forms fold to alef, ة to ه, ى/ئ to ي,
+     and a second pass drops every ي so هستولوجي finds هيستولوجي and back. */
+  function anorm(x) {
+    return String(x == null ? '' : x).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[\u0649\u0626]/g, '\u064A')
+      .replace(/\u0624/g, '\u0648')
+      .replace(/[^\u0600-\u06FFa-z0-9]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/^\s+|\s+$/g, '');
+  }
+  function aloose(x) { return anorm(x).replace(/[\u064A\u0649]/g, ''); }
+
+  var SIDX = null;
+  function searchIndex() {
+    if (SIDX) return SIDX;
+    var ix = [];
+    (C.subjects || []).forEach(function (s) {
+      ix.push({
+        sub: s.id, group: 0, kind: 'Subject', txt: nm(s), meta: filesLabel(fileCount(s)),
+        href: '#/s/' + s.id, ext: false,
+        hay: anorm([s.name, s.english, s.id].join(' '))
+      });
+      GROUPS.forEach(function (g) {
+        (s[g.key] || []).forEach(function (it) {
+          var label = it.e || it.title_en || it.title || '';
+          ix.push({
+            sub: s.id, group: 1, kind: g.en, txt: label, meta: nm(s),
+            href: '#/s/' + s.id + '/' + g.key, ext: false,
+            hay: anorm([label, it.title, it.title_en, nm(s), s.english, g.en].join(' '))
+          });
+          (it.files || []).forEach(function (f) {
+            ix.push({
+              sub: s.id, group: 2, kind: 'File', txt: String(f.name || ''),
+              meta: nm(s) + ' · ' + (label || g.en),
+              href: fileHref(f), ext: true,
+              hay: anorm([f.name, label, it.title, it.title_en, nm(s), s.english].join(' '))
+            });
+          });
+        });
+      });
+    });
+    SIDX = ix;
+    return ix;
+  }
+
+  var REVIX = null;
+  function revisionIndex() {
+    if (REVIX) return REVIX;
+    var R = C.revision || {}, ix = [];
+    function subjName(id) {
+      var s = null;
+      (C.subjects || []).forEach(function (x) { if (x.id === id) s = x; });
+      return s ? nm(s) : String(id || '');
+    }
+    function add(list, kind, rows) {
+      (list || []).forEach(function (m) {
+        (rows(m) || []).forEach(function (row) {
+          if (!row || !row.txt) return;
+          ix.push({
+            sub: m.subject || '', group: 3, kind: kind, txt: row.txt, meta: subjName(m.subject),
+            href: '#/revision', ext: false,
+            hay: anorm([row.txt, row.alt, subjName(m.subject)].join(' '))
+          });
+        });
+      });
+    }
+    add(R.mindmaps, 'Mind map', function (m) {
+      var out = [{ txt: m.title_en || m.title, alt: m.title }];
+      (function walk(n) {
+        if (!n) return;
+        if (n.t) out.push({ txt: n.t, alt: n.a });
+        (n.c || []).forEach(walk);
+      })(m.tree);
+      return out;
+    });
+    add(R.summaries, 'Summary', function (m) {
+      var out = [{ txt: m.title_en || m.title, alt: m.title }];
+      (m.terms || []).forEach(function (p) { out.push({ txt: p[0], alt: p[1] }); });
+      (m.sections || []).forEach(function (sc) { out.push({ txt: sc.t, alt: sc.a }); });
+      return out;
+    });
+    REVIX = ix;
+    return ix;
+  }
+
+  function hits(list, q) {
+    var toks = aloose(q).split(' ');
+    var out = [];
+    list.forEach(function (x) {
+      var hl = aloose(x.hay);
+      var ok = toks.every(function (tk) { return hl.indexOf(tk) > -1 || x.hay.indexOf(tk) > -1; });
+      if (ok) out.push(x);
+    });
+    return out;
+  }
+  function searchRun(q) {
+    var nq = anorm(q), nl = aloose(q);
+    if (!nq) return [];
+    var res = [];
+    hits(searchIndex(), q).forEach(function (x) {
+      var head = anorm(x.txt).indexOf(nq) > -1 || aloose(x.txt).indexOf(nl) > -1;
+      res.push([head ? 0 : 1, x]);
+    });
+    res.sort(function (a, b) {
+      if (a[0] !== b[0]) return a[0] - b[0];
+      if (a[1].group !== b[1].group) return a[1].group - b[1].group;
+      return a[1].txt < b[1].txt ? -1 : 1;
+    });
+    return res.slice(0, 40).map(function (p) { return p[1]; });
+  }
+
+  function searchRows(list) {
+    var order = [], by = {};
+    list.forEach(function (x) {
+      if (!by[x.sub]) { by[x.sub] = []; order.push(x.sub); }
+      by[x.sub].push(x);
+    });
+    return order.map(function (id) {
+      var s = null;
+      (C.subjects || []).forEach(function (x) { if (x.id === id) s = x; });
+      var head = s ? nm(s) : (by[id][0].meta || 'Revision');
+      return '<p class="srch__grp">' + e(head) + '</p>' + by[id].map(function (x) {
+        return '<a class="srch__it" href="' + e(x.href) + '"' + (x.ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+          '<span class="srch__k">' + e(x.kind) + '</span>' +
+          '<span class="srch__tx"><b' + (/[\u0600-\u06FF]/.test(x.txt) ? ' dir="rtl" lang="ar"' : '') + '>' + e(x.txt) + '</b>' +
+          (x.meta ? '<span>' + e(x.meta) + '</span>' : '') + '</span>' +
+          '<span class="srch__go">' + icon(x.ext ? 'ext' : 'arrow2') + '</span></a>';
+      }).join('');
+    }).join('');
+  }
+
+  function searchRender(q) {
+    var el = document.getElementById('srch-res');
+    if (!el) return;
+    var nq = anorm(q);
+    if (!nq) {
+      el.innerHTML = '<p class="srch__hint">Jump to a subject, or type a file name</p><div class="srch__list">' +
+        (C.subjects || []).map(function (s) {
+          return '<a class="srch__it" href="#/s/' + e(s.id) + '">' +
+            '<span class="srch__k">Subject</span>' +
+            '<span class="srch__tx"><b>' + e(nm(s)) + '</b><span>' + filesLabel(fileCount(s)) + '</span></span>' +
+            '<span class="srch__go">' + icon('arrow2') + '</span></a>';
+        }).join('') + '</div>';
+      return;
+    }
+    var list = searchRun(q);
+    if (!list.length) {
+      if (nq.replace(/ /g, '').length >= 4) {
+        if (!C.revision) {
+          el.innerHTML = '<p class="srch__none">Looking through the revision notes…</p>';
+          fetch('revision.json', { credentials: 'same-origin' })
+            .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+            .then(function (d) { C.revision = d || {}; })
+            .catch(function () { C.revision = {}; })
+            .then(function () {
+              var i = document.getElementById('srch-in');
+              if (i && i.value) searchRender(i.value);
+            });
+          return;
+        }
+        list = hits(revisionIndex(), q).slice(0, 24);
+        if (list.length) { el.innerHTML = searchRows(list); return; }
+      }
+      el.innerHTML = '<p class="srch__none">No results. Try other words.</p>';
+      return;
+    }
+    el.innerHTML = searchRows(list);
+  }
+
+  function searchClose() {
+    var d = document.getElementById('srch');
+    if (d && d.parentNode) d.parentNode.removeChild(d);
+    document.body.classList.remove('srch-open');
+  }
+  function searchOpen() {
+    var d = document.getElementById('srch');
+    if (!d) {
+      d = document.createElement('div');
+      d.id = 'srch';
+      d.className = 'srch';
+      d.setAttribute('role', 'dialog');
+      d.setAttribute('aria-modal', 'true');
+      d.setAttribute('aria-label', 'Search');
+      d.innerHTML = '<div class="srch__panel">' +
+        '<div class="srch__top"><span class="srch__ic">' + icon('search') + '</span>' +
+        '<input id="srch-in" type="search" autocomplete="off" spellcheck="false" aria-label="Search" placeholder="Search files, books and lectures">' +
+        '<button type="button" class="srch__x" aria-label="Close">Esc</button></div>' +
+        '<div class="srch__res" id="srch-res"></div></div>';
+      document.body.appendChild(d);
+      document.body.classList.add('srch-open');
+      d.addEventListener('click', function (ev) { if (ev.target === d) searchClose(); });
+      d.querySelector('.srch__x').addEventListener('click', searchClose);
+      var inp = d.querySelector('#srch-in');
+      inp.addEventListener('input', function () { searchRender(inp.value); });
+      inp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') {
+          var f = d.querySelector('.srch__it');
+          if (f) { f.click(); searchClose(); }
+        }
+      });
+      d.addEventListener('click', function (ev) {
+        if (ev.target.closest && ev.target.closest('.srch__it')) searchClose();
+      });
+    }
+    searchRender('');
+    setTimeout(function () { var i = document.getElementById('srch-in'); if (i) i.focus(); }, 40);
+  }
+
+  /* ---- entry name gate --------------------------------------------------- */
+  var GATED = false;
+  function visitorName() {
+    try { return localStorage.getItem('mojez-name') || localStorage.getItem('briefy-name') || ''; } catch (x) { return ''; }
+  }
+  function goodName(v) {
+    var s = String(v || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (!/^[A-Za-z\u0621-\u063A\u0641-\u064A\u0671-\u06D3\u0640 ]+$/.test(s)) return false;
+    return s.replace(/ /g, '').length >= 3;
+  }
+  /* the same digest the live site sends: name, device id and language.
+     skipped on a local test run so testing never posts to the owner's inbox. */
+  function sendName(n) {
+    try {
+      if (/^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(location.hostname)) return;
+      var id = '';
+      try { id = localStorage.getItem('mojez-visitor') || ''; } catch (x) {}
+      if (!id) {
+        id = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0;
+          return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+        });
+        try { localStorage.setItem('mojez-visitor', id); } catch (x) {}
+      }
+      var body = JSON.stringify({ visit: 1, id: id, nm: n, who: '', lang: L });
+      fetch('https://mojez-hussein.mojez14.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) return; throw 0; })
+        .catch(function () {
+          fetch('https://mojez-api.vercel.app/hussein', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body }).catch(function () {});
+        });
+    } catch (x) {}
+  }
+  function gateClose() {
+    var d = document.getElementById('gate');
+    if (d && d.parentNode) d.parentNode.removeChild(d);
+    GATED = true;
+  }
+  function gateOpen() {
+    if (document.getElementById('gate')) return;
+    var d = document.createElement('div');
+    d.id = 'gate';
+    d.className = 'gate';
+    d.innerHTML = '<form class="gate__card" id="gatef" novalidate>' +
+      '<button type="button" class="gate__x" aria-label="Close">&times;</button>' +
+      '<span class="gate__mark">Mojez</span>' +
+      '<h2 class="gate__q">What\u2019s your name?</h2>' +
+      '<input id="gate-in" class="gate__in" type="text" autocomplete="name" maxlength="40" placeholder="Type your name here" value="' + e(visitorName()) + '">' +
+      '<p class="gate__err" id="gate-err" role="alert" hidden>Write your real name, letters only, no numbers or symbols.</p>' +
+      '<button class="btn gate__go" id="gate-go" type="submit" disabled>Continue' + AR + '</button>' +
+      '<p class="gate__note">We email the site owner your name and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.</p>' +
+      '</form>';
+    document.body.appendChild(d);
+    var f = d.querySelector('#gatef'), i = d.querySelector('#gate-in'),
+      err = d.querySelector('#gate-err'), go = d.querySelector('#gate-go');
+    function ready() { var ok = goodName(i.value); go.disabled = !ok; return ok; }
+    i.addEventListener('input', function () { err.hidden = true; ready(); });
+    ready();
+    d.querySelector('.gate__x').addEventListener('click', gateClose);
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!ready()) { err.hidden = false; i.focus(); return; }
+      var v = i.value.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+      try { localStorage.setItem('mojez-name', v); } catch (x) {}
+      sendName(v);
+      gateClose();
+    });
+    setTimeout(function () { try { i.focus(); } catch (x) {} }, 80);
+  }
+
+  /* ---- contact ----------------------------------------------------------- */
+  function contactPage() {
+    var c = C.contact || {}, em = c.email || '', ig = c.instagram || '';
+    function field(label, name, max, ph) {
+      return '<label class="cf"><span>' + e(label) + '</span>' +
+        '<input name="' + name + '" type="text" maxlength="' + max + '"' + (ph ? ' placeholder="' + e(ph) + '"' : '') + ' autocomplete="off"></label>';
+    }
+    return '<div class="wrap page contact">' +
+      '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Contact</span></nav>' +
+      '<header class="chead"><h1 class="about__title">Contact us</h1>' +
+      '<p class="lead">Got a question or something is missing? Email us and we will sort it out.</p></header>' +
+      '<div class="cgrid">' +
+      '<section class="cdirect"><span class="label">Direct</span>' +
+      (em ? '<a class="cbig" href="mailto:' + e(em) + '"><span>' + e(em) + '</span>' + icon('mail') + '</a>' : '') +
+      (ig ? '<a class="cbig" href="' + e(ig) + '" target="_blank" rel="noopener"><span>Instagram</span>' + icon('ext') + '</a>' : '') +
+      '<p class="cnote">I answer as soon as I can.</p></section>' +
+      '<section class="cform2"><span class="label">Or send a message</span>' +
+      '<form id="cff" novalidate>' +
+      '<input type="text" name="botcheck" tabindex="-1" autocomplete="off" class="cbot" aria-hidden="true">' +
+      field('Your name (optional)', 'cname', 60) +
+      field('How can I reach you?', 'reach', 120, 'Email, WhatsApp number or Instagram') +
+      field('Subject', 'subj', 100) +
+      '<label class="cf"><span>Your message</span><textarea name="msg" rows="5" maxlength="2000"></textarea></label>' +
+      '<p class="cstat" id="cfst" role="status"></p>' +
+      '<button class="btn" id="cfgo" type="submit">Send' + AR + '</button>' +
+      '</form></section></div></div>';
+  }
+  function wireContact() {
+    var f = document.getElementById('cff');
+    if (!f) return;
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var u = (C.site && C.site.logUrl) || '', k = (C.site && C.site.logKey) || '';
+      var st = document.getElementById('cfst'), go = document.getElementById('cfgo');
+      function v(n) { return (f.elements[n] && f.elements[n].value || '').replace(/^\s+|\s+$/g, ''); }
+      var reach = v('reach'), msg = v('msg');
+      st.className = 'cstat';
+      if (!reach || !msg) {
+        st.textContent = 'Fill in how to reach you and your message.';
+        st.className = 'cstat bad';
+        return;
+      }
+      if (!u || !k) {
+        st.textContent = 'Could not send it. Please email me directly using the address above.';
+        st.className = 'cstat bad';
+        return;
+      }
+      go.disabled = true;
+      st.textContent = 'Sending…';
+      var d = {
+        access_key: k,
+        subject: 'Mojez contact: ' + (v('subj') || '(no subject)'),
+        from_name: 'Mojez contact form',
+        name: v('cname') || '(no name)',
+        reach: reach, message: msg, language: L, botcheck: ''
+      };
+      if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reach)) d.email = reach;
+      fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.success) {
+            f.reset();
+            st.textContent = 'Sent. Thank you, I will reply as soon as I can.';
+            st.className = 'cstat ok';
+          } else { throw 0; }
+        })
+        .catch(function () {
+          st.textContent = 'Could not send it. Please email me directly using the address above.';
+          st.className = 'cstat bad';
+        })
+        .then(function () { go.disabled = false; });
+    });
+  }
+
   /* ---- routes ----------------------------------------------------------- */
   function pending(what) {
     return '<div class="wrap"><p class="pending">' + e(what) + '</p></div>';
@@ -1417,35 +1775,21 @@
       else if (r === 'histo') body = h[1] ? histoRun(decodeURIComponent(h[1]), h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : histoSetup();
       else if (r === 'bio') body = h[1] ? bioRun(h[1] === 'full' ? 'full' : 'name', h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : bioSetup();
       else if (r === 'doctors') body = guidePage();
-      else if (r === 'contact') body = pending('Contact page is being rebuilt.');
-      else if (r === 'fasciola') body = pending('Fasciola page is being rebuilt.');
+      else if (r === 'contact') body = contactPage();
       else body = '<div class="wrap page"><p class="pending">404</p></div>';
       app.innerHTML = chrome('#' + '/' + r) + body + foot();
       if (r === 'timer') TMR.mount(); else TMR.unmount();
-      if (r === 'home') boot3d();
       window.scrollTo(0, 0);
       wire();
+      if (!visitorName() && !GATED) gateOpen();
     });
-  }
-  function boot3d() {
-    var host = document.getElementById('hero3d');
-    if (!host) return;
-    function mount() {
-      try {
-        if (window.Mojez3D) window.Mojez3D.mount(host);
-      } catch (e) {}
-      host.setAttribute('data-ready', 'true');
-    }
-    if (window.Mojez3D) { mount(); return; }
-    var s = document.createElement('script');
-    s.src = 'hero3d.js';
-    s.onload = mount;
-    s.onerror = function () { host.setAttribute('data-failed', 'true'); };
-    document.body.appendChild(s);
   }
 
   /* ---- interactions ------------------------------------------------------ */
   function wire() {
+    var sb = app.querySelector('[data-act="search"]');
+    if (sb) sb.addEventListener('click', searchOpen);
+    wireContact();
     var btn = app.querySelector('[data-act="settings"]');
     var menu = document.getElementById('settingsMenu');
     if (btn && menu) {
@@ -1476,6 +1820,20 @@
       });
     });
   }
+
+  document.addEventListener('keydown', function (ev) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (ev.key === 'Escape') { searchClose(); return; }
+    if ((ev.key === 'k' || ev.key === 'K') && (ev.metaKey || ev.ctrlKey)) {
+      ev.preventDefault();
+      searchOpen();
+      return;
+    }
+    if (ev.key === '/' && !/^(INPUT|TEXTAREA)$/.test(tag)) {
+      ev.preventDefault();
+      searchOpen();
+    }
+  });
 
   window.addEventListener('hashchange', route);
   route();

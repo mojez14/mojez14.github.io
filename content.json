@@ -153,7 +153,8 @@
               "name": "سكاشن الأناتومي.pdf",
               "type": "pdf",
               "path": "files/anatomy/book/01-سكاشن_الأناتومي.pdf",
-              "url": "https://mojez.odoo.com/web/content/992?unique=b209642fceb052d44b656bf8b2f1599604dfedcb&download=true"
+              "url": "https://mojez.odoo.com/web/content/992?unique=b209642fceb052d44b656bf8b2f1599604dfedcb&download=true",
+              "view": "files/anatomy/book/01-سكاشن_الأناتومي.pdf"
             }
           ],
           "e": "Complete anatomy dissections"
@@ -248,10 +249,16 @@
           "e": "General anatomy",
           "files": [
             {
-              "name": "General anatomy MCQ .docx",
-              "type": "docx",
+              "name": "01-General_anatomy_MCQ_.pdf",
+              "type": "pdf",
               "path": "files/anatomy/bank/01-General_anatomy_MCQ_.docx",
-              "url": "https://mojez.odoo.com/web/content/996?unique=fa425afcc37b77e29a6e4b1be1cbeb6e068916fe&download=true"
+              "url": "https://mojez.odoo.com/web/content/996?unique=fa425afcc37b77e29a6e4b1be1cbeb6e068916fe&download=true",
+              "source": {
+                "name": "General anatomy MCQ .docx",
+                "path": "files/anatomy/bank/01-General_anatomy_MCQ_.docx",
+                "type": "docx"
+              },
+              "view": "files/anatomy/bank/01-General_anatomy_MCQ_.pdf"
             }
           ]
         },
@@ -260,9 +267,15 @@
           "e": "Cardiovascular",
           "files": [
             {
-              "name": "cardiovascular QB.docx",
-              "type": "docx",
-              "path": "files/anatomy/bank/02-cardiovascular_QB.docx"
+              "name": "02-cardiovascular_QB.pdf",
+              "type": "pdf",
+              "path": "files/anatomy/bank/02-cardiovascular_QB.docx",
+              "source": {
+                "name": "cardiovascular QB.docx",
+                "path": "files/anatomy/bank/02-cardiovascular_QB.docx",
+                "type": "docx"
+              },
+              "view": "files/anatomy/bank/02-cardiovascular_QB.pdf"
             }
           ]
         },
@@ -271,9 +284,15 @@
           "e": "Joints & urogenital system",
           "files": [
             {
-              "name": "joints  & urogenital system MCQ.docx",
-              "type": "docx",
-              "path": "files/anatomy/bank/03-joints_urogenital_MCQ.docx"
+              "name": "03-joints_urogenital_MCQ.pdf",
+              "type": "pdf",
+              "path": "files/anatomy/bank/03-joints_urogenital_MCQ.docx",
+              "source": {
+                "name": "joints  & urogenital system MCQ.docx",
+                "path": "files/anatomy/bank/03-joints_urogenital_MCQ.docx",
+                "type": "docx"
+              },
+              "view": "files/anatomy/bank/03-joints_urogenital_MCQ.pdf"
             }
           ]
         }
@@ -331,7 +350,8 @@
               "name": "Lectures Cytology  Histology (A).pdf",
               "type": "pdf",
               "path": "files/histology/book/01-Lectures_Cytology_Histology_(A).pdf",
-              "url": "https://mojez.odoo.com/web/content/1277?unique=c6c3dc5985cded30fcb3f9a8709d92934debbbab&download=true"
+              "url": "https://mojez.odoo.com/web/content/1277?unique=c6c3dc5985cded30fcb3f9a8709d92934debbbab&download=true",
+              "view": "files/histology/book/01-Lectures_Cytology_Histology_(A).pdf"
             }
           ],
           "e": "Theory book"
@@ -343,7 +363,8 @@
               "name": "Practical Cytology Histology A.pdf",
               "type": "pdf",
               "path": "files/histology/book/02-Practical_Cytology_Histology_A.pdf",
-              "url": "https://mojez.odoo.com/web/content/1278?unique=03f195f704b25f4db4959811da05f83e212d56a7&download=true"
+              "url": "https://mojez.odoo.com/web/content/1278?unique=03f195f704b25f4db4959811da05f83e212d56a7&download=true",
+              "view": "files/histology/book/02-Practical_Cytology_Histology_A.pdf"
             }
           ],
           "e": "Practical book"
@@ -461,7 +482,8 @@
               "name": "Biology lectures.pdf",
               "type": "pdf",
               "path": "files/biology/book/01-Biology_lectures.pdf",
-              "url": "https://mojez.odoo.com/web/content/1275?unique=ad705884f53446dd4efb7b61b75adb144880a83c&download=true"
+              "url": "https://mojez.odoo.com/web/content/1275?unique=ad705884f53446dd4efb7b61b75adb144880a83c&download=true",
+              "view": "files/biology/book/01-Biology_lectures.pdf"
             }
           ],
           "e": "Book of Lectures"
@@ -473,7 +495,8 @@
               "name": "Practical Animal biology.pdf",
               "type": "pdf",
               "path": "files/biology/book/02-Practical_Animal_biology.pdf",
-              "url": "https://mojez.odoo.com/web/content/1276?unique=b208077e4c4daa52969dc251a6e69784dbc1eb2e&download=true"
+              "url": "https://mojez.odoo.com/web/content/1276?unique=b208077e4c4daa52969dc251a6e69784dbc1eb2e&download=true",
+              "view": "files/biology/book/02-Practical_Animal_biology.pdf"
             }
           ],
           "e": "Book of Sections"
@@ -489,7 +512,8 @@
               "name": "1 Qiestion Banck of Animal Biology.pdf",
               "type": "pdf",
               "path": "files/biology/bank/01-1_Qiestion_Banck_of_Animal_Biology.pdf",
-              "url": "https://mojez.odoo.com/web/content/1070?unique=0f4512332b52eb230533cad0b46175fd044bd390&download=true"
+              "url": "https://mojez.odoo.com/web/content/1070?unique=0f4512332b52eb230533cad0b46175fd044bd390&download=true",
+              "view": "files/biology/bank/01-1_Qiestion_Banck_of_Animal_Biology.pdf"
             }
           ],
           "e": "MCQ"
