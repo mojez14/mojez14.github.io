@@ -517,12 +517,17 @@
       return '<span class="chip">' + e(L === 'ar' ? d.title + ' ' + d.name : ((d.te || '') + ' ' + (d.ne || '')).trim()) + '</span>';
     }).join('');
     var total = fileCount(s);
+    /* the sheet carries the name and the doctors; the tabs and the rows
+       sit on the page itself, lined up with the text inside the sheet */
     return '<div class="wrap page subject">' +
-      '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span><span>' + e(nm(s)) + '</span></nav>' +
+      '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span><span>' + e(nm(s)) + '</span>' +
+      '<span class="crumbs__n">' + e(filesLabel(total)) + '</span></nav>' +
       '<div class="paper phead paper--dots">' + CLIP +
-      '<header class="subject__head"><div><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
-      (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</div>' +
-      '<div class="subject__meta"><span>' + filesLabel(total) + '</span></div></header>' +
+      '<header class="subject__head"><div class="subject__id"><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
+      (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + '</div>' +
+      (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</header>' +
+      '</div>' +
+      '<div class="subject__body">' +
       '<div class="tabs" role="tablist">' + tabs + '</div>' +
       '<div class="rows' + (active.key === 'revision' ? ' rows--rev' : '') + '">' +
       ((active.key === 'revision' ? revRows(s, rev) : rowsFor(s, active.key)) || '<p class="empty">' + e(t('subjEmpty')) + '</p>') + '</div>' +
