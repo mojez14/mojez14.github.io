@@ -9,7 +9,7 @@
   var C = null;
   var app = document.getElementById('app');
 
-  /* ---- language, palette, theme ---------------------------------------- */
+  /* ---- language --------------------------------------------------------- */
   var L = (function () {
     try {
       var saved = localStorage.getItem('mojez-lang') || localStorage.getItem('briefy-lang');
@@ -24,10 +24,6 @@
     return 'en';
   })();
   L = 'en'; /* English only for now: no Arabic anywhere in the interface */
-  var PAL = (function () {
-    try { return localStorage.getItem('mojez-palette') || 'day'; } catch (e) { return 'day'; }
-  })();
-  var THEME = PAL === 'night' ? 'dark' : 'light';
 
   document.documentElement.lang = L;
   document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
@@ -125,13 +121,6 @@
       return '<a class="nav__link" href="' + n.href + '"' + (n.href === active ? ' aria-current="page"' : '') + '>' + e(navLabel(n)) + '</a>';
     }).join('');
   }
-  /* the colour switch: two modes, both of them real, and it lives in the
-     menu drawer with the search field, the links and the contact link */
-  function colourSeg() {
-    return '<div class="seg theme" role="group" aria-label="Colour">' +
-      '<button type="button" data-theme-set="light" aria-pressed="' + (THEME === 'light') + '">' + (L === 'ar' ? 'نهاري' : 'Day') + '</button>' +
-      '<button type="button" data-theme-set="dark" aria-pressed="' + (THEME === 'dark') + '">' + (L === 'ar' ? 'ليلي' : 'Night') + '</button></div>';
-  }
   function chrome(active) {
     return '<header class="topbar"><div class="topbar__inner">' +
       '<a class="brand" href="#/">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</a>' +
@@ -148,7 +137,6 @@
       '<div class="drawer__body"><div class="drawer__res srch__res" id="srch-res"></div>' +
       '<nav class="drawer__list">' + NAV.map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
       '<a href="#/contact">' + e(t('contact')) + '</a></nav></div>' +
-      '<div class="drawer__foot"><span class="label">' + e(L === 'ar' ? 'اللون' : 'Colour') + '</span>' + colourSeg() + '</div>' +
       '</aside>';
   }
   function foot() {
@@ -2011,17 +1999,6 @@
     }
     if (drawer) drawer.addEventListener('click', function (ev) {
       if (ev.target.closest && ev.target.closest('.srch__it')) setDrawer(false);
-    });
-    app.querySelectorAll('[data-theme-set]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var want = b.getAttribute('data-theme-set') === 'dark' ? 'dark' : 'light';
-        try { localStorage.setItem('mojez-palette', want === 'dark' ? 'night' : 'day'); } catch (x) {}
-        document.documentElement.setAttribute('data-variant', 'c');
-        document.documentElement.setAttribute('data-theme', want);
-        app.querySelectorAll('[data-theme-set]').forEach(function (o) {
-          o.setAttribute('aria-pressed', o.getAttribute('data-theme-set') === want ? 'true' : 'false');
-        });
-      });
     });
   }
 
