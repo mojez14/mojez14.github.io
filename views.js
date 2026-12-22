@@ -381,6 +381,71 @@
       '</div>';
   }
 
+  /* ---- exam dates ------------------------------------------------------- */
+  function examKind(e) {
+    var t = String((L === 'ar' ? e.title : (e.title_en || e.title)) || '');
+    return /practical|عملي/i.test(t) ? 'practical' : 'theory';
+  }
+  function hallsOf(e) {
+    var p = String((L === 'ar' ? e.place : (e.place_en || e.place)) || '');
+    return p.replace(/^halls?\s*/i, '').split(/[,،]/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function dayNum(iso) { return String(new Date(iso + 'T00:00:00').getDate()); }
+  function monthOf(iso) {
+    try { return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' }); }
+    catch (x) { return ''; }
+  }
+  function weekdayOf(iso) {
+    try { return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short' }); }
+    catch (x) { return ''; }
+  }
+  function daysFrom(iso) {
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    return Math.round((new Date(iso + 'T00:00:00') - t) / 86400000);
+  }
+  function exRow(ev) {
+    var halls = hallsOf(ev).map(function (h) { return '<span class="hall">' + e(h) + '</span>'; }).join('');
+    return '<li class="exrow">' +
+      '<span class="exrow__date"><b>' + dayNum(ev.date) + '</b><span>' + e(monthOf(ev.date)) + '</span></span>' +
+      '<span class="exrow__main"><span class="exrow__title">' + e(L === 'ar' ? ev.title : (ev.title_en || ev.title)) + '</span>' +
+      '<span class="exrow__meta">' + e(weekdayOf(ev.date)) + (ev.time ? ' · ' + e(ev.time) : '') + '</span></span>' +
+      (halls ? '<span class="exrow__halls">' + halls + '</span>' : '') +
+      '</li>';
+  }
+  function calendarPage(filter) {
+    var f = filter === 'theory' || filter === 'practical' ? filter : 'all';
+    var list = (C.events || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    var up = list.filter(function (x) { return daysFrom(x.date) >= 0; });
+    var done = list.filter(function (x) { return daysFrom(x.date) < 0; }).reverse();
+    function pick(arr) { return arr.filter(function (x) { return f === 'all' || examKind(x) === f; }); }
+    var next = up.length ? up[0] : null;
+    var notice = '';
+    if (next) {
+      var d = daysFrom(next.date);
+      var when = d === 0 ? 'Today' : (d === 1 ? 'Tomorrow' : 'In ' + d + ' days');
+      notice = '<div class="exnotice"><span class="exnotice__label">Next exam</span>' +
+        '<span class="exnotice__main"><b>' + e(L === 'ar' ? next.title : (next.title_en || next.title)) + '</b>' +
+        '<span class="exnotice__meta">' + e(weekdayOf(next.date) + ' ' + dayNum(next.date) + ' ' + monthOf(next.date)) + (next.time ? ' · ' + e(next.time) : '') + '</span></span>' +
+        '<span class="exnotice__when">' + e(when) + '</span></div>';
+    }
+    var filters = ['all', 'theory', 'practical'].map(function (k) {
+      var label = k === 'all' ? 'All' : (k === 'theory' ? 'Theory' : 'Practical');
+      return '<a class="filter" role="tab" aria-selected="' + (f === k) + '" href="#/calendar' + (k === 'all' ? '' : '/' + k) + '">' + label + '</a>';
+    }).join('');
+    var upRows = pick(up).map(exRow).join('');
+    var doneRows = pick(done).map(exRow).join('');
+    return '<div class="wrap page exams">' +
+      '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Exam dates</span></nav>' +
+      '<h1 class="about__title">Exam dates</h1>' +
+      notice +
+      '<div class="filters" role="tablist">' + filters + '</div>' +
+      '<section class="exgroup"><div class="exgroup__head"><h2>Upcoming</h2><span class="exgroup__n">' + pick(up).length + '</span></div>' +
+      (upRows ? '<ul class="exlist">' + upRows + '</ul>' : '<p class="empty">No exams in this filter.</p>') + '</section>' +
+      '<section class="exgroup exgroup--done"><div class="exgroup__head"><h2>Finished</h2><span class="exgroup__n">' + pick(done).length + '</span></div>' +
+      (doneRows ? '<ul class="exlist">' + doneRows + '</ul>' : '<p class="empty">Nothing finished yet.</p>') + '</section>' +
+      '</div>';
+  }
+
   /* ---- routes ----------------------------------------------------------- */
   function pending(what) {
     return '<div class="wrap"><p class="pending">' + e(what) + '</p></div>';
@@ -399,7 +464,7 @@
       else if (r === 'subjects') body = subjectsPage();
       else if (r === 's') body = subjectPage(h[1], h[2]);
       else if (r === 'about') body = aboutPage();
-      else if (r === 'calendar') body = pending('Dates page is being rebuilt.');
+      else if (r === 'calendar') body = calendarPage(h[1]);
       else if (r === 'revision') body = pending('Revision page is being rebuilt.');
       else if (r === 'timer') body = pending('Timer page is being rebuilt.');
       else if (r === 'histo' || r === 'bio') body = pending('Exam is being rebuilt.');
