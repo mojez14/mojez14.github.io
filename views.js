@@ -335,12 +335,10 @@
     return '<span class="rf__name' + (ar ? ' rf__name--ar' : '') + '" dir="' + (ar ? 'rtl' : 'ltr') + '">' + e(s) + '</span>';
   }
   /* the clip: a binder clip, body and two wire handles, not a paperclip */
-  var CLIP = '<svg class="paper__clip" viewBox="0 0 48 40" aria-hidden="true">' +
-    '<path d="M12 17h24l-0.9 18.2a2.2 2.2 0 0 1-2.2 2H15.1a2.2 2.2 0 0 1-2.2-2z"/>' +
-    '<path d="M12 17 11.4 12.2A2 2 0 0 1 13.4 9.8h21.2a2 2 0 0 1 2 2.4L36 17"/>' +
-    '<path d="M19 21h10"/>' +
-    '<path d="M12.2 12C6 10.4 3 7.2 3.6 3.6"/>' +
-    '<path d="M35.8 12c6.2-1.6 9.2-4.8 8.6-8.4"/>' +
+  /* binder clip: the tapered plate body with the wire handle loop on top, from the
+     Nodo icon set (MIT) so it reads at 20-40px; drawn in the site's hairline stroke. */
+  var CLIP = '<svg class="paper__clip" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M6.6 11.2h10.8l2.6 9.3H4Zm1.2 0L6.6 5.4a1.6 1.6 0 0 1 1.6-1.6h5.6a1.6 1.6 0 0 1 1.6 1.6l-1.2 5.8"/>' +
     '</svg>';
   function rowsFor(s, key) {
     var list = s[key] || [];

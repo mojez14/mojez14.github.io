@@ -690,7 +690,7 @@ function style(){
 function build(){
  if(ov)return;style();
  ov=document.createElement('div');ov.id='rmOv';ov.hidden=true;
- ov.innerHTML='<div id="rmScrim"></div><div id="rmSheet"><div id="rmHead"><b>'+T('الغرفة','Room')+'</b><button type="button" id="rmX" aria-label="'+T('اقفل','Close')+'">&times;</button></div><div id="rmBody">'+
+ ov.innerHTML='<div id="rmScrim"></div><div id="rmSheet"><svg class="paper__clip" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 11.2h10.8l2.6 9.3H4Zm1.2 0L6.6 5.4a1.6 1.6 0 0 1 1.6-1.6h5.6a1.6 1.6 0 0 1 1.6 1.6l-1.2 5.8"/></svg><div id="rmHead"><b>'+T('الغرفة','Room')+'</b><button type="button" id="rmX" aria-label="'+T('اقفل','Close')+'">&times;</button></div><div id="rmBody">'+
  '<div id="rmIdle"><p class="rm-p">'+T('كل موبايلاتك على نفس المؤقت، ونفس الراديو، وشات واحد. كله اختياري.','All your phones on one clock, one radio, one chat. Fully optional.')+'</p>'+
  '<button type="button" id="rmNew" class="rm-b">'+T('اعمل غرفة','Create a room')+'</button>'+
  '<div class="rm-join"><input id="rmIn" maxlength="9" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
