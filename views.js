@@ -23,7 +23,8 @@
     } catch (e) {}
     return 'en';
   })();
-  L = 'en'; /* English only for now: no Arabic anywhere in the interface */
+  /* the switch below writes the choice to localStorage; on the next load the
+     saved language wins over the browser's own setting */
 
   document.documentElement.lang = L;
   document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
@@ -34,6 +35,7 @@
     if (v instanceof Array) v = v[0];
     return v == null ? '' : v;
   }
+  function tx(en, ar) { return L === 'ar' ? ar : en; }
   function e(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -43,6 +45,16 @@
   function filesLabel(n) {
     if (L === 'ar') return n + ' ' + t('files');
     return n + (n === 1 ? ' file' : ' files');
+  }
+  /* what a subject actually holds: its files plus the mind maps, the
+     summaries and the quizzes, so one number covers everything openable */
+  function itemCount(s) {
+    var r = revFor(s.id);
+    return fileCount(s) + r.maps.length + r.sums.length + r.quizzes.length;
+  }
+  function itemsLabel(n) {
+    if (L === 'ar') return n + ' ' + t('revItems');
+    return n + (n === 1 ? ' item' : ' items');
   }
   function nm2(s) { return L === 'ar' ? (s.english || '') : ''; }
   function evT(x) { return L === 'ar' ? x.title : (x.title_en || x.title); }
@@ -126,6 +138,7 @@
       '<a class="brand" href="#/">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</a>' +
       '<nav class="nav">' + navLinks(active) + '</nav>' +
       '<div class="tools">' +
+      '<button class="tool tool--lang" type="button" data-act="lang" aria-label="' + e(L === 'ar' ? 'Switch to English' : 'التبديل إلى العربية') + '" title="' + e(L === 'ar' ? 'English' : 'العربية') + '">' + (L === 'ar' ? 'EN' : 'ع') + '</button>' +
       '<button class="tool" type="button" data-act="menu" aria-haspopup="dialog" aria-expanded="false" aria-label="' + e(L === 'ar' ? 'القائمة' : 'Menu') + '">' + icon('menu') + '</button>' +
       '</div></div></header>' +
       '<div class="scrim" id="scrim" data-open="false"></div>' +
@@ -148,12 +161,12 @@
   /* ---- home ------------------------------------------------------------- */
   function subjectCells() {
     return C.subjects.map(function (s, i) {
-      var n = fileCount(s);
+      var n = itemCount(s);
       return '<a class="cell" href="#/s/' + e(s.id) + '">' +
         '<span class="cell__icon">' + icon(s.id) + '</span>' +
         '<span class="cell__title">' + e(nm(s)) + '</span>' +
         '<span class="cell__sub">' + e(nm2(s)) + '</span>' +
-        '<span class="cell__foot"><span class="cell__meta">' + filesLabel(n) + '</span>' + AR.replace('class="arrow"', 'class="cell__go"') + '</span>' +
+        '<span class="cell__foot"><span class="cell__meta">' + itemsLabel(n) + '</span>' + AR.replace('class="arrow"', 'class="cell__go"') + '</span>' +
         '</a>';
     }).join('');
   }
@@ -199,16 +212,20 @@
   }
   function home() {
     var total = C.subjects.length;
-    var files = C.subjects.reduce(function (n, s) { return n + fileCount(s); }, 0);
+    var files = C.subjects.reduce(function (n, s) { return n + itemCount(s); }, 0);
     var hello = L === 'ar' ? t('hello') : 'Your first year, in one place.';
     return '<div class="home-top">' +
       '<section class="hero"><div class="hero__body">' +
       '<h1 class="hero__title">' + e(hello) + '</h1>' +
       '<p class="lead">' + e(L === 'ar' ? ((C.site && C.site.tagline) || '') : 'For first-year students at NUSC.') + '</p>' +
-      '<div class="hero__actions"><a class="btn hero__cta" href="#/subjects">' + e(L === 'ar' ? 'إلى المواد' : 'To subjects') + AR + '</a></div>' +
+      '<div class="hero__actions"><a class="btn hero__cta" href="#/subjects" data-jump="subjects" aria-controls="subjects">' + e(L === 'ar' ? 'إلى المواد' : 'To subjects') + AR + '</a></div>' +
       '</div><span class="hero__art">' + heroArt() + '</span></section>' +
       statsRow(total, files) +
-      '</div>';
+      '</div>' +
+      '<section class="section home-subjects" id="subjects">' +
+      '<div class="subjects__head"><h2 class="about__title">' + e(t('subjects')) + '</h2>' +
+      '<span class="subjects__count">' + String(total).padStart(2, '0') + ' · ' + itemsLabel(files) + '</span></div>' +
+      '<div class="cells">' + subjectCells() + '</div></section>';
   }
   function statsRow(total, files) {
     var ic = {
@@ -221,8 +238,8 @@
       '<span class="stat__icon">' + ic.files + '</span>' +
       AR.replace('class="arrow"', 'class="stat__go"') +
       '<b class="stat__n">' + files + '</b>' +
-      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'ملف وكتاب' : (files === 1 ? 'file and book' : 'files and books')) + '</span></span>' +
-      '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، مفتوحة كلها من صفحة المواد.' : 'on the site, all open from the subjects page.') + '</span></a>' +
+      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'ملف وملخص وخريطة واختبار' : (files === 1 ? 'file, summary, map and quiz' : 'files, summaries, maps and quizzes')) + '</span></span>' +
+      '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، كلها مفتوحة من قايمة المواد اللي تحت.' : 'on the site, all open from the list below.') + '</span></a>' +
       '<a class="stat stat--go" href="#/doctors">' +
       '<span class="stat__icon">' + ic.guide + '</span>' +
       AR.replace('class="arrow"', 'class="stat__go"') +
@@ -239,10 +256,10 @@
   }
   function subjectsPage() {
     var total = C.subjects.length;
-    var files = C.subjects.reduce(function (n, s) { return n + fileCount(s); }, 0);
+    var files = C.subjects.reduce(function (n, s) { return n + itemCount(s); }, 0);
     return '<div class="wrap page"><nav class="crumbs"><a href="#/">' + e(L === 'ar' ? 'الرئيسية' : 'Home') + '</a><span class="sep">/</span><span>' + e(t('subjects')) + '</span></nav>' +
       '<header class="subjects__head"><h1 class="about__title">' + e(t('subjects')) + '</h1>' +
-      '<span class="subjects__count">' + String(total).padStart(2, '0') + ' · ' + filesLabel(files) + '</span></header>' +
+      '<span class="subjects__count">' + String(total).padStart(2, '0') + ' · ' + itemsLabel(files) + '</span></header>' +
       '<div class="cells">' + subjectCells() + '</div></div>';
   }
   function entries() {
@@ -381,12 +398,17 @@
     if (!a) return k ? '<' + (cls || 'span') + '>' + e(k) + '</' + (cls || 'span') + '>' : '';
     return '<' + (cls || 'span') + '>' + e(k) + '</' + (cls || 'span') + '>' + a;
   }
-  function mmTree(node) {
+  /* each branch is its own row: the first level is open, everything under it
+     stays closed until the student taps it */
+  function mmTree(node, depth) {
     if (!node) return '';
-    var kids = (node.c || []).map(mmTree).join('');
+    var d = depth || 0;
+    var kids = (node.c || []).map(function (k) { return mmTree(k, d + 1); }).join('');
     var head = (node.t || node.a) ? '<b>' + pair(node.t, node.a) + '</b>' : '';
     var body = (node.d || node.da) ? '<p>' + pair(node.d, node.da) + '</p>' : '';
-    return '<li>' + head + body + (kids ? '<ul>' + kids + '</ul>' : '') + '</li>';
+    if (!kids) return '<li class="mm__leaf">' + head + body + '</li>';
+    return '<li><details class="mmb"' + (d === 0 ? ' open' : '') + '>' +
+      '<summary>' + head + '</summary>' + body + '<ul>' + kids + '</ul></details></li>';
   }
   /* both languages are kept as [english, arabic] pairs, so a cell can print both */
   function normTable(t) {
@@ -441,16 +463,16 @@
     var head = note ? '<p class="revnote">' + e(note) + '</p>' : '';
     return head + (m.questions || []).map(function (q, i) {
       var opts = (q.o || []).map(function (o, j) {
-        return '<li' + (j === q.a ? ' class="is-ok"' : '') + '>' + e(o) + '</li>';
+        return '<li><button type="button" class="rq__opt" data-o="' + j + '" data-ok="' + (j === q.a ? '1' : '0') + '">' + e(o) + '</button></li>';
       }).join('');
       var ex = pick(q.ex, q.ea);
-      return '<details class="rq"><summary>' +
+      return '<details class="rq" data-answered="0"><summary>' +
         '<span class="rq__n">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<span class="rq__q">' + e(q.q) + '</span>' +
         '<span class="rq__more" aria-hidden="true"></span>' +
         '</summary><div class="rq__b">' +
         '<ul class="rq__o">' + opts + '</ul>' +
-        (ex ? '<p class="rq__ex">' + e(ex) + '</p>' : '') +
+        (ex ? '<p class="rq__ex" hidden>' + e(ex) + '</p>' : '') +
         (q.src ? '<p class="rq__src">' + e(q.src) + '</p>' : '') +
         '</div></details>';
     }).join('');
@@ -596,12 +618,12 @@
     else if (active === 'banks') body = rowsFor(s, 'banks') + quizDrawers(rev);
     else body = lectureDrawers(s, rev, ((C.revision || {}).assets || {})[s.id] || {});
     if (!body) body = '<p class="empty">' + e(t('subjEmpty')) + '</p>';
-    var total = fileCount(s);
+    var total = itemCount(s);
     /* the sheet carries the name and the doctors; the tabs and the rows
        sit on the page itself, lined up with the text inside the sheet */
     return '<div class="wrap page subject">' +
       '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span><span>' + e(nm(s)) + '</span>' +
-      '<span class="crumbs__n">' + e(filesLabel(total)) + '</span></nav>' +
+      '<span class="crumbs__n">' + e(itemsLabel(total)) + '</span></nav>' +
       '<div class="paper phead paper--dots">' + CLIP +
       '<header class="subject__head"><div class="subject__id"><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
       (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + '</div>' +
@@ -623,21 +645,28 @@
   }
   function dayNum(iso) { return String(new Date(iso + 'T00:00:00').getDate()); }
   function monthOf(iso) {
-    try { return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' }); }
+    try { return new Date(iso + 'T00:00:00').toLocaleDateString(L === 'ar' ? 'ar-EG' : 'en-GB', { month: L === 'ar' ? 'long' : 'short' }); }
     catch (x) { return ''; }
   }
   function weekdayOf(iso) {
-    try { return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short' }); }
+    try { return new Date(iso + 'T00:00:00').toLocaleDateString(L === 'ar' ? 'ar-EG' : 'en-GB', { weekday: L === 'ar' ? 'long' : 'short' }); }
     catch (x) { return ''; }
   }
   function daysFrom(iso) {
     var t = new Date(); t.setHours(0, 0, 0, 0);
     return Math.round((new Date(iso + 'T00:00:00') - t) / 86400000);
   }
+  /* the exam page joins two subject names with a word, never with an ampersand:
+     "و" inside an Arabic name, "and" inside an English one */
+  function exName(s) {
+    var t = String(s || '');
+    var sep = /[\u0600-\u06FF]/.test(t) ? ' \u0648 ' : ' and ';
+    return t.split(/\s*&\s*/).map(e).join(sep);
+  }
   function exRow(ev) {
     return '<li class="exrow">' +
       '<span class="exrow__date"><b>' + dayNum(ev.date) + '</b><span>' + e(monthOf(ev.date)) + '</span></span>' +
-      '<span class="exrow__main"><span class="exrow__title">' + e(L === 'ar' ? ev.title : (ev.title_en || ev.title)) + '</span>' +
+      '<span class="exrow__main"><span class="exrow__title">' + exName(L === 'ar' ? ev.title : (ev.title_en || ev.title)) + '</span>' +
       '<span class="exrow__meta">' + e(weekdayOf(ev.date)) + (ev.time ? ' · ' + e(ev.time) : '') + '</span></span>' +
       '</li>';
   }
@@ -651,30 +680,34 @@
     var notice = '';
     if (next) {
       var d = daysFrom(next.date);
-      var when = d === 0 ? 'Today' : (d === 1 ? 'Tomorrow' : 'In ' + d + ' days');
+      var when = L === 'ar'
+        ? (d === 0 ? 'النهاردة' : (d === 1 ? 'بكرة' : 'بعد ' + d + ' يوم'))
+        : (d === 0 ? 'Today' : (d === 1 ? 'Tomorrow' : 'In ' + d + ' days'));
       notice = '<div class="paper paper--rule">' +
         '<svg class="paper__clip" viewBox="0 0 34 62" aria-hidden="true"><path d="M13 5v39a9 9 0 0 0 18 0V13a5.5 5.5 0 0 0-11 0v34"/></svg>' +
-        '<span class="paper__no">Next exam · ' + e(next.time || 'date to confirm') + '</span>' +
-        '<p class="paper__name">' + e(L === 'ar' ? next.title : (next.title_en || next.title)) + '</p>' +
+        '<span class="paper__no">' + e(L === 'ar' ? 'أقرب امتحان' : 'Next exam') + ' · ' + e(next.time || (L === 'ar' ? 'الموعد لسه مش مؤكد' : 'date to confirm')) + '</span>' +
+        '<p class="paper__name">' + exName(L === 'ar' ? next.title : (next.title_en || next.title)) + '</p>' +
         '<p class="paper__meta"><span>' + e(weekdayOf(next.date) + ' ' + dayNum(next.date) + ' ' + monthOf(next.date)) + '</span>' +
         '<span class="paper__when">' + e(when) + '</span></p>' +
         '</div>';
     }
     var filters = ['all', 'theory', 'practical'].map(function (k) {
-      var label = k === 'all' ? 'All' : (k === 'theory' ? 'Theory' : 'Practical');
+      var label = L === 'ar'
+        ? (k === 'all' ? 'الكل' : (k === 'theory' ? 'نظري' : 'عملي'))
+        : (k === 'all' ? 'All' : (k === 'theory' ? 'Theory' : 'Practical'));
       return '<a class="filter" role="tab" aria-selected="' + (f === k) + '" href="#/calendar' + (k === 'all' ? '' : '/' + k) + '">' + label + '</a>';
     }).join('');
     var upRows = pick(up).map(exRow).join('');
     var doneRows = pick(done).map(exRow).join('');
     return '<div class="wrap page exams">' +
-      '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Exam dates</span></nav>' +
-      '<h1 class="about__title">Exam dates</h1>' +
+      '<nav class="crumbs"><a href="#/">' + e(L === 'ar' ? 'الرئيسية' : 'Home') + '</a><span class="sep">/</span><span>' + e(L === 'ar' ? 'جدول الامتحانات' : 'Exam dates') + '</span></nav>' +
+      '<h1 class="about__title">' + e(L === 'ar' ? 'جدول الامتحانات' : 'Exam dates') + '</h1>' +
       notice +
       '<div class="filters" role="tablist">' + filters + '</div>' +
-      '<section class="exgroup"><div class="exgroup__head"><h2>Upcoming</h2><span class="exgroup__n">' + pick(up).length + '</span></div>' +
-      (upRows ? '<ul class="exlist">' + upRows + '</ul>' : '<p class="empty">No exams in this filter.</p>') + '</section>' +
-      '<section class="exgroup exgroup--done"><div class="exgroup__head"><h2>Finished</h2><span class="exgroup__n">' + pick(done).length + '</span></div>' +
-      (doneRows ? '<ul class="exlist">' + doneRows + '</ul>' : '<p class="empty">Nothing finished yet.</p>') + '</section>' +
+      '<section class="exgroup"><div class="exgroup__head"><h2>' + e(L === 'ar' ? 'الجاي' : 'Upcoming') + '</h2><span class="exgroup__n">' + pick(up).length + '</span></div>' +
+      (upRows ? '<ul class="exlist">' + upRows + '</ul>' : '<p class="empty">' + e(L === 'ar' ? 'مفيش امتحانات في الاختيار ده.' : 'No exams in this filter.') + '</p>') + '</section>' +
+      '<section class="exgroup exgroup--done"><div class="exgroup__head"><h2>' + e(L === 'ar' ? 'اللي خلص' : 'Finished') + '</h2><span class="exgroup__n">' + pick(done).length + '</span></div>' +
+      (doneRows ? '<ul class="exlist">' + doneRows + '</ul>' : '<p class="empty">' + e(L === 'ar' ? 'لسه مفيش حاجة خلصت.' : 'Nothing finished yet.') + '</p>') + '</section>' +
       '</div>';
   }
 
@@ -698,15 +731,15 @@
       }).join('');
       return '<div class="paper pcard guide__card paper--grid">' + CLIP + '<div class="guide__row">' +
         '<div class="guide__subj"><a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a>' +
-        '<span class="guide__n">' + filesLabel(fileCount(s)) + '</span></div>' +
+        '<span class="guide__n">' + itemsLabel(itemCount(s)) + '</span></div>' +
         '<div class="guide__body">' +
-        (docs ? '<div class="guide__label">Teaching</div><div class="chips">' + docs + '</div>' : '') +
-        (yt ? '<div class="guide__label">Where to study from</div><div class="exlinks">' + yt + '</div>' : '') +
+        (docs ? '<div class="guide__label">' + e(L === 'ar' ? 'التدريس' : 'Teaching') + '</div><div class="chips">' + docs + '</div>' : '') +
+        (yt ? '<div class="guide__label">' + e(L === 'ar' ? 'تذاكر منين' : 'Where to study from') + '</div><div class="exlinks">' + yt + '</div>' : '') +
         (!docs && !yt ? '<p class="guide__none">' + e(L === 'ar' ? 'لا توجد ترشيحات بعد.' : 'No picks here yet.') + '</p>' : '') +
         '</div></div></div>';
     }).join('');
     return '<div class="wrap page guide">' +
-      '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Guide</span></nav>' +
+      '<nav class="crumbs"><a href="#/">' + e(L === 'ar' ? 'الرئيسية' : 'Home') + '</a><span class="sep">/</span><span>' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</span></nav>' +
       '<h1 class="about__title">' + e(L === 'ar' ? (d.title || 'الدليل') : (d.title_en || 'Guide')) + '</h1>' +
       '<p class="lead">' + e(head) + '</p>' +
       (note ? '<p class="guide__note">' + e(note) + '</p>' : '') +
@@ -718,74 +751,76 @@
   /* ---- study timer ------------------------------------------------------ */
 
   var TM_MILS = [
-    { ms: 30 * 60000, brk: 3, name: 'Stand up', when: 'at 30 min' },
-    { ms: 60 * 60000, brk: 5, name: 'Tea time', when: 'at 1 hour' },
-    { ms: 90 * 60000, brk: 5, name: 'Make the coffee', when: 'at 1.5 hours' },
-    { ms: 120 * 60000, brk: 5, name: 'Call it a day', when: 'at 2 hours' }
+    { ms: 30 * 60000, brk: 3, name: 'Stand up', name_ar: 'قوم اتحرك', when: 'at 30 min', when_ar: 'بعد 30 دقيقة' },
+    { ms: 60 * 60000, brk: 5, name: 'Tea time', name_ar: 'وقت الشاي', when: 'at 1 hour', when_ar: 'بعد ساعة' },
+    { ms: 90 * 60000, brk: 5, name: 'Make the coffee', name_ar: 'اعمل قهوة', when: 'at 1.5 hours', when_ar: 'بعد ساعة ونص' },
+    { ms: 120 * 60000, brk: 5, name: 'Call it a day', name_ar: 'كفاية كده النهاردة', when: 'at 2 hours', when_ar: 'بعد ساعتين' }
   ];
 
   /* one sheet: the clock on a ruled card, centred on the page */
   var TM_MODES = [
-    { key: 'pomodoro', label: 'Pomodoro', mins: 25, sub: 'Focus' },
-    { key: 'short', label: 'Short break', mins: 5, sub: 'Five minutes' },
-    { key: 'long', label: 'Long break', mins: 15, sub: 'Fifteen minutes' }
+    { key: 'pomodoro', label: 'Pomodoro', label_ar: 'بومودورو', mins: 25, sub: 'Focus', sub_ar: 'تركيز' },
+    { key: 'short', label: 'Short break', label_ar: 'بريك قصير', mins: 5, sub: 'Five minutes', sub_ar: 'خمس دقايق' },
+    { key: 'long', label: 'Long break', label_ar: 'بريك طويل', mins: 15, sub: 'Fifteen minutes', sub_ar: 'ربع ساعة' }
   ];
   function tmTabs() {
-    return '<div class="tmx__tabs" role="tablist" aria-label="Timer mode">' +
+    return '<div class="tmx__tabs" role="tablist" aria-label="' + e(tx('Timer mode', 'نوع المؤقت')) + '">' +
       TM_MODES.map(function (m) {
         return '<button type="button" class="tmx__tab" role="tab" data-mode="' + m.key + '" data-m="' + m.mins + '" aria-pressed="false">' +
-          '<span class="tmx__tabt">' + e(m.label) + '</span><span class="tmx__tabm">' + m.mins + '</span></button>';
+          '<span class="tmx__tabt">' + e(tx(m.label, m.label_ar)) + '</span><span class="tmx__tabm">' + m.mins + '</span></button>';
       }).join('') + '</div>';
   }
   function tmClock() {
-    return '<div class="tmx__clock"><span class="tm__state tmx__state" id="tm-state" data-phase="idle">Ready</span>' +
+    return '<div class="tmx__clock"><span class="tm__state tmx__state" id="tm-state" data-phase="idle">' + e(tx('Ready', 'جاهز؟')) + '</span>' +
       '<div class="tm__time tmx__time" id="tm-time" aria-live="off">25:00</div></div>';
   }
   function tmControls() {
     return '<div class="tmx__ctl">' +
-      '<button type="button" class="tmx__start" id="tm-go" data-on="1">' + e('Start') + '</button>' +
-      '<button type="button" class="tmx__pause" id="tm-pause" data-on="0">' + e('Pause') + '</button>' +
-      '<button type="button" class="tmx__icon" id="tm-rs" aria-label="Reset" title="Reset">' +
+      '<button type="button" class="tmx__start" id="tm-go" data-on="1">' + e(tx('Start', 'ابدأ')) + '</button>' +
+      '<button type="button" class="tmx__pause" id="tm-pause" data-on="0">' + e(tx('Pause', 'وقفة')) + '</button>' +
+      '<button type="button" class="tmx__icon" id="tm-rs" aria-label="' + e(tx('Reset', 'من الأول')) + '" title="' + e(tx('Reset', 'من الأول')) + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4.5V10h-5.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      '<button type="button" class="tmx__icon" id="tm-settings" aria-label="Block length" title="Block length" aria-expanded="false">' +
+      '<button type="button" class="tmx__icon" id="tm-settings" aria-label="' + e(tx('Block length', 'طول الجلسة')) + '" title="' + e(tx('Block length', 'طول الجلسة')) + '" aria-expanded="false">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.4v2.2M12 18.4v2.2M4.6 12H2.4M21.6 12h-2.2M6.7 6.7 5.2 5.2M18.8 18.8l-1.5-1.5M6.7 17.3l-1.5 1.5M18.8 5.2l-1.5 1.5" stroke-linecap="round"/></svg></button>' +
       '</div>' +
       '<div class="tmx__set" id="tm-settings-panel" hidden>' +
-      '<label for="tm-custom">Block length</label>' +
+      '<label for="tm-custom">' + e(tx('Block length', 'طول الجلسة')) + '</label>' +
       '<input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="45">' +
-      '<span class="tmx__unit">min</span>' +
-      '<button type="button" class="tmx__setgo" id="tm-set">Set</button></div>';
+      '<span class="tmx__unit">' + e(tx('min', 'دقيقة')) + '</span>' +
+      '<button type="button" class="tmx__setgo" id="tm-set">' + e(tx('Set', 'ظبط')) + '</button></div>';
   }
   function tmMeta() {
-    return '<span class="tm__meta tmx__meta">Sessions today <b id="tm-sess">0</b>' +
-      '<span class="tm__dot">\u00b7</span>Streak <b id="tm-streak">0</b> <span id="tm-days">days</span></span>';
+    return '<span class="tm__meta tmx__meta">' + e(tx('Sessions today', 'جلسات النهاردة')) + ' <b id="tm-sess">0</b>' +
+      '<span class="tm__dot">\u00b7</span>' + e(tx('Streak', 'سلسلة')) + ' <b id="tm-streak">0</b> <span id="tm-days">' + e(tx('days', 'يوم')) + '</span></span>';
   }
   function tmFoot() {
-    return '<div class="tmx__foot"><button type="button" class="tm__nf" id="tm-nf" data-state="off">Remind me when a block ends</button>' +
-      '<button type="button" class="tm__room" id="tm-room" data-state="idle" aria-pressed="false"><i class="tm__roomdot" aria-hidden="true"></i>Study room</button></div>';
+    return '<div class="tmx__foot"><button type="button" class="tm__nf" id="tm-nf" data-state="off">' + e(tx('Remind me when a block ends', 'فكّرني لما الجلسة تخلص')) + '</button>' +
+      '<button type="button" class="tm__room" id="tm-room" data-state="idle" aria-pressed="false"><i class="tm__roomdot" aria-hidden="true"></i>' + e(tx('Study room', 'غرفة المذاكرة')) + '</button></div>';
   }
   function timerPage() {
     var v = 'a';
     var mils = TM_MILS.map(function (m, k) {
       return '<li class="tml">' +
-        '<span class="tml__name">' + e(m.name) + '</span>' +
+        '<span class="tml__name">' + e(tx(m.name, m.name_ar)) + '</span>' +
         '<span class="tml__track"><i class="tml__fill" data-mf="' + k + '" style="width:0"></i></span>' +
-        '<span class="tml__when">' + e(m.when) + ' \u00b7 ' + m.brk + ' min break</span></li>';
+        '<span class="tml__when">' + e(tx(m.when, m.when_ar)) + ' \u00b7 ' + m.brk + ' ' + e(tx('min break', 'دقيقة بريك')) + '</span></li>';
     }).join('');
-    var head = '<h1 class="about__title">Study timer</h1>' +
-      '<p class="lead">Pick a block and start. The clock counts the session, and the page keeps the day for you.</p>';
+    var head = '<h1 class="about__title">' + e(tx('Study timer', 'مؤقت المذاكرة')) + '</h1>' +
+      '<p class="lead">' + e(tx('Pick a block and start. The clock counts the session, and the page keeps the day for you.',
+        'اختار جلسة وابدأ. العدّاد بيحسب الجلسة، والصفحة بتحفظلك يومك.')) + '</p>';
     return '<div class="wrap page timer timer--' + v + '">' +
-      '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Timer</span></nav>' +
+      '<nav class="crumbs"><a href="#/">' + e(tx('Home', 'الرئيسية')) + '</a><span class="sep">/</span><span>' + e(tx('Timer', 'المؤقت')) + '</span></nav>' +
       head +
-      '<section class="tm tm--a paper paper--rule" aria-label="Study timer">' + CLIP + tmTabs() + tmClock() + tmControls() +
+      '<section class="tm tm--a paper paper--rule" aria-label="' + e(tx('Study timer', 'مؤقت المذاكرة')) + '">' + CLIP + tmTabs() + tmClock() + tmControls() +
       tmMeta() + tmFoot() + '</section>' +
-      '<section class="tmsec"><div class="tmsec__head"><h2>Radio</h2><span class="tmsec__n" id="ra-now">Off</span></div>' +
+      '<section class="tmsec"><div class="tmsec__head"><h2>' + e(tx('Radio', 'الراديو')) + '</h2><span class="tmsec__n" id="ra-now">' + e(tx('Off', 'مقفول')) + '</span></div>' +
       '<div class="ra" id="tm-radio"></div></section>' +
-      '<section class="tmsec"><div class="tmsec__head"><h2>Milestones</h2><span class="tmsec__n" id="tm-work">0 min today</span></div>' +
+      '<section class="tmsec"><div class="tmsec__head"><h2>' + e(tx('Milestones', 'محطات')) + '</h2><span class="tmsec__n" id="tm-work">' + e(tx('0 min today', '0 دقيقة النهاردة')) + '</span></div>' +
       '<ul class="tmlist">' + mils + '</ul></section>' +
-      '<section class="tmsec"><div class="tmsec__head"><h2>Activity</h2><span class="tmsec__n" id="tm-map-n"></span></div>' +
+      '<section class="tmsec"><div class="tmsec__head"><h2>' + e(tx('Activity', 'النشاط')) + '</h2><span class="tmsec__n" id="tm-map-n"></span></div>' +
       '<div class="tmact" id="tm-map"></div>' +
-      '<p class="tmact__cap">Each dot is one block. A filled dot is a block you finished.</p></section>' +
+      '<p class="tmact__cap">' + e(tx('Each dot is one block. A filled dot is a block you finished.',
+        'كل نقطة جلسة. النقطة المليانة جلسة خلصتها.')) + '</p></section>' +
       '</div>';
   }
 
@@ -845,7 +880,7 @@
       if (!window.MojezRoom) { roomPaint('failed'); return; }
       if (!ROOM.ready) {
         ROOM.ready = true;
-        try { window.MojezRoom.init({ lang: 'en', timer: TMR, songs: window.SongsPlayer || null }); } catch (x) {}
+        try { window.MojezRoom.init({ lang: L, timer: TMR, songs: window.SongsPlayer || null }); } catch (x) {}
         try { window.MojezRoom.refresh(); } catch (x) {}
       }
       cb();
@@ -971,9 +1006,9 @@
       var b = el('tm-nf');
       if (!b) return;
       var p = nfPerm();
-      if (p === 'granted') { b.textContent = 'Reminder on for the end of every block'; b.setAttribute('data-state', 'on'); }
-      else if (p === 'denied') { b.textContent = 'Reminders are blocked in this browser'; b.setAttribute('data-state', 'blocked'); }
-      else { b.textContent = 'Remind me when a block ends'; b.setAttribute('data-state', 'off'); }
+      if (p === 'granted') { b.textContent = tx('Reminder on for the end of every block', 'التذكير شغال في آخر كل جلسة'); b.setAttribute('data-state', 'on'); }
+      else if (p === 'denied') { b.textContent = tx('Reminders are blocked in this browser', 'التذكير مقفول في المتصفح ده'); b.setAttribute('data-state', 'blocked'); }
+      else { b.textContent = tx('Remind me when a block ends', 'فكّرني لما الجلسة تخلص'); b.setAttribute('data-state', 'off'); }
     }
     function askNf() {
       if (!('Notification' in window)) { nfPaint(); return; }
@@ -1052,12 +1087,14 @@
         var brk = breakFor(run.dur);
         run = { phase: 'break', dur: brk, remain: brk, endAt: Date.now() + brk, startAt: 0 };
         chime();
-        nfShow('Focus block done', 'Stand up. ' + Math.round(brk / 60000) + ' minute break.',
-          [{ action: 'add5', title: '+5 min' }, { action: 'pause', title: 'Pause' }]);
+        nfShow(tx('Focus block done', 'خلصت جلسة التركيز'),
+          tx('Stand up. ' + Math.round(brk / 60000) + ' minute break.', 'قوم اتحرك. بريك ' + Math.round(brk / 60000) + ' دقيقة.'),
+          [{ action: 'add5', title: tx('+5 min', '+5 دقايق') }, { action: 'pause', title: tx('Pause', 'وقفة') }]);
       } else {
         run = { phase: 'idle', dur: run.dur, remain: settings().min * 60000, endAt: 0, startAt: 0 };
         chime();
-        nfShow('Break over', 'Back to it when you are ready.', [{ action: 'pause', title: 'Pause' }]);
+        nfShow(tx('Break over', 'خلص البريك'), tx('Back to it when you are ready.', 'ارجع كمّل لما تكون جاهز.'),
+          [{ action: 'pause', title: tx('Pause', 'وقفة') }]);
       }
       save(); paint(); arm();
     }
@@ -1099,8 +1136,9 @@
       if (!el('tm-time')) return;
       paintTime();
       var stt = el('tm-state');
-      stt.textContent = run.phase === 'focus' ? 'Focus'
-        : (run.phase === 'break' ? 'Break' : (mode === 'pomodoro' ? 'Ready' : modeOf(mode).label));
+      stt.textContent = run.phase === 'focus' ? tx('Focus', 'تركيز')
+        : (run.phase === 'break' ? tx('Break', 'بريك')
+          : (mode === 'pomodoro' ? tx('Ready', 'جاهز؟') : tx(modeOf(mode).label, modeOf(mode).label_ar)));
       stt.setAttribute('data-phase', run.phase);
       var go = el('tm-go'), pa = el('tm-pause');
       var running = !!run.endAt;
@@ -1108,7 +1146,7 @@
       if (pa) {
         pa.setAttribute('data-on', running ? '1' : '0');
         /* a stopped block that still has time on it is paused, not idle */
-        pa.textContent = (!running && run.phase && run.phase !== 'idle' && run.remain > 0) ? 'Resume' : 'Pause';
+        pa.textContent = (!running && run.phase && run.phase !== 'idle' && run.remain > 0) ? tx('Resume', 'كمّل') : tx('Pause', 'وقفة');
       }
       app.querySelectorAll('.tmx__tab').forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
@@ -1116,9 +1154,9 @@
       var eSess = el('tm-sess'), eStreak = el('tm-streak'), eDays = el('tm-days');
       if (eSess) eSess.textContent = st.sess || 0;
       if (eStreak) eStreak.textContent = st.streak || 0;
-      if (eDays) eDays.textContent = (st.streak || 0) === 1 ? 'day' : 'days';
+      if (eDays) eDays.textContent = (st.streak || 0) === 1 ? tx('day', 'يوم') : tx('days', 'يوم');
       var work = workNow();
-      var eWork = el('tm-work'); if (eWork) eWork.textContent = mins(work) + ' min today';
+      var eWork = el('tm-work'); if (eWork) eWork.textContent = mins(work) + ' ' + tx('min today', 'دقيقة النهاردة');
       app.querySelectorAll('.tml__fill').forEach(function (f, i) {
         var m = TM_MILS[i];
         f.style.width = Math.max(0, Math.min(100, work / m.ms * 100)).toFixed(1) + '%';
@@ -1147,11 +1185,12 @@
           '<span class="tmday__v">' + n + (n === 1 ? ' block' : ' blocks') + ' · ' + mins(rec.m || 0) + ' min</span>' +
           '</div>';
       }
-      box.innerHTML = rows || '<p class="tmact__empty">No finished blocks yet. The first block you finish shows up here.</p>';
+      box.innerHTML = rows || '<p class="tmact__empty">' + e(tx('No finished blocks yet. The first block you finish shows up here.',
+        'لسه مفيش جلسات خلصت. أول جلسة تخلصها هتظهر هنا.')) + '</p>';
       var n2 = el('tm-map-n');
       if (n2) n2.textContent = studied
-        ? studied + (studied === 1 ? ' day' : ' days') + ' · ' + mins(totalMin) + ' min in 7 days'
-        : 'Nothing yet';
+        ? studied + ' ' + tx('day', 'يوم') + ' · ' + mins(totalMin) + ' ' + tx('min in 7 days', 'دقيقة في 7 أيام')
+        : tx('Nothing yet', 'لسه مفيش');
     }
 
     function bind() {
@@ -1450,7 +1489,7 @@
             '<span class="qopt__dot" aria-hidden="true"></span><span class="qopt__t">' + e(nm) + '</span></button>';
         }).join('') + '</div>';
       } else {
-        body = '<input class="qin" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="Your answer">';
+        body = '<input class="qin" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="' + e(tx('Your answer', 'إجابتك')) + '">';
       }
       return '<article class="q" data-a="' + ai + '" data-mode="' + e(mode) + '" data-nm="' + e(p.name) + '" data-img="' + e(p.img) + '">' +
         '<div class="q__head"><span class="q__n">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
@@ -1573,11 +1612,11 @@
         var m2 = diffMark(got, want); yours = m2.gh; correct = m2.wh;
       }
       return '<div class="xmiss">' + thumbs +
-        '<div class="xmiss__t"><span class="xmiss__k">Question ' + qn + ' · Correct answer</span><b dir="ltr">' + correct + '</b>' +
-        '<span class="xmiss__k">Your answer</span><b dir="ltr" class="xmiss__bad">' + yours + '</b></div></div>';
+        '<div class="xmiss__t"><span class="xmiss__k">' + e(tx('Question ' + qn + ' · Correct answer', 'سؤال ' + qn + ' · الإجابة الصح')) + '</span><b dir="ltr">' + correct + '</b>' +
+        '<span class="xmiss__k">' + e(tx('Your answer', 'إجابتك')) + '</span><b dir="ltr" class="xmiss__bad">' + yours + '</b></div></div>';
     }).join('');
     box.innerHTML = '<div class="xscore"><b>' + right + '</b><span>/ ' + qs.length + '</span></div>' +
-      '<p class="xscore__l">' + (right === qs.length ? 'Every one right.' : 'Your result. Every one you missed is below with the right answer.') + '</p>' +
+      '<p class="xscore__l">' + e(right === qs.length ? tx('Every one right.', 'كلهم صح.') : tx('Your result. Every one you missed is below with the right answer.', 'نتيجتك. كل سؤال غلطته تحت ومعاه الإجابة الصح.')) + '</p>' +
       (rows ? '<div class="xmisses">' + rows + '</div>' : '');
     box.hidden = false;
     root.classList.add('is-reviewed');
@@ -1642,6 +1681,22 @@
       }
       var md = ev.target.closest('.xmode');
       if (md) { EXST[kind].mode = md.getAttribute('data-mode'); exSync(kind); return; }
+      return;
+    }
+    var ropt = ev.target.closest ? ev.target.closest('.rq__opt') : null;
+    if (ropt) {
+      var rq = ropt.closest('.rq');
+      if (rq && rq.getAttribute('data-answered') !== '1') {
+        rq.setAttribute('data-answered', '1');
+        var rbody = ropt.closest('.rq__b');
+        [].forEach.call(rbody.querySelectorAll('.rq__opt'), function (b) {
+          b.disabled = true;
+          if (b.getAttribute('data-ok') === '1') b.classList.add('is-ok');
+        });
+        if (ropt.getAttribute('data-ok') !== '1') ropt.classList.add('is-bad');
+        var rex = rbody.querySelector('.rq__ex');
+        if (rex) rex.hidden = false;
+      }
       return;
     }
     var opt = ev.target.closest ? ev.target.closest('.qopt') : null;
@@ -1709,7 +1764,7 @@
     var ix = [];
     (C.subjects || []).forEach(function (s) {
       ix.push({
-        sub: s.id, group: 0, kind: 'Subject', txt: nm(s), meta: filesLabel(fileCount(s)),
+        sub: s.id, group: 0, kind: 'Subject', txt: nm(s), meta: itemsLabel(itemCount(s)),
         href: '#/s/' + s.id, ext: false,
         hay: anorm([s.name, s.english, s.id].join(' '))
       });
@@ -1827,11 +1882,11 @@
     if (!el) return;
     var nq = anorm(q);
     if (!nq) {
-      el.innerHTML = '<p class="srch__hint">Jump to a subject, or type a file name</p><div class="srch__list">' +
+      el.innerHTML = '<p class="srch__hint">' + e(tx('Jump to a subject, or type a file name', 'روح لمادة، أو اكتب اسم ملف')) + '</p><div class="srch__list">' +
         (C.subjects || []).map(function (s) {
           return '<a class="srch__it" href="#/s/' + e(s.id) + '">' +
             '<span class="srch__k">Subject</span>' +
-            '<span class="srch__tx"><b>' + e(nm(s)) + '</b><span>' + filesLabel(fileCount(s)) + '</span></span>' +
+            '<span class="srch__tx"><b>' + e(nm(s)) + '</b><span>' + itemsLabel(itemCount(s)) + '</span></span>' +
             '<span class="srch__go">' + icon('arrow2') + '</span></a>';
         }).join('') + '</div>';
       return;
@@ -1854,7 +1909,7 @@
         list = hits(revisionIndex(), q).slice(0, 24);
         if (list.length) { el.innerHTML = searchRows(list); return; }
       }
-      el.innerHTML = '<p class="srch__none">No results. Try other words.</p>';
+      el.innerHTML = '<p class="srch__none">' + e(t('srchNone')) + '</p>';
       return;
     }
     el.innerHTML = searchRows(list);
@@ -1910,12 +1965,12 @@
     d.id = 'gate';
     d.className = 'gate';
     d.innerHTML = '<form class="gate__card" id="gatef" novalidate>' + CLIP +
-      '<button type="button" class="gate__x" aria-label="Close">&times;</button>' +
-      '<span class="gate__mark">Mojez</span>' +
-      '<h2 class="gate__q">What\u2019s your name?</h2>' +
-      '<input id="gate-in" class="gate__in" type="text" autocomplete="name" maxlength="40" placeholder="Type your name here" value="' + e(visitorName()) + '">' +
-      '<p class="gate__err" id="gate-err" role="alert" hidden>Write your real name, letters only, no numbers or symbols.</p>' +
-      '<button class="btn gate__go" id="gate-go" type="submit" disabled>Continue' + AR + '</button>' +
+      '<button type="button" class="gate__x" aria-label="' + e(tx('Close', 'إغلاق')) + '">&times;</button>' +
+      '<span class="gate__mark">' + e(tx('Mojez', 'موجز')) + '</span>' +
+      '<h2 class="gate__q">' + e(t('ngAsk')) + '</h2>' +
+      '<input id="gate-in" class="gate__in" type="text" autocomplete="name" maxlength="40" placeholder="' + e(t('ngPh')) + '" value="' + e(visitorName()) + '">' +
+      '<p class="gate__err" id="gate-err" role="alert" hidden>' + e(t('ngErr')) + '</p>' +
+      '<button class="btn gate__go" id="gate-go" type="submit" disabled>' + e(t('ngGo')) + AR + '</button>' +
       '</form>';
     document.body.appendChild(d);
     var f = d.querySelector('#gatef'), i = d.querySelector('#gate-in'),
@@ -1943,23 +1998,23 @@
         '<input name="' + name + '" type="text" maxlength="' + max + '"' + (ph ? ' placeholder="' + e(ph) + '"' : '') + ' autocomplete="off"></label>';
     }
     return '<div class="wrap page contact">' +
-      '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Contact</span></nav>' +
-      '<header class="chead"><h1 class="about__title">Contact us</h1>' +
-      '<p class="lead">Got a question or something is missing? Email us and we will sort it out.</p></header>' +
+      '<nav class="crumbs"><a href="#/">' + e(L === 'ar' ? 'الرئيسية' : 'Home') + '</a><span class="sep">/</span><span>' + e(L === 'ar' ? 'تواصل' : 'Contact') + '</span></nav>' +
+      '<header class="chead"><h1 class="about__title">' + e(t('contactTitle')) + '</h1>' +
+      '<p class="lead">' + e(t('contactCta')) + '</p></header>' +
       '<div class="cgrid">' +
-      '<section class="cdirect"><span class="label">Direct</span>' +
+      '<section class="cdirect"><span class="label">' + e(L === 'ar' ? 'مباشر' : 'Direct') + '</span>' +
       (em ? '<a class="cbig" href="mailto:' + e(em) + '"><span>' + e(em) + '</span>' + icon('mail') + '</a>' : '') +
       (ig ? '<a class="cbig" href="' + e(ig) + '" target="_blank" rel="noopener"><span>Instagram</span>' + icon('ext') + '</a>' : '') +
-      '<p class="cnote">I answer as soon as I can.</p></section>' +
-      '<section class="cform2"><span class="label">Or send a message</span>' +
+      '<p class="cnote">' + e(t('cfAns')) + '</p></section>' +
+      '<section class="cform2"><span class="label">' + e(t('cfH')) + '</span>' +
       '<form id="cff" novalidate>' +
       '<input type="text" name="botcheck" tabindex="-1" autocomplete="off" class="cbot" aria-hidden="true">' +
-      field('Your name (optional)', 'cname', 60) +
-      field('How can I reach you?', 'reach', 120, 'Email, WhatsApp number or Instagram') +
-      field('Subject', 'subj', 100) +
-      '<label class="cf"><span>Your message</span><textarea name="msg" rows="5" maxlength="2000"></textarea></label>' +
+      field(t('cfName'), 'cname', 60) +
+      field(t('cfReach'), 'reach', 120, t('cfReachPh')) +
+      field(t('cfSubj'), 'subj', 100) +
+      '<label class="cf"><span>' + e(t('cfMsg')) + '</span><textarea name="msg" rows="5" maxlength="2000"></textarea></label>' +
       '<p class="cstat" id="cfst" role="status"></p>' +
-      '<button class="btn" id="cfgo" type="submit">Send' + AR + '</button>' +
+      '<button class="btn" id="cfgo" type="submit">' + e(t('cfSend')) + AR + '</button>' +
       '</form></section></div></div>';
   }
   function wireContact() {
@@ -1973,17 +2028,17 @@
       var reach = v('reach'), msg = v('msg');
       st.className = 'cstat';
       if (!reach || !msg) {
-        st.textContent = 'Fill in how to reach you and your message.';
+        st.textContent = t('cfBad');
         st.className = 'cstat bad';
         return;
       }
       if (!u || !k) {
-        st.textContent = 'Could not send it. Please email me directly using the address above.';
+        st.textContent = t('cfFail');
         st.className = 'cstat bad';
         return;
       }
       go.disabled = true;
-      st.textContent = 'Sending…';
+      st.textContent = t('cfSending');
       var d = {
         access_key: k,
         subject: 'Mojez contact: ' + (v('subj') || '(no subject)'),
@@ -1997,12 +2052,12 @@
         .then(function (j) {
           if (j && j.success) {
             f.reset();
-            st.textContent = 'Sent. Thank you, I will reply as soon as I can.';
+            st.textContent = t('cfOk');
             st.className = 'cstat ok';
           } else { throw 0; }
         })
         .catch(function () {
-          st.textContent = 'Could not send it. Please email me directly using the address above.';
+          st.textContent = t('cfFail');
           st.className = 'cstat bad';
         })
         .then(function () { go.disabled = false; });
@@ -2020,7 +2075,7 @@
     var r = h[0] || 'home';
     load(function () {
       if ((h[0] || '') === 'histo' && !C.hist) {
-        app.innerHTML = '<p class="pending">Loading…</p>';
+        app.innerHTML = '<p class="pending">' + e(t('loading')) + '</p>';
         loadHist(function () { route(); });
         return;
       }
@@ -2046,12 +2101,28 @@
 
   /* ---- interactions ------------------------------------------------------ */
   function wire() {
+    [].forEach.call(app.querySelectorAll('[data-jump]'), function (a) {
+      a.addEventListener('click', function (ev) {
+        var target = document.getElementById(a.getAttribute('data-jump'));
+        if (!target) return;
+        ev.preventDefault();
+        a.classList.add('is-pressed');
+        setTimeout(function () { a.classList.remove('is-pressed'); }, 900);
+        try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { target.scrollIntoView(); }
+        if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      });
+    });
     var selTab = app.querySelector('.tab[aria-selected="true"]');
     if (selTab && selTab.parentNode && selTab.parentNode.scrollWidth > selTab.parentNode.clientWidth + 2) {
       selTab.parentNode.scrollLeft = Math.max(0, selTab.offsetLeft - 2);
     }
     var drawer = document.getElementById('drawer');
     var scrim = document.getElementById('scrim');
+    var langBtn = app.querySelector('[data-act="lang"]');
+    if (langBtn) langBtn.addEventListener('click', function () {
+      try { localStorage.setItem('mojez-lang', L === 'ar' ? 'en' : 'ar'); } catch (x) {}
+      location.reload();
+    });
     var menuBtn = app.querySelector('[data-act="menu"]');
     var closeBtn = app.querySelector('[data-act="close"]');
     var inp = document.getElementById('srch-in');

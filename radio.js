@@ -5,6 +5,8 @@
    ------------------------------------------------------------------------ */
 (function () {
   if (window.MOJ_RADIO) return;   /* loaded once: the page and the room share it */
+  var L = (window.__LANG === 'ar') ? 'ar' : 'en';
+  function P(en, ar) { return L === 'ar' ? ar : en; }
 var KFS=[
  {t:"راضيو كفر الشيخ الحبيبة - الحلقة الأولي",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45639724/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F6bc22b80-17fe-778e-8ed8-38728cacb426.mp3',d:480},
  {t:"راضيو كفر الشيخ الحبيبة - الحلقة الثالثة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45640415/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F1e01fec4-6ee8-94a9-cde6-e311b4d56c25.mp3',d:1250},
@@ -167,7 +169,7 @@ var KFS=[
     var a = A, on = !!cur.kind, playing = !!(a && !a.paused);
     var now = document.getElementById('ra-now');
     if (now) {
-      now.textContent = on ? (curTitle() + ' \u00b7 ' + (playing ? 'playing' : 'paused')) : 'Off';
+      now.textContent = on ? (curTitle() + ' \u00b7 ' + (playing ? P('playing', 'شغال') : P('paused', 'واقف'))) : P('Off', 'مقفول');
       now.setAttribute('dir', 'auto');
     }
     [].forEach.call(root.querySelectorAll('.ra-st'), function (b) {
@@ -175,7 +177,7 @@ var KFS=[
       b.classList.toggle('on', sel);
       b.setAttribute('aria-pressed', sel ? 'true' : 'false');
       var act = b.querySelector('.ra-st__act');
-      if (act) act.textContent = sel && playing ? 'Pause' : 'Play';
+      if (act) act.textContent = sel && playing ? P('Pause', 'وقفة') : P('Play', 'شغّل');
     });
     /* the control belongs to every station, the two live streams included:
        what is playing, then one button that starts or stops it */
@@ -198,7 +200,7 @@ var KFS=[
       b.classList.toggle('on', cur.kind === 'kfs' && +b.getAttribute('data-i') === cur.i);
     });
     var pbAny = root.querySelector('#ra-play');
-    if (pbAny) pbAny.textContent = playing ? 'Pause' : 'Play';
+    if (pbAny) pbAny.textContent = playing ? P('Pause', 'وقفة') : P('Play', 'شغّل');
   }
 
   function build(el) {
@@ -207,9 +209,9 @@ var KFS=[
       '<div class="ra__list" id="ra-stations"></div>' +
       '<div class="ra__pod" id="ra-pod" hidden>' +
         '<div class="ra__cur"><bdi id="ra-title" dir="auto"></bdi><span id="ra-time"></span></div>' +
-        '<div class="ra__seek" id="ra-seekrow" hidden><input type="range" id="ra-seek" min="0" max="1000" step="1" value="0" aria-label="Position"></div>' +
-        '<div class="ra__ctl"><button type="button" id="ra-play" class="ra__btn">Play</button>' +
-        '<span class="ra__vol"><span class="ra__vk">Volume</span><input type="range" id="ra-vol" min="0" max="100" step="1" value="100" aria-label="Volume"></span>' +
+        '<div class="ra__seek" id="ra-seekrow" hidden><input type="range" id="ra-seek" min="0" max="1000" step="1" value="0" aria-label="' + P('Position', 'الموضع') + '"></div>' +
+        '<div class="ra__ctl"><button type="button" id="ra-play" class="ra__btn">' + P('Play', 'شغّل') + '</button>' +
+        '<span class="ra__vol"><span class="ra__vk">' + P('Volume', 'الصوت') + '</span><input type="range" id="ra-vol" min="0" max="100" step="1" value="100" aria-label="' + P('Volume', 'الصوت') + '"></span>' +
         '<span class="ra__hint" id="ra-hint"></span></div>' +
         '<div class="ra__eps" id="ra-eps"></div>' +
       '</div>';
@@ -218,8 +220,8 @@ var KFS=[
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'ra-st'; b.setAttribute('data-id', st.id); b.setAttribute('dir', 'auto');
       b.textContent = '';
-      b.innerHTML = '<span class="ra-st__name" dir="auto">' + esc(st.name) + '</span>' +
-        '<span class="ra-st__act" aria-hidden="true">Play</span>';
+      b.innerHTML = '<span class="ra-st__name" dir="auto">' + esc(P(st.name, st.ar || st.name)) + '</span>' +
+        '<span class="ra-st__act" aria-hidden="true">' + P('Play', 'شغّل') + '</span>';
       b.onclick = function () { if (cur.kind === st.id) toggle(); else playStation(st.id); };
       list.appendChild(b);
     });
