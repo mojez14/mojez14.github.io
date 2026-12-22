@@ -1232,19 +1232,21 @@
       xCrumbs([{ t: 'Home', href: '#/' }, { t: 'Practical histology exam' }]) +
       '<h1 class="about__title">Practical histology exam</h1>' +
       '<p class="lead">The plates of the practical book. The names stay in English exactly as the book prints them.</p>' +
-      '<div class="xbox" data-kind="histo">' +
+      '<div class="paper phead xpaper">' + CLIP +
+      '<div class="xbox xbox--sheet" data-kind="histo">' +
       '<div class="xrow"><span class="xrow__k">Parts</span><div class="xparts">' + parts + '</div></div>' +
       '<div class="xrow"><span class="xrow__k">Questions</span><div class="xchips">' + counts + '</div></div>' +
       '<div class="xrow"><span class="xrow__k">Figure order</span><div class="xchips">' + ords + '</div></div>' +
       '<div class="xrow"><span class="xrow__k">Answer with</span><div class="xmodes">' + modes + '</div></div>' +
       '<div class="xfoot"><a class="xgo" id="xstart" href="' + xStartHref('histo') + '">Start</a>' +
       '<span class="xnote" data-xnote>You can pick more than one part and answer them together.</span></div>' +
-      '</div></div>';
+      '</div></div></div>';
   }
 
   /* --- biology: setup ---------------------------------------------------- */
   function bioSetup() {
     var st = EXST.bio, tot = BIOLAB.length;
+    var photos = BIOLAB.reduce(function (a, o) { return a + (o.imgs || []).length; }, 0);
     var scopes = xChip('Name only', 'data-scope', 'name', st.scope === 'name') + xChip('Name + classification', 'data-scope', 'full', st.scope === 'full');
     var counts = xChip('5', 'data-n', 5, st.n === 5) + xChip('10', 'data-n', 10, st.n === 10) + xChip('All', 'data-n', 0, st.n === 0);
     var ords = xChip('Random', 'data-ord', 'r', st.ord === 'r') + xChip('Book order', 'data-ord', 'b', st.ord === 'b');
@@ -1253,15 +1255,16 @@
     return '<div class="wrap page exset">' +
       xCrumbs([{ t: 'Home', href: '#/' }, { t: 'Biology drawings exam' }]) +
       '<h1 class="about__title">Biology drawings exam</h1>' +
-      '<p class="lead">Your own photos from the lab, with the name cut away. ' + tot + ' organisms, ' + 20 + ' photos.</p>' +
-      '<div class="xbox" data-kind="bio">' +
+      '<p class="lead">Your own photos from the lab, with the name cut away. ' + tot + ' organisms, ' + photos + ' photos.</p>' +
+      '<div class="paper phead xpaper">' + CLIP +
+      '<div class="xbox xbox--sheet" data-kind="bio">' +
       '<div class="xrow"><span class="xrow__k">What to answer</span><div class="xchips">' + scopes + '</div></div>' +
       '<div class="xrow"><span class="xrow__k">Questions</span><div class="xchips">' + counts + '</div></div>' +
       '<div class="xrow"><span class="xrow__k">Order</span><div class="xchips">' + ords + '</div></div>' +
       '<div class="xrow"><span class="xrow__k">Answer with</span><div class="xmodes">' + modes + '</div></div>' +
       '<div class="xfoot"><a class="xgo" id="xstart" href="' + xStartHref('bio') + '">Start</a>' +
       '<span class="xnote" data-xnote>The answers stay in English. Capitals, commas and words such as Phylum are optional; the order and the spelling count.</span></div>' +
-      '</div></div>';
+      '</div></div></div>';
   }
 
   /* --- histology: the run ------------------------------------------------ */
