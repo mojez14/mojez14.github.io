@@ -488,28 +488,95 @@
     return out;
   }
 
+  /* ---- the three tabs, and the lecture drawers ---------------------------- */
+  var SUBTABS = [
+    { key: 'books', en: 'Books', ar: '\u0627\u0644\u0643\u062a\u0628' },
+    { key: 'banks', en: 'Question banks', ar: '\u0628\u0646\u0648\u0643 \u0627\u0644\u0623\u0633\u0626\u0644\u0629' },
+    { key: 'lectures', en: 'Lectures', ar: '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a' }
+  ];
+  function revFind(list, ids) {
+    var hit = null;
+    (list || []).forEach(function (x) { if (!hit && ids.indexOf(x.id) > -1) hit = x; });
+    return hit;
+  }
+  function oneFileRow(f, n) {
+    var raw = String(f.name || '');
+    var latin = !/[\u0600-\u06FF]/.test(raw);
+    return '<a class="rowfile" href="' + e(fileHref(f)) + '" target="_blank" rel="noopener">' +
+      '<span class="rowfile__n">' + String(n).padStart(2, '0') + '</span>' +
+      '<span class="rowfile__main"><span class="rowfile__title">' + e(raw) + '</span>' +
+      '<span class="rowfile__doc">' + e(String(f.type || 'pdf').toUpperCase()) + '</span></span>' +
+      '<span class="rowfile__badge">' + e(String(f.type || 'pdf').toUpperCase()) + '</span>' +
+      '<span class="rowfile__act"><span class="rowfile__view">' + e(pick('View', '\u0627\u0641\u062a\u062d')) + '</span>' + icon('ext') + '</span></a>';
+  }
+  /* every lecture opens in place: its own file, then its summary, then its map */
+  function lectureDrawers(s, rev) {
+    var out = '';
+    var lects = (s.lectures || []).slice();
+    /* a subject can have summaries and maps for a lecture it has no file for:
+       the drawer is still there, with whatever that lecture does have */
+    var maxRev = 0;
+    rev.maps.concat(rev.sums).forEach(function (m) {
+      var hit = /^lecture-(\d+)/.exec(String(m.id || ''));
+      if (hit) maxRev = Math.max(maxRev, parseInt(hit[1], 10) || 0);
+    });
+    while (lects.length < maxRev) lects.push({});
+    lects.forEach(function (it, i) {
+      var n = i + 1;
+      var f = (it.files || [])[0];
+      var map = revFind(rev.maps, ['lecture-' + n, 'lecture-' + n + '-map']);
+      var sum = revFind(rev.sums, ['lecture-' + n + '-summary']);
+      var title = (L === 'ar' ? it.title : (it.e || it.title_en)) || pick('Lecture ' + n, '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 ' + n);
+      var bits = [];
+      if (f) bits.push(pick('File', '\u0645\u0644\u0641'));
+      if (sum) bits.push(pick('Summary', '\u0645\u0644\u062e\u0635'));
+      if (map) bits.push(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'));
+      out += '<details class="revrow lecrow"><summary>' +
+        '<span class="revrow__n">' + String(n).padStart(2, '0') + '</span>' +
+        '<span class="revrow__title">' + e(title) + '</span>' +
+        '<span class="revrow__bits">' + e(bits.join(' \u00b7 ')) + '</span>' +
+        '<span class="revrow__more" aria-hidden="true"></span></summary>' +
+        '<div class="revrow__body lecbody">' +
+        (f ? '<div class="lecblock"><span class="lecblock__k">' + e(pick('File', '\u0645\u0644\u0641')) + '</span>' + oneFileRow(f, n) + '</div>' : '') +
+        (sum ? '<div class="lecblock"><span class="lecblock__k">' + e(pick('Summary', '\u0645\u0644\u062e\u0635')) + '</span>' + sumBody(sum) + '</div>' : '') +
+        (map ? '<div class="lecblock"><span class="lecblock__k">' + e(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629')) + '</span><ul class="mm">' + mmTree(map.tree) + '</ul></div>' : '') +
+        '</div></details>';
+    });
+    return out;
+  }
+  function quizDrawers(rev) {
+    return (rev.quizzes || []).map(function (q) {
+      return '<details class="revrow"><summary>' +
+        '<span class="revrow__n">' + String((q.questions || []).length).padStart(2, '0') + '</span>' +
+        '<span class="revrow__title">' + e(revTitle(q)) + '</span>' +
+        '<span class="revrow__more" aria-hidden="true"></span>' +
+        '</summary><div class="revrow__body">' + quizBody(q) + '</div></details>';
+    }).join('');
+  }
   function subjectPage(id, tab) {
     var s = null;
     (C.subjects || []).forEach(function (x) { if (x.id === id) s = x; });
     if (!s) return '<div class="wrap page"><p class="empty">' + e(t('notFound')) + '</p></div>';
-    var avail = GROUPS.filter(function (g) { return (s[g.key] || []).length; });
-    if (!avail.length) avail = [GROUPS[0]];
-    var rev = revFor(s.id), revN = rev.maps.length + rev.sums.length + rev.quizzes.length;
-    var active = null;
-    avail.forEach(function (g) { if (g.key === tab) active = g; });
-    if (tab === 'revision' && revN) active = { key: 'revision' };
-    if (!active) active = avail[0];
-    var tabs = avail.map(function (g) {
-      var n = 0;
-      (s[g.key] || []).forEach(function (it) { n += (it.files || []).length; });
-      return '<a class="tab" role="tab" aria-selected="' + (g.key === active.key) + '" href="#/s/' + e(s.id) + '/' + g.key + '">' +
-        e(L === 'ar' ? g.ar : g.en) + '<span class="tab__n">' + n + '</span></a>';
+    var rev = revFor(s.id);
+    var active = SUBTABS[0].key;
+    SUBTABS.forEach(function (g) { if (g.key === tab) active = g.key; });
+    var counts = {
+      books: (s.books || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0) + (s.sections || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0),
+      banks: (s.banks || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0) + rev.quizzes.length,
+      lectures: (s.lectures || []).length
+    };
+    var tabs = SUBTABS.map(function (g) {
+      return '<a class="tab" role="tab" aria-selected="' + (g.key === active) + '" href="#/s/' + e(s.id) + '/' + g.key + '">' +
+        e(L === 'ar' ? g.ar : g.en) + '<span class="tab__n">' + counts[g.key] + '</span></a>';
     }).join('');
-    if (revN) tabs += '<a class="tab" role="tab" aria-selected="' + (active.key === 'revision') + '" href="#/s/' + e(s.id) + '/revision">' +
-      e(L === 'ar' ? 'المراجعة' : 'Revision') + '<span class="tab__n">' + revN + '</span></a>';
     var doctors = (s.doctors || []).map(function (d) {
       return '<span class="chip">' + e(L === 'ar' ? d.title + ' ' + d.name : ((d.te || '') + ' ' + (d.ne || '')).trim()) + '</span>';
     }).join('');
+    var body = '';
+    if (active === 'books') body = rowsFor(s, 'books') + rowsFor(s, 'sections');
+    else if (active === 'banks') body = rowsFor(s, 'banks') + quizDrawers(rev);
+    else body = lectureDrawers(s, rev);
+    if (!body) body = '<p class="empty">' + e(t('subjEmpty')) + '</p>';
     var total = fileCount(s);
     /* the sheet carries the name and the doctors; the tabs and the rows
        sit on the page itself, lined up with the text inside the sheet */
@@ -523,8 +590,7 @@
       '</div>' +
       '<div class="subject__body">' +
       '<div class="tabs" role="tablist">' + tabs + '</div>' +
-      '<div class="rows' + (active.key === 'revision' ? ' rows--rev' : '') + '">' +
-      ((active.key === 'revision' ? revRows(s, rev) : rowsFor(s, active.key)) || '<p class="empty">' + e(t('subjEmpty')) + '</p>') + '</div>' +
+      '<div class="rows">' + body + '</div>' +
       '</div>' +
       (s.id === 'histology' ? '<p class="aside-link"><a href="#/histo">Practical histology exam</a></p>' : '') +
       (s.id === 'biology' ? '<p class="aside-link"><a href="#/bio">Biology drawings exam</a></p>' : '') +
