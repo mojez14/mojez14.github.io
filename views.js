@@ -334,7 +334,14 @@
     var ar = /[\u0600-\u06FF]/.test(s);
     return '<span class="rf__name' + (ar ? ' rf__name--ar' : '') + '" dir="' + (ar ? 'rtl' : 'ltr') + '">' + e(s) + '</span>';
   }
-  var CLIP = '<svg class="paper__clip" viewBox="0 0 34 62" aria-hidden="true"><path d="M13 5v39a9 9 0 0 0 18 0V13a5.5 5.5 0 0 0-11 0v34"/></svg>';
+  /* the clip: a binder clip, body and two wire handles, not a paperclip */
+  var CLIP = '<svg class="paper__clip" viewBox="0 0 48 40" aria-hidden="true">' +
+    '<path d="M12 17h24l-0.9 18.2a2.2 2.2 0 0 1-2.2 2H15.1a2.2 2.2 0 0 1-2.2-2z"/>' +
+    '<path d="M12 17 11.4 12.2A2 2 0 0 1 13.4 9.8h21.2a2 2 0 0 1 2 2.4L36 17"/>' +
+    '<path d="M19 21h10"/>' +
+    '<path d="M12.2 12C6 10.4 3 7.2 3.6 3.6"/>' +
+    '<path d="M35.8 12c6.2-1.6 9.2-4.8 8.6-8.4"/>' +
+    '</svg>';
   function rowsFor(s, key) {
     var list = s[key] || [];
     var n = 0, out = '';
@@ -1645,14 +1652,13 @@
     var d = document.createElement('div');
     d.id = 'gate';
     d.className = 'gate';
-    d.innerHTML = '<form class="gate__card" id="gatef" novalidate>' +
+    d.innerHTML = '<form class="gate__card" id="gatef" novalidate>' + CLIP +
       '<button type="button" class="gate__x" aria-label="Close">&times;</button>' +
       '<span class="gate__mark">Mojez</span>' +
       '<h2 class="gate__q">What\u2019s your name?</h2>' +
       '<input id="gate-in" class="gate__in" type="text" autocomplete="name" maxlength="40" placeholder="Type your name here" value="' + e(visitorName()) + '">' +
       '<p class="gate__err" id="gate-err" role="alert" hidden>Write your real name, letters only, no numbers or symbols.</p>' +
       '<button class="btn gate__go" id="gate-go" type="submit" disabled>Continue' + AR + '</button>' +
-      '<p class="gate__note">We email the site owner your name and the language you are using. We ask for nothing else. Your name is also saved on this device for next time.</p>' +
       '</form>';
     document.body.appendChild(d);
     var f = d.querySelector('#gatef'), i = d.querySelector('#gate-in'),
