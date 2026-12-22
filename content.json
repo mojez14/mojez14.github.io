@@ -157,6 +157,20 @@
             }
           ],
           "e": "Complete anatomy dissections"
+        },
+        {
+          "title": "ملخصات المحاضرات الست",
+          "e": "Summaries of the six lectures",
+          "note": "شرح كل محاضرة إنجليزي وعربي — ٨٧ صفحة في ملف واحد",
+          "note_en": "Every lecture in English with an Arabic explanation — 87 pages",
+          "files": [
+            {
+              "name": "ملخصات المحاضرات الست.pdf",
+              "type": "pdf",
+              "path": "files/anatomy/book/03-ملخصات_المحاضرات_الست.pdf",
+              "view": true
+            }
+          ]
         }
       ],
       "lectures": [
