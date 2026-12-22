@@ -1549,3 +1549,65 @@ body.shotbox-open{overflow:hidden}
    English line the room to hold one line. Scoped to the left-to-right page,
    so the Arabic hero renders exactly as it does now. */
 @media(min-width:901px){html[dir="ltr"] .hero .lead{max-width:36ch}}
+
+/* ---- one box for every arrow and every control --------------------------
+   The treatment the «إلى المواد» button already carries, carried onto every
+   arrow and every small clickable control on the site: one 1px ink rule,
+   square corners, no fill, and the same rule's inverse on hover. The cards,
+   rows and chips that already sit inside a 1px box keep the box they have;
+   only their arrows and their own action get one. */
+
+/* the box itself, for the buttons that never had a base rule */
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);border-radius:0;
+  background:none;color:var(--ink);padding:12px 22px;font-family:var(--body);font-size:12.5px;
+  font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;line-height:1.3}
+html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--on-ink);outline:none}
+
+/* every arrow becomes a small boxed chip */
+.cell__go,.stat__go,.cbig>svg{box-sizing:content-box;width:14px;height:14px;padding:4px;
+  border:1px solid var(--ink);border-radius:0;background:none;
+  transition:background .18s ease,stroke .18s ease}
+.cell:hover .cell__go,.cell:focus-visible .cell__go,
+.stat:hover .stat__go,.stat:focus-visible .stat__go,
+.cbig:hover>svg,.cbig:focus-visible>svg{background:var(--ink);stroke:var(--on-ink)}
+.cal__nav button{border-color:var(--ink)}
+.cal__nav button:hover{background:var(--ink);color:var(--on-ink)}
+
+/* the row's own action */
+.srow__view{border:1px solid var(--ink);border-radius:0;padding:3px 10px;color:var(--ink)}
+.srow:hover .srow__view{background:var(--ink);color:var(--on-ink)}
+
+/* the controls that carried no box of their own */
+.xchip,.xmode,.ra-st,.tm__nf,.tm__room,.cbig,.exlink,.xpart{
+  border:1px solid var(--ink);border-radius:0;background:none;color:var(--ink)}
+.xchip{padding:6px 10px}
+.xchip:hover,.xchip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.xmode{padding:9px 12px;margin-bottom:6px}
+.xmode:last-child{margin-bottom:0}
+.xmode:hover,.xmode[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.xmode:hover .xmode__t,.xmode:hover .xmode__h,
+.xmode[aria-pressed="true"] .xmode__t,.xmode[aria-pressed="true"] .xmode__h{color:var(--on-ink)}
+.xmode[aria-pressed="true"] .xmode__t::before{background:var(--on-ink)}
+.ra-st{padding:0 12px;margin-bottom:6px}
+.ra-st:first-child{border-top-color:var(--ink)}
+.ra-st:last-child{margin-bottom:0}
+.ra-st:hover{background:var(--ink);color:var(--on-ink)}
+.ra-st:hover::before{background:var(--on-ink);border-color:var(--on-ink)}
+.ra-st:hover .ra-st__act,.ra-st:hover .ra-st__nm{color:var(--on-ink)}
+.tm__nf,.tm__room{padding:5px 10px;border-bottom:0}
+.tm__nf:hover,.tm__room:hover{background:var(--ink);color:var(--on-ink)}
+.cbig{padding:12px 14px;margin-top:10px}
+.exlink:hover,.xpart:hover{border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
+.exlink:hover .exlink__kind,.xpart:hover span{color:var(--on-ink)}
+
+/* the subject page scopes its own tab rules, so these match its weight */
+.subject .tab{border:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);
+  padding:9px 16px;margin-bottom:6px}
+.subject .tab:hover,.subject .tab[aria-selected="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.subject .tab:hover .tab__n,.subject .tab[aria-selected="true"] .tab__n{color:var(--on-ink)}
+
+/* the timer's pills and its round button take the same square box */
+.tmx__tab,.tmx__start,.tmx__pause,.tmx__icon{border-radius:0}
+.tmx__pause,.tmx__icon{border-color:var(--ink);color:var(--ink)}
+.tmx__pause:hover,.tmx__icon:hover{background:var(--ink);color:var(--on-ink)}
