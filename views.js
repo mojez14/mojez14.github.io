@@ -23,6 +23,7 @@
     } catch (e) {}
     return 'en';
   })();
+  L = 'en'; /* English only for now: no Arabic anywhere in the interface */
   var PAL = (function () {
     try { return localStorage.getItem('mojez-palette') || 'day'; } catch (e) { return 'day'; }
   })();
@@ -43,7 +44,7 @@
     });
   }
   function nm(s) { return L === 'ar' ? s.name : (s.english || s.name); }
-  function nm2(s) { return L === 'ar' ? (s.english || '') : (s.english ? s.name : ''); }
+  function nm2(s) { return L === 'ar' ? (s.english || '') : ''; }
   function evT(x) { return L === 'ar' ? x.title : (x.title_en || x.title); }
 
   /* ---- icons (thin line set) ------------------------------------------- */
@@ -92,10 +93,13 @@
   /* ---- shell ------------------------------------------------------------ */
   var NAV = [
     { href: '#/', key: 'home' },
-    { href: '#/calendar', key: 'calendarTitle' }
+    { href: '#/calendar', key: 'calendarTitle' },
+    { href: '#/about', key: 'about' }
   ];
   function navLabel(n) {
     if (n.key === 'home') return L === 'ar' ? 'الرئيسية' : 'Home';
+    if (n.key === 'calendarTitle') return L === 'ar' ? 'جدول الامتحانات' : 'Exam dates';
+    if (n.key === 'about') return L === 'ar' ? 'من نحن' : 'About';
     return t(n.key);
   }
   function navLinks(active) {
@@ -115,15 +119,12 @@
   }
   function chrome(active) {
     return '<header class="topbar"><div class="topbar__inner">' +
-      '<a class="brand" href="#/">' + (L === 'ar' ? 'مُوجز' : 'Mojez') + '</a>' +
+      '<a class="brand" href="#/">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</a>' +
       '<nav class="nav">' + navLinks(active) + '</nav>' +
       '<div class="tools">' +
       '<div class="menu-wrap">' +
       '<button class="tool" type="button" data-act="settings" aria-haspopup="true" aria-expanded="false" aria-label="' + e(L === 'ar' ? 'إعدادات' : 'Settings') + '">' + icon('menu') + '</button>' +
       '<div class="menu" id="settingsMenu" hidden>' +
-      '<span class="menu__label">' + e(L === 'ar' ? 'اللغة' : 'Language') + '</span>' +
-      '<button type="button" data-set="lang" data-value="ar"' + (L === 'ar' ? ' aria-pressed="true"' : '') + '>العربية</button>' +
-      '<button type="button" data-set="lang" data-value="en"' + (L === 'en' ? ' aria-pressed="true"' : '') + '>English</button>' +
       '<span class="menu__label">' + e(L === 'ar' ? 'اللون' : 'Colour') + '</span>' +
       '<button type="button" data-set="palette" data-value="day"' + (PAL === 'day' ? ' aria-pressed="true"' : '') + '>' + e(L === 'ar' ? 'نهاري' : 'Day') + '</button>' +
       '<button type="button" data-set="palette" data-value="night"' + (PAL === 'night' ? ' aria-pressed="true"' : '') + '>' + e(L === 'ar' ? 'ليلي' : 'Night') + '</button>' +
@@ -131,15 +132,15 @@
       '<a class="menu__link" href="#/contact">' + e(t('contact')) + '</a>' +
       '</div></div>' +
       '</div></div></header>' +
-      '<div class="sheet" id="sheet" data-open="false"><div class="sheet__head"><b class="brand">' + (L === 'ar' ? 'مُوجز' : 'Mojez') + '</b>' +
+      '<div class="sheet" id="sheet" data-open="false"><div class="sheet__head"><b class="brand">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</b>' +
       '<button class="tool" type="button" data-act="close" aria-label="Close">' + icon('close') + '</button></div>' +
       '<nav class="sheet__list">' + NAV.map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
       '<a href="#/contact">' + e(t('contact')) + '</a></nav>' +
       '<div class="sheet__foot">' + seg('lang') + seg('theme') + '</div></div>';
   }
   function foot() {
-    return '<footer class="foot"><div class="wrap foot__inner"><span class="foot__mark">' + (L === 'ar' ? 'مُوجز' : 'Mojez') + '</span>' +
-      '<span>' + e((C && C.site && (L === 'ar' ? C.site.tagline : (C.site.tagline_en || C.site.tagline))) || '') + '</span>' +
+    return '<footer class="foot"><div class="wrap foot__inner"><span class="foot__mark">' + (L === 'ar' ? 'موجز' : 'Mojez') + '</span>' +
+      '<span>' + e(L === 'ar' ? ((C && C.site && C.site.tagline) || '') : 'First-year students, Faculty of Veterinary Medicine, Sadat City University') + '</span>' +
       '</div></footer>';
   }
 
@@ -204,34 +205,47 @@
   function home() {
     var total = C.subjects.length;
     var files = C.subjects.reduce(function (n, s) { return n + fileCount(s); }, 0);
-    var name = '';
-    try { name = localStorage.getItem('briefy-name') || ''; } catch (x) {}
-    var hello = t('hello') + (name ? (L === 'ar' ? ' يا ' + name : ', ' + name) : '');
+    var hello = L === 'ar' ? t('hello') : 'Your first year, in one place.';
     return '<div class="home-top">' +
       '<section class="hero"><div class="hero__body">' +
       '<h1 class="hero__title">' + e(hello) + '</h1>' +
-      '<p class="lead">' + e((C.site && (L === 'ar' ? C.site.tagline : (C.site.tagline_en || C.site.tagline))) || '') + '</p>' +
+      '<p class="lead">' + e(L === 'ar' ? ((C.site && C.site.tagline) || '') : 'For first-year students at the Faculty of Veterinary Medicine, Sadat City University.') + '</p>' +
       '<div class="hero__actions"><a class="btn" href="#/subjects">' + e(L === 'ar' ? 'يلا نبدأ' : 'Get started') + AR + '</a></div>' +
       '</div><span class="hero__art">' + heroArt() + '</span></section>' +
-      statsRow(total, files) + plate() + calendar() +
-      '</div>' +
-      '<section class="section"><div class="section__head"><h2 class="section__title">' + e(t('subjects')) + '</h2>' +
-      '<span class="section__count">' + String(total).padStart(2, '0') + '</span></div>' +
-      '<div class="cells">' + subjectCells() + '</div></section>' +
-      entries() +
-      aboutRights() +
-      '<div class="band"><h2 class="band__title">' + e(t('contactCta')) + '</h2>' +
-      '<a class="btn" href="#/contact">' + e(t('contact')) + AR + '</a></div>';
+      statsRow(total, files) +
+      '</div>';
   }
   function statsRow(total, files) {
+    var ic = {
+      files: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M7 12h8M7 16h6"/></svg>',
+      guide: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+      timer: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M9 3h6"/></svg>'
+    };
     return '<div class="stats">' +
-      '<a class="stat stat--go" href="#/subjects"><b class="stat__n">' + files + '</b>' +
-      '<span class="stat__l">' + e(L === 'ar' ? 'ملف وكتاب على الموقع' : 'files and books on the site') + '</span></a>' +
-      '<a class="stat stat--go" href="#/doctors"><b class="stat__n">' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</b>' +
-      '<span class="stat__l">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span></a>' +
-      '<a class="stat stat--go" href="#/timer"><b class="stat__n">' + e(t('timer')) + '</b>' +
-      '<span class="stat__l">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span></a>' +
+      '<a class="stat stat--go" href="#/subjects">' +
+      '<span class="stat__icon">' + ic.files + '</span>' +
+      '<b class="stat__n">' + files + '</b>' +
+      '<span class="stat__l">' + e(L === 'ar' ? 'ملف وكتاب' : 'files and books') + '</span>' +
+      '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، مفتوحة كلها من صفحة المواد.' : 'on the site, all open from the subjects page.') + '</span></a>' +
+      '<a class="stat stat--go" href="#/doctors">' +
+      '<span class="stat__icon">' + ic.guide + '</span>' +
+      '<b class="stat__n">' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</b>' +
+      '<span class="stat__l">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span>' +
+      '<span class="stat__line">' + e(L === 'ar' ? 'مين بيدرّس إيه، والمصادر اللي تذاكر منها.' : 'Who teaches what, and where to study from.') + '</span></a>' +
+      '<a class="stat stat--go" href="#/timer">' +
+      '<span class="stat__icon">' + ic.timer + '</span>' +
+      '<b class="stat__n">' + e(t('timer')) + '</b>' +
+      '<span class="stat__l">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span>' +
+      '<span class="stat__line">' + e(L === 'ar' ? 'عدّاد بسيط لجلسة مذاكرة من غير تشتيت.' : 'A plain counter for a study session.') + '</span></a>' +
       '</div>';
+  }
+  function subjectsPage() {
+    var total = C.subjects.length;
+    var files = C.subjects.reduce(function (n, s) { return n + fileCount(s); }, 0);
+    return '<div class="wrap page"><nav class="crumbs"><a href="#/">' + e(L === 'ar' ? 'الرئيسية' : 'Home') + '</a><span class="sep">/</span><span>' + e(t('subjects')) + '</span></nav>' +
+      '<header class="subjects__head"><h1 class="about__title">' + e(t('subjects')) + '</h1>' +
+      '<span class="subjects__count">' + String(total).padStart(2, '0') + ' · ' + files + ' ' + e(t('files')) + '</span></header>' +
+      '<div class="cells">' + subjectCells() + '</div></div>';
   }
   function entries() {
     var title = L === 'ar' ? 'جدول الامتحانات' : 'Exam schedule';
@@ -240,6 +254,35 @@
       '<div><h2 class="band__title">' + e(title) + '</h2><p class="entry__text">' + e(text) + '</p></div>' +
       '<a class="btn" href="#/calendar">' + e(t('openIt')) + AR + '</a></div></section>';
   }
+  var EN_ABOUT = "I'm in the faculty with you, and the idea started for me in the middle of the struggle with the crush of sections and the length of the lectures. Why did I make this site? To save you from being scattered across group chats and to save the time that goes into hunting for a lecture or a section you are missing. Everything is in order and easy to find, without wearing out the admins and the doctors either, since they have their own commitments too.";
+  var EN_RIGHTS = "Rights and honesty: every lecture and every piece of scientific material on this site belongs to our doctors and our professors. What do I do? This site is a personal, free initiative for students. My only aim is to collect and organise the material so it is easier for our classmates to reach, nothing more. If anything needs changing: if a doctor, or any member of the teaching staff, wants to change or remove any material of theirs, they can email us at motoon144@gmail.com and we will do it within seconds.";
+
+  function aboutPage() {
+    var about = L === 'ar' ? ((C.site && C.site.about) || '') : EN_ABOUT;
+    var rights = L === 'ar' ? ((C.site && C.site.disclaimer) || '') : EN_RIGHTS;
+    var tagline = L === 'ar' ? ((C.site && C.site.tagline) || '') : 'For first-year students at the Faculty of Veterinary Medicine, Sadat City University.';
+    var mail = (C.contact && C.contact.email) || 'motoon144@gmail.com';
+    function paras(txt) {
+      return String(txt).split(/\n+/).filter(function (x) { return x.trim(); }).map(function (p) {
+        return '<p>' + e(p.trim()) + '</p>';
+      }).join('');
+    }
+    return '<div class="wrap page about">' +
+      '<nav class="crumbs"><a href="#/">' + e(L === 'ar' ? 'الرئيسية' : 'Home') + '</a><span class="sep">/</span><span>' + e(L === 'ar' ? 'من نحن' : 'About') + '</span></nav>' +
+      '<h1 class="about__title">' + e(L === 'ar' ? 'من نحن' : 'About us') + '</h1>' +
+      '<div class="about__grid">' +
+      '<article class="about__block"><span class="label">01</span><h2>' + e(t('about')) + '</h2><div class="prose">' + paras(about) + '</div></article>' +
+      '<article class="about__block"><span class="label">02</span><h2>' + e(t('rights')) + '</h2><div class="prose">' + paras(rights) + '</div></article>' +
+      '<article class="about__block about__info"><span class="label">03</span><h2>' + e(L === 'ar' ? 'معلومات الموقع' : 'Site information') + '</h2>' +
+      '<dl class="facts">' +
+      '<div><dt>' + e(L === 'ar' ? 'لمين' : 'Who it is for') + '</dt><dd>' + e(tagline) + '</dd></div>' +
+      '<div><dt>' + e(L === 'ar' ? 'المواد' : 'Material') + '</dt><dd>' + e(L === 'ar' ? 'ملك الدكاترة وأعضاء هيئة التدريس، والموقع بيجمعها وينظمها بس.' : 'Belongs to the doctors and faculty; the site only collects and organises it.') + '</dd></div>' +
+      '<div><dt>' + e(L === 'ar' ? 'تواصل' : 'Contact') + '</dt><dd><a href="mailto:' + e(mail) + '">' + e(mail) + '</a></dd></div>' +
+      ((C.contact && C.contact.instagram) ? '<div><dt>Instagram</dt><dd><a href="' + e(C.contact.instagram) + '" target="_blank" rel="noopener">@hmui14</a></dd></div>' : '') +
+      '</dl></article>' +
+      '</div></div>';
+  }
+
   function aboutRights() {
     var about = (C.site && (L === 'ar' ? C.site.about : (C.site.about_en || C.site.about))) || '';
     var rights = (C.site && (L === 'ar' ? C.site.disclaimer : (C.site.disclaimer_en || C.site.disclaimer))) || '';
@@ -274,25 +317,36 @@
     var forceDown = f.type === 'docx' || /download=true/.test(url);
     return { href: url, down: forceDown };
   }
+  function docParts(name) {
+    var s = String(name);
+    var ar = /[\u0600-\u06FF]/.test(s);
+    return '<span class="rf__name' + (ar ? ' rf__name--ar' : '') + '" dir="' + (ar ? 'rtl' : 'ltr') + '">' + e(s) + '</span>';
+  }
   function rowsFor(s, key) {
     var list = s[key] || [];
     var n = 0, out = '';
+    function hasArabic(x) { return /[\u0600-\u06FF]/.test(String(x || '')); }
     list.forEach(function (it) {
       (it.files || []).forEach(function (f) {
         n++;
         var h = fileHref(f);
-        var title = L === 'ar' ? (it.title || '') : (it.e || it.title || '');
+        var raw = String(f.name || '');
+        var latin = !hasArabic(raw);
+        var base = latin ? raw.replace(/\.[A-Za-z0-9]{1,5}$/, '') : '';
+        var label = (L === 'ar' ? it.title : (it.e || it.title_en)) || base || (nm(s) + ' ' + n);
+        if (hasArabic(label)) label = base || (nm(s) + ' ' + n);
         var type = String(f.type || 'pdf').toUpperCase();
         out += '<a class="rowfile" href="' + e(h.href) + '" target="_blank" rel="noopener"' + (h.down ? ' download' : '') + '>' +
           '<span class="rowfile__n">' + String(n).padStart(2, '0') + '</span>' +
-          '<span class="rowfile__main"><span class="rowfile__title">' + e(title) + '</span>' +
-          '<span class="rowfile__doc">' + e(f.name || '') + '</span></span>' +
+          '<span class="rowfile__main"><span class="rowfile__title">' + e(label) + '</span>' +
+          (latin ? '<span class="rowfile__doc">' + e(raw) + '</span>' : '') + '</span>' +
           '<span class="rowfile__badge">' + e(type) + '</span>' +
           '<span class="rowfile__act">' + icon(h.down ? 'down' : 'ext') + '</span></a>';
       });
     });
     return out;
   }
+
   function subjectPage(id, tab) {
     var s = null;
     (C.subjects || []).forEach(function (x) { if (x.id === id) s = x; });
@@ -309,16 +363,17 @@
         e(L === 'ar' ? g.ar : g.en) + '<span class="tab__n">' + n + '</span></a>';
     }).join('');
     var doctors = (s.doctors || []).map(function (d) {
-      return '<span class="chip">' + e(L === 'ar' ? d.title + ' ' + d.name : (d.te || d.title) + ' ' + (d.ne || d.name)) + '</span>';
+      return '<span class="chip">' + e(L === 'ar' ? d.title + ' ' + d.name : ((d.te || '') + ' ' + (d.ne || '')).trim()) + '</span>';
     }).join('');
     var total = fileCount(s);
     return '<div class="wrap page subject">' +
       '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span><span>' + e(nm(s)) + '</span></nav>' +
       '<header class="subject__head"><div><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
-      '<div class="subject__en">' + e(nm2(s)) + '</div>' + (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</div>' +
+      (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</div>' +
       '<div class="subject__meta"><span>' + total + ' ' + e(t('files')) + '</span></div></header>' +
       '<div class="tabs" role="tablist">' + tabs + '</div>' +
       '<div class="rows">' + (rowsFor(s, active.key) || '<p class="empty">' + e(t('subjEmpty')) + '</p>') + '</div>' +
+      (s.id === 'biology' ? '<p class="aside-link"><a href="#/fasciola">' + e(L === 'ar' ? 'الرسمة التوضيحية للفاشيولا' : 'The Fasciola illustration') + '</a></p>' : '') +
       '</div>';
   }
 
@@ -337,8 +392,9 @@
     load(function () {
       var body = '';
       if (r === 'home') body = '<div class="wrap page">' + home() + '</div>';
-      else if (r === 'subjects') body = pending('Subjects page is being rebuilt.');
+      else if (r === 'subjects') body = subjectsPage();
       else if (r === 's') body = subjectPage(h[1], h[2]);
+      else if (r === 'about') body = aboutPage();
       else if (r === 'calendar') body = pending('Dates page is being rebuilt.');
       else if (r === 'revision') body = pending('Revision page is being rebuilt.');
       else if (r === 'timer') body = pending('Timer page is being rebuilt.');
