@@ -224,6 +224,7 @@
       '<p class="lead">' + e(L === 'ar' ? ((C.site && C.site.tagline) || '') : 'For first-year students at NUSC.') + '</p>' +
       '<div class="hero__actions"><a class="btn hero__cta" href="#/subjects">' + e(L === 'ar' ? 'إلى المواد' : 'To subjects') + AR + '</a></div>' +
       '</div><span class="hero__art">' + heroArt() + '</span></section>' +
+      campusArchive() +
       statsRow(total, files) +
       '</div>';
   }
@@ -2174,7 +2175,7 @@
         return;
       }
       var body = '';
-      if (r === 'home') body = '<div class="wrap page">' + home() + campusArchive() + '</div>';
+      if (r === 'home') body = '<div class="wrap page">' + home() + '</div>';
       else if (r === 'subjects') body = subjectsPage();
       else if (r === 's') body = subjectPage(h[1], h[2]);
       else if (r === 'about') body = aboutPage();
