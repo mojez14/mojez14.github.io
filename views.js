@@ -377,6 +377,12 @@
     return out;
   }
   function pick(en, ar) { return L === 'ar' ? (ar || en) : (en || ar); }
+  /* a few notes carry both languages in one string: take the half we show */
+  function langPart(str) {
+    var s = String(str || ''), i = s.search(/[\u0600-\u06FF]/);
+    if (i < 0) return s.trim();
+    return (L === 'ar' ? s.slice(i) : s.slice(0, i)).trim();
+  }
   function revTitle(m) { return (L === 'ar' ? m.title : (m.title_en || m.title)) || m.title || ''; }
   function mmTree(node) {
     if (!node) return '';
@@ -432,7 +438,7 @@
     return out;
   }
   function quizBody(m) {
-    var note = pick(m.note, m.note_ar);
+    var note = langPart(m.note) || langPart(m.note_ar);
     var head = note ? '<p class="revnote">' + e(note) + '</p>' : '';
     return head + (m.questions || []).map(function (q, i) {
       var opts = (q.o || []).map(function (o, j) {
@@ -465,7 +471,7 @@
       out += '</div>';
     }
     group(pick('Mind maps', 'خرائط ذهنية'), rev.maps, function (m) {
-      var credit = pick(m.credit, m.credit_ar);
+      var credit = langPart(m.credit) || langPart(m.credit_ar);
       return '<ul class="mm">' + mmTree(m.tree) + '</ul>' +
         (credit ? '<p class="revnote">' + e(credit) + '</p>' : '');
     });
