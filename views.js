@@ -251,6 +251,86 @@
       '<span class="stat__line">' + e(L === 'ar' ? 'عدّاد بسيط لجلسة مذاكرة من غير تشتيت.' : 'A plain counter for a study session.') + '</span></a>' +
       '</div>';
   }
+  /* ---- campus archive --------------------------------------------------- */
+  /* four photographs of the university under the three cards, numbered like
+     plates in an archive. The calm tone is a CSS filter on the image, so the
+     files themselves are untouched. */
+  var CAMPUS = [
+    { f: 'assets/campus/campus-01.jpg', ar: 'الحرم الجامعي', en: 'The campus',
+      aAr: 'صورة جوية لحرم جامعة مدينة السادات الأهلية', aEn: 'Aerial view of the National University of Sadat City campus' },
+    { f: 'assets/campus/campus-02.jpg', ar: 'المبنى الرئيسي', en: 'The main building',
+      aAr: 'واجهة المبنى الرئيسي لجامعة مدينة السادات الأهلية', aEn: 'The main building at the National University of Sadat City' },
+    { f: 'assets/campus/campus-03.jpg', ar: 'البوابة والمدرجات', en: 'Gate and halls',
+      aAr: 'مبنى عند بوابة الحرم الجامعي وعليه علم مصر', aEn: 'A building by the campus gate, with the Egyptian flag' },
+    { f: 'assets/campus/campus-04.jpg', ar: 'البرج الإداري', en: 'The admin tower',
+      aAr: 'مبنى إداري أبيض داخل الحرم الجامعي', aEn: 'A white administrative building on campus' }
+  ];
+  function campusName(s) { return L === 'ar' ? s.ar : s.en; }
+  function campusAlt(s) { return L === 'ar' ? s.aAr : s.aEn; }
+  function campusArchive() {
+    return '<section class="section campus">' +
+      '<div class="section__head"><h2 class="section__title">' + e(L === 'ar' ? 'أرشيف الحرم الجامعي' : 'Campus archive') + '</h2>' +
+      '<span class="section__count">04</span></div>' +
+      '<div class="campus__rail"><ul class="campus__row">' +
+      CAMPUS.map(function (s, i) {
+        var n = String(i + 1).padStart(2, '0');
+        return '<li class="shot"><button class="shot__btn" type="button" data-shot="' + i + '"' +
+          ' aria-label="' + e(campusName(s) + ' · ' + (L === 'ar' ? 'تكبير الصورة' : 'view larger')) + '">' +
+          '<span class="shot__frame">' +
+          (i % 2 ? '<svg class="shot__clip" viewBox="0 0 34 62" aria-hidden="true"><path d="M13 5v39a9 9 0 0 0 18 0V13a5.5 5.5 0 0 0-11 0v34"/></svg>'
+                 : '<span class="shot__tape" aria-hidden="true"></span>') +
+          '<img class="shot__img" src="' + s.f + '" alt="' + e(campusAlt(s)) + '" width="1920" height="1080" loading="lazy" decoding="async">' +
+          '</span>' +
+          '<span class="shot__cap"><span class="shot__no">' + n + '</span>' +
+          '<span class="shot__dot" aria-hidden="true">·</span>' +
+          '<span class="shot__name">' + e(campusName(s)) + '</span></span>' +
+          '</button></li>';
+      }).join('') +
+      '</ul></div></section>';
+  }
+  var shotBox = null;
+  function closeShot() {
+    if (!shotBox) return;
+    document.removeEventListener('keydown', shotBox._key, true);
+    var back = shotBox._back;
+    if (shotBox.parentNode) shotBox.parentNode.removeChild(shotBox);
+    shotBox = null;
+    document.body.classList.remove('shotbox-open');
+    if (back && back.focus) { try { back.focus(); } catch (x) {} }
+  }
+  function openShot(i) {
+    var s = CAMPUS[i]; if (!s) return;
+    closeShot();
+    var n = String(i + 1).padStart(2, '0');
+    var box = document.createElement('div');
+    box.className = 'shotbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', e(campusName(s)));
+    box.innerHTML = '<button class="shotbox__x" type="button" aria-label="' + e(L === 'ar' ? 'إغلاق' : 'Close') + '">' + icon('close') + '</button>' +
+      '<figure class="shotbox__fig"><img src="' + s.f + '" alt="' + e(campusAlt(s)) + '">' +
+      '<figcaption class="shotbox__cap"><span class="shot__no">' + n + '</span>' +
+      '<span class="shot__dot" aria-hidden="true">·</span>' +
+      '<span class="shot__name">' + e(campusName(s)) + '</span></figcaption></figure>';
+    box._back = document.activeElement;
+    box._key = function (ev) {
+      if (ev.key === 'Escape') { ev.stopPropagation(); closeShot(); }
+    };
+    document.body.appendChild(box);
+    document.body.classList.add('shotbox-open');
+    document.addEventListener('keydown', box._key, true);
+    box.addEventListener('click', function (ev) { if (ev.target === box) closeShot(); });
+    box.querySelector('.shotbox__x').addEventListener('click', closeShot);
+    shotBox = box;
+    requestAnimationFrame(function () { box.setAttribute('data-open', 'true'); });
+    try { box.querySelector('.shotbox__x').focus(); } catch (x) {}
+  }
+  function wireCampus() {
+    [].forEach.call(app.querySelectorAll('[data-shot]'), function (b) {
+      b.addEventListener('click', function () { openShot(parseInt(b.getAttribute('data-shot'), 10) || 0); });
+    });
+  }
+
   function subjectsPage() {
     var total = C.subjects.length;
     var files = C.subjects.reduce(function (n, s) { return n + itemCount(s); }, 0);
@@ -2094,7 +2174,7 @@
         return;
       }
       var body = '';
-      if (r === 'home') body = '<div class="wrap page">' + home() + '</div>';
+      if (r === 'home') body = '<div class="wrap page">' + home() + campusArchive() + '</div>';
       else if (r === 'subjects') body = subjectsPage();
       else if (r === 's') body = subjectPage(h[1], h[2]);
       else if (r === 'about') body = aboutPage();
@@ -2174,6 +2254,7 @@
     if (drawer) drawer.addEventListener('click', function (ev) {
       if (ev.target.closest && ev.target.closest('.srch__it')) setDrawer(false);
     });
+    wireCampus();
   }
 
   document.addEventListener('keydown', function (ev) {

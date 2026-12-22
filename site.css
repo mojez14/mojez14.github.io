@@ -1476,3 +1476,67 @@ html[dir="rtl"] .srch__go svg{transform:scaleX(-1)}
 
 /* no marker on the heading at all: the hero line is plain in both languages */
 .hero__mark{background:none;text-decoration:none;padding:0;margin:0}
+
+/* ==========================================================================
+   Campus archive: four photographs of the university on the home page,
+   after the three cards and before the footer. A row of plates, each with a
+   thin paper frame, a strip of tape and its number. The calm tone is a CSS
+   filter on the image, so the files themselves stay as they were taken.
+   ========================================================================== */
+.campus__rail{margin-top:clamp(16px,2.2vw,24px)}
+.campus__row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,20px);list-style:none;margin:0;padding:0}
+.shot{min-width:0;padding:8px 6px 4px}
+.shot__btn{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:zoom-in}
+.shot__btn:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+.shot__frame{position:relative;display:block;padding:7px 7px 0;background:var(--paper);border:1px solid var(--rule);
+  transform:rotate(var(--tilt,0deg));transition:transform .35s ease}
+.shot__img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+  filter:saturate(.3) contrast(.95) brightness(1.03) sepia(.15);transition:filter .45s ease}
+.shot__btn:hover .shot__img,.shot__btn:focus-visible .shot__img{filter:none}
+.shot__btn:hover .shot__frame,.shot__btn:focus-visible .shot__frame{transform:rotate(calc(var(--tilt,0deg) * .2))}
+/* the strip of tape: a pale translucent band over the top edge, in the sky
+   of every photograph, so no lettering under it is covered */
+.shot__tape{position:absolute;z-index:2;top:2px;inset-inline-start:50%;width:68px;height:22px;margin-inline-start:-34px;
+  transform:rotate(-2.5deg);background:rgba(240,238,229,.74);
+  border-inline:1px solid rgba(59,60,54,.05);box-shadow:0 1px 2px rgba(59,60,54,.10);
+  clip-path:polygon(0 3%,100% 0,100% 97%,0 100%);pointer-events:none}
+.shot__clip{position:absolute;z-index:2;top:-20px;inset-inline-start:30px;width:26px;height:48px;overflow:visible;
+  transform:rotate(-7deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(59,60,54,.3))}
+.shot__clip path{fill:none;stroke:#75736A;stroke-width:1.9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.shot__cap{display:flex;align-items:baseline;gap:7px;padding:11px 2px 9px;line-height:1.5}
+.shot__no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted)}
+.shot__dot{color:var(--rule)}
+.shot__name{font-size:12px;color:var(--ink)}
+html[dir="rtl"] .shot__name{font-size:12.5px}
+/* the tilt: a hair either way, never past three degrees */
+.shot:nth-child(1) .shot__frame{--tilt:-2deg}
+.shot:nth-child(2) .shot__frame{--tilt:1.4deg}
+.shot:nth-child(3) .shot__frame{--tilt:-1.1deg}
+.shot:nth-child(4) .shot__frame{--tilt:2.4deg}
+/* on a phone the row swipes sideways inside its own box, so the page itself
+   never scrolls sideways */
+@media(max-width:860px){
+  .campus__rail{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    scroll-snap-type:x proximity;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);padding-block:12px 4px}
+  .campus__rail::-webkit-scrollbar{display:none}
+  .campus__row{display:flex;gap:14px}
+  .shot{flex:0 0 68%;scroll-snap-align:center;padding:6px 4px 2px}
+  .shot__clip{width:20px;height:37px;top:-15px;inset-inline-start:22px}
+  .shot__tape{width:56px;height:19px;margin-inline-start:-28px}
+}
+@media(prefers-reduced-motion:reduce){.shot__frame,.shot__img,.shotbox{transition:none}}
+
+/* ---- the photograph, full size ---------------------------------------- */
+body.shotbox-open{overflow:hidden}
+.shotbox{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  padding:clamp(14px,4vw,44px);background:rgba(28,28,25,.74);opacity:0;transition:opacity .2s ease}
+.shotbox[data-open="true"]{opacity:1}
+.shotbox__fig{margin:0;max-width:min(1120px,100%);max-height:100%;display:flex;flex-direction:column;
+  background:var(--paper);border:1px solid var(--rule);padding:8px 8px 0}
+.shotbox__fig img{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;margin:0 auto}
+.shotbox__cap{display:flex;align-items:baseline;gap:7px;padding:9px 2px 10px;line-height:1.5}
+.shotbox__x{position:absolute;top:clamp(10px,2.4vw,24px);inset-inline-end:clamp(10px,2.4vw,24px);
+  width:40px;height:40px;display:grid;place-items:center;padding:0;cursor:pointer;
+  border:1px solid rgba(248,246,242,.45);background:rgba(28,28,25,.35);color:#F8F6F2}
+.shotbox__x:hover{background:rgba(28,28,25,.6)}
+.shotbox__x svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.4}
