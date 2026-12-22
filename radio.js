@@ -32,10 +32,28 @@ var KFS=[
  {t:"راديو كفر الشيخ الحبيبة - المستقبل في الحب الحلقة المرسحية",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557896/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240256991-44100-2-37199ab18e4f8.m4a',d:5693}
 ];
 
+  /* the owner's own songs: shuffled, one after another, round again for ever.
+     The order and the file names live in tracks.json, not here. */
+  var TRACKS = [];
   var STATIONS = [
     { id: 'quran', name: 'Quran Radio', ar: '\u0625\u0630\u0627\u0639\u0629 \u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064a\u0645', url: 'https://stream.radiojar.com/8s5u5tpdtwzuv' },
-    { id: 'kfs', name: 'Radio Kafr El-Sheikh', ar: '\u0643\u0641\u0631 \u0627\u0644\u0634\u064a\u062e \u0627\u0644\u062d\u0628\u064a\u0628\u0629', list: KFS }
+    { id: 'kfs', name: 'Radio Kafr El-Sheikh', ar: '\u0643\u0641\u0631 \u0627\u0644\u0634\u064a\u062e \u0627\u0644\u062d\u0628\u064a\u0628\u0629', list: KFS },
+    { id: 'mojez', name: 'Mojez songs', ar: '\u0623\u063a\u0627\u0646\u064a', list: TRACKS, shuffle: true }
   ];
+  function loadTracks() {
+    try {
+      fetch('tracks.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) {
+          if (!d || !d.length) return;
+          TRACKS.length = 0;
+          d.forEach(function (x) { TRACKS.push(x); });
+          var st = station('mojez'); if (st) st.list = TRACKS;
+          if (root) paint();
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
 
   var A = null, cur = { kind: '', i: -1 }, root = null;
 
@@ -47,16 +65,42 @@ var KFS=[
     A.addEventListener('timeupdate', paint);
     A.addEventListener('ended', function () {
       if (cur.kind === 'kfs') playEpisode(cur.i + 1);
+      else if (cur.kind === 'mojez') nextTrack();
     });
     return A;
   }
   function fmt(s) { s = Math.max(0, Math.round(s || 0)); var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
   function station(id) { for (var i = 0; i < STATIONS.length; i++) if (STATIONS[i].id === id) return STATIONS[i]; return null; }
   function episodeTitle() { var st = station('kfs'); return st && st.list[cur.i] ? st.list[cur.i].t : ''; }
+  function trackList() { var st = station('mojez'); return (st && st.list) || []; }
+  function trackTitle() {
+    var t = trackList()[cur.i];
+    if (!t) return '';
+    var name = t.title_en || t.title || '', who = t.artist_en || t.artist || '';
+    return who ? who + ' \u2014 ' + name : name;
+  }
+  /* a shuffled round; a new round is reshuffled so the first song of it is
+     never the one that just finished */
+  var queue = [];
+  function reshuffle(avoid) {
+    var n = trackList().length, idx = [], i;
+    for (i = 0; i < n; i++) idx.push(i);
+    for (i = n - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    if (n > 1 && idx[0] === avoid) { var a = idx[0]; idx[0] = idx[1]; idx[1] = a; }
+    queue = idx;
+  }
+  function nextTrack() {
+    if (!trackList().length) return;
+    if (!queue.length) reshuffle(cur.i);
+    var i = queue.shift();
+    if (i === cur.i && queue.length) { var j = queue.shift(); queue.push(i); i = j; }
+    playTrack(i);
+  }
 
   function playStation(id) {
     var st = station(id); if (!st) return;
     var a = audio();
+    if (st.shuffle) { cur = { kind: 'mojez', i: -1 }; reshuffle(-1); nextTrack(); return; }
     if (st.list) { playEpisode(cur.kind === 'kfs' && cur.i >= 0 ? cur.i : 0); return; }
     cur = { kind: id, i: -1 };
     a.src = st.url;
@@ -68,6 +112,15 @@ var KFS=[
     var a = audio();
     cur = { kind: 'kfs', i: i };
     if (a.getAttribute('data-u') !== st.list[i].u) { a.setAttribute('data-u', st.list[i].u); a.src = st.list[i].u; }
+    var p = a.play(); if (p && p.catch) p.catch(blocked);
+    paint(); fire();
+  }
+  function playTrack(i) {
+    var list = trackList();
+    if (!list.length || !list[i]) return;
+    var a = audio();
+    cur = { kind: 'mojez', i: i };
+    if (a.getAttribute('data-u') !== list[i].file) { a.setAttribute('data-u', list[i].file); a.src = list[i].file; }
     var p = a.play(); if (p && p.catch) p.catch(blocked);
     paint(); fire();
   }
@@ -86,7 +139,9 @@ var KFS=[
     var a = A, on = !!cur.kind, playing = !!(a && !a.paused);
     var now = document.getElementById('ra-now');
     if (now) {
-      var t = cur.kind === 'kfs' ? episodeTitle() : (station(cur.kind) ? station(cur.kind).name : '');
+      var t = cur.kind === 'kfs' ? episodeTitle()
+        : cur.kind === 'mojez' ? trackTitle()
+        : (station(cur.kind) ? station(cur.kind).name : '');
       now.textContent = on ? (t + ' \u00b7 ' + (playing ? 'playing' : 'paused')) : 'Off';
       now.setAttribute('dir', 'auto');
     }
@@ -139,6 +194,8 @@ var KFS=[
   }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
+  loadTracks();
+
   var changeFn = null, touched = false;
   function fire() { touched = true; if (changeFn) { try { changeFn(now()) } catch (e) {} } }
 
@@ -153,13 +210,15 @@ var KFS=[
     var a = audio();
     var drift = Math.max(0, Math.min(900, (Date.now() - (st.at || Date.now())) / 1000));
     var target = (st.pos || 0) + (st.playing ? drift : 0);
-    var same = cur.kind === st.kind && (st.kind !== 'kfs' || cur.i === (st.i | 0));
+    var indexed = st.kind === 'kfs' || st.kind === 'mojez';
+    var same = cur.kind === st.kind && (!indexed || cur.i === (st.i | 0));
     if (!same) {
       if (st.kind === 'kfs') { playEpisode(st.i | 0); }
+      else if (st.kind === 'mojez') { playTrack(st.i | 0); }
       else { playStation(st.kind); }
       a = audio();
     }
-    if (st.kind === 'kfs' && Math.abs(a.currentTime - target) > 3 && a.readyState >= 1) { try { a.currentTime = target } catch (e) {} }
+    if (indexed && Math.abs(a.currentTime - target) > 3 && a.readyState >= 1) { try { a.currentTime = target } catch (e) {} }
     if (st.playing && a.paused) { var p = a.play(); if (p && p.catch) p.catch(blocked); }
     if (!st.playing && !a.paused) a.pause();
     paint();

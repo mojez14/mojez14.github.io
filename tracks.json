@@ -1,0 +1,30 @@
+[
+ {
+  "file": "songs/01-rasif-nomra-5.mp3",
+  "title": "رصيف نمرة ٥",
+  "artist": "عمرو دياب",
+  "title_en": "Raseef Nomra 5",
+  "artist_en": "Amr Diab"
+ },
+ {
+  "file": "songs/02-halef-el-qamar.mp3",
+  "title": "حلف القمر",
+  "artist": "جورج وسوف",
+  "title_en": "Halef El Qamar",
+  "artist_en": "George Wassouf"
+ },
+ {
+  "file": "songs/03-ana-fe-entesarak.mp3",
+  "title": "أنا في انتظارك",
+  "artist": "أم كلثوم",
+  "title_en": "Ana Fe Entesarak",
+  "artist_en": "Umm Kulthum"
+ },
+ {
+  "file": "songs/04-sonnat-el-hayat.mp3",
+  "title": "سُنة الحياة",
+  "artist": "حسين الجسمي",
+  "title_en": "Sonnat El Hayat",
+  "artist_en": "Hussein El Jismi"
+ }
+]

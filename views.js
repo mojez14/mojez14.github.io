@@ -1065,7 +1065,9 @@
         var k = dstr(dt.getTime());
         var rec = h[k] || { s: 0, m: 0 };
         var n = rec.s || 0;
-        if (n > 0) { studied++; totalMin += rec.m || 0; }
+        /* a day with no finished block is not shown at all */
+        if (!n) continue;
+        studied++; totalMin += rec.m || 0;
         var total = Math.max(slots, n);
         var dots = '';
         for (var d2 = 0; d2 < total; d2++) dots += '<i class="dot' + (d2 < n ? ' on' : '') + '"></i>';
@@ -1073,12 +1075,14 @@
         rows += '<div class="tmday' + (k === today ? ' is-today' : '') + '">' +
           '<span class="tmday__d">' + e(label) + '</span>' +
           '<span class="tmday__dots">' + dots + '</span>' +
-          '<span class="tmday__v">' + (n ? n + (n === 1 ? ' block' : ' blocks') + ' · ' + mins(rec.m || 0) + ' min' : '—') + '</span>' +
+          '<span class="tmday__v">' + n + (n === 1 ? ' block' : ' blocks') + ' · ' + mins(rec.m || 0) + ' min</span>' +
           '</div>';
       }
-      box.innerHTML = rows;
+      box.innerHTML = rows || '<p class="tmact__empty">No finished blocks yet. The first block you finish shows up here.</p>';
       var n2 = el('tm-map-n');
-      if (n2) n2.textContent = studied + (studied === 1 ? ' day' : ' days') + ' · ' + mins(totalMin) + ' min in 7 days';
+      if (n2) n2.textContent = studied
+        ? studied + (studied === 1 ? ' day' : ' days') + ' · ' + mins(totalMin) + ' min in 7 days'
+        : 'Nothing yet';
     }
 
     function bind() {
