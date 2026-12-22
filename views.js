@@ -1,6 +1,6 @@
 /* ==========================================================================
    Mojez — rebuilt views. New markup, new CSS, same data and same behaviour.
-   Route map: #/  #/subjects  #/s/<id>  #/revision  #/calendar  #/timer
+   Route map: #/  #/subjects  #/s/<id>  #/s/<id>/revision  #/calendar  #/timer
               #/histo  #/bio  #/doctors  #/contact
    ========================================================================== */
 (function () {
@@ -83,9 +83,14 @@
   }
   function load(cb) {
     if (C) { cb(); return; }
-    fetch('content.json', { credentials: 'same-origin' })
-      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (d) { C = d; cb(); })
+    function json(url, optional) {
+      return fetch(url, { credentials: 'same-origin' }).then(function (r) {
+        if (!r.ok) { if (optional) return {}; throw new Error('http ' + r.status); }
+        return r.json();
+      });
+    }
+    Promise.all([json('content.json'), json('revision.json', true).catch(function () { return {}; })])
+      .then(function (d) { C = d[0]; C.revision = d[1] || {}; cb(); })
       .catch(function () { app.innerHTML = '<p class="pending">' + e(t('loadErr') || 'Could not load the page.') + '</p>'; });
   }
   function fileCount(s) {
@@ -365,14 +370,86 @@
     return out;
   }
 
+  /* ---- revision: mind maps, summaries and quizzes live on the subject page */
+  function revFor(id) {
+    var R = C.revision || {}, out = { maps: [], sums: [], quizzes: [] };
+    (R.mindmaps || []).forEach(function (m) { if (m.subject === id) out.maps.push(m); });
+    (R.summaries || []).forEach(function (m) { if (m.subject === id) out.sums.push(m); });
+    (R.quizzes || []).forEach(function (m) { if (m.subject === id) out.quizzes.push(m); });
+    return out;
+  }
+  function pick(en, ar) { return L === 'ar' ? (ar || en) : (en || ar); }
+  function revTitle(m) { return (L === 'ar' ? m.title : (m.title_en || m.title)) || m.title || ''; }
+  function mmTree(node) {
+    if (!node) return '';
+    var label = pick(node.t, node.a), body = pick(node.d, node.da);
+    var kids = (node.c || []).map(mmTree).join('');
+    return '<li>' + (label ? '<b>' + e(label) + '</b>' : '') +
+      (body ? '<p>' + e(body) + '</p>' : '') +
+      (kids ? '<ul>' + kids + '</ul>' : '') + '</li>';
+  }
+  function sumBody(m) {
+    var out = '';
+    var terms = (m.terms || []).map(function (p) {
+      return '<li>' + e(pick(p[0], p[1])) + '</li>';
+    }).join('');
+    if (terms) out += '<ul class="revterms">' + terms + '</ul>';
+    (m.sections || []).forEach(function (sc) {
+      var pts = (sc.pts || []).map(function (p) { return '<li>' + e(pick(p[0], p[1])) + '</li>'; }).join('');
+      out += '<div class="revsec"><h4>' + e(pick(sc.t, sc.a)) + '</h4>' +
+        (pts ? '<ul>' + pts + '</ul>' : '') + '</div>';
+    });
+    return out;
+  }
+  function quizBody(m) {
+    return (m.questions || []).map(function (q, i) {
+      var opts = (q.o || []).map(function (o, j) {
+        return '<li' + (j === q.a ? ' class="is-ok"' : '') + '>' + e(o) + '</li>';
+      }).join('');
+      var ex = pick(q.ex, q.ea);
+      return '<details class="q"><summary>' +
+        '<span class="q__n">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<span class="q__q">' + e(q.q) + '</span>' +
+        '<span class="q__more" aria-hidden="true"></span>' +
+        '</summary><div class="q__b">' +
+        '<ul class="q__o">' + opts + '</ul>' +
+        (ex ? '<p class="q__ex">' + e(ex) + '</p>' : '') +
+        (q.src ? '<p class="q__src">' + e(q.src) + '</p>' : '') +
+        '</div></details>';
+    }).join('');
+  }
+  function revRows(s, rev) {
+    var out = '';
+    function group(label, items, body) {
+      if (!items.length) return;
+      out += '<div class="revgrp"><span class="revgrp__label">' + e(label) + '</span>';
+      items.forEach(function (m, i) {
+        out += '<details class="revrow"><summary>' +
+          '<span class="revrow__n">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<span class="revrow__title">' + e(revTitle(m)) + '</span>' +
+          '<span class="revrow__more" aria-hidden="true"></span>' +
+          '</summary><div class="revrow__body">' + body(m) + '</div></details>';
+      });
+      out += '</div>';
+    }
+    group(pick('Mind maps', 'خرائط ذهنية'), rev.maps, function (m) {
+      return '<ul class="mm">' + mmTree(m.tree) + '</ul>';
+    });
+    group(pick('Summaries', 'ملخصات'), rev.sums, sumBody);
+    group(pick('Quizzes', 'اختبارات'), rev.quizzes, quizBody);
+    return out;
+  }
+
   function subjectPage(id, tab) {
     var s = null;
     (C.subjects || []).forEach(function (x) { if (x.id === id) s = x; });
     if (!s) return '<div class="wrap page"><p class="empty">' + e(t('notFound')) + '</p></div>';
     var avail = GROUPS.filter(function (g) { return (s[g.key] || []).length; });
     if (!avail.length) avail = [GROUPS[0]];
+    var rev = revFor(s.id), revN = rev.maps.length + rev.sums.length + rev.quizzes.length;
     var active = null;
     avail.forEach(function (g) { if (g.key === tab) active = g; });
+    if (tab === 'revision' && revN) active = { key: 'revision' };
     if (!active) active = avail[0];
     var tabs = avail.map(function (g) {
       var n = 0;
@@ -380,6 +457,8 @@
       return '<a class="tab" role="tab" aria-selected="' + (g.key === active.key) + '" href="#/s/' + e(s.id) + '/' + g.key + '">' +
         e(L === 'ar' ? g.ar : g.en) + '<span class="tab__n">' + n + '</span></a>';
     }).join('');
+    if (revN) tabs += '<a class="tab" role="tab" aria-selected="' + (active.key === 'revision') + '" href="#/s/' + e(s.id) + '/revision">' +
+      e(L === 'ar' ? 'المراجعة' : 'Revision') + '<span class="tab__n">' + revN + '</span></a>';
     var doctors = (s.doctors || []).map(function (d) {
       return '<span class="chip">' + e(L === 'ar' ? d.title + ' ' + d.name : ((d.te || '') + ' ' + (d.ne || '')).trim()) + '</span>';
     }).join('');
@@ -391,7 +470,8 @@
       (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</div>' +
       '<div class="subject__meta"><span>' + filesLabel(total) + '</span></div></header>' +
       '<div class="tabs" role="tablist">' + tabs + '</div>' +
-      '<div class="rows">' + (rowsFor(s, active.key) || '<p class="empty">' + e(t('subjEmpty')) + '</p>') + '</div>' +
+      '<div class="rows' + (active.key === 'revision' ? ' rows--rev' : '') + '">' +
+      ((active.key === 'revision' ? revRows(s, rev) : rowsFor(s, active.key)) || '<p class="empty">' + e(t('subjEmpty')) + '</p>') + '</div>' +
       '</div>' +
       (s.id === 'histology' ? '<p class="aside-link"><a href="#/histo">Practical histology exam</a></p>' : '') +
       (s.id === 'biology' ? '<p class="aside-link"><a href="#/bio">Biology drawings exam</a></p>' : '') +
@@ -1459,7 +1539,7 @@
           if (!row || !row.txt) return;
           ix.push({
             sub: m.subject || '', group: 3, kind: kind, txt: row.txt, meta: subjName(m.subject),
-            href: '#/revision', ext: false,
+            href: '#/s/' + encodeURIComponent(String(m.subject || '')) + '/revision', ext: false,
             hay: anorm([row.txt, row.alt, subjName(m.subject)].join(' '))
           });
         });
@@ -1751,9 +1831,6 @@
   }
 
   /* ---- routes ----------------------------------------------------------- */
-  function pending(what) {
-    return '<div class="wrap"><p class="pending">' + e(what) + '</p></div>';
-  }
   function parse() {
     var raw = (location.hash || '#/').slice(2);
     var q = raw.indexOf('?'); if (q > -1) raw = raw.slice(0, q);
@@ -1774,7 +1851,6 @@
       else if (r === 's') body = subjectPage(h[1], h[2]);
       else if (r === 'about') body = aboutPage();
       else if (r === 'calendar') body = calendarPage(h[1]);
-      else if (r === 'revision') body = pending('Revision page is being rebuilt.');
       else if (r === 'timer') body = timerPage();
       else if (r === 'histo') body = h[1] ? histoRun(decodeURIComponent(h[1]), h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : histoSetup();
       else if (r === 'bio') body = h[1] ? bioRun(h[1] === 'full' ? 'full' : 'name', h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : bioSetup();
