@@ -787,3 +787,78 @@ html[dir="ltr"] .arrow{transform:none}
   body #rmOv{align-items:center}
   #rmOv #rmSheet{border-bottom:1px solid var(--rule);max-height:76vh}
 }
+
+/* ---- room: the radio picker -------------------------------------------- */
+#rmOv .rm-st-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:7px;border-bottom:1px solid var(--rule-soft)}
+#rmOv .rm-st-lab{font:400 9.5px/1.8 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+#rmOv .rm-st-now{font:400 11.5px/1.6 var(--body);color:var(--muted);text-align:end;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rmOv .rm-st-list{display:flex;flex-direction:column}
+#rmOv .rm-st{display:flex;align-items:center;gap:10px;min-height:38px;padding:0;border:0;border-bottom:1px solid var(--rule-soft);background:none;color:var(--ink);font:400 13px/1.5 var(--body);text-align:start;cursor:pointer}
+#rmOv .rm-st:last-child{border-bottom:0}
+#rmOv .rm-st::before{content:"";width:5px;height:5px;border:1px solid var(--muted);border-radius:50%;flex:none}
+#rmOv .rm-st.on::before{background:var(--ink);border-color:var(--ink)}
+#rmOv .rm-st.on{font-weight:600}
+#rmOv .rm-photo{margin-top:4px}
+#rmOv .rm-photo .rm-b{width:100%}
+#rmOv .rm-pod{margin-top:10px;border-top:1px solid var(--rule-soft);padding-top:9px}
+#rmOv .rm-pod[hidden]{display:none}
+#rmOv .rm-pod__now{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#rmOv .rm-pod__now bdi{flex:1 1 auto;min-width:0;display:block;font:400 12.5px/1.5 var(--body);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rmOv .rm-pod__now span{font:400 11px/1.6 var(--mono);color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+#rmOv .rm-pod__ctl{display:flex;align-items:center;gap:10px;margin-top:6px}
+#rmOv .rm-pod__ctl .rm-b{min-height:34px;padding:0 14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+#rmOv .rm-pod__ctl .rm-hint{margin:0}
+#rmOv .rm-eps{max-height:175px;overflow-y:auto;margin-top:6px;border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);overscroll-behavior:contain}
+#rmOv .rm-eps[hidden]{display:none}
+#rmOv .rm-ep{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:34px;padding:0;border:0;border-bottom:1px solid var(--rule-soft);background:none;color:var(--ink);text-align:start;cursor:pointer}
+#rmOv .rm-ep:last-child{border-bottom:0}
+#rmOv .rm-ep__n{font:400 10.5px/1 var(--mono);color:var(--muted);text-align:end}
+#rmOv .rm-ep__t{font:400 12.5px/1.35 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+#rmOv .rm-ep__d{font:400 10.5px/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+#rmOv .rm-ep.on .rm-ep__n,#rmOv .rm-ep.on .rm-ep__d{color:var(--ink)}
+#rmOv .rm-ep.on .rm-ep__t{font-weight:600}
+#rmOv .rm-file{margin-top:8px}
+#rmOv .rm-file .rm-b{width:100%}
+#rmOv #rmFileSt{margin-top:6px}
+
+/* ---- the cassette: timer face ------------------------------------------ */
+.cas{position:relative;width:100%;max-width:600px;margin:24px 0 2px}
+.cas__art{display:block;width:100%;height:auto;overflow:visible}
+.cas__art rect,.cas__art circle,.cas__art line,.cas__art path{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.cas__label{stroke:var(--rule)!important;stroke-dasharray:1 3}
+.cas__win{fill:var(--paper)!important;stroke:var(--rule)!important}
+.cas__reel{transform-box:fill-box;transform-origin:center;animation:casspin 7s linear infinite;animation-play-state:paused}
+.cas[data-run="1"] .cas__reel{animation-play-state:running}
+@keyframes casspin{to{transform:rotate(360deg)}}
+.cas__pin{fill:var(--ink)!important;stroke:none!important}
+.cas__screw{stroke:var(--rule)!important}
+.cas__side{font:400 9px var(--body);letter-spacing:.18em;fill:var(--muted);stroke:none!important}
+.cas[data-side="A"] .cas__side--a,.cas[data-side="B"] .cas__side--b{fill:var(--ink);font-weight:600}
+.cas__time{position:absolute;left:50%;top:33.3%;transform:translate(-50%,-50%);font:400 clamp(24px,2.8vw,40px)/1 var(--body);font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--ink)}
+.tm__ctrls{display:flex;align-items:center;gap:10px;margin-top:26px}
+.tm__btn{background:none;border:1px solid var(--rule);height:46px;padding:0 24px;font:600 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.tm__btn:hover{border-color:var(--ink)}
+.tm__btn[data-on="0"]{color:var(--muted);border-color:var(--rule-soft)}
+@media (max-width:760px){
+  .cas{margin:20px 0 2px}
+  .tm__ctrls{gap:8px;margin-top:22px}
+  .tm__btn{height:44px;padding:0 14px;flex:1;font-size:10.5px;letter-spacing:.1em}
+}
+
+/* ---- paper and clip: the upcoming-exam card ---------------------------- */
+.paper{position:relative;border:1px solid var(--rule);padding:26px 28px 22px;margin:0 0 34px;max-width:720px;
+  background-color:var(--paper);
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 1px);
+  background-size:14px 14px;background-position:3px 5px}
+.paper__clip{position:absolute;top:-13px;right:22px;width:19px;height:auto;transform:rotate(8deg);overflow:visible}
+.paper__clip path{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.paper__no{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.paper__name{font-family:var(--display);font-size:26px;line-height:1.25;letter-spacing:-.01em;margin:10px 0 14px}
+.paper__meta{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+.paper__when{color:var(--ink)}
+@media (max-width:760px){
+  .paper{padding:22px 18px 18px;max-width:none}
+  .paper__clip{right:14px;width:18px}
+  .paper__name{font-size:21px;margin:8px 0 12px}
+  .paper__meta{font-size:10.5px;gap:10px}
+}

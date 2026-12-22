@@ -431,10 +431,13 @@
     if (next) {
       var d = daysFrom(next.date);
       var when = d === 0 ? 'Today' : (d === 1 ? 'Tomorrow' : 'In ' + d + ' days');
-      notice = '<div class="exnotice"><span class="exnotice__label">Next exam</span>' +
-        '<span class="exnotice__main"><b>' + e(L === 'ar' ? next.title : (next.title_en || next.title)) + '</b>' +
-        '<span class="exnotice__meta">' + e(weekdayOf(next.date) + ' ' + dayNum(next.date) + ' ' + monthOf(next.date)) + (next.time ? ' · ' + e(next.time) : '') + '</span></span>' +
-        '<span class="exnotice__when">' + e(when) + '</span></div>';
+      notice = '<div class="paper">' +
+        '<svg class="paper__clip" viewBox="0 0 34 62" aria-hidden="true"><path d="M13 5v39a9 9 0 0 0 18 0V13a5.5 5.5 0 0 0-11 0v34"/></svg>' +
+        '<span class="paper__no">Next exam · ' + e(next.time || 'date to confirm') + '</span>' +
+        '<p class="paper__name">' + e(L === 'ar' ? next.title : (next.title_en || next.title)) + '</p>' +
+        '<p class="paper__meta"><span>' + e(weekdayOf(next.date) + ' ' + dayNum(next.date) + ' ' + monthOf(next.date)) + '</span>' +
+        '<span class="paper__when">' + e(when) + '</span></p>' +
+        '</div>';
     }
     var filters = ['all', 'theory', 'practical'].map(function (k) {
       var label = k === 'all' ? 'All' : (k === 'theory' ? 'Theory' : 'Practical');
@@ -500,6 +503,38 @@
     { ms: 120 * 60000, brk: 5, name: 'Call it a day', when: 'at 2 hours' }
   ];
 
+  /* the cassette: the timer's face. Two reels that turn while it counts, the
+     clock inside the middle window, SIDE A for study and SIDE B for the break. */
+  function cassette() {
+    function reel(cx) {
+      var teeth = '';
+      for (var i = 0; i < 6; i++) {
+        var a = i * Math.PI / 3;
+        teeth += '<line x1="' + (cx + Math.cos(a) * 6).toFixed(1) + '" y1="' + (90 + Math.sin(a) * 6).toFixed(1) +
+          '" x2="' + (cx + Math.cos(a) * 13).toFixed(1) + '" y2="' + (90 + Math.sin(a) * 13).toFixed(1) + '"/>';
+      }
+      return '<g class="cas__reel">' +
+        '<circle cx="' + cx + '" cy="90" r="34"/>' +
+        '<circle cx="' + cx + '" cy="90" r="13"/>' +
+        '<circle cx="' + cx + '" cy="90" r="2.4" class="cas__pin"/>' + teeth + '</g>';
+    }
+    return '<div class="cas" id="tm-cas" data-run="0" data-side="A">' +
+      '<svg class="cas__art" viewBox="0 0 460 270" role="img" aria-label="Cassette">' +
+      '<rect x="2.5" y="2.5" width="455" height="265" rx="6"/>' +
+      '<rect x="26" y="20" width="408" height="140" rx="2" class="cas__label"/>' +
+      '<rect x="170" y="52" width="120" height="76" rx="2" class="cas__win"/>' +
+      reel(128) + reel(332) +
+      '<path d="M140 208 L320 208 L344 246 L116 246 Z" class="cas__head"/>' +
+      '<circle cx="170" cy="227" r="8" class="cas__hole"/><circle cx="290" cy="227" r="8" class="cas__hole"/>' +
+      '<circle cx="40" cy="40" r="3.2" class="cas__screw"/><circle cx="420" cy="40" r="3.2" class="cas__screw"/>' +
+      '<circle cx="40" cy="232" r="3.2" class="cas__screw"/><circle cx="420" cy="232" r="3.2" class="cas__screw"/>' +
+      '<text class="cas__side cas__side--a" x="70" y="190" text-anchor="middle">SIDE A</text>' +
+      '<text class="cas__side cas__side--b" x="390" y="190" text-anchor="middle">SIDE B</text>' +
+      '</svg>' +
+      '<span class="cas__time" id="tm-time" aria-live="off">25:00</span>' +
+      '</div>';
+  }
+
   function timerPage() {
     var mils = TM_MILS.map(function (m, k) {
       return '<li class="tml">' +
@@ -517,11 +552,12 @@
       '<section class="tm" aria-label="Study timer">' +
       '<div class="tm__top"><span class="label" id="tm-state">Ready</span>' +
       '<span class="tm__meta">Sessions today <b id="tm-sess">0</b><span class="tm__dot">·</span>Streak <b id="tm-streak">0</b> <span id="tm-days">days</span></span></div>' +
-      '<div class="tm__time" id="tm-time" aria-live="off">25:00</div>' +
+      cassette() +
       '<div class="tm__presets">' + presets +
       '<span class="tm__custom"><label for="tm-custom">Custom</label><input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="45"><span class="tm__unit">min</span><button type="button" class="tm__set" id="tm-set">Set</button></span></div>' +
-      '<div class="tm__ctrls"><button type="button" class="tm__go" id="tm-go">Start</button>' +
-      '<button type="button" class="tm__rs" id="tm-rs">Reset</button></div>' +
+      '<div class="tm__ctrls"><button type="button" class="tm__btn" id="tm-go">Start</button>' +
+      '<button type="button" class="tm__btn" id="tm-pause">Pause</button>' +
+      '<button type="button" class="tm__btn" id="tm-rs">Reset</button></div>' +
       '<div class="tm__foot"><button type="button" class="tm__nf" id="tm-nf" data-state="off">Remind me when a block ends</button>' +
       '<button type="button" class="tm__room" id="tm-room" data-state="idle" aria-pressed="false"><i class="tm__roomdot" aria-hidden="true"></i>Study room</button></div>' +
       '</section>' +
@@ -816,8 +852,14 @@
       var stt = el('tm-state');
       stt.textContent = run.phase === 'focus' ? 'Focus' : (run.phase === 'break' ? 'Break' : 'Ready');
       stt.setAttribute('data-phase', run.phase);
-      var go = el('tm-go');
-      go.textContent = run.phase === 'idle' ? 'Start' : (run.endAt ? 'Pause' : 'Resume');
+      var go = el('tm-go'), pa = el('tm-pause'), cas = el('tm-cas');
+      var running = !!run.endAt;
+      if (go) go.setAttribute('data-on', running ? '0' : '1');
+      if (pa) pa.setAttribute('data-on', running ? '1' : '0');
+      if (cas) {
+        cas.setAttribute('data-run', running ? '1' : '0');
+        cas.setAttribute('data-side', run.phase === 'break' ? 'B' : 'A');
+      }
       var s = settings().min;
       app.querySelectorAll('.tm__preset').forEach(function (b) {
         b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-m')) === s));
@@ -863,9 +905,10 @@
       if (!go) return;
       go.addEventListener('click', function () {
         if (run.phase === 'idle') start();
-        else if (run.endAt) pause();
-        else resume();
+        else if (!run.endAt) resume();
       });
+      var pa = el('tm-pause');
+      if (pa) pa.addEventListener('click', function () { if (run.endAt) pause(); });
       rs.addEventListener('click', reset);
       set.addEventListener('click', function () {
         var v = Number(cu.value);

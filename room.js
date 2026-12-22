@@ -154,7 +154,7 @@ function busJoin(cb){
    c.on('error',function(){})});
   setTimeout(function(){if(!done){done=true;cb('timeout')}},13000)}).catch(function(){cb('crypto')})})}
 function hello(){pub({t:'here',from:me,main:isMain?1:0,mic:micId(),mo:mStream?1:0})}
-function stateMsg(){return{t:'st',timer:TM?TM.snapshot():null,song:SP?SP.now():null,reqs:reqs,type:rtype,cfg:rtype==='private'?cfg:null,from:me}}
+function stateMsg(){return{t:'st',timer:TM?TM.snapshot():null,song:SP?SP.now():null,radio:radioOn?1:0,rid:radioId,rtit:radioTitle,pod:(radioOn&&radioId==='kfs'&&POD.a)?podNow():null,type:rtype,cfg:rtype==='private'?cfg:null,from:me}}
 function pushState(){if(!isMain||!mqUp)return;var now=Date.now();if(now-lastSend<350)return;lastSend=now;pub(stateMsg(),true)}
 
 function tKey(t){if(!t||!t.run)return'';var r=t.run;return [r.phase,r.endAt,r.dur,r.endAt?0:r.remain,t.min].join('|')}
@@ -172,7 +172,8 @@ function applyState(m){
   if(ky&&ky!==applyState._y){applyState._y=ky;SP.ytApply({id:y.id,title:y.title,pos:y.pos,playing:y.playing,at:Date.now()})}}
  if(m.type&&m.type!==rtype){rtype=m.type;if(rtype==='public')cfg={songs:1,reqs:1,chat:1,mic:1,rec:1,img:1};applyCfg()}
  if(m.type==='private'&&m.cfg){cfg=m.cfg;applyCfg()}
- if(m.reqs)renderReqs(m.reqs)}
+ if(m.radio!=null&&(!!m.radio!==radioOn||(m.rid&&m.rid!==radioId)))radioSet(!!m.radio,m.rid,m.rtit,true);
+ if(m.pod&&m.rid==='kfs')podApply(m.pod)}
 
 function renderReqs(list){
  reqs=list||reqs;dot();var w=$('rmReqs');if(!w)return;w.innerHTML='';
@@ -366,6 +367,8 @@ function onData(c,m){
  if(m.t==='fx'){onFx(m);return}
  if(m.t==='song'){if(!cfgOn('songs'))return;if(m.from!==me&&SP){if(m.act&&m.act.a==='clip')tryClip(m.act.id);else if(SP.remote)SP.remote(m.act)}
   if(isMain)pub(stateMsg(),true);return}
+ if(m.t==='radio'){if(m.from!==me)radioSet(!!m.on,m.sid,m.title,true);return}
+ if(m.t==='pod'){if(m.from!==me)podApply(m);return}
  if(m.t==='chat'){if(!cfgOn('chat'))return;
   if(m.x&&m.from!==me){
    if(m.clip){if(chatSeen[m.clip])return;chatSeen[m.clip]=1}
@@ -391,8 +394,8 @@ function watchdog(){busWatch()}
 function view(){
  var idle=$('rmIdle'),live=$('rmLive');if(!idle||!live)return;
  idle.hidden=joined;live.hidden=!joined;
- if(joined){$('rmCode').textContent=String(code||'').replace(/[^A-Z0-9]/g,'');$('rmReq').hidden=isMain;
-  status(isMain?T('انت الأساسي · الكود ده لصاحبك','You are the main phone · share the code'):T('متصل','Connected'),isMain?'ok':'');renderReqs(reqs);applyCfg();accCheck();keepAwake()}
+ if(joined){$('rmCode').textContent=String(code||'').replace(/[^A-Z0-9]/g,'');
+  status(isMain?T('انت الأساسي · الكود ده لصاحبك','You are the main phone · share the code'):T('متصل','Connected'),isMain?'ok':'');applyCfg();radioPaint();keepAwake()}
  else dropAwake();
  srvRow();notifyUI();dot()}
 
@@ -452,7 +455,7 @@ function leave(){
  try{if(peer)peer.destroy()}catch(e){}
  peer=null;conns=[];joined=false;isMain=false;code='';reqs=[];busy=false;link='off';dot();
  try{localStorage.removeItem(KEY)}catch(e){}
- chatClear();msg('');view()}
+ radioSet(false,null,true);radioId='';chatClear();msg('');view()}
 
 /* ---------- voice (optional, off by default) ---------- */
 function vtxt(t){var e=$('rmVoiceSt');if(e)e.textContent=t||''}
@@ -618,6 +621,180 @@ function micResume(){
  if(mStream&&mStream.getAudioTracks().some(function(t){return t.readyState==='live'})){stopCalls();setTimeout(callAll,400)}
  else{stopMic();vtxt(T('المايك اتقفل. دوس تفتحه تاني.','The mic was closed. Tap to turn it on again.'))}}
 
+/* ---- radio: one source per room, everyone hears the same one ------------
+   Two kinds of source: a station (a stream URL, verified to play before it is
+   listed) and an audio file sent from someone's device, which travels to the
+   room in chunks the way a song did. Only stations the owner approved are
+   listed here. */
+/* the series the owner asked for: episodes published on the show's own podcast
+   feed, streamed from the publisher's files. Nothing is copied into the site. */
+var KFS=[
+ {t:"راضيو كفر الشيخ الحبيبة - الحلقة الأولي",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45639724/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F6bc22b80-17fe-778e-8ed8-38728cacb426.mp3',d:480},
+ {t:"راضيو كفر الشيخ الحبيبة - الحلقة الثالثة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45640415/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F1e01fec4-6ee8-94a9-cde6-e311b4d56c25.mp3',d:1250},
+ {t:"راضيو كفر الشيخ الحبيبة - الحلقة الرابعة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45640558/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F3dd841b5-c7c3-7959-6d39-34e6485aa789.mp3',d:1120},
+ {t:"راضيو كفر الشيخ الحبيبة- الحلقة الخامسة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45640675/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2Fa3ba4a6d-2beb-36d0-7145-aa58f2692871.mp3',d:805},
+ {t:"راضيو كفر الشيخ الحبيبة - الحلقة السادسة (حلقة خاصة)",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45640830/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2Ffa011037-f95d-c773-fddc-530d90b56525.mp3',d:963},
+ {t:"راضيو كفر الشيخ الحبيبة - حلقة العيد",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45641054/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F91034a2e-618f-11ed-5b5b-0161641916a5.mp3',d:1911},
+ {t:"راضيو كفر الشيخ الحبيبة - حلقة شمّ النسيم",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45641366/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2Fb88fedeb-da38-38dc-edbe-61bcece6dc38.mp3',d:1435},
+ {t:"راضيو كفر الشيخ الحبيبة -- اللحمة في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45641787/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2Fe788c864-36ca-bfff-bfc7-b22d784a3455.mp3',d:1588},
+ {t:"راضيو كفر الشيخ الحبيبة - الصيام في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45642025/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F50c965c7-0e3e-0ce1-b6fd-edbcc5db661d.mp3',d:1980},
+ {t:"راضيو كفر الشيخ الحبيبة - حلقة التكنولوجيا في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45642845/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2F7c8c79c0-4bc6-4d4b-4b7f-0841a6b2b205.mp3',d:1455},
+ {t:"راضيو كفر الشيخ الحبيبة - حلقة التجاوزات في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45643031/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-3%2Fae6ad6f3-b962-bbe5-7df8-170c6cffa060.mp3',d:1439},
+ {t:"راضيو كفر الشيخ الحبيبة - حلقة عبكويم",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39909263/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F0fcef3d2-2acb-3aa3-c486-698b947a7534.mp3',d:1908},
+ {t:"راضيو كفر الشيخ الحبيبة - الثامنة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39910118/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2Fd2d3554f-ce83-defe-b25d-0acba2dddf18.mp3',d:1730},
+ {t:"راضيو كفر الشيخ الحبيبة - التاسعة",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39910394/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F74f0c300-0b5a-b840-7dad-446cdcb9123d.mp3',d:1219},
+ {t:"كفر الشيخ الحبيبة - خطوط حمراء",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39910562/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F216960327-44100-2-a2806099df84b.m4a',d:1433},
+ {t:"كفر الشيخ الحبيبة - حلقة شمّ النسيم",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39910838/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F216961615-44100-2-e78c717dcf1f9.m4a',d:1435},
+ {t:"كفر الشيخ الحبيبة - التفاهم في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39911101/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F216962851-44100-2-d586de894efb7.m4a',d:1741},
+ {t:"كفر الشيخ الحبيبة - الصبر في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39911436/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F216964244-44100-2-95b0a1bf1d77e.m4a',d:1294},
+ {t:"كفر الشيخ الحبيبة - علي فين",u:'https://anchor.fm/s/6a91e0f0/podcast/play/39911863/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-6%2F216965596-44100-2-17da3cdca1d0d.m4a',d:2653},
+ {t:"كفر الشيخ الحبيبة - الثانية",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557079/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240254991-44100-2-ea5b9556622ab.m4a',d:786},
+ {t:"كفر الشيخ الحبيبة - التكنولوچيا في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557194/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240255540-44100-2-042a050891127.m4a',d:1455},
+ {t:"كفر الشيخ الحبيبة - السعودية في الحب",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557359/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240255796-44100-2-c2769b762ff5f.m4a',d:3087},
+ {t:"كفر الشيخ الحبيبة - على مين",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557470/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240256179-44100-2-d7c40c7247cb.m4a',d:3221},
+ {t:"راديو كفر الشيخ الحبيبة - المستقبل في الحب الحلقة المرسحية",u:'https://anchor.fm/s/6a91e0f0/podcast/play/45557896/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-1%2F240256991-44100-2-37199ab18e4f8.m4a',d:5693}
+];
+var STATIONS=[
+ {id:'quran',name:'Quran Radio',ar:'إذاعة القرآن الكريم',url:'https://stream.radiojar.com/8s5u5tpdtwzuv'},
+ {id:'kfs',name:'Radio Kafr El-Sheikh',ar:'كفر الشيخ الحبيبة',list:KFS}
+];
+function stName(st){return T(st.ar||st.name,st.name)}
+var radioA=null,clipA=null,radioOn=false,radioId='',radioTitle='';
+function stationOf(id){for(var i=0;i<STATIONS.length;i++)if(STATIONS[i].id===id)return STATIONS[i];return null}
+function radioPaint(){
+ var w=$('rmStations');
+ if(w&&!w._built){
+  w._built=1;w.innerHTML='';
+  STATIONS.forEach(function(st){
+   var b=document.createElement('button');b.type='button';b.className='rm-st';b.setAttribute('data-id',st.id);b.textContent=stName(st);
+   b.setAttribute('dir','auto');
+   b.onclick=function(){radioSet(!(radioOn&&radioId===st.id),st.id,stName(st))};
+   w.appendChild(b)})}
+ if(w)[].forEach.call(w.querySelectorAll('.rm-st'),function(b){
+  var on=!!(radioOn&&b.getAttribute('data-id')===radioId);
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+ var now=$('rmRadioSt');
+ if(now){now.textContent=radioOn?((radioTitle||'')+' · '+T('شغال','playing')):T('مقفول','off');now.setAttribute('dir','auto')}
+ podPaint();
+}
+function radioStop(){
+ radioOn=false;
+ try{if(radioA){radioA.pause();radioA.removeAttribute('src');radioA.load()}}catch(e){}
+ try{if(clipA){clipA.pause()}}catch(e){}
+ try{if(POD.a){POD.a.pause()}}catch(e){}
+}
+function radioStream(url){
+ radioStop();radioOn=true;
+ try{
+  if(!radioA){radioA=mkRadioAudio();radioA.preload='none'}
+  if(radioA.getAttribute('data-u')!==url){radioA.setAttribute('data-u',url);radioA.src=url}
+  var p=radioA.play();if(p&&p.catch)p.catch(function(){});
+ }catch(e){}
+}
+function mkRadioAudio(){
+ var a=document.createElement('audio');a.hidden=true;a.setAttribute('playsinline','');a.preload='none';document.body.appendChild(a);return a}
+function radioClip(id){
+ var c=clips[id];
+ if(!c||!c.blob)return false;
+ radioStop();radioOn=true;
+ try{
+  if(!clipA)clipA=mkRadioAudio();
+  clipA.src=URL.createObjectURL(c.blob);
+  var p=clipA.play();if(p&&p.catch)p.catch(function(){});
+ }catch(e){return false}
+ return true;
+}
+function radioTryClip(id,n){
+ if(radioClip(id)){radioPaint();return}
+ if((n||0)<10)setTimeout(function(){radioTryClip(id,(n||0)+1)},700);
+}
+function radioSet(on,id,title,silent){
+ if(id!=null){radioId=id||'';radioTitle=title||''}
+ if(!on||!radioId){
+  radioStop();radioPaint();
+  if(!silent&&joined){try{broadcast({t:'radio',on:0})}catch(e){}}
+  return}
+ var st=stationOf(radioId);
+ if(st&&st.list){radioOn=true;radioId=st.id;radioTitle=stName(st);
+  if(silent){radioPaint();return}
+  podPlay(POD.i>=0?POD.i:0,0,true);radioPaint();return}
+ if(st){radioTitle=radioTitle||st.name;radioStream(st.url)}
+ else if(radioId.indexOf('file:')===0){radioTryClip(radioId.slice(5),0)}
+ else{radioStop()}
+ radioPaint();
+ if(!silent&&joined){
+  try{broadcast({t:'radio',on:radioOn?1:0,sid:radioId,title:radioTitle,clip:(radioId.indexOf('file:')===0?radioId.slice(5):'')})}catch(e){}}
+}
+function radioFile(file){
+ if(!joined||!file)return;
+ var st=$('rmFileSt');
+ if(st)st.textContent=T('ببعت الملف للغرفة…','Sending the file to the room…');
+ sendBlob(file,file.name,'track',function(id){
+  clips[id]={blob:file};
+  if(st)st.textContent=file.name;
+  radioSet(true,'file:'+id,file.name);
+ });
+}
+
+
+/* ---- the series station: one episode and one position for the whole room ---
+   Streams the publisher's own mp3/m4a files; no copy lives in this repo. The
+   episode and position travel the same way the shared clock does, so everyone
+   in the room hears the same minute of the same episode. */
+var POD={a:null,i:-1,at:0,seek:null};
+function podFmt(s){s=Math.max(0,Math.round(s||0));var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x}
+function podTitle(){var st=stationOf('kfs');return st&&st.list&&st.list[POD.i]?st.list[POD.i].t:''}
+function podEl(){
+ if(POD.a)return POD.a;
+ var a=mkRadioAudio();a.preload='metadata';
+ a.addEventListener('loadedmetadata',function(){if(POD.seek!=null){try{a.currentTime=POD.seek}catch(e){}POD.seek=null}podPaint()});
+ a.addEventListener('timeupdate',podPaint);
+ a.addEventListener('ended',function(){if(joined)podPlay(POD.i+1,0,true)});
+ POD.a=a;return a}
+function podLoad(i){
+ var st=stationOf('kfs');if(!st||!st.list||!st.list[i])return false;
+ var a=podEl();if(POD.i!==i){POD.i=i;POD.seek=null;a.src=st.list[i].u}return true}
+function podBlocked(){
+ var h=$('rmPodHint');if(h)h.textContent=T('اضغط تشغيل عشان تسمع','Tap play to listen')}
+function podPlay(i,pos,playing,silent){
+ if(!podLoad(i))return;var a=podEl();
+ if(pos!=null){if(a.readyState>=1){if(Math.abs(a.currentTime-pos)>1.2){try{a.currentTime=pos}catch(e){}}}else POD.seek=pos}
+ POD.at=Date.now();radioOn=true;radioId='kfs';radioTitle=podTitle();
+ if(playing){var p=a.play();if(p&&p.catch)p.catch(podBlocked)}else{try{a.pause()}catch(e){}}
+ radioPaint();
+ if(!silent&&joined){try{broadcast({t:'pod',i:POD.i,pos:pos||0,playing:playing?1:0,at:Date.now()})}catch(e){}}
+}
+function podNow(){var a=POD.a;return{i:POD.i,pos:a?a.currentTime:0,playing:a&&!a.paused?1:0,at:Date.now()}}
+function podApply(m){
+ if(!m)return;var st=stationOf('kfs');if(!st||!st.list||!st.list[m.i|0])return;
+ var drift=Math.max(0,Math.min(900,(Date.now()-(m.at||Date.now()))/1000));
+ var target=(m.pos||0)+(m.playing?drift:0),a=POD.a,playing=!!m.playing;
+ if(POD.i!==(m.i|0)){podPlay(m.i|0,target,playing,true);return}
+ if(!a){podPlay(m.i|0,target,playing,true);return}
+ if(playing&&Math.abs(a.currentTime-target)>3){try{a.currentTime=target}catch(e){}}
+ if(playing&&a.paused){podPlay(m.i|0,target,1,true);return}
+ if(!playing&&!a.paused){podPlay(m.i|0,target,0,true);return}
+ podPaint();
+}
+function podPaint(){
+ var box=$('rmPod'),list=$('rmEps'),on=radioId==='kfs';
+ if(box)box.hidden=!on;if(list)list.hidden=!on;
+ if(!on)return;
+ var st=stationOf('kfs');if(!st)return;
+ if(list&&!list._built){
+  list._built=1;list.innerHTML='';
+  st.list.forEach(function(e,i){
+   var b=document.createElement('button');b.type='button';b.className='rm-ep';b.setAttribute('data-i',i);
+   b.innerHTML='<span class="rm-ep__n">'+(i+1)+'</span><bdi class="rm-ep__t" dir="auto">'+esc(e.t)+'</bdi><span class="rm-ep__d">'+podFmt(e.d)+'</span>';
+   b.onclick=function(){podPlay(i,0,true)};
+   list.appendChild(b)})}
+ if(list)[].forEach.call(list.querySelectorAll('.rm-ep'),function(b){b.classList.toggle('on',(+b.getAttribute('data-i'))===POD.i)});
+ var a=POD.a;
+ if($('rmPodT'))$('rmPodT').textContent=podTitle();
+ if($('rmPodC'))$('rmPodC').textContent=(a&&a.currentTime?podFmt(a.currentTime)+' / ':'')+podFmt(st.list[POD.i]?st.list[POD.i].d:0);
+ if($('rmPodB'))$('rmPodB').textContent=(a&&!a.paused)?T('إيقاف مؤقت','Pause'):T('شغّل','Play');
+}
+
 function style(){
  if($('rmStyle'))return;var s=document.createElement('style');s.id='rmStyle';s.textContent=
  '#rmOv{position:fixed;inset:0;z-index:8100;display:flex;align-items:flex-end;justify-content:center}#rmOv[hidden]{display:none}'+
@@ -662,30 +839,25 @@ function build(){
  if(ov)return;style();
  ov=document.createElement('div');ov.id='rmOv';ov.hidden=true;
  ov.innerHTML='<div id="rmScrim"></div><div id="rmSheet"><div id="rmHead"><b>'+T('الغرفة','Room')+'</b><button type="button" id="rmX" aria-label="'+T('اقفل','Close')+'">&times;</button></div><div id="rmBody">'+
- '<div id="rmIdle"><p class="rm-p">'+T('كل موبايلاتك على نفس المؤقت والأغنية. كله اختياري.','All your phones on one timer and song. Fully optional.')+'</p>'+
+ '<div id="rmIdle"><p class="rm-p">'+T('كل موبايلاتك على نفس المؤقت، ونفس الراديو، وشات واحد. كله اختياري.','All your phones on one clock, one radio, one chat. Fully optional.')+'</p>'+
  '<button type="button" id="rmNew" class="rm-b">'+T('اعمل غرفة','Create a room')+'</button>'+
  '<div class="rm-join"><input id="rmIn" maxlength="9" placeholder="'+T('كود الغرفة','Room code')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmJoin" class="rm-b alt">'+T('انضم','Join')+'</button></div></div>'+
  '<div id="rmLive" hidden><div class="rm-code"><span>'+T('الكود','Code')+'<br><b id="rmCode"></b></span><button type="button" id="rmCopy" class="rm-b alt">'+T('نسخ','Copy')+'</button></div>'+
- '<div id="rmType" class="rm-hint"></div><div id="rmSw" hidden><div class="rm-sw" id="rmSwRow"></div></div><div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p><div id="rmReqs"></div><div id="rmPick"></div>'+
- '<button type="button" id="rmReq" class="rm-b alt">'+T('اطلب أغنية','Request a song')+'</button>'+
- '<div class="rm-join" style="margin-top:2px"><input id="rmAcc" maxlength="9" placeholder="'+T('كود من صاحب الموقع','Code from the site owner')+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="rmAccBtn" class="rm-b alt">'+T('اتأكد','Check')+'</button></div><p id="rmAccSt" class="rm-hint"></p><p id="rmNet" class="rm-hint" style="display:none;color:#A33B2B;font-weight:800"></p>'+
- '<div id="rmVoice" style="display:flex;flex-direction:column;gap:6px"><button type="button" id="rmMic" class="rm-b alt"></button><button type="button" id="rmRec" class="rm-b alt">🎤 '+T('سجل رسالة','Record a message')+'</button><button type="button" id="rmImg" class="rm-b alt">🖼 '+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden><button type="button" id="rmHear" class="rm-b" hidden>🔊 '+T('اسمع التاني','Hear the other phone')+'</button><button type="button" id="rmMicOff" class="rm-mo" hidden>'+T('اقفل المايك خالص','Turn the mic off')+'</button><p id="rmVoiceSt" class="rm-hint"></p></div>'+
- '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div></div>'+
+ '<div id="rmType" class="rm-hint"></div><div id="rmSw" hidden><div class="rm-sw" id="rmSwRow"></div></div><div id="rmStat" class="rm-stat"></div><button type="button" id="rmSrv" class="rm-srv" hidden></button><button type="button" id="rmLink" class="rm-b alt">'+T('لينك الغرفة','Room link')+'</button><p class="rm-hint">'+T('تقدر تقفل الشاشة دي، الغرفة بتفضل شغالة وتكمل تستخدم الموقع عادي.','You can close this. The room keeps running and the page works as usual.')+'</p>'+
+  '<div id="rmRadio"><div class="rm-st-h"><span class="rm-st-lab">'+T('الراديو','Radio')+'</span><span class="rm-st-now" id="rmRadioSt"></span></div><div class="rm-st-list" id="rmStations"></div><div class="rm-pod" id="rmPod" hidden><div class="rm-pod__now"><bdi id="rmPodT" dir="auto"></bdi><span id="rmPodC"></span></div><div class="rm-pod__ctl"><button type="button" id="rmPodB" class="rm-b alt">Play</button><p class="rm-hint" id="rmPodHint"></p></div></div><div class="rm-eps" id="rmEps" hidden></div><div class="rm-file"><button type="button" id="rmFileBtn" class="rm-b alt">'+T('شغّل ملف من جهازك','Play a file from this device')+'</button><input id="rmFileIn" type="file" accept="audio/*" hidden><p class="rm-hint" id="rmFileSt"></p></div></div>'+
+  '<div id="rmChat"><p class="rm-hint">'+T('شات بين الموبايلين','Chat between the two phones')+'</p><div id="rmChatList"></div><div class="rm-chat-in"><input id="rmChatIn" type="text" dir="auto" maxlength="400" placeholder="'+T('اكتب رسالة','Type a message')+'" autocomplete="off" enterkeyhint="send"><button type="button" id="rmChatSend" class="rm-b">'+T('ابعت','Send')+'</button></div><div class="rm-photo"><button type="button" id="rmImg" class="rm-b alt">'+T('ابعت صورة','Send a photo')+'</button><input id="rmImgIn" type="file" accept="image/*" hidden></div></div>'+
   '<button type="button" id="rmNotif" class="rm-mo" hidden></button>'+
  '<button type="button" id="rmLeave" class="rm-b alt">'+T('خروج من الغرفة','Leave the room')+'</button></div>'+
  '<p id="rmMsg" class="rm-msg" hidden></p></div></div>';
  document.body.appendChild(ov);
  $('rmScrim').onclick=close;$('rmX').onclick=close;
  document.addEventListener('click',function(ev){var t2=ev.target;var h=t2&&t2.closest?t2.closest('#rmX,#rmScrim'):null;if(h){ev.preventDefault();close()}},true);
- $('rmMic').onclick=micTap;$('rmRec').onclick=recTap;
  $('rmImg').onclick=function(){var i=$('rmImgIn');if(i)i.click()};
- $('rmImgIn').addEventListener('change',function(){var i=this;if(i.files&&i.files[0])sendImg(i.files[0]);i.value=''});$('rmMicOff').onclick=function(){stopMic();vtxt('')};
- $('rmHear').onclick=function(){var b=this;b.hidden=true;try{Promise.all(remPool.map(function(x){return x.el.srcObject?x.el.play():Promise.resolve()})).then(function(){vtxt(T('الصوت شغال','Sound is on'))},function(){b.hidden=false})}catch(e){b.hidden=false}};
+ $('rmImgIn').addEventListener('change',function(){var i=this;if(i.files&&i.files[0])sendImg(i.files[0]);i.value=''});
  $('rmNew').onclick=function(){host('public')};$('rmJoin').onclick=join;$('rmLeave').onclick=leave;$('rmChatSend').onclick=chatSend;
- $('rmAcc').value=accGet();
- $('rmAcc').addEventListener('input',function(){var v=String(this.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');this.value=v;accSet(v);accOk=false;accUI()});
- $('rmAcc').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();accCheck(function(ok){vtxt(ok?T('الكود متأكد. تقدر تفتح المايك.','Code confirmed. You can turn the mic on.'):T('محتاج كود من صاحب الموقع.','You need a code from the site owner.'))})}});
- $('rmAccBtn').onclick=function(){accCheck(function(ok){vtxt(ok?T('الكود متأكد. تقدر تفتح المايك.','Code confirmed. You can turn the mic on.'):T('محتاج كود من صاحب الموقع.','You need a code from the site owner.'))})};
+ $('rmFileBtn').onclick=function(){var i=$('rmFileIn');if(i)i.click()};
+ $('rmFileIn').addEventListener('change',function(){var f=this.files&&this.files[0];if(f)radioFile(f);this.value=''});
+ if($('rmPodB'))$('rmPodB').addEventListener('click',function(){var a=POD.a;if(a&&!a.paused)podPlay(POD.i,a.currentTime,0,false);else podPlay(POD.i>=0?POD.i:0,a?a.currentTime:0,true,false)});
  $('rmNotif').onclick=function(){try{Notification.requestPermission().then(function(){notifyUI()})}catch(e){notifyUI()}};
  $('rmChatIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
  $('rmIn').addEventListener('keydown',function(e){if(e.key==='Enter')join()});
@@ -697,18 +869,10 @@ function build(){
   function done(){b.textContent=T('اتنسخ','Copied');setTimeout(function(){b.textContent=T('نسخ','Copy')},1400)}
   function fb(){try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){msg(T('انسخ الكود من فوق بإيدك','Copy the code above by hand'),1)}}
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb()}catch(e){fb()}};
- $('rmReq').onclick=function(){
-  var l=SP?SP.list():[],w=$('rmPick');
-  if(!l.length){msg(T('الأغاني لسه بتحمّل، جرّب كمان شوية','Songs are still loading, try again in a moment'),1);if(SP)SP.init();return}
-  w.innerHTML='<p class="rm-hint">'+T('اختار أغنية تطلبها','Pick a song to request')+'</p>';
-  l.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='rm-b alt rm-pick';b.textContent=t.title+(t.artist?' - '+t.artist:'');
-   b.onclick=function(){var r={t:'req',id:Math.random().toString(36).slice(2,8),file:t.file,title:t.title,n:T('موبايل تاني','Second phone')};
-    broadcast(r);w.innerHTML='<p class="rm-hint">'+T('اتبعت الطلب للأساسي','Request sent to the main phone')+'</p>'};
-   w.appendChild(b)})};
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)close()});
- micUI();view()}
+ radioPaint();view()}
 
-function open(){if(ov&&ov._lang&&ov._lang!==L){try{ov.parentNode.removeChild(ov)}catch(e){}ov=null}build();ov._lang=L;ov.hidden=false;var w=$('rmPick');if(w)w.innerHTML='';view()}
+function open(){if(ov&&ov._lang&&ov._lang!==L){try{ov.parentNode.removeChild(ov)}catch(e){}ov=null}build();ov._lang=L;ov.hidden=false;view()}
 function close(){if(ov)ov.hidden=true;var ns=document.querySelectorAll('#rmOv');for(var i=0;i<ns.length;i++)ns[i].hidden=true}
 function isOpen(){return !!(ov&&!ov.hidden)}
 
