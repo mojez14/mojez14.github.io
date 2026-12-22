@@ -446,14 +446,14 @@
         return '<li' + (j === q.a ? ' class="is-ok"' : '') + '>' + e(o) + '</li>';
       }).join('');
       var ex = pick(q.ex, q.ea);
-      return '<details class="q"><summary>' +
-        '<span class="q__n">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span class="q__q">' + e(q.q) + '</span>' +
-        '<span class="q__more" aria-hidden="true"></span>' +
-        '</summary><div class="q__b">' +
-        '<ul class="q__o">' + opts + '</ul>' +
-        (ex ? '<p class="q__ex">' + e(ex) + '</p>' : '') +
-        (q.src ? '<p class="q__src">' + e(q.src) + '</p>' : '') +
+      return '<details class="rq"><summary>' +
+        '<span class="rq__n">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<span class="rq__q">' + e(q.q) + '</span>' +
+        '<span class="rq__more" aria-hidden="true"></span>' +
+        '</summary><div class="rq__b">' +
+        '<ul class="rq__o">' + opts + '</ul>' +
+        (ex ? '<p class="rq__ex">' + e(ex) + '</p>' : '') +
+        (q.src ? '<p class="rq__src">' + e(q.src) + '</p>' : '') +
         '</div></details>';
     }).join('');
   }
