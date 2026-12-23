@@ -431,7 +431,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V = '20261223R098';
+  var ASSET_V = '20261223R099';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -765,7 +765,8 @@
        its own carries no summary, no quiz and no mind map either */
     lects.forEach(function (it, i) {
       var n = i + 1;
-      var f = (it.files || [])[0];
+      var fs = (it.files || []).filter(function (x) { return x && (x.path || x.url || x.view); });
+      var f = fs[0];
       if (!f) return;
       var map = revFind(rev.maps, ['lecture-' + n, 'lecture-' + n + '-map']);
       var title = (L === 'ar' ? it.title : (it.e || it.title_en)) || pick('Lecture ' + n, '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 ' + n);
@@ -777,7 +778,7 @@
       if (map) bits.push(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'));
       if (quiz) bits.push(pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'));
       var rows = '';
-      if (f) rows += oneFileRow(f, 0);
+      fs.forEach(function (ff) { rows += oneFileRow(ff, 0); });
       if (sumPdf) rows += pdfRow(sumPdf, pick('Summary PDF', 'ملخص PDF'), 0);
       if (map) rows += revRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), revHref('map', s.id, map.id));
       if (quiz) rows += revRow('quiz', pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), revHref('quiz', s.id, quiz.id));
