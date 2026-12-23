@@ -14,11 +14,7 @@ window.setLang=function(l){if(l===L||(l!=='ar'&&l!=='en'))return;try{localStorag
  try{shell()}catch(x){}
  var sy=window.pageYOffset||0;route(true);try{window.scrollTo(0,sy)}catch(x){}
  
- try{var hf=document.getElementById('hs-fab'),hb=document.getElementById('hs-box');
-  if(hf||hb){if(hb&&hb.parentNode)hb.parentNode.removeChild(hb);if(hf&&hf.parentNode)hf.parentNode.removeChild(hf);
-   var hs=document.querySelector('script[src*="hussein.js"]');var hsrc=hs?hs.getAttribute('src'):'hussein.js?v='+VER;
-   if(hs&&hs.parentNode)hs.parentNode.removeChild(hs);
-   var n2=document.createElement('script');n2.src=hsrc;document.head.appendChild(n2)}}catch(x){}};
+};
 document.documentElement.lang=L==='ar'?'ar':'en';
 document.documentElement.dir=L==='ar'?'rtl':'ltr';
 function gF(){return visitorGender()==='g'?1:0}
@@ -163,23 +159,56 @@ function nextExam(){
  var td=now.getFullYear()+'-'+z(now.getMonth()+1)+'-'+z(now.getDate());
  ev=ev.filter(function(x){return x.date>=td}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
  if(!ev.length)return null;
- return {title:evT(ev[0]),dtxt:dtxt(ev[0].date),time:ev[0].time||'',place:evP(ev[0])||''}}
+ return {date:ev[0].date,title:evT(ev[0]),dtxt:dtxt(ev[0].date),time:ev[0].time||'',place:evP(ev[0])||''}}
 function row(s,i){
  return '<a class="rowc blk" data-n="'+e(s.name+' '+s.english)+'" href="#/s/'+e(s.id)+'"><span class="ric c-'+col(i)+'">'+sicn(s.id)+'</span><span class="rtt"><b>'+e(nm(s))+'</b>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'</span><span class="rmt">'+countFiles(s)+' '+t('files')+'</span><span class="rgo">'+t('openSubject')+ARR+'</span></a>'}
 var SIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
+/* the next exam, in the row the 3D model used to fill: one date, one subject,
+   how long is left, and the two dates behind it, all read from the same events
+   the dates page reads. */
+function examUp(n){
+ var ev=(C.events||[]).filter(function(x){return x&&x.date}),now=new Date();
+ var td=now.getFullYear()+'-'+z(now.getMonth()+1)+'-'+z(now.getDate());
+ return ev.filter(function(x){return x.date>=td}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}).slice(0,n)}
+function exDay(iso){
+ var d=new Date(iso+'T00:00:00');
+ return L==='ar'?['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][d.getDay()]
+  :['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]}
+function exLeft(iso){
+ var t0=new Date();t0.setHours(0,0,0,0);
+ var n=Math.round((new Date(iso+'T00:00:00')-t0)/86400000);
+ if(n<0)return '';
+ if(L==='ar')return n===0?'النهاردة':n===1?'بكرة':n===2?'بعد بكرة':'فاضل '+n+' أيام';
+ return n===0?'today':n===1?'tomorrow':(n===2?'in two days':'in '+n+' days')}
+function nexam(){
+ var list=examUp(3);if(!list.length)return '';
+ var nx=list[0],ar=L==='ar',left=exLeft(nx.date);
+ var t0=new Date();t0.setHours(0,0,0,0);
+ var n=Math.round((new Date(nx.date+'T00:00:00')-t0)/86400000);
+ var more=list.slice(1).map(function(x){return '<li><b>'+e(dtxt(x.date))+'</b><span>'+e(evT(x))+'</span></li>'}).join('');
+ var cd=n<2?'<span class="nx-cd-w">'+e(left)+'</span>'
+  :'<b>'+z(n)+'</b><span class="nx-cd-w">'+(ar?'أيام على الامتحان':'days to go')+'</span>';
+ return '<section class="nx blk">'+
+  '<div class="nx-main">'+
+   '<span class="tag">'+(ar?'أقرب امتحان':'Next exam')+'</span>'+
+   '<p class="nx-d">'+e(dtxt(nx.date))+'</p>'+
+   '<p class="nx-t">'+e(evT(nx))+'</p>'+
+   '<p class="nx-m">'+e([exDay(nx.date),nx.time,evP(nx)].filter(Boolean).join(' · '))+'</p>'+
+   '<a class="btn dark nx-go" href="#/calendar">'+(ar?'كل المواعيد':'All dates')+ARR+'</a>'+
+  '</div>'+
+  '<div class="nx-side"><div class="nx-cd">'+cd+'</div>'+
+   (more?'<ul class="nx-more">'+more+'</ul>':'')+
+  '</div></section>'}
 function home(){
  var st=stat(),n=visitorName(),fig=visitorGender()==='g'?FIGG:FIG;
- var NEX=nextExam();
  var h1=L==='ar'?(t('hello')+(n?' يا '+e(n):'')):(t('hello')+(n?' '+e(n):'')+'!');
  return '<div class="toprow">'+
- '<section class="greet blk"><div class="greet-t"><h1>'+h1+'</h1><b class="gline">'+e(sv('hero'))+'</b>'+'<div class="btns"><button type="button" class="btn" style="font-family:inherit;cursor:pointer" onclick="var e=document.getElementById(\'msubj\');if(e)e.scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+t('goSubjects')+ARR+'</button><span class="gchip"><b class="mono">'+z(st.s)+'</b> '+t('statsA')+'</span></div><button type="button" class="gedit" onclick="askName(1)">'+t('changeName')+'</button></div>'+fig+'</section>'+h3d()+
- cal()+'</div>'+
+ '<section class="greet blk"><div class="greet-t"><h1>'+h1+'</h1><b class="gline">'+e(sv('hero'))+'</b>'+'<div class="btns"><button type="button" class="btn" style="font-family:inherit;cursor:pointer" onclick="var e=document.getElementById(\'msubj\');if(e)e.scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+t('goSubjects')+ARR+'</button><span class="gchip"><b class="mono">'+z(st.f)+'</b> '+t('files')+'</span></div><button type="button" class="gedit" onclick="askName(1)">'+t('changeName')+'</button></div>'+fig+'</section>'+nexam()+
+ '<div class="calcol">'+cal()+'</div>'+
  '<div class="home-grid solo"><div class="hg-main">'+
- '<section class="sec first" id="msubj"><div class="sh"><h2 class="hbox">'+t('subjects')+'</h2><span class="tag">'+z(st.s)+' / '+z(st.s)+'</span></div><div class="rows" id="rows">'+C.subjects.map(row).join('')+'</div></section>'+
+ '<section class="sec first" id="msubj"><div class="sh"><h2 class="hbox">'+t('subjects')+'</h2><span class="tag">'+z(st.f)+' '+t('files')+'</span></div><div class="rows" id="rows">'+C.subjects.map(row).join('')+'</div></section>'+
  '<div class="home-2"><section class="cta blk"><h2>'+(L==='ar'?'جدول الامتحانات':'Exam schedule')+'</h2><p>'+(L==='ar'?'مواعيد النظري والعملي كلها في مكان واحد، وأقرب امتحان ظاهر على طول.':'Theory and practical dates in one place, with the next exam always in view.')+'</p><a class="btn dark" href="#/calendar">'+(L==='ar'?'شوف المواعيد':'See the dates')+ARR+'</a></section>'+
- '<section class="cta blk"><h2>'+(L==='ar'?'المراجعة':'Revision')+'</h2><p>'+(L==='ar'?'خرائط ذهنية وملخصات واختبارات لكل مادة، تفتحها وتذاكر منها على طول.':'Mind maps, summaries and quizzes for every subject, ready to study from.')+'</p><a class="btn dark" href="#/revision">'+(L==='ar'?'افتح المراجعة':'Open revision')+ARR+'</a></section>'+
- '<section class="cta blk"><h2>'+t('doctors')+'</h2><p>'+(L==='ar'?'الدكاترة والمعيدين وروشتة كل مادة، وشروحات يوتيوب مرشحة لكل واحدة.':'Doctors, TAs and the guide for every subject, with recommended explainers.')+'</p><a class="btn dark" href="#/doctors">'+t('doctors')+ARR+'</a></section>'+
- '<section class="cta blk"><h2>'+(NEX?(NEX.dtxt||''):(L==='ar'?'جدول الامتحانات':'Exam dates'))+'</h2><p>'+(NEX?(e(NEX.title)+(NEX.time?' · '+e(NEX.time):'')):(L==='ar'?'مواعيد النظري والعملي كلها في مكان واحد.':'Every theory and practical date in one place.'))+'</p><a class="btn dark" href="#/calendar">'+(L==='ar'?'الجدول':'Exam dates')+ARR+'</a></section></div>'+
+ '<section class="cta blk"><h2>'+t('doctors')+'</h2><p>'+(L==='ar'?'الدكاترة والمعيدين وروشتة كل مادة، وشروحات يوتيوب مرشحة لكل واحدة.':'Doctors, TAs and the guide for every subject, with recommended explainers.')+'</p><a class="btn dark" href="#/doctors">'+t('doctors')+ARR+'</a></section></div>'+
  '<section class="two"><div class="note-wrap c-purple blk"><span class="tag t-white">ABOUT</span><div class="polaroid"><h2>'+t('about')+'</h2><p>'+e(sv('about'))+'</p></div></div>'+
  '<div class="rights c-lime blk"><span class="tag t-white">RIGHTS</span><div class="rbox"><h2>'+t('rights')+'</h2><p>'+e((L==='ar'?sv('disclaimer').replace(/^الحقوق والأمانة:\s*/,''):sv('disclaimer').replace(/^Rights & honesty:\s*/,'')))+'</p></div></div></section>'+
  '<section class="cta blk"><h2>'+e(sv('cta')||t('contactCta'))+'</h2><a class="btn dark" href="#/contact">'+t('contact')+ARR+'</a></section></div>'+
@@ -224,12 +253,16 @@ window.askName=function(edit){
   ov.parentNode.removeChild(ov);route()}}
 
 function subjects(){
- return ph('SUBJECTS · '+z(C.subjects.length),t('subjects'),'yellow',e(sv('subjectsIntro')))+'<div class="rows" id="rows">'+C.subjects.map(row).join('')+'</div>'}
+ return ph('SUBJECTS · '+z(C.subjects.length),t('subjects'),'yellow',e(sv('subjectsIntro')))+'<div class="subj-rev"><a href="#/revision">'+IC.r+'<span>'+t('revision')+'</span></a></div>'+'<div class="rows" id="rows">'+C.subjects.map(row).join('')+'</div>'}
 function subject(id){
  var s=sub(id);if(!s)return ph('404',t('notFound'),'pink')+'<a class="btn" href="#/subjects">'+t('allSubjects')+ARR+'</a>';
  var i=C.subjects.indexOf(s),n=countFiles(s);
  var h='<nav class="crumbs"><a class="tag t-white" href="#/subjects">'+t('subjects')+'</a><span class="tag t-'+col(i)+'">'+z(i+1)+'</span></nav>'+
  '<header class="sh2 blk c-'+col(i)+'"><h1>'+e(nm(s))+'</h1>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'<div class="docs">'+chips(s)+'</div><div class="meta"><span class="tag t-white">'+n+' '+t('files')+'</span></div></header>';
+ /* revision lives inside the subject now: the home card is gone, and this line
+    is the way in. It shows the subject's own count once the index is loaded. */
+ var rc=revcount(s.id);
+ h+='<a class="revline blk" href="#/revision/'+e(s.id)+'"><span class="revline-ic">'+MMIC+'</span><span class="revline-tx"><b>'+t('revision')+'</b><span>'+(L==='ar'?'خرائط ذهنية وملخصات واختبارات المادة':'Mind maps, summaries and quizzes for this subject')+'</span></span>'+(rc?'<span class="tag">'+z(rc)+' '+(L==='ar'?'عنصر':'items')+'</span>':'')+'<span class="revline-go">'+ARR+'</span></a>';
  ['books','lectures','sections','banks'].forEach(function(k){
   if(!s[k]||!s[k].length)return;
   h+='<section class="sec"><div class="sh"><h2 class="hbox c-white">'+t(k)+'</h2><span class="tag">'+z(s[k].length)+'</span></div>'+s[k].map(item).join('')+'</section>'});
@@ -406,6 +439,7 @@ m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" s
 IC.s='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
 IC.t='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M9 2.5h6"/></svg>';
 IC.v='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12l-3-3M20 16H8l3 3"/></svg>';
+IC.home='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>';
 function lseg(){var A=(L==='ar'?' on':''),E=(L==='en'?' on':'');return '<span class="lsw">'+'<button type="button" class="lsw-b'+A+'" onclick="setLang(\'ar\')" aria-label="العربية" title="العربية">A</button>'+'<button type="button" class="lsw-b'+E+'" onclick="setLang(\'en\')" aria-label="English" title="English">E</button>'+'</span>'}
 var TH=(function(){
  var K='mojez-theme',N1=19,N2=6,iv0=null;
@@ -434,21 +468,38 @@ function shell(){
  var hd=document.createElement('header');hd.className='hd';
  var MENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
  var ML=(L==='ar'?'القائمة':'Menu');
- hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">'+ARNAME+'</span><span class="logo"></span></a><nav id="nav" class="hd-nav"><a href="#/calendar" data-r="calendar">'+IC.cal+'<span>'+(L==='ar'?'المواعيد':'Dates')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a><a href="#/revision" data-r="revision">'+IC.r+'<span>'+t('revision')+'</span></a><a class="hd-ver" href="./" data-ver="new">'+IC.v+'<span>'+(L==='ar'?'النسخة الجديدة':'New version')+'</span></a></nav><span class="hd-side"><button type="button" class="hd-cta icn" onclick="openSearch()" aria-label="'+t('search')+'" title="'+t('search')+'">'+IC.s+'</button><button type="button" class="hd-menu" id="hdMenu" aria-label="'+ML+'" aria-expanded="false">'+MENU+'</button>'+lseg()+tsw()+'</span>'+
- '<div id="hdPanel" hidden><div class="hp-scrim"></div><div class="hp-sheet"><div class="hp-head"><b>'+ARNAME+'</b><button type="button" class="hp-x" id="hdX" aria-label="x">&times;</button></div><div class="hp-list"><a href="#/calendar" data-r="calendar">'+IC.cal+'<span>'+(L==='ar'?'المواعيد':'Dates')+'</span></a><a href="#/doctors" data-r="doctors">'+IC.l+'<span>'+t('doctors')+'</span></a><a href="#/revision" data-r="revision">'+IC.r+'<span>'+t('revision')+'</span></a><a class="hd-ver" href="./" data-ver="new">'+IC.v+'<span>'+(L==='ar'?'النسخة الجديدة':'New version')+'</span></a></div><div class="hp-foot">'+lseg()+tsw()+'<a class="hp-link" href="#/contact" data-r="contact">'+t('contact')+'</a></div></div></div>';
+ var ar=L==='ar';
+ var MAIN=[['#/','home','home',ar?'الرئيسية':'Home'],
+  ['#/subjects','b','subjects',t('subjects')],
+  ['#/calendar','cal','calendar',ar?'المواعيد':'Dates'],
+  ['#/doctors','l','doctors',t('doctors')],
+  ['#/contact','m','contact',t('contact')]];
+ var navHTML=MAIN.map(function(x){return '<a href="'+x[0]+'" data-r="'+x[2]+'">'+IC[x[1]]+'<span>'+e(x[3])+'</span></a>'}).join('');
+ var verHTML='<a class="hd-ver" href="./" data-ver="new">'+IC.v+'<span>'+(ar?'النسخة الجديدة':'New version')+'</span></a>';
+ var findHTML='<button type="button" class="hd-find" onclick="openSearch()">'+IC.s+'<span>'+e(t('search'))+'</span></button>';
+ hd.innerHTML='<a class="hd-brand" href="#/"><span class="wm">'+ARNAME+'</span><span class="logo"></span></a>'+
+  '<button type="button" class="hd-menu" id="hdMenu" aria-label="'+ML+'" aria-expanded="false">'+MENU+'</button>'+
+  '<nav id="nav" class="hd-nav">'+findHTML+navHTML+'</nav>'+
+  '<div class="hd-foot">'+lseg()+verHTML+'</div>'+
+  '<div id="hdPanel" hidden><div class="hp-scrim"></div><div class="hp-sheet">'+
+   '<div class="hp-head"><b>'+ARNAME+'</b><button type="button" class="hp-x" id="hdX" aria-label="'+(ar?'اقفل':'Close')+'">&times;</button></div>'+
+   '<button type="button" class="hp-search" onclick="openSearch()">'+IC.s+'<span>'+t('search')+'</span></button>'+
+   '<div class="hp-list">'+navHTML+'</div>'+
+   '<div class="hp-foot">'+lseg()+verHTML+'</div>'+
+  '</div></div>';
  if(!window.__hdMenuBound){window.__hdMenuBound=1;
   document.addEventListener('click',function(e){
    var hp=document.getElementById('hdPanel');if(!hp)return;
    var mb=e.target&&e.target.closest&&e.target.closest('#hdMenu');
    if(mb){hp.hidden=!hp.hidden;mb.setAttribute('aria-expanded',hp.hidden?'false':'true');return}
-   if(!hp.hidden&&e.target&&e.target.closest&&(e.target.closest('#hdX')||e.target.closest('#hdPanel a')||e.target.className==='scrim'))hp.hidden=true;
+   if(!hp.hidden&&e.target&&e.target.closest&&(e.target.closest('#hdX')||e.target.closest('#hdPanel a')||e.target.closest('.hp-search')||e.target.closest('.hp-scrim')))hp.hidden=true;
   },true);
   window.addEventListener('hashchange',function(){var hp=document.getElementById('hdPanel');if(hp)hp.hidden=true});
  }
  old.parentNode.replaceChild(hd,old);
  if(!window.__thBound){window.__thBound=1;document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.tsw-b[data-th]'):null;if(!b)return;TH.set(b.getAttribute('data-th'))},true)}
  TH.start();
- var f=document.getElementById('foot');f.className='ft';f.innerHTML='<span class="tag t-lime">MOJEZ</span>'}
+ var f=document.getElementById('foot');f.className='ft';f.innerHTML='<span class="ft-wm">Mojez</span>'+tsw()}
 /* the Fasciola model sits in the hero card: fixed-size box, so nothing moves when it loads */
 function h3d(){
  return '<div class="hero3d blk" id="hero3d">'+
