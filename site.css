@@ -2417,3 +2417,10 @@ html[dir="rtl"] body .brand,html[dir="rtl"] body .foot__mark,html[dir="rtl"] bod
 h1,h2{background:none}
 .hl{background:none}
 .hero__title{background:var(--hl);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ---- the TO SUBJECTS button takes the band's paper ---------------------- */
+/* the yellow belongs to the hero word alone now, so the button wears the same
+   #F2EFE7 the lecture bands wear. the ink edge, the offset shadow and the type
+   are untouched; only the fill moves, and the hover takes one step deeper. */
+.hero__cta{background:#F2EFE7}
+.hero__cta:hover,.hero__cta:focus-visible{background:#E7E3D8;color:var(--ink)}
