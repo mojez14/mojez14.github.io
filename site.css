@@ -2440,3 +2440,10 @@ html[dir="rtl"] .subject__name,html[dir="rtl"] .about__title,html[dir="rtl"] .ab
 html[dir="rtl"] .cell__title,html[dir="rtl"] .band__title,html[dir="rtl"] .panel__title,
 html[dir="rtl"] .entry__title,html[dir="rtl"] .paper__name,html[dir="rtl"] .display,
 html[dir="rtl"] .gate__q{font-weight:700}
+
+/* ---- the three cards are one height ------------------------------------ */
+/* stacked on a phone they used to end wherever their own text ended, so the
+   column read ragged. one shared row height now, set by the tallest card; the
+   sentence stays pinned to the foot of each, so the numbers line up across all
+   three. on a wide screen the row already did this. */
+@media(max-width:900px){.stats{grid-auto-rows:1fr}}
