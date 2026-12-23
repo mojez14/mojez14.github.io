@@ -2,12 +2,6 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<script>try{
-/* the old design is one switch away: only stay on the new one unless this device chose the old */
-if(localStorage.getItem('mojez-version')==='old'){location.replace('classic.html')}
-/* carry the language and the name back from the old build's keys */
-if(!localStorage.getItem('mojez-name')){var _n2=localStorage.getItem('briefy-name');if(_n2)localStorage.setItem('mojez-name',_n2)}
-}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mojez — first-year subjects, veterinary, Sadat National University</title>
 <meta name="description" content="Mojez is the first-year study archive for veterinary students at Sadat National University: files, lectures, summaries, mind maps and quizzes for every subject.">
@@ -37,7 +31,7 @@ if(!localStorage.getItem('mojez-name')){var _n2=localStorage.getItem('briefy-nam
 <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{localStorage.removeItem("mojez-palette");}catch(e){}document.documentElement.setAttribute("data-variant","c")</script>
-<link rel="stylesheet" href="site.css?v=20261223R082">
+<link rel="stylesheet" href="site.css?v=20261223R083">
 </head>
 <body>
 <div id="app" class="shell"></div>
@@ -49,8 +43,8 @@ if(!localStorage.getItem('mojez-name')){var _n2=localStorage.getItem('briefy-nam
 <p style="margin:0">This site needs JavaScript to open.</p>
 </div>
 </div></noscript>
-<script src="strings.js?v=20261223R082" defer></script>
-<script src="views.js?v=20261223R082" defer></script>
+<script src="strings.js?v=20261223R083" defer></script>
+<script src="views.js?v=20261223R083" defer></script>
 <script>
 /* the service worker keeps the heavy files on the device between releases */
 if ('serviceWorker' in navigator) {

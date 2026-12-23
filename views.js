@@ -141,7 +141,7 @@
       '<div class="drawer__body"><div class="drawer__res srch__res" id="srch-res"></div>' +
       '<nav class="drawer__list">' + NAV.filter(function (n) { return n.key !== 'home' && n.key !== 'calendarTitle'; }).map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
       '<a href="#/contact">' + e(t('contact')) + '</a>' +
-      '<button class="drawer__lang drawer__ver" type="button" data-act="version"><span>' + e(L === 'ar' ? 'النسخة القديمة' : 'The old version') + '</span><span class="drawer__langtag">' + (L === 'ar' ? 'قديم' : 'old') + '</span></button></nav></div>' +
+      '</nav></div>' +
       '</aside>';
   }
   function foot() {
@@ -1735,18 +1735,6 @@
     }
     var drawer = document.getElementById('drawer');
     var scrim = document.getElementById('scrim');
-    [].forEach.call(app.querySelectorAll('[data-act="version"]'), function (verBtn) {
-      verBtn.addEventListener('click', function () {
-        try {
-          localStorage.setItem('mojez-version', 'old');
-          /* the old build reads briefy-* keys: carry the language and the name over */
-          localStorage.setItem('briefy-lang', L);
-          try { sessionStorage.setItem('mojez-lang', L); } catch (x2) {}
-          var nm = localStorage.getItem('mojez-name'); if (nm) localStorage.setItem('briefy-name', nm);
-        } catch (x) {}
-        location.href = 'classic.html';
-      });
-    });
     var menuBtn = app.querySelector('[data-act="menu"]');
     var closeBtn = app.querySelector('[data-act="close"]');
     var inp = document.getElementById('srch-in');
