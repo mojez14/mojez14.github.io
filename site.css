@@ -85,17 +85,17 @@ body.drawer-open{overflow:hidden}
 html[dir="rtl"] .drawer{transform:translateX(-102%)}
 .drawer[data-open="true"]{transform:none;visibility:visible}
 @media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
-.drawer__head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--rule)}
-.drawer__search{display:flex;align-items:center;gap:10px;height:44px;margin-top:14px;padding:0 12px;border:1px solid var(--rule)}
+.drawer__head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.drawer__search{display:flex;align-items:center;gap:10px;height:44px;margin-top:20px;padding:0 12px;border:1px solid var(--rule)}
 .drawer__search:focus-within{border-color:var(--ink)}
 .drawer__ic{display:grid;place-items:center;flex:none}
 .drawer__ic svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.4}
 .drawer__search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:400 14.5px/1.5 var(--body);padding:0;outline:none;-webkit-appearance:none;appearance:none}
 .drawer__search input::-webkit-search-cancel-button{-webkit-appearance:none}
 .drawer__search input::placeholder{color:var(--muted)}
-.drawer__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:4px}
+.drawer__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:12px}
 .drawer__list{display:flex;flex-direction:column}
-.drawer__list a{padding:15px 2px;border-bottom:1px solid var(--rule-soft);font-size:15.5px}
+.drawer__list a{padding:19px 2px;border-bottom:1px solid var(--rule-soft);font-size:17px;font-weight:600;color:var(--ink)}
 .drawer__list a:last-child{border-bottom:0}
 .drawer[data-searching="false"] .drawer__res{display:none}
 .drawer[data-searching="true"] .drawer__list{display:none}
@@ -2318,7 +2318,7 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
    8px tall, centred on the capital height, and dark enough to read at arm's
    length. it is a pseudo-element because a border would span the whole box. */
 .nav__link{border-inline-start:0;position:relative}
-.nav__link + .nav__link::before{content:"";position:absolute;inset-inline-start:0;top:calc(50% - 5.5px);width:1px;height:8px;background:rgba(59,60,54,.45)}
+.nav__link + .nav__link::before{content:"";position:absolute;inset-inline-start:0;top:calc(50% - 3.5px);width:1px;height:8px;background:rgba(59,60,54,.45)}
 
 /* the wordmark in the side menu is the header's wordmark: same size, same
    tracking, same line-height, and the square at the same proportion, so it
