@@ -1027,7 +1027,7 @@ html[dir="rtl"] .chip{font-size:12.5px}
 .srow__ic{display:grid;place-items:center;width:22px;height:22px;color:var(--muted)}
 .srow__ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .srow__main{min-width:0}
-.srow__title{display:block;font-size:15px;font-weight:500;line-height:1.55;overflow-wrap:anywhere}
+.srow__title{display:block;font-size:15px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
 .srow__doc{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px;line-height:1.6;
   unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
 .srow__tag{font-family:var(--body);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
@@ -1038,12 +1038,12 @@ html[dir="rtl"] .srow__tag{letter-spacing:0;text-transform:none;font-size:11px}
   transform:rotate(45deg);margin-inline-start:4px;transition:transform .18s ease}
 details.srow[open]>.srow__chev,details.srow[open]>summary .srow__chev{transform:rotate(-135deg)}
 details.srow>summary{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:12px;
-  cursor:pointer;list-style:none}
+  padding:15px 2px;cursor:pointer;list-style:none}
 details.srow>summary::-webkit-details-marker{display:none}
 details.srow[open]{background:none}
 /* the items inside a lecture sit indented behind a thin rule */
 .srow__body{padding:0 0 6px;margin-inline-start:34px;border-inline-start:2px solid var(--rule-soft);padding-inline-start:14px}
-.srow__body .srow{padding:12px 0}
+.srow__body .srow{padding:15px 0}
 .srow__body .srow__title{font-size:14px}
 /* revision items carry a quiet 2px edge so they read apart from the files */
 .srow[data-kind="map"],.srow[data-kind="quiz"],.srow[data-kind="summary"]{border-inline-start:2px solid var(--rule);padding-inline-start:10px}
@@ -1735,7 +1735,7 @@ html[dir="rtl"] .chip{font-size:12.5px}
 .srow__ic{display:grid;place-items:center;width:22px;height:22px;color:var(--muted)}
 .srow__ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .srow__main{min-width:0}
-.srow__title{display:block;font-size:15px;font-weight:500;line-height:1.55;overflow-wrap:anywhere}
+.srow__title{display:block;font-size:15px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
 .srow__doc{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px;line-height:1.6;
   unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
 .srow__tag{font-family:var(--body);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
@@ -1746,12 +1746,12 @@ html[dir="rtl"] .srow__tag{letter-spacing:0;text-transform:none;font-size:11px}
   transform:rotate(45deg);margin-inline-start:4px;transition:transform .18s ease}
 details.srow[open]>.srow__chev,details.srow[open]>summary .srow__chev{transform:rotate(-135deg)}
 details.srow>summary{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:12px;
-  cursor:pointer;list-style:none}
+  padding:15px 2px;cursor:pointer;list-style:none}
 details.srow>summary::-webkit-details-marker{display:none}
 details.srow[open]{background:none}
 /* the items inside a lecture sit indented behind a thin rule */
 .srow__body{padding:0 0 6px;margin-inline-start:34px;border-inline-start:2px solid var(--rule-soft);padding-inline-start:14px}
-.srow__body .srow{padding:12px 0}
+.srow__body .srow{padding:15px 0}
 .srow__body .srow__title{font-size:14px}
 /* revision items carry a quiet 2px edge so they read apart from the files */
 .srow[data-kind="map"],.srow[data-kind="quiz"],.srow[data-kind="summary"]{border-inline-start:2px solid var(--rule);padding-inline-start:10px}
