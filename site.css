@@ -2327,3 +2327,16 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
 .drawer__head .brand::after{width:8px;height:8px;margin-inline-start:2.5px}
 /* the menu's search field speaks the site's own UI font, not the display serif */
 .drawer__search input{font-family:Cairo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+
+/* the nav words ride the wordmark's middle, not its baseline: the nav's ink
+   middle is put on the wordmark's ink middle, taken from the cap top to the
+   baseline with the j's descender left out. the shift is not one number
+   because the two type sizes step differently at each breakpoint - it is
+   10px at desktop, 8px at 900, 5.5px at 700 and 5px at 390. the menu button
+   rode the nav's ink line already, so it moves with the nav by the same
+   amount and stays on that line. */
+.topbar__inner .nav{position:relative;top:-10px}
+.topbar__inner .tools{top:-5px}
+@media(max-width:980px){.topbar__inner .nav{top:-8px}.topbar__inner .tools{top:-3px}}
+@media(max-width:760px){.topbar__inner .nav{top:-5.5px}.topbar__inner .tools{top:-0.5px}}
+@media(max-width:420px){.topbar__inner .nav{top:-5px}.topbar__inner .tools{top:0}}
