@@ -436,7 +436,7 @@ html[dir="ltr"] .rowfile__doc{text-align:left}
 .topbar__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;align-content:center;height:96px;gap:0;width:87.8%;max-width:1264px;padding-inline:0}
 .topbar__inner .brand{justify-self:start}
 .topbar__inner .nav{justify-self:center}
-.topbar__inner .tools{justify-self:end;align-self:center}
+.topbar__inner .tools{justify-self:end;align-self:center;position:relative;top:5px}
 @media(max-width:760px){.topbar__inner{height:64px;width:auto;margin-inline:6.1%}}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:56px;padding-top:155px;padding-bottom:0;border-bottom:0;min-height:670px}
