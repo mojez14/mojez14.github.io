@@ -1414,3 +1414,21 @@ html[dir="rtl"] .grp__label{font-size:15.5px}
   .tmday{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
   .tmday__dots{grid-column:1 / -1;order:3}
 }
+
+/* ---- a mind map, a summary or a quiz on its own page ------------------- */
+.revpage{padding-top:8px}
+.revpage .chead{margin-bottom:18px}
+.revkind{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink);background:var(--hl);padding:5px 9px;margin-bottom:12px}
+.revsheet{max-width:none;margin:0;padding:24px 26px 26px}
+.revsheet .mm{margin:0}
+.revsheet .rq{border-bottom:1px solid var(--rule-soft);padding:14px 0}
+.revsheet .rq:last-child{border-bottom:0}
+.revsheet .revterms{columns:2;column-gap:34px;margin:0;padding-inline-start:18px}
+.revsheet .revterms li{break-inside:avoid;margin-bottom:9px;font-size:14.5px;line-height:1.6}
+.revsheet .revsec{margin-top:22px}
+.revsheet .revsec h4{margin:0 0 8px;font-size:15px}
+@media(max-width:760px){
+  .revsheet{padding:18px 16px 20px}
+  .revsheet .revterms{columns:1}
+}

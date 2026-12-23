@@ -680,6 +680,20 @@
   function subRow(kind, label, sub, body) {
     return foldRow(kind, label, sub, body);
   }
+  /* a mind map, a summary or a quiz opens on its own page: the row carries a
+     View control and the page shows the whole thing, roomy, on its own */
+  function revHref(kind, subject, id) {
+    return '#/rev/' + kind + '/' + encodeURIComponent(subject) + '/' + encodeURIComponent(id);
+  }
+  function revRow(kind, label, sub, href) {
+    return '<a class="srow srow--link" data-kind="' + kind + '" href="' + e(href) + '">' +
+      sIcon(kind) +
+      '<span class="srow__main"><span class="srow__title">' + e(label) + '</span>' +
+      (sub ? '<span class="srow__doc">' + e(sub) + '</span>' : '') + '</span>' +
+      '<span class="srow__tag">' + e(sTag(kind)) + '</span>' +
+      '<span class="srow__view">' + e(pick('View', '\u0627\u0639\u0631\u0636')) + '</span>' +
+      '<span class="srow__dl srow__dl--none" aria-hidden="true"></span></a>';
+  }
   function mmCount(node) {
     if (!node) return 0;
     return 1 + (node.c || []).reduce(function (n, kid) { return n + mmCount(kid); }, 0);
@@ -708,9 +722,10 @@
       if (quiz) bits.push(pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'));
       var rows = '';
       if (f) rows += oneFileRow(f, 0);
-      if (sumPdf) rows += pdfRow(sumPdf, pick('Summary', '\u0645\u0644\u062e\u0635'), 0);
-      if (map) rows += subRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), '<ul class="mm">' + mmTree(map.tree) + '</ul>');
-      if (quiz) rows += subRow('quiz', pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), quizBody(quiz));
+      if (sumPdf) rows += pdfRow(sumPdf, pick('Summary PDF', '\u0645\u0644\u062e\u0635 PDF'), 0);
+      if (sum) rows += revRow('summary', pick('Summary', '\u0645\u0644\u062e\u0635'), ((sum.terms || []).length ? (sum.terms || []).length + ' ' + pick('terms', '\u0645\u0635\u0637\u0644\u062d') + ' \u00b7 ' : '') + pick('read it on its own page', '\u0627\u0642\u0631\u0627\u0647\u0627 \u0641\u064a \u0635\u0641\u062d\u0629 \u0644\u0648\u062d\u062f\u0647\u0627'), revHref('sum', s.id, sum.id));
+      if (map) rows += revRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), revHref('map', s.id, map.id));
+      if (quiz) rows += revRow('quiz', pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), revHref('quiz', s.id, quiz.id));
       out += foldRow('lecture', title, bits.join(' \u00b7 '), rows, 'lecrow');
     });
     return out;
@@ -718,11 +733,11 @@
   /* a quiz belongs to its lecture, so it opens inside that lecture's drawer.
      A quiz with no lecture of its own (the general review) sits at the end of
      the lectures list, never in the question banks tab */
-  function looseQuizRows(rev) {
+  function looseQuizRows(rev, subject) {
     return (rev.quizzes || []).filter(function (q) {
       return !/^lecture-\d+-quiz$/.test(String(q.id || ''));
     }).map(function (q) {
-      return foldRow('quiz', revTitle(q), (q.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), quizBody(q));
+      return revRow('quiz', revTitle(q), (q.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), revHref('quiz', subject, q.id));
     }).join('');
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -749,7 +764,7 @@
     var bodies = {
       books: rowsFor(s, 'books'),
       sections: rowsFor(s, 'sections'),
-      lectures: lectureDrawers(s, rev, assets) + looseQuizRows(rev),
+      lectures: lectureDrawers(s, rev, assets) + looseQuizRows(rev, s.id),
       banks: rowsFor(s, 'banks')
     };
     var order = ['books', 'sections', 'lectures', 'banks'];
@@ -1969,6 +1984,39 @@
     return { mount: mount };
   })();
 
+  /* a mind map, a summary or a quiz on its own page: the whole thing, roomy,
+     with the subject it came from at the top and a way back at the foot */
+  function revPage(kind, subject, id) {
+    var R = C.revision || {};
+    var pool = kind === 'map' ? (R.mindmaps || []) : kind === 'sum' ? (R.summaries || []) : kind === 'quiz' ? (R.quizzes || []) : [];
+    var item = null;
+    pool.forEach(function (m) { if (String(m.id) === String(id) && String(m.subject) === String(subject)) item = m; });
+    var s = null;
+    (C.subjects || []).forEach(function (x) { if (x.id === subject) s = x; });
+    if (!item) {
+      return '<div class="wrap page"><p class="empty">' + e(pick('That page is not here.', '\u0627\u0644\u0635\u0641\u062d\u0629 \u062f\u064a \u0645\u0634 \u0645\u0648\u062c\u0648\u062f\u0629.')) + '</p>' +
+        (s ? '<p class="aside-link"><a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a></p>' : '') + '</div>';
+    }
+    var kindLabel = kind === 'map' ? pick('Mind map', '\u062e\u0631\u064a\u0637\u0629')
+      : kind === 'sum' ? pick('Summary', '\u0645\u0644\u062e\u0635') : pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631');
+    var body = kind === 'map' ? '<ul class="mm mm--page">' + mmTree(item.tree) + '</ul>'
+      : kind === 'quiz' ? quizBody(item) : sumBody(item);
+    var note = kind === 'quiz' ? '' : (langPart(item.note) || langPart(item.note_ar));
+    var count = kind === 'quiz' ? (item.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644')
+      : kind === 'sum' ? (item.terms || []).length + ' ' + pick('terms', '\u0645\u0635\u0637\u0644\u062d')
+      : mmCount(item.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629');
+    return '<div class="wrap page revpage">' +
+      '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span>' +
+      (s ? '<a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a><span class="sep">/</span>' : '') +
+      '<span>' + e(revTitle(item)) + '</span></nav>' +
+      '<header class="chead"><span class="revkind">' + e(kindLabel) + ' \u00b7 ' + e(count) + '</span>' +
+      '<h1 class="about__title">' + e(revTitle(item)) + '</h1>' +
+      (note ? '<p class="lead">' + e(note) + '</p>' : '') + '</header>' +
+      '<div class="paper revsheet">' + body + '</div>' +
+      (s ? '<p class="aside-link"><a href="#/s/' + e(s.id) + '">' + e(pick('Back to ', '\u0631\u062c\u0648\u0639 \u0644\u0640 ') + nm(s)) + '</a></p>' : '') +
+      '</div>';
+  }
+
   /* ---- routes ----------------------------------------------------------- */
   function parse() {
     var raw = (location.hash || '#/').slice(2);
@@ -1993,6 +2041,7 @@
       else if (r === 'histo') body = h[1] ? histoRun(decodeURIComponent(h[1]), h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : histoSetup();
       else if (r === 'bio') body = h[1] ? bioRun(h[1] === 'full' ? 'full' : 'name', h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : bioSetup();
       else if (r === 'doctors') body = guidePage();
+      else if (r === 'rev') body = revPage(h[1], decodeURIComponent(h[2] || ''), decodeURIComponent(h[3] || ''));
       else if (r === 'timer') body = timerPage();
       else if (r === 'contact') body = contactPage();
       else body = '<div class="wrap page"><p class="pending">404</p></div>';
