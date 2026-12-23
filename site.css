@@ -1585,10 +1585,14 @@ html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
 .xchip:hover,.xchip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .xmode{padding:9px 12px;margin-bottom:6px}
 .xmode:last-child{margin-bottom:0}
-.xmode:hover,.xmode[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
-.xmode:hover .xmode__t,.xmode:hover .xmode__h,
-.xmode[aria-pressed="true"] .xmode__t,.xmode[aria-pressed="true"] .xmode__h{color:var(--on-ink)}
-.xmode[aria-pressed="true"] .xmode__t::before{background:var(--on-ink)}
+.xmode:hover{background:var(--ink);border-color:var(--ink)}
+.xmode:hover .xmode__t,.xmode:hover .xmode__h{color:var(--on-ink)}
+/* the chosen row keeps the plain box: a small filled square and a bolder
+   label carry the selection, so the page is not dominated by a black bar */
+.xmode[aria-pressed="true"]{background:none;border-color:var(--ink)}
+.xmode:last-child{border-bottom:1px solid var(--ink)}
+.xmode[aria-pressed="true"] .xmode__t{color:var(--ink);font-weight:600}
+.xmode[aria-pressed="true"] .xmode__t::before{background:var(--ink);width:6px;height:6px;margin-inline-end:9px}
 .ra-st{padding:0 12px;margin-bottom:6px}
 .ra-st:first-child{border-top-color:var(--ink)}
 .ra-st:last-child{margin-bottom:0}
@@ -1597,7 +1601,8 @@ html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
 .ra-st:hover .ra-st__act,.ra-st:hover .ra-st__nm{color:var(--on-ink)}
 .tm__nf,.tm__room{padding:5px 10px;border-bottom:0}
 .tm__nf:hover,.tm__room:hover{background:var(--ink);color:var(--on-ink)}
-.cbig{padding:12px 14px;margin-top:10px}
+.cbig{padding:12px 14px;margin-top:10px;justify-content:flex-start;gap:10px}
+.cbig>svg{margin-inline-start:2px}
 .exlink:hover,.xpart:hover{border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
 .exlink:hover .exlink__kind,.xpart:hover span{color:var(--on-ink)}
 
