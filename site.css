@@ -2282,3 +2282,17 @@ body.is-home .foot__mark{font-size:20px}
 .gsheet .srow__body .srow[data-kind="summary"]{border-inline-start:1px solid rgba(59,60,54,.45)}
 .gsheet .srow__body .srow[data-kind="map"]{border-inline-start:3px solid var(--ink)}
 .gsheet .srow__body .srow[data-kind="quiz"]{border-inline-start:2px solid var(--ink)}
+
+/* ==========================================================================
+   level A: the offset shadow and the ink card edge, taken from the sketch.
+   the primary actions carry a hard shadow with no blur; the cards carry the
+   ink edge and the same shadow. type, spacing and every colour stay as they
+   are. the paper's own hairline frame gives way to the ink edge, which is
+   the one place a hairline is replaced rather than kept.
+   ========================================================================== */
+.paper{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.paper::before{display:none}
+.subject .paper.gsheet{border:0;box-shadow:none}
+.stat{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.shot__frame{border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn,.hero__cta,.ask,#hs-fab{box-shadow:3px 3px 0 var(--ink)}
