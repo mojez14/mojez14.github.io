@@ -2308,3 +2308,8 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
    carries it, so the menu drops it to keep About in one place */
 @media(min-width:761px){.drawer__list a[href="#/about"]{display:none}}
 @media(max-width:760px){.topbar .nav__link[href="#/about"]{display:none}}
+
+/* the menu button takes the same edge and shadow as the cards it sits beside,
+   at its own size, so it stops reading as a faint hairline circle */
+.tool{border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.tool:hover{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
