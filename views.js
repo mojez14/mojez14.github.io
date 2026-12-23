@@ -262,7 +262,7 @@
       '<a class="stat stat--go" href="#/subjects">' +
       '<span class="stat__top"><span class="stat__icon">' + ic.files + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
       '<b class="stat__n">' + files + '</b>' +
-      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'ملف وملخص وخريطة واختبار' : (files === 1 ? 'file, summary, map and quiz' : 'files, summaries, maps and quizzes')) + '</span></span>' +
+      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'ملف وشرح وخريطة واختبار' : (files === 1 ? 'file, explanation, map and quiz' : 'files, explanations, maps and quizzes')) + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، كلها مفتوحة من صفحة المواد.' : 'on the site, all open from the subjects page.') + '</span></a>' +
       '<a class="stat stat--go" href="#/doctors">' +
       '<span class="stat__top"><span class="stat__icon">' + ic.guide + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
@@ -611,7 +611,7 @@
       return '<ul class="mm">' + mmTree(m.tree) + '</ul>' +
         (credit ? '<p class="revnote">' + e(credit) + '</p>' : '');
     });
-    group(pick('Summaries', 'ملخصات'), rev.sums, sumBody);
+    group(pick('Explanations', 'شروح'), rev.sums, sumBody);
     group(pick('Quizzes', 'اختبارات'), rev.quizzes, quizBody);
     return out;
   }
@@ -639,7 +639,7 @@
   };
   function sIcon(k) { return '<span class="srow__ic" aria-hidden="true">' + (SICON[k] || SICON.file) + '</span>'; }
   function sTag(k) {
-    return { lecture: pick('Lecture', '\u0645\u062d\u0627\u0636\u0631\u0629'), summary: pick('Summary', '\u0645\u0644\u062e\u0635'),
+    return { lecture: pick('Lecture', '\u0645\u062d\u0627\u0636\u0631\u0629'), summary: pick('Explanation', 'شرح'),
       map: pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), quiz: pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'),
       three: '3D', file: pick('File', '\u0645\u0644\u0641') }[k] || '';
   }
@@ -719,13 +719,13 @@
       var quiz = revFind(rev.quizzes, ['lecture-' + n + '-quiz']);
       var bits = [];
       if (f) bits.push(pick('File', '\u0645\u0644\u0641'));
-      if (sumPdf) bits.push(pick('Summary', '\u0645\u0644\u062e\u0635'));
+      if (sumPdf) bits.push(pick('Explanation', 'شرح'));
       if (map) bits.push(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'));
       if (quiz) bits.push(pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'));
       var rows = '';
       if (f) rows += oneFileRow(f, 0);
-      if (sumPdf) rows += pdfRow(sumPdf, pick('Summary PDF', '\u0645\u0644\u062e\u0635 PDF'), 0);
-      if (sum) rows += revRow('summary', pick('Summary', '\u0645\u0644\u062e\u0635'), ((sum.terms || []).length ? (sum.terms || []).length + ' ' + pick('terms', '\u0645\u0635\u0637\u0644\u062d') + ' \u00b7 ' : '') + pick('read it on its own page', '\u0627\u0642\u0631\u0627\u0647\u0627 \u0641\u064a \u0635\u0641\u062d\u0629 \u0644\u0648\u062d\u062f\u0647\u0627'), revHref('sum', s.id, sum.id));
+      if (sumPdf) rows += pdfRow(sumPdf, pick('Explanation PDF', 'شرح PDF'), 0);
+      if (sum) rows += revRow('summary', pick('Explanation', 'شرح'), ((sum.terms || []).length ? (sum.terms || []).length + ' ' + pick('terms', '\u0645\u0635\u0637\u0644\u062d') + ' \u00b7 ' : '') + pick('read it on its own page', '\u0627\u0642\u0631\u0627\u0647\u0627 \u0641\u064a \u0635\u0641\u062d\u0629 \u0644\u0648\u062d\u062f\u0647\u0627'), revHref('sum', s.id, sum.id));
       if (map) rows += revRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), revHref('map', s.id, map.id));
       if (quiz) rows += revRow('quiz', pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), revHref('quiz', s.id, quiz.id));
       out += foldRow('lecture', title, bits.join(' \u00b7 '), rows, 'lecrow');
@@ -1458,7 +1458,7 @@
       })(m.tree);
       return out;
     });
-    add(R.summaries, 'Summary', function (m) {
+    add(R.summaries, 'Explanation', function (m) {
       var out = [{ txt: m.title_en || m.title, alt: m.title }];
       (m.terms || []).forEach(function (p) { out.push({ txt: p[0], alt: p[1] }); });
       (m.sections || []).forEach(function (sc) { out.push({ txt: sc.t, alt: sc.a }); });
@@ -2243,7 +2243,7 @@
         (s ? '<p class="aside-link"><a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a></p>' : '') + '</div>';
     }
     var kindLabel = kind === 'map' ? pick('Mind map', '\u062e\u0631\u064a\u0637\u0629')
-      : kind === 'sum' ? pick('Summary', '\u0645\u0644\u062e\u0635') : pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631');
+      : kind === 'sum' ? pick('Explanation', 'شرح') : pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631');
     var body = kind === 'map' ? '<ul class="mm mm--page">' + mmTree(item.tree) + '</ul>'
       : kind === 'quiz' ? quizBody(item) : sumBody(item);
     var note = kind === 'quiz' ? '' : (langPart(item.note) || langPart(item.note_ar));
