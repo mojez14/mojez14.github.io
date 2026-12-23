@@ -645,13 +645,21 @@
       three: '3D', file: pick('File', '\u0645\u0644\u0641') }[k] || '';
   }
   /* a row that opens a file in a new tab */
+  var DLICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5 12 14.5 16 10.5"/><path d="M5 19h14"/></svg>';
+  /* a file row: the name reads plainly, then the PDF chip, the open control
+     and a download control of its own */
   function linkRow(kind, title, doc, tag, href) {
-    return '<a class="srow" data-kind="' + kind + '" href="' + e(href) + '" target="_blank" rel="noopener">' +
+    var dl = kind === 'file'
+      ? '<a class="srow__dl" href="' + e(href) + '" download aria-label="' + e(pick('Download', '\u062a\u062d\u0645\u064a\u0644')) +
+        '" title="' + e(pick('Download', '\u062a\u062d\u0645\u064a\u0644')) + '">' + DLICON + '</a>'
+      : '<span class="srow__dl srow__dl--none" aria-hidden="true"></span>';
+    return '<div class="srow srow--link" data-kind="' + kind + '">' +
+      '<a class="srow__hit" href="' + e(href) + '" target="_blank" rel="noopener">' +
       sIcon(kind) +
       '<span class="srow__main"><span class="srow__title">' + e(title) + '</span>' +
       (doc ? '<span class="srow__doc">' + e(doc) + '</span>' : '') + '</span>' +
       '<span class="srow__tag">' + e(tag) + '</span>' +
-      '<span class="srow__view">' + e(pick('Open', '\u0627\u0641\u062a\u062d')) + '</span></a>';
+      '<span class="srow__view">' + e(pick('Open', '\u0627\u0641\u062a\u062d')) + '</span></a>' + dl + '</div>';
   }
   /* a row that opens in place: a lecture, a mind map, a quiz */
   function foldRow(kind, title, doc, body, extra) {
@@ -720,33 +728,47 @@
       return foldRow('quiz', revTitle(q), (q.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), quizBody(q));
     }).join('');
   }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* the subject page is one list in sections: الكتب، السكاشن، المحاضرات،
+     بنوك الأسئلة. Each section opens with its label and its count, and the
+     rows under it sit on a white sheet with a hairline between them. */
   function subjectPage(id, tab) {
     var s = null;
     (C.subjects || []).forEach(function (x) { if (x.id === id) s = x; });
     if (!s) return '<div class="wrap page"><p class="empty">' + e(t('notFound')) + '</p></div>';
     var rev = revShown(s, revFor(s.id));
-    var active = SUBTABS[0].key;
-    SUBTABS.forEach(function (g) { if (g.key === tab) active = g.key; });
+    var assets = ((C.revision || {}).assets || {})[s.id] || {};
+    function fileCount(key) {
+      return (s[key] || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0);
+    }
     var counts = {
-      books: (s.books || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0) + (s.sections || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0),
-      banks: (s.banks || []).reduce(function (n, it) { return n + (it.files || []).length; }, 0),
+      books: fileCount('books'),
+      sections: fileCount('sections'),
+      banks: fileCount('banks'),
       lectures: (s.lectures || []).filter(function (it) { return (it.files || [])[0]; }).length
     };
-    var tabs = SUBTABS.map(function (g) {
-      return '<a class="tab" role="tab" aria-selected="' + (g.key === active) + '" href="#/s/' + e(s.id) + '/' + g.key + '">' +
-        e(L === 'ar' ? g.ar : g.en) + ' <span class="tab__n">(' + counts[g.key] + ')</span></a>';
+    var label = {};
+    GROUPS.forEach(function (g) { label[g.key] = L === 'ar' ? g.ar : g.en; });
+    var bodies = {
+      books: rowsFor(s, 'books'),
+      sections: rowsFor(s, 'sections'),
+      lectures: lectureDrawers(s, rev, assets) + looseQuizRows(rev),
+      banks: rowsFor(s, 'banks')
+    };
+    var order = ['books', 'sections', 'lectures', 'banks'];
+    var list = order.filter(function (k) { return bodies[k]; }).map(function (k) {
+      return '<section class="grp" id="g-' + k + '">' +
+        '<div class="grp__head"><h2 class="grp__label">' + e(label[k]) + '</h2>' +
+        '<span class="grp__n">' + pad2(counts[k]) + '</span></div>' +
+        '<div class="paper gsheet">' + bodies[k] + '</div></section>';
     }).join('');
+    if (!list) list = '<p class="empty">' + e(t('subjEmpty')) + '</p>';
     var doctors = (s.doctors || []).map(function (d) {
       return '<span class="chip">' + e(L === 'ar' ? d.title + ' ' + d.name : ((d.te || '') + ' ' + (d.ne || '')).trim()) + '</span>';
     }).join('');
-    var body = '';
-    if (active === 'books') body = rowsFor(s, 'books') + rowsFor(s, 'sections');
-    else if (active === 'banks') body = rowsFor(s, 'banks');
-    else body = lectureDrawers(s, rev, ((C.revision || {}).assets || {})[s.id] || {}) + looseQuizRows(rev);
-    if (!body) body = '<p class="empty">' + e(t('subjEmpty')) + '</p>';
     var total = itemCount(s);
-    /* the sheet carries the name and the doctors; the tabs and the rows
-       sit on the page itself, lined up with the text inside the sheet */
+    /* the sheet carries the name and the doctors; the sections sit on the
+       page itself, lined up with the text inside the sheet */
     return '<div class="wrap page subject">' +
       '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span><span>' + e(nm(s)) + '</span>' +
       '<span class="crumbs__n">' + e(itemsLabel(total)) + '</span></nav>' +
@@ -757,15 +779,11 @@
       (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + '</div>' +
       (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</header>' +
       '</div>' +
-      '<div class="subject__body">' +
-      '<div class="tabs" role="tablist">' + tabs + '</div>' +
-      '<div class="rows">' + body + '</div>' +
-      '</div>' +
+      '<div class="subject__body">' + list +
       (s.id === 'histology' ? '<p class="aside-link"><a href="#/histo">Practical histology exam</a></p>' : '') +
       (s.id === 'biology' ? '<p class="aside-link"><a href="#/bio">Biology drawings exam</a></p>' : '') +
-      '</div>';
+      '</div></div>';
   }
-
   /* ---- exam dates ------------------------------------------------------- */
   function examKind(e) {
     var t = String((L === 'ar' ? e.title : (e.title_en || e.title)) || '');
@@ -1698,6 +1716,10 @@
       app.innerHTML = chrome('#' + '/' + r) + body + foot();
       window.scrollTo(0, 0);
       wire();
+      if (r === 's' && h[2]) {
+        var sec = document.getElementById('g-' + h[2]);
+        if (sec) setTimeout(function () { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { sec.scrollIntoView(); } }, 60);
+      }
       if (!visitorName() && !GATED) gateOpen();
     });
   }
