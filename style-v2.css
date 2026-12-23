@@ -1359,7 +1359,6 @@ html[data-theme=dark] .ft .tsw-b.on{background:var(--card2);color:var(--ink)}
 html[data-theme=dark] .lsw-b.on,html[data-theme=dark] .tsw-b.on{background:var(--card2);color:var(--ink)}
 
 /* the home's three entry cards sit in one row when there is room */
-@media(min-width:1100px){.home-2{grid-template-columns:repeat(3,1fr)}}
 
 /* big surfaces stay a pale wash; the full vanilla is kept for markers and tags,
    so the revision rows and the file pills do not turn into yellow slabs */
@@ -1367,3 +1366,38 @@ html[data-theme=dark] .lsw-b.on,html[data-theme=dark] .tsw-b.on{background:var(-
 html[data-theme=dark] .mm,html[data-theme=dark] .mn-d,html[data-theme=dark] .mn.l3>.mn-b,
 html[data-theme=dark] .fig-card,html[data-theme=dark] .dl,html[data-theme=dark] .yt a,
 html[data-theme=dark] .fsp-cls{background:#3b3e1d}
+
+/* the lecture list: the new build's arrangement, in this design's clothes.
+   one row per lecture that opens in place, holding its file, summary, map and quiz */
+.srows{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.srow{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);background:transparent}
+.srow:last-child{border-bottom:0}
+.srow:hover{background:var(--wash)}
+.srow__ic{display:grid;place-items:center;width:22px;height:22px;color:var(--mut)}
+.srow__ic svg{width:18px;height:18px;display:block}
+.srow__main{min-width:0}
+.srow__title{display:block;font-size:15px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
+.srow__doc{display:block;font-family:var(--mono);font-size:11px;color:var(--mut);margin-top:3px;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow__tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;line-height:1.6;white-space:nowrap}
+.srow__view{font-size:12.5px;font-weight:800;white-space:nowrap;padding-inline-start:4px}
+.srow__chev{flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .18s}
+details.srow{display:block}
+details.srow>summary{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 18px;cursor:pointer;list-style:none;border-bottom:1px solid var(--line)}
+details.srow>summary::-webkit-details-marker{display:none}
+details.srow[open]>summary .srow__chev{transform:rotate(45deg)}
+html[dir="rtl"] .srow__chev{transform:rotate(135deg)}
+html[dir="rtl"] details.srow[open]>summary .srow__chev{transform:rotate(45deg)}
+details.srow[open]>summary{background:var(--wash)}
+.srow__body{padding:8px 0 12px;margin-inline-start:34px;padding-inline-start:14px;border-inline-start:2px solid var(--line)}
+.srow__body>.srow{padding:11px 12px 11px 0}
+.srow__body>.srow__body{}
+.srow__body .srow__title{font-size:14px}
+.srow__body .srow__body{margin-inline-start:26px}
+.srow__body .mm-list{margin:8px 0}
+.srow__body .qz{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:8px 0;padding:10px 16px 14px}
+.srow__body .qz-q{background:transparent}
+@media(max-width:640px){
+ .srow,details.srow>summary{grid-template-columns:20px minmax(0,1fr) auto;gap:9px;padding:11px 13px}
+ .srow__tag{display:none}
+ .srow__body{margin-inline-start:16px;padding-inline-start:11px}
+}

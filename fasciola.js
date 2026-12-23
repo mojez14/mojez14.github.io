@@ -135,7 +135,7 @@ window.FASCIOLA=(function(){
   var life='<ol class="fsp-ol">'+S.sLife.steps.map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ol>';
   var src='<div class="fsp-src">'+SRC.map(function(s){var n=(typeof s.n==='string')?s.n:s.n[L==='ar'?'ar':'en'];var d=s.d[L==='ar'?'ar':'en'];
    return '<div><a href="'+e(s.u)+'" target="_blank" rel="noopener">'+e(n)+'</a><span>'+e(d)+'</span></div>'}).join('')+'</div>';
-  return '<nav class="crumbs"><a class="tag t-white" href="#/revision/biology/figures">'+e(S.crumb)+'</a><a class="tag t-purple" href="#/revision/biology/figures/fig-7">7</a></nav>'+
+  return '<nav class="crumbs"><a class="tag t-white" href="#/s/biology/figures">'+e(S.crumb)+'</a><a class="tag t-purple" href="#/s/biology/figures/fig-7">7</a></nav>'+
    '<header class="sh2 blk c-lime" data-ttl="'+e(S.h1)+'"><h1>'+e(S.h1)+'</h1><span class="en">'+e(S.h1en)+'</span></header>'+
    '<div class="fsp">'+
     '<section class="fsp-sec blk"><span class="tag">'+e(S.kicker)+'</span><p class="fsp-lead">'+e(S.lead)+'</p></section>'+
@@ -143,7 +143,7 @@ window.FASCIOLA=(function(){
      
      '<div class="h3d-nm"><b>'+e(S.plateCap)+'</b></div></div>'+
     '<section class="fsp-sec blk"><figure class="fsp-fig"><img src="files/biology/figures/fig-7.svg?v=35" alt="'+e(S.figCap)+'" loading="lazy" width="1264" height="598"><figcaption>'+e(S.figCap)+'</figcaption></figure>'+
-     '<p style="margin-top:12px"><a class="btn white" href="#/revision/biology/figures/fig-7">'+e(S.figLink)+'</a></p></section>'+
+     '<p style="margin-top:12px"><a class="btn white" href="#/s/biology/figures/fig-7">'+e(S.figLink)+'</a></p></section>'+
     sec('what',S.sIntro.h,ps(S.sIntro.p))+
     sec('where',S.sWhere.h,ps(S.sWhere.p)+ul(S.sWhere.items))+
     sec('cls',S.sCls.h,cls)+
@@ -156,6 +156,6 @@ window.FASCIOLA=(function(){
     sec('prev',S.sPrev.h,ul(S.sPrev.items))+
     sec('src',S.sSrc.h,src)+
    '</div>'+
-   '<div style="margin-top:18px;display:flex;justify-content:center"><a class="btn" href="#/revision/biology">'+e(S.back)+'</a></div>'}
+   '<div style="margin-top:18px;display:flex;justify-content:center"><a class="btn" href="#/s/biology">'+e(S.back)+'</a></div>'}
  return {render:render}
 })();
