@@ -2037,3 +2037,9 @@ html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
 /* the timer's pills and round controls */
 .tmx__tab,.tmx__start,.tmx__pause{border-radius:999px}
 .tmx__icon{border-radius:50%}
+
+/* the lists on a subject page sit on the page itself: no outer sheet, no rules.
+   The rows keep their own thin separators. */
+.subject .paper.gsheet{background:transparent;border:0}
+.subject .paper.gsheet::before,.subject .paper.gsheet::after{display:none}
+

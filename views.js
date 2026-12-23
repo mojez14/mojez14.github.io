@@ -429,10 +429,18 @@
   ];
   /* every file opens in the browser; the viewer offers its own download.
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
+  /* every file link carries the build version, so a new upload is never
+     served from a phone's old cache. Bump ASSET_V with each release. */
+  var ASSET_V = '20261223R098';
+  function withV(href) {
+    var h = String(href || '');
+    if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
+    return h + (h.indexOf('?') > -1 ? '&' : '?') + 'v=' + ASSET_V;
+  }
   function fileHref(f) {
     var pick = [f.view, f.url, f.path];
     for (var i = 0; i < pick.length; i++) {
-      if (typeof pick[i] === 'string' && pick[i]) return pick[i];
+      if (typeof pick[i] === 'string' && pick[i]) return withV(pick[i]);
     }
     return '#';
   }
@@ -675,7 +683,7 @@
     return linkRow('file', raw, '', String(f.type || 'pdf').toUpperCase(), fileHref(f));
   }
   function pdfRow(href, label, n) {
-    return linkRow('summary', label, '', 'PDF', href);
+    return linkRow('summary', label, '', 'PDF', withV(href));
   }
   /* a row that opens on press, for what the drawer holds itself: the mind map
      and the quiz. it sits in the same list as the file and summary rows */
@@ -2297,7 +2305,7 @@
     var dl = '';
     if (kind === 'sum') {
       var sumPdf = ((assets.summary || {})[String(id).replace(/-summary$/, '')]) || '';
-      if (sumPdf) dl = '<a class="revdl__btn" href="' + e(sumPdf) + '" download>' + DLICON +
+      if (sumPdf) dl = '<a class="revdl__btn" href="' + e(withV(sumPdf)) + '" download>' + DLICON +
         '<span>' + e(pick('Download PDF', '\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0640 PDF')) + '</span></a>';
     }
     if (!dl) dl = '<button type="button" class="revdl__btn" data-revdl="' + e(kind) + '" data-subject="' + e(subject) +
