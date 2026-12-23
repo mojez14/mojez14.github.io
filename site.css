@@ -2296,3 +2296,15 @@ body.is-home .foot__mark{font-size:20px}
 .stat{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .shot__frame{border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .btn,.hero__cta,.ask,#hs-fab{box-shadow:3px 3px 0 var(--ink)}
+
+/* every block on a subject page sits on the page column: the body inset that
+   held the groups 16px inside it is gone, so the group label, its count chip
+   and the rules under the rows all start where the card above them starts. */
+.subject .subject__body{padding-inline:0}
+/* the home section label sat 2.3px left of the column while its count chip sat
+   on the column; nudge the label only, leaving the Welcome title alone */
+body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
+/* the side menu carries About on a phone; above the phone width the header
+   carries it, so the menu drops it to keep About in one place */
+@media(min-width:761px){.drawer__list a[href="#/about"]{display:none}}
+@media(max-width:760px){.topbar .nav__link[href="#/about"]{display:none}}

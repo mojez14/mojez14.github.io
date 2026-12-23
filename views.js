@@ -139,7 +139,7 @@
       '<div class="drawer__search"><span class="drawer__ic">' + icon('search') + '</span>' +
       '<input id="srch-in" type="search" autocomplete="off" spellcheck="false" aria-label="' + e(L === 'ar' ? 'بحث' : 'Search') + '" placeholder="' + e(L === 'ar' ? 'ابحث في الملفات والكتب' : 'Search files and lectures') + '"></div>' +
       '<div class="drawer__body"><div class="drawer__res srch__res" id="srch-res"></div>' +
-      '<nav class="drawer__list">' + NAV.filter(function (n) { return n.key !== 'home' && n.key !== 'calendarTitle' && n.key !== 'about'; }).map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
+      '<nav class="drawer__list">' + NAV.filter(function (n) { return n.key !== 'home' && n.key !== 'calendarTitle'; }).map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
       '<a href="#/contact">' + e(t('contact')) + '</a>' +
       '</nav></div>' +
       '</aside>';
@@ -431,7 +431,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V = '20261223R108';
+  var ASSET_V='20261223R109';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
