@@ -1561,10 +1561,8 @@ html[dir="rtl"] .h3-n{font-size:clamp(28px,3.2vw,36px);line-height:1.3;letter-sp
  .h3-art{width:82px}
  .h3-acts{margin-top:24px;gap:14px}
  .h3-sec{margin-top:48px}
- .h3-row{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;
-   scroll-snap-type:x proximity;padding-bottom:12px;margin-top:20px}
- .h3-row::-webkit-scrollbar{display:none}
- .h3-shot{flex:0 0 74%;scroll-snap-align:center}
+ .h3-row{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:20px}
+ .h3-shot{padding:8px 4px 4px}
  .h3-stats{grid-template-columns:1fr;margin-top:48px}
  .h3-stat{border-inline-end:0;border-bottom:1px solid var(--h-rule);min-height:0;padding:26px 22px}
  .h3-stat:last-child{border-bottom:0}
