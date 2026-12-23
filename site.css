@@ -2390,3 +2390,13 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
    breath between the welcome and the campus archive that follows it. */
 .grp__head{margin-bottom:20px}
 .home-top>.campus{margin-top:96px}
+
+/* on a phone the drawing sits in the space between the welcome and the campus
+   archive, centred in it: the same air above and below, and a little larger
+   than it was. the two gaps are set to the same number, so they stay equal at
+   any width where the drawing's height changes. */
+@media(max-width:900px){
+  .home-top>.hero{gap:60px}
+  .home-top>.hero .hero__art{width:210px}
+  .home-top>.campus{margin-top:60px}
+}
