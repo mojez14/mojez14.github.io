@@ -2313,3 +2313,9 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
    at its own size, so it stops reading as a faint hairline circle */
 .tool{border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .tool:hover{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+
+/* the nav divider is a tick between the words, not a rule crossing them:
+   8px tall, centred on the capital height, and dark enough to read at arm's
+   length. it is a pseudo-element because a border would span the whole box. */
+.nav__link{border-inline-start:0;position:relative}
+.nav__link + .nav__link::before{content:"";position:absolute;inset-inline-start:0;top:calc(50% - 5.5px);width:1px;height:8px;background:rgba(59,60,54,.45)}
