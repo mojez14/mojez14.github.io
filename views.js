@@ -431,7 +431,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R120';
+  var ASSET_V='20261224R121';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -653,10 +653,11 @@
   }
   /* a row that opens a file in a new tab */
   var DLICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5 12 14.5 16 10.5"/><path d="M5 19h14"/></svg>';
+  var GOICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
   /* a file row: the name reads plainly, then the PDF chip, the open control
      and a download control of its own */
   function linkRow(kind, title, doc, tag, href) {
-    var dl = kind === 'file'
+    var dl = (kind === 'file' || kind === 'summary')
       ? '<a class="srow__dl" href="' + e(href) + '" download aria-label="' + e(pick('Download', '\u062a\u062d\u0645\u064a\u0644')) +
         '" title="' + e(pick('Download', '\u062a\u062d\u0645\u064a\u0644')) + '">' + DLICON + '</a>'
       : '<span class="srow__dl srow__dl--none" aria-hidden="true"></span>';
@@ -669,10 +670,19 @@
       '<span class="srow__view">' + e(pick('Open', '\u0627\u0641\u062a\u062d')) + '</span></a>' + dl + '</div>';
   }
   /* a row that opens in place: a lecture, a mind map, a quiz */
-  function foldRow(kind, title, doc, body, extra) {
-    return '<details class="srow srow--fold' + (extra ? ' ' + extra : '') + '" data-kind="' + kind + '"><summary>' +
-      sIcon(kind) +
-      '<span class="srow__main"><span class="srow__title">' + e(title) + '</span>' +
+  function foldRow(kind, title, doc, body, extra, num, say) {
+    /* the number leads the row on its own, so a title that already ends in one
+       gives it up instead of repeating it: 01 Lecture, never 01 Lecture 1 */
+    var name = String(title == null ? '' : title);
+    if (num) {
+      var bare = name.replace(/[\s\u00a0]*\d+[\s\u00a0]*$/, '');
+      if (bare) name = bare;
+    }
+    return '<details class="srow srow--fold' + (extra ? ' ' + extra : '') + '" data-kind="' + kind + '"><summary' +
+      (say ? ' aria-label="' + e(say) + '"' : '') + '>' +
+      (num ? '' : sIcon(kind)) +
+      '<span class="srow__main"><span class="srow__title">' +
+      (num ? '<span class="lecno" aria-hidden="true">' + e(num) + '</span>' : '') + e(name) + '</span>' +
       (doc ? '<span class="srow__doc">' + e(doc) + '</span>' : '') + '</span>' +
       '<span class="srow__tag">' + e(sTag(kind)) + '</span>' +
       '<span class="srow__chev" aria-hidden="true"></span></summary>' +
@@ -683,7 +693,7 @@
     return linkRow('file', raw, '', String(f.type || 'pdf').toUpperCase(), fileHref(f));
   }
   function pdfRow(href, label, n) {
-    return linkRow('summary', label, '', 'PDF', withV(href));
+    return linkRow('summary', label, pick('PDF summary', '\u0645\u0644\u062e\u0635 PDF'), 'PDF', withV(href));
   }
   /* a row that opens on press, for what the drawer holds itself: the mind map
      and the quiz. it sits in the same list as the file and summary rows */
@@ -742,14 +752,24 @@
   function revHref(kind, subject, id) {
     return '#/rev/' + kind + '/' + encodeURIComponent(subject) + '/' + encodeURIComponent(id);
   }
-  function revRow(kind, label, sub, href) {
-    return '<a class="srow srow--link" data-kind="' + kind + '" href="' + e(href) + '">' +
-      sIcon(kind) +
+  function revRow(kind, label, sub, href, ctl) {
+    var inner = sIcon(kind) +
       '<span class="srow__main"><span class="srow__title">' + e(label) + '</span>' +
       (sub ? '<span class="srow__doc">' + e(sub) + '</span>' : '') + '</span>' +
       '<span class="srow__tag">' + e(sTag(kind)) + '</span>' +
-      '<span class="srow__view">' + e(pick('View', '\u0627\u0639\u0631\u0636')) + '</span>' +
-      '<span class="srow__dl srow__dl--none" aria-hidden="true"></span></a>';
+      '<span class="srow__view">' + e(pick('View', '\u0627\u0639\u0631\u0636')) + '</span>';
+    /* inside a lecture the row carries its own control on the right, the way
+       the file and summary rows carry one: the map opens, the quiz starts */
+    if (!ctl) {
+      return '<a class="srow srow--link" data-kind="' + kind + '" href="' + e(href) + '">' + inner +
+        '<span class="srow__dl srow__dl--none" aria-hidden="true"></span></a>';
+    }
+    var glyph = GOICON;
+    var say = kind === 'map' ? pick('Open the mind map', '\u0627\u0641\u062a\u062d \u0627\u0644\u062e\u0631\u064a\u0637\u0629')
+      : pick('Start the quiz', '\u0627\u0628\u062f\u0623 \u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631');
+    return '<div class="srow srow--link" data-kind="' + kind + '">' +
+      '<a class="srow__hit" href="' + e(href) + '">' + inner + '</a>' +
+      '<a class="srow__dl" href="' + e(href) + '" aria-label="' + e(say) + '" title="' + e(say) + '">' + glyph + '</a></div>';
   }
   function mmCount(node) {
     if (!node) return 0;
@@ -769,7 +789,9 @@
       var f = fs[0];
       if (!f) return;
       var map = revFind(rev.maps, ['lecture-' + n, 'lecture-' + n + '-map']);
-      var title = (L === 'ar' ? it.title : (it.e || it.title_en)) || pick('Lecture ' + n, '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 ' + n);
+      var own = (L === 'ar' ? it.title : (it.e || it.title_en));
+      var title = own || pick('Lecture', '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629');
+      var say = own || pick('Lecture ' + n, '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 ' + n);
       var sumPdf = ((assets || {}).summary || {})['lecture-' + n];
       var quiz = revFind(rev.quizzes, ['lecture-' + n + '-quiz']);
       var bits = [];
@@ -780,21 +802,11 @@
       var rows = '';
       fs.forEach(function (ff) { rows += oneFileRow(ff, 0); });
       if (sumPdf) rows += pdfRow(sumPdf, pick('Summary PDF', 'ملخص PDF'), 0);
-      if (map) rows += revRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), revHref('map', s.id, map.id));
-      if (quiz) rows += revRow('quiz', pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), revHref('quiz', s.id, quiz.id));
-      out += foldRow('lecture', title, bits.join(' \u00b7 '), rows, 'lecrow');
+      if (map) rows += revRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), revHref('map', s.id, map.id), true);
+      if (quiz) rows += revRow('quiz', pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), revHref('quiz', s.id, quiz.id), true);
+      out += foldRow('lecture', title, bits.join(' \u00b7 '), rows, 'lecrow', pad2(n), say);
     });
     return out;
-  }
-  /* a quiz belongs to its lecture, so it opens inside that lecture's drawer.
-     A quiz with no lecture of its own (the general review) sits at the end of
-     the lectures list, never in the question banks tab */
-  function looseQuizRows(rev, subject) {
-    return (rev.quizzes || []).filter(function (q) {
-      return !/^lecture-\d+-quiz$/.test(String(q.id || ''));
-    }).map(function (q) {
-      return revRow('quiz', revTitle(q), (q.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), revHref('quiz', subject, q.id));
-    }).join('');
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   /* the subject page is one list in sections: الكتب، السكاشن، المحاضرات،
@@ -820,7 +832,9 @@
     var bodies = {
       books: rowsFor(s, 'books'),
       sections: rowsFor(s, 'sections'),
-      lectures: lectureDrawers(s, rev, assets) + looseQuizRows(rev, s.id),
+      /* the general review quiz row is gone from this page at the owner's
+         request; a lecture's quiz still opens inside its own drawer */
+      lectures: lectureDrawers(s, rev, assets),
       banks: rowsFor(s, 'banks')
     };
     var order = ['books', 'sections', 'lectures', 'banks'];

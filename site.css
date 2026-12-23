@@ -2327,3 +2327,62 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
 .drawer__head .brand::after{width:8px;height:8px;margin-inline-start:2.5px}
 /* the menu's search field speaks the site's own UI font, not the display serif */
 .drawer__search input{font-family:Cairo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+
+/* ==========================================================================
+   the expanded lecture, as the owner specified it. the lecture header lifts off
+   the page as a soft band, a shade away from the ground, slightly rounded, with
+   the number leading the row on its own: 01, then the word Lecture at full
+   weight, then the quiet subtitle line. inside the open lecture the pdf file
+   sits in a thin sub-bar with a faint border, and the summary, the mind map and
+   the quiz are three cards of one height: a 1px soft edge, no shadow, the icon
+   on the label's line, a second line each, and one control on the right of each.
+   one hairline per gap between lectures, the same distance above and below it.
+   everything is scoped to the lecture drawer.
+   ========================================================================== */
+.gsheet details.lecrow{border-bottom:0;margin:0;padding-bottom:13px}
+.gsheet details.lecrow + details.lecrow{border-top:1px solid #d1d5db;padding-top:13px}
+.gsheet details.lecrow:last-child{margin-bottom:0;padding-bottom:0}
+/* the gap between lectures: the rule sits the same distance from the block above and the one below */
+.gsheet details.lecrow[open]{padding-bottom:13px}
+.gsheet details.lecrow>summary{margin-inline:-1.5px;padding:10px 12px 14px 9px;gap:10px;width:calc(100% + 3px);border-bottom:0;background:#F2EFE7;border-radius:6px;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+.gsheet details.lecrow>summary .srow__title{font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.gsheet details.lecrow>summary .srow__doc{font-family:var(--body);font-size:11.5px;letter-spacing:.01em;margin-top:4px;margin-inline-start:24.5px}
+.gsheet details.lecrow .srow__body{border-inline-start:0;margin:0;padding:0}
+.gsheet details.lecrow .srow__body .srow[data-kind]{border-inline-start:0;padding-inline-start:0}
+.gsheet details.lecrow .srow__body .srow[data-kind="file"]{margin:8px -1.5px 10px;width:calc(100% + 3px);padding:8px 1.5px 8px 0.5px;background:#FCFBF7;border:1px solid #EAE7DE;border-radius:6px;grid-template-columns:22px minmax(0,1fr) auto auto}
+.gsheet details.lecrow .srow__body .srow[data-kind="summary"],
+.gsheet details.lecrow .srow__body .srow[data-kind="map"],
+.gsheet details.lecrow .srow__body .srow[data-kind="quiz"]{background:var(--paper);border:1px solid #d1d5db;box-shadow:none;margin:0 -1.5px 10px;width:calc(100% + 3px);height:64px;min-height:64px;align-items:center;padding:8px 1.5px 8px 0.5px}
+.gsheet details.lecrow .srow__body .srow[data-kind="quiz"]{margin-bottom:0}
+.gsheet details.lecrow .srow__body .srow[data-kind] .srow__ic{align-self:start;margin-top:1px}
+.gsheet details.lecrow .srow__body .srow[data-kind] .srow__doc{font-family:var(--body);font-size:11.5px;letter-spacing:.01em;margin-top:3px}
+.gsheet details.lecrow .srow__body .srow[data-kind] .srow__dl{width:26px;height:26px;align-self:start;margin-top:2px}
+#hs-fab{display:none}
+
+/* the summary glyph sits 1.5px high inside its own box, so it takes a nudge to land on the same optical line as the other two */
+.gsheet details.lecrow .srow__body .srow[data-kind="summary"] .srow__ic{margin-top:2.5px}
+
+/* one rule per gap, and only for an open lecture does the header carry its own rule */
+
+/* the lecture number: same size as the name, a lighter weight, so the two read
+   as one numbered title with a real contrast between the index and the word */
+.gsheet details.lecrow>summary .srow__title .lecno{display:inline-block;width:24.5px;font-weight:400;letter-spacing:0}
+/* a closed lecture keeps its subtitle, but quiet: the title is what reads first */
+.gsheet details.lecrow:not([open])>summary .srow__doc{font-size:10.5px;color:rgba(59,60,54,.52)}
+/* one control style: the same 26px circle, one stroke weight, for all four */
+.gsheet details.lecrow .srow__body .srow[data-kind] .srow__dl{width:26px;height:26px;align-self:start;margin-top:2px;border-radius:50%}
+
+/* the lists that sit beside the lectures on a subject page - the books, the
+   sections, the question banks - are the same kind of row one under another, so
+   they take the same card as the rows inside a lecture: one 1px edge, one
+   radius, one height, the icon on the label line, the file name under it, the
+   type chip and the round control on the right. scoped to the subject sheet's
+   own rows, so nothing inside a lecture or on any other page moves. */
+.gsheet > .srow--link{background:var(--paper);border:1px solid #d1d5db;border-radius:6px;box-shadow:none;margin:0 12.5px 10px;width:calc(100% - 25px);min-height:64px;align-items:center;padding:8px 11.5px 8px 0.5px;gap:10px}
+.gsheet > .srow--link:last-child{margin-bottom:0}
+.gsheet > .srow--link .srow__ic{align-self:start;margin-top:1px}
+.gsheet > .srow--link .srow__doc{font-family:var(--body);font-size:11.5px;letter-spacing:.01em;margin-top:3px}
+.gsheet > .srow--link .srow__dl{width:26px;height:26px;align-self:start;margin-top:2px;border-radius:50%}
+/* the card already carries the control, so the word "Open" would be a second
+   control on the same row; the lecture's own rows read the same way */
+.gsheet > .srow--link .srow__view{display:none}
