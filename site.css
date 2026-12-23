@@ -2374,15 +2374,14 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
 
 /* the lists that sit beside the lectures on a subject page - the books, the
    sections, the question banks - are the same kind of row one under another, so
-   they take the same card as the rows inside a lecture: one 1px edge, one
-   radius, one height, the icon on the label line, the file name under it, the
-   type chip and the round control on the right. scoped to the subject sheet's
-   own rows, so nothing inside a lecture or on any other page moves. */
-.gsheet > .srow--link{background:var(--paper);border:1px solid #d1d5db;border-radius:6px;box-shadow:none;margin:0 12.5px 10px;width:calc(100% - 25px);min-height:64px;align-items:center;padding:8px 11.5px 8px 0.5px;gap:10px}
+   they take the same shape as a lecture's band: the soft ground a shade off the
+   page, rounded corners, no white card face and no visible edge. same size,
+   same columns, same icons, chips and controls. */
+.gsheet > .srow--link{background:#F2EFE7;border:0;border-radius:6px;box-shadow:none;margin:0 12.5px 10px;width:calc(100% - 25px);min-height:64px;align-items:center;padding:8px 12.5px 8px 1.5px;gap:10px}
 .gsheet > .srow--link:last-child{margin-bottom:0}
 .gsheet > .srow--link .srow__ic{align-self:start;margin-top:1px}
 .gsheet > .srow--link .srow__doc{font-family:var(--body);font-size:11.5px;letter-spacing:.01em;margin-top:3px}
 .gsheet > .srow--link .srow__dl{width:26px;height:26px;align-self:start;margin-top:2px;border-radius:50%}
-/* the card already carries the control, so the word "Open" would be a second
+/* the band already carries the control, so the word "Open" would be a second
    control on the same row; the lecture's own rows read the same way */
 .gsheet > .srow--link .srow__view{display:none}
