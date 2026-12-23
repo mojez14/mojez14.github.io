@@ -23,7 +23,8 @@
    a long press on a phone should not highlight anything: not a heading, a
    paragraph, a button or the logo. what a student types into keeps normal
    selection and copy, and so does anything marked as selectable. */
-body,body *{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+html{-webkit-tap-highlight-color:transparent}
+body,body *{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 input,textarea,select,option,[contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"]{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
 
 /* ---- base -------------------------------------------------------------- */
@@ -2254,3 +2255,30 @@ body.is-home .foot__mark{font-size:20px}
   .topbar__inner .brand{font-size:21px}
   html[dir="rtl"] .topbar__inner .brand{font-size:21px}
 }
+
+/* header at phone widths: the nav gets the same air on both sides, and each
+   divider runs as tall as the row instead of only as tall as the text box */
+@media(max-width:760px){
+  .topbar__inner{display:flex;gap:0}
+  .topbar__inner .nav{margin-inline:auto}
+  .topbar__inner .tools{margin-inline-start:0}
+  .nav__link{padding-inline:8px;padding-block:3px;font-size:10px;letter-spacing:.08em;line-height:1.3}
+}
+
+/* the lecture list: the rule under a row starts and ends on the same edge as
+   the group label above it, instead of sitting 14px inside it */
+.gsheet{padding-inline:0}
+.gsheet>.srow,.gsheet>details.srow{padding-inline:14px}
+.gsheet .srow__doc{color:#3F403A}
+@media(max-width:600px){.gsheet .srow__doc{font-size:10px;letter-spacing:0}}
+
+/* the kind of a row reads as a thin rail at its left edge: a hairline for a
+   summary, the heaviest for a mind map, a firm line for a quiz. a file keeps
+   no rail, because the file row is the plain one. */
+.gsheet .srow[data-kind="summary"]{border-inline-start:1px solid rgba(59,60,54,.45);padding-inline-start:12px}
+.gsheet .srow[data-kind="map"]{border-inline-start:3px solid var(--ink);padding-inline-start:10px}
+.gsheet .srow[data-kind="quiz"]{border-inline-start:2px solid var(--ink);padding-inline-start:12px}
+.gsheet .srow__body .srow[data-kind]{border-inline-start-width:0}
+.gsheet .srow__body .srow[data-kind="summary"]{border-inline-start:1px solid rgba(59,60,54,.45)}
+.gsheet .srow__body .srow[data-kind="map"]{border-inline-start:3px solid var(--ink)}
+.gsheet .srow__body .srow[data-kind="quiz"]{border-inline-start:2px solid var(--ink)}
