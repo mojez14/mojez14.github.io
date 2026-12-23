@@ -2357,7 +2357,6 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
 .gsheet details.lecrow .srow__body .srow[data-kind] .srow__ic{align-self:start;margin-top:1px}
 .gsheet details.lecrow .srow__body .srow[data-kind] .srow__doc{font-family:var(--body);font-size:11.5px;letter-spacing:.01em;margin-top:3px}
 .gsheet details.lecrow .srow__body .srow[data-kind] .srow__dl{width:26px;height:26px;align-self:start;margin-top:2px}
-#hs-fab{display:none}
 
 /* the summary glyph sits 1.5px high inside its own box, so it takes a nudge to land on the same optical line as the other two */
 .gsheet details.lecrow .srow__body .srow[data-kind="summary"] .srow__ic{margin-top:2.5px}
@@ -2385,3 +2384,9 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
 /* the band already carries the control, so the word "Open" would be a second
    control on the same row; the lecture's own rows read the same way */
 .gsheet > .srow--link .srow__view{display:none}
+
+/* two vertical gaps, and nothing else. a section heading on a subject page gets
+   room to read as a heading before its first row, and the home page gets a clear
+   breath between the welcome and the campus archive that follows it. */
+.grp__head{margin-bottom:20px}
+.home-top>.campus{margin-top:96px}
