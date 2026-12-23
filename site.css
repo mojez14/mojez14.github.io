@@ -2424,3 +2424,19 @@ h1,h2{background:none}
    are untouched; only the fill moves, and the hover takes one step deeper. */
 .hero__cta{background:#F2EFE7}
 .hero__cta:hover,.hero__cta:focus-visible{background:#E7E3D8;color:var(--ink)}
+
+/* ---- the three cards stand apart, and Arabic reads in one face ---------- */
+/* the cards carry a 1.5px ink edge and a 4px shadow, so with no gap the shadow
+   of one lands on the next card. 16px of air separates them at every width. */
+.stats{gap:16px;border:0}
+.stat{border:1.5px solid var(--ink)}
+
+/* Arabic reads in Cairo everywhere now, headings included, at 700 so they hold
+   the size the way Playfair does on the English side. Amiri stays on one word
+   only: the hero. */
+html[dir="rtl"]{--display:Cairo,ui-sans-serif,system-ui,sans-serif}
+html[dir="rtl"] .hero__title{font-family:Amiri,"Playfair Display",Georgia,serif;font-weight:400}
+html[dir="rtl"] .subject__name,html[dir="rtl"] .about__title,html[dir="rtl"] .about__block h2,
+html[dir="rtl"] .cell__title,html[dir="rtl"] .band__title,html[dir="rtl"] .panel__title,
+html[dir="rtl"] .entry__title,html[dir="rtl"] .paper__name,html[dir="rtl"] .display,
+html[dir="rtl"] .gate__q{font-weight:700}
