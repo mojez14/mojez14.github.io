@@ -1479,3 +1479,100 @@ details.srow[open]>summary{background:var(--wash)}
 .dc-h .en,.sh2 .en{color:#64748B}
 .cd.td{background:#2563EB;color:#FFFFFF}
 .cd.td::after{background:#FFFFFF}
+
+/* ==========================================================================
+   20261223C5 · the home page, dressed like the new build and given room.
+   Its own palette (warm ground, paper cards, hairline rules, cream marker),
+   its own spacing, scoped to .h3 so the rest of the build is untouched.
+   ========================================================================== */
+body.on-home{background:#F8F6F2}
+.h3{--h-ink:#3B3C36;--h-mut:#5F6058;--h-paper:#FFFFFF;--h-rule:rgba(59,60,54,.22);
+  --h-soft:rgba(59,60,54,.11);--h-hl:#F8EFC6;color:var(--h-ink);
+  padding:clamp(30px,4.4vw,56px) 0 clamp(48px,7vw,96px)}
+.h3-hero{display:flex;align-items:flex-end;gap:clamp(24px,5vw,64px);
+  padding-bottom:clamp(34px,5vw,58px);border-bottom:1px solid var(--h-rule)}
+.h3-hero-b{flex:1;min-width:0}
+.h3-title{margin:0 0 18px;font-family:"Playfair Display",Amiri,Cairo,serif;font-weight:400;
+  font-size:clamp(32px,5vw,58px);line-height:1.24;letter-spacing:-.015em}
+html[dir="rtl"] .h3-title{font-size:clamp(30px,4.4vw,52px);line-height:1.42;letter-spacing:0}
+.h3-lead{margin:0;color:var(--h-mut);font-size:clamp(15px,1.5vw,17px);line-height:1.95;max-width:54ch}
+.h3-acts{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:clamp(26px,3.6vw,40px)}
+.h3-cta{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--h-ink);background:none;
+  color:var(--h-ink);padding:14px 26px;font-size:14px;font-weight:700;text-decoration:none;line-height:1.3}
+.h3-cta:hover,.h3-cta:focus-visible{background:var(--h-ink);color:#F8F6F2}
+.h3-cta .ar{width:15px;height:15px;flex:none}
+.h3-art{flex:none;width:clamp(104px,14vw,190px);opacity:.92;line-height:0}
+.h3-art img{width:100%;height:auto;display:block}
+/* the campus archive */
+.h3-sec{margin-top:clamp(50px,7vw,92px)}
+.h3-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding-bottom:14px;border-bottom:1px solid var(--h-rule)}
+.h3-sec-t{margin:0;font-size:15px;font-weight:700;letter-spacing:0}
+.h3-cnt{font-family:var(--mono);font-size:11px;color:var(--h-mut)}
+.h3-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px);
+  list-style:none;margin:clamp(22px,3vw,36px) 0 0;padding:0}
+.h3-shot{min-width:0;padding:8px 6px 4px}
+.h3-frame{position:relative;display:block;padding:8px 8px 0;background:var(--h-paper);
+  border:1px solid var(--h-rule);transform:rotate(var(--tilt,0deg));transition:transform .35s ease;
+  box-shadow:0 1px 2px rgba(59,60,54,.06)}
+.h3-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+  filter:saturate(.3) contrast(.95) brightness(1.03) sepia(.15);transition:filter .45s ease}
+.h3-shot:hover .h3-frame img{filter:none}
+.h3-shot:hover .h3-frame{transform:rotate(calc(var(--tilt,0deg) * .2))}
+.h3-tape{position:absolute;z-index:2;top:2px;inset-inline-start:50%;width:68px;height:22px;
+  margin-inline-start:-34px;transform:rotate(-2.5deg);background:rgba(240,238,229,.74);
+  border-inline:1px solid rgba(59,60,54,.05);box-shadow:0 1px 2px rgba(59,60,54,.1);
+  clip-path:polygon(0 3%,100% 0,100% 97%,0 100%);pointer-events:none}
+.h3-clip{position:absolute;z-index:2;top:-20px;inset-inline-start:30px;width:26px;height:48px;
+  transform:rotate(-7deg);filter:drop-shadow(0 1px 1px rgba(59,60,54,.3));pointer-events:none}
+.h3-clip path{fill:none;stroke:#75736A;stroke-width:1.9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.h3-cap{display:flex;align-items:baseline;gap:8px;padding:12px 2px 10px;line-height:1.5}
+.h3-no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--h-mut)}
+.h3-dot{color:var(--h-rule)}
+.h3-nm{font-size:12.5px;color:var(--h-ink)}
+.h3-shot:nth-child(1) .h3-frame{--tilt:-2deg}
+.h3-shot:nth-child(2) .h3-frame{--tilt:1.4deg}
+.h3-shot:nth-child(3) .h3-frame{--tilt:-1.1deg}
+.h3-shot:nth-child(4) .h3-frame{--tilt:2.4deg}
+/* the three cards, one skeleton */
+.h3-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--h-rule);
+  margin-top:clamp(50px,7vw,92px)}
+.h3-stat{display:grid;grid-template-rows:auto auto auto auto;align-content:space-between;
+  padding:clamp(28px,3vw,44px);min-height:290px;border-inline-end:1px solid var(--h-rule);
+  color:var(--h-ink);text-decoration:none}
+.h3-stat:last-child{border-inline-end:0}
+.h3-stat:hover .h3-n{opacity:.62}
+.h3-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 24px}
+.h3-ic{display:block}
+.h3-ic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.2}
+.h3-go{flex:none;width:18px;height:18px;stroke:var(--h-mut);fill:none;stroke-width:1.4;transition:stroke .15s}
+.h3-stat:hover .h3-go{stroke:var(--h-ink)}
+html[dir="rtl"] .h3-go{transform:scaleX(-1)}
+.h3-n{font-family:"Playfair Display",Amiri,Cairo,serif;font-weight:400;
+  font-size:clamp(30px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em}
+html[dir="rtl"] .h3-n{font-size:clamp(28px,3.2vw,36px);line-height:1.3;letter-spacing:0}
+.h3-l{display:block;margin-top:10px;font-size:19px;line-height:1.45}
+.h3-hl{background:var(--h-hl);padding:0 .22em;margin-inline-start:-.22em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.h3-line{display:block;margin-top:14px;font-size:14.5px;line-height:1.65;color:var(--h-mut);max-width:32ch}
+@media(max-width:900px){
+ .h3{padding:24px 0 64px}
+ .h3-hero{gap:16px;align-items:flex-end;padding-bottom:32px}
+ .h3-art{width:82px}
+ .h3-acts{margin-top:24px;gap:14px}
+ .h3-sec{margin-top:48px}
+ .h3-row{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;
+   scroll-snap-type:x proximity;padding-bottom:12px;margin-top:20px}
+ .h3-row::-webkit-scrollbar{display:none}
+ .h3-shot{flex:0 0 74%;scroll-snap-align:center}
+ .h3-stats{grid-template-columns:1fr;margin-top:48px}
+ .h3-stat{border-inline-end:0;border-bottom:1px solid var(--h-rule);min-height:0;padding:26px 22px}
+ .h3-stat:last-child{border-bottom:0}
+ .h3-top{margin-bottom:16px}
+}
+
+/* the rail and the drawer take the home page's warm ink while it is showing,
+   so the chrome does not cut across the cream ground */
+body.on-home .hd,body.on-home #hdPanel .hp-sheet{background:#3B3C36}
+body.on-home .ft{color:#5F6058}
+body.on-home .hd .hd-nav a.on,body.on-home #hdPanel .hp-list a.on{background:rgba(248,239,198,.26)}
