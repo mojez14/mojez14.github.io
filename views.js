@@ -682,6 +682,53 @@
   function subRow(kind, label, sub, body) {
     return foldRow(kind, label, sub, body);
   }
+  /* the map and the quiz download as a file of their own: one self-contained
+     HTML sheet, the page's own styles inlined, the map fully open and the quiz
+     with the right answer marked and the explanation showing */
+  function revDownload(btn) {
+    var kind = btn.getAttribute('data-revdl');
+    var subject = btn.getAttribute('data-subject');
+    var id = btn.getAttribute('data-id');
+    var page = document.querySelector('.revpage');
+    var sheet = page && page.querySelector('.revsheet');
+    if (!sheet) return;
+    var h1 = page.querySelector('h1');
+    var kick = page.querySelector('.revkind');
+    var clone = sheet.cloneNode(true);
+    [].forEach.call(clone.querySelectorAll('details'), function (d) { d.open = true; });
+    if (kind === 'quiz') {
+      [].forEach.call(clone.querySelectorAll('details.rq'), function (d) {
+        d.setAttribute('data-answered', '1');
+        var ex = d.querySelector('.rq__ex'); if (ex) ex.removeAttribute('hidden');
+        var ok = d.querySelector('.rq__opt[data-ok="1"]'); if (ok) ok.classList.add('is-ok');
+      });
+    }
+    function save(cssText) {
+      var html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+        '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+        '<title>' + e(h1 ? h1.textContent : 'Mojez') + '</title>' +
+        '<style>' + cssText + '</style></head><body class="revdl-body">' +
+        '<div class="wrap page revpage">' +
+        '<p class="revdl__brand">Mojez</p>' +
+        '<header class="chead chead--rev"><h1 class="about__title">' + (h1 ? h1.innerHTML : '') + '</h1>' +
+        (kick ? '<p class="revkind">' + kick.innerHTML + '</p>' : '') + '</header>' +
+        '<div class="paper revsheet">' + clone.innerHTML + '</div>' +
+        '<p class="revdl__foot">Mojez \u00b7 mojez14.github.io</p></div></body></html>';
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      var stem = subject + '-' + String(id).replace(/-summary$/, '').replace(/-quiz$/, '');
+      a.download = stem + (kind === 'map' ? '-mind-map' : '-' + kind) + '.html';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+    }
+    var link = document.querySelector('link[rel="stylesheet"]');
+    if (link && window.fetch) {
+      fetch(link.href).then(function (r) { return r.text(); }).then(save).catch(function () { save(''); });
+    } else save('');
+  }
+
   /* a mind map, a summary or a quiz opens on its own page: the row carries a
      View control and the page shows the whole thing, roomy, on its own */
   function revHref(kind, subject, id) {
@@ -2246,6 +2293,17 @@
       : kind === 'sum' ? pick('Explanation', 'شرح') : pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631');
     var body = kind === 'map' ? '<ul class="mm mm--page">' + mmTree(item.tree) + '</ul>'
       : kind === 'quiz' ? quizBody(item) : sumBody(item);
+    /* every study page carries its own download: the explanation hands over the
+       PDF, the map and the quiz hand over a file of their own */
+    var assets = ((C.revision || {}).assets || {})[subject] || {};
+    var dl = '';
+    if (kind === 'sum') {
+      var sumPdf = ((assets.summary || {})[String(id).replace(/-summary$/, '')]) || '';
+      if (sumPdf) dl = '<a class="revdl__btn" href="' + e(sumPdf) + '" download>' + DLICON +
+        '<span>' + e(pick('Download PDF', '\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0640 PDF')) + '</span></a>';
+    }
+    if (!dl) dl = '<button type="button" class="revdl__btn" data-revdl="' + e(kind) + '" data-subject="' + e(subject) +
+      '" data-id="' + e(id) + '">' + DLICON + '<span>' + e(pick('Download', '\u062a\u062d\u0645\u064a\u0644')) + '</span></button>';
     var note = kind === 'quiz' ? '' : (langPart(item.note) || langPart(item.note_ar));
     var count = kind === 'quiz' ? (item.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644')
       : kind === 'sum' ? (item.terms || []).length + ' ' + pick('terms', '\u0645\u0635\u0637\u0644\u062d')
@@ -2256,6 +2314,7 @@
       '<span>' + e(revTitle(item)) + '</span></nav>' +
       '<header class="chead chead--rev"><h1 class="about__title">' + e(revTitle(item)) + '</h1>' +
       '<p class="revkind">' + e(kindLabel) + ' \u00b7 ' + e(count) + '</p>' +
+      '<p class="revdl">' + dl + '</p>' +
       (note ? '<p class="lead">' + e(note) + '</p>' : '') + '</header>' +
       '<div class="paper revsheet">' + body + '</div>' +
       (s ? '<p class="aside-link"><a href="#/s/' + e(s.id) + '">' + e(pick('Back to ', '\u0631\u062c\u0648\u0639 \u0644\u0640 ') + nm(s)) + '</a></p>' : '') +
@@ -2304,6 +2363,9 @@
 
   /* ---- interactions ------------------------------------------------------ */
   function wire() {
+    [].forEach.call(app.querySelectorAll('[data-revdl]'), function (b) {
+      b.addEventListener('click', function () { revDownload(b); });
+    });
     [].forEach.call(app.querySelectorAll('[data-jump]'), function (a) {
       a.addEventListener('click', function (ev) {
         var target = document.getElementById(a.getAttribute('data-jump'));

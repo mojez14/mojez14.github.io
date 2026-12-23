@@ -2004,6 +2004,21 @@ html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
 .revpage .chead{margin-bottom:18px}
 .revkind{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted);margin:10px 0 0}
+/* the page's own download: quiet, on the page, next to the tag */
+.revdl{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.revdl__btn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--rule);border-radius:0;
+  background:none;padding:9px 15px;font:inherit;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);text-decoration:none;cursor:pointer;
+  transition:border-color .15s,color .15s,background .15s}
+.revdl__btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round}
+.revdl__btn:hover,.revdl__btn:focus-visible{border-color:var(--ink);color:var(--ink);outline:none}
+.revdl-body{padding:30px 0 40px}
+.revdl-body .revpage{padding-top:0}
+.revdl__brand{font-family:"Playfair Display",Georgia,serif;font-size:18px;margin:0 0 16px;color:var(--ink)}
+.revdl__foot{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:26px 0 0}
+@media (max-width:600px){.revdl__btn{padding:8px 12px;font-size:9.5px}}
 .revsheet{max-width:none;margin:0;padding:24px 26px 26px}
 .revsheet .mm{margin:0}
 .revsheet .rq{border-bottom:1px solid var(--rule-soft);padding:14px 0}
