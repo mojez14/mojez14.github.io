@@ -10,13 +10,45 @@
   var app = document.getElementById('app');
 
   /* ---- language --------------------------------------------------------- */
-  /* English only: the site reads in English everywhere, with no switch and no
-     device-language guess. The Arabic half of the data is left in place, so
-     turning it back on is this one line. */
-  var L = 'en';
+  /* Arabic and English. The first visit follows the device: an Arabic device
+     opens in Arabic, anything else in English. The switch in the menu sets it
+     from then on, and the choice is kept on that device. */
+  var LANG_KEY = 'mojez-lang';
+  function storedLang() {
+    try { var v = localStorage.getItem(LANG_KEY); return (v === 'ar' || v === 'en') ? v : ''; } catch (x) { return ''; }
+  }
+  function deviceLang() {
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    return /^ar\b/i.test(String(n)) ? 'ar' : 'en';
+  }
+  var L = storedLang() || deviceLang();
 
-  document.documentElement.lang = L;
-  document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+  function applyLang() {
+    document.documentElement.lang = L;
+    document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+    document.title = L === 'ar'
+      ? 'موجز — مواد الفرقة الأولى، بيطري، جامعة السادات الأهلية'
+      : 'Mojez — first-year subjects, veterinary, Sadat National University';
+  }
+  applyLang();
+  function setLang(v) {
+    if ((v !== 'ar' && v !== 'en') || v === L) return;
+    L = v;
+    try { localStorage.setItem(LANG_KEY, v); } catch (x) {}
+    applyLang();
+    route();
+    window.scrollTo(0, 0);
+  }
+  /* a count that reads in the right order on both sides: in Arabic the number
+     leads, and an isolated run keeps it on the right of the word */
+  function num(n) {
+    return L === 'ar' ? '\u2068' + n + '\u2069' : String(n);
+  }
+  /* a clock range is always read left to right, whichever side of the page it
+     sits on: an isolate keeps 10:00 - 12:00 from turning into 12:00 - 10:00 */
+  function tmv(t) {
+    return t ? '\u2066' + t + '\u2069' : t;
+  }
 
   function t(k) {
     var v = S[L] && S[L][k];
@@ -32,7 +64,7 @@
   }
   function nm(s) { return L === 'ar' ? s.name : (s.english || s.name); }
   function filesLabel(n) {
-    if (L === 'ar') return n + ' ' + t('files');
+    if (L === 'ar') return num(n) + ' ' + t('files');
     return n + (n === 1 ? ' file' : ' files');
   }
   /* what a subject actually holds: its files plus the mind maps, the
@@ -43,7 +75,7 @@
   }
   /* one word for every count on the site: Files, and ملف / ملفات in Arabic */
   function itemsLabel(n) {
-    if (L === 'ar') return n + ' ' + (n === 1 ? 'ملف' : (n >= 2 && n <= 10 ? 'ملفات' : 'ملف'));
+    if (L === 'ar') return num(n) + ' ' + (n === 1 ? 'ملف' : (n >= 2 && n <= 10 ? 'ملفات' : 'ملف'));
     return n + (n === 1 ? ' File' : ' Files');
   }
   function nm2(s) { return L === 'ar' ? (s.english || '') : ''; }
@@ -141,6 +173,10 @@
       '<div class="drawer__body"><div class="drawer__res srch__res" id="srch-res"></div>' +
       '<nav class="drawer__list">' + NAV.filter(function (n) { return n.key !== 'home' && n.key !== 'calendarTitle'; }).map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
       '<a href="#/contact">' + e(t('contact')) + '</a>' +
+      '<button type="button" class="drawer__lang" data-lang="' + (L === 'ar' ? 'en' : 'ar') + '">' +
+      '<span>' + e(L === 'ar' ? 'English' : 'العربية') + '</span>' +
+      '<span class="drawer__langtag" aria-hidden="true">' + (L === 'ar' ? 'EN' : 'ع') + '</span>' +
+      '</button>' +
       '</nav></div>' +
       '</aside>';
   }
@@ -199,7 +235,7 @@
       '<div class="cal__dow">' + dows.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
       '<div class="cal__grid">' + cells + '</div>' +
       (next ? '<div class="cal__next"><span class="label">' + e(t('nextExam')) + '</span><b>' + e(evT(next)) + '</b>' +
-        '<span>' + e([next.time, next.place ? (L === 'ar' ? next.place : (next.place_en || next.place)) : ''].filter(Boolean).join(' · ')) + '</span></div>' : '') +
+        '<span>' + e([tmv(next.time), next.place ? (L === 'ar' ? next.place : (next.place_en || next.place)) : ''].filter(Boolean).join(' · ')) + '</span></div>' : '') +
       '</section>';
   }
   function home() {
@@ -249,7 +285,7 @@
     return '<a class="stat stat--go" href="#/calendar">' + top +
       '<b class="stat__n">' + e(exD(nx).getDate() + ' ' + exMonth(nx)) + '</b>' +
       '<span class="stat__l"><span class="hl">' + e(exShort(nx)) + '</span></span>' +
-      '<span class="stat__line">' + e([exWeekday(nx), nx.time, exLeft(nx)].filter(Boolean).join(' · ')) + '</span></a>';
+      '<span class="stat__line">' + e([exWeekday(nx), tmv(nx.time), exLeft(nx)].filter(Boolean).join(' · ')) + '</span></a>';
   }
   function statsRow(total, files) {
     var ic = {
@@ -431,7 +467,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R123';
+  var ASSET_V='20261224R125';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -895,7 +931,7 @@
     return '<li class="exrow">' +
       '<span class="exrow__date"><b>' + dayNum(ev.date) + '</b><span>' + e(monthOf(ev.date)) + '</span></span>' +
       '<span class="exrow__main"><span class="exrow__title">' + exName(L === 'ar' ? ev.title : (ev.title_en || ev.title)) + '</span>' +
-      '<span class="exrow__meta">' + e(weekdayOf(ev.date)) + (ev.time ? ' · ' + e(ev.time) : '') + '</span></span>' +
+      '<span class="exrow__meta">' + e(weekdayOf(ev.date)) + (ev.time ? ' · ' + e(tmv(ev.time)) : '') + '</span></span>' +
       '</li>';
   }
   function calendarPage(filter) {
@@ -913,7 +949,7 @@
         : (d === 0 ? 'Today' : (d === 1 ? 'Tomorrow' : 'In ' + d + ' days'));
       notice = '<div class="paper paper--rule">' +
         '<svg class="paper__clip" viewBox="0 0 34 62" aria-hidden="true"><path d="M13 5v39a9 9 0 0 0 18 0V13a5.5 5.5 0 0 0-11 0v34"/></svg>' +
-        '<span class="paper__no">' + e(L === 'ar' ? 'أقرب امتحان' : 'Next exam') + ' · ' + e(next.time || (L === 'ar' ? 'الموعد لسه مش مؤكد' : 'date to confirm')) + '</span>' +
+        '<span class="paper__no">' + e(L === 'ar' ? 'أقرب امتحان' : 'Next exam') + ' · ' + e(next.time ? tmv(next.time) : (L === 'ar' ? 'الموعد لسه مش مؤكد' : 'date to confirm')) + '</span>' +
         '<p class="paper__name">' + exName(L === 'ar' ? next.title : (next.title_en || next.title)) + '</p>' +
         '<p class="paper__meta"><span>' + e(weekdayOf(next.date) + ' ' + dayNum(next.date) + ' ' + monthOf(next.date)) + '</span>' +
         '<span class="paper__when">' + e(when) + '</span></p>' +
@@ -2424,6 +2460,9 @@
     });
     if (scrim) scrim.addEventListener('click', function () { setDrawer(false); });
     if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+    [].forEach.call(app.querySelectorAll('[data-lang]'), function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
     if (inp) {
       inp.addEventListener('input', function () {
         var q = inp.value;

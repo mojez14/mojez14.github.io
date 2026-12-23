@@ -827,7 +827,8 @@ h1,h2{display:inline;padding:0 .22em;margin-inline-start:-.22em;background:var(-
   font-family:var(--body);font-size:15px;padding:9px 0;resize:vertical;min-width:0}
 .cf input:focus,.cf textarea:focus{border-bottom-color:var(--ink)}
 .cf input::placeholder{color:var(--muted);opacity:.85}
-.cbot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cbot{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none;white-space:nowrap;border:0;padding:0;margin:0}
+/* the trap field is clipped in place: an off-screen box sat outside the scroll origin and stretched the page to 10389px on the Arabic side */
 .cstat{margin:0;font-size:12.5px;line-height:1.7;min-height:1px}
 .cstat.ok{color:var(--ink)}
 .cstat.bad{color:#9A3B2A}
@@ -2400,3 +2401,19 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
   .home-top>.hero .hero__art{width:210px}
   .home-top>.campus{margin-top:60px}
 }
+
+/* ---- Arabic: the wordmark ---------------------------------------------- */
+/* Headings take Amiri through the display stack (Playfair has no Arabic and
+   hands over), so the Arabic side keeps the serif echo of the English one.
+   The wordmark is the one thing that stays Cairo: the Arabic letterforms hold
+   the weight of the English mark better than a Naskh does. */
+html[dir="rtl"] body .brand,html[dir="rtl"] body .foot__mark,html[dir="rtl"] body .gate__mark{
+  font-family:Cairo,ui-sans-serif,system-ui,sans-serif;font-weight:800}
+
+/* ---- the marker belongs to the hero word alone -------------------------- */
+/* the yellow sits behind Welcome (and أهلاً بيك) and nowhere else: the section
+   headings, the card sub-lines and every other heading are plain text. The
+   padding and the negative margin cancel, so nothing shifts. */
+h1,h2{background:none}
+.hl{background:none}
+.hero__title{background:var(--hl);box-decoration-break:clone;-webkit-box-decoration-break:clone}
