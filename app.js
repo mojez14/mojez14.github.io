@@ -208,6 +208,7 @@ function home(){
  '<div class="home-grid solo"><div class="hg-main">'+
  '<section class="sec first" id="msubj"><div class="sh"><h2 class="hbox">'+t('subjects')+'</h2><span class="tag">'+z(st.f)+' '+t('files')+'</span></div><div class="rows" id="rows">'+C.subjects.map(row).join('')+'</div></section>'+
  '<div class="home-2"><section class="cta blk"><h2>'+(L==='ar'?'جدول الامتحانات':'Exam schedule')+'</h2><p>'+(L==='ar'?'مواعيد النظري والعملي كلها في مكان واحد، وأقرب امتحان ظاهر على طول.':'Theory and practical dates in one place, with the next exam always in view.')+'</p><a class="btn dark" href="#/calendar">'+(L==='ar'?'شوف المواعيد':'See the dates')+ARR+'</a></section>'+
+ '<section class="cta blk"><h2>'+(L==='ar'?'المراجعة':'Revision')+'</h2><p>'+(L==='ar'?'خرائط ذهنية وملخصات واختبارات لكل مادة، تفتحها وتذاكر منها على طول.':'Mind maps, summaries and quizzes for every subject, ready to study from.')+'</p><a class="btn dark" href="#/revision">'+(L==='ar'?'افتح المراجعة':'Open revision')+ARR+'</a></section>'+
  '<section class="cta blk"><h2>'+t('doctors')+'</h2><p>'+(L==='ar'?'الدكاترة والمعيدين وروشتة كل مادة، وشروحات يوتيوب مرشحة لكل واحدة.':'Doctors, TAs and the guide for every subject, with recommended explainers.')+'</p><a class="btn dark" href="#/doctors">'+t('doctors')+ARR+'</a></section></div>'+
  '<section class="two"><div class="note-wrap c-purple blk"><span class="tag t-white">ABOUT</span><div class="polaroid"><h2>'+t('about')+'</h2><p>'+e(sv('about'))+'</p></div></div>'+
  '<div class="rights c-lime blk"><span class="tag t-white">RIGHTS</span><div class="rbox"><h2>'+t('rights')+'</h2><p>'+e((L==='ar'?sv('disclaimer').replace(/^الحقوق والأمانة:\s*/,''):sv('disclaimer').replace(/^Rights & honesty:\s*/,'')))+'</p></div></div></section>'+
@@ -253,16 +254,13 @@ window.askName=function(edit){
   ov.parentNode.removeChild(ov);route()}}
 
 function subjects(){
- return ph('SUBJECTS · '+z(C.subjects.length),t('subjects'),'yellow',e(sv('subjectsIntro')))+'<div class="subj-rev"><a href="#/revision">'+IC.r+'<span>'+t('revision')+'</span></a></div>'+'<div class="rows" id="rows">'+C.subjects.map(row).join('')+'</div>'}
+ return ph('SUBJECTS · '+z(C.subjects.length),t('subjects'),'yellow',e(sv('subjectsIntro')))+'<div class="rows" id="rows">'+C.subjects.map(row).join('')+'</div>'}
 function subject(id){
  var s=sub(id);if(!s)return ph('404',t('notFound'),'pink')+'<a class="btn" href="#/subjects">'+t('allSubjects')+ARR+'</a>';
  var i=C.subjects.indexOf(s),n=countFiles(s);
  var h='<nav class="crumbs"><a class="tag t-white" href="#/subjects">'+t('subjects')+'</a><span class="tag t-'+col(i)+'">'+z(i+1)+'</span></nav>'+
  '<header class="sh2 blk c-'+col(i)+'"><h1>'+e(nm(s))+'</h1>'+(nm2(s)?'<span class="en'+(L==='en'?' ar2':'')+'">'+e(nm2(s))+'</span>':'')+'<div class="docs">'+chips(s)+'</div><div class="meta"><span class="tag t-white">'+n+' '+t('files')+'</span></div></header>';
- /* revision lives inside the subject now: the home card is gone, and this line
-    is the way in. It shows the subject's own count once the index is loaded. */
- var rc=revcount(s.id);
- h+='<a class="revline blk" href="#/revision/'+e(s.id)+'"><span class="revline-ic">'+MMIC+'</span><span class="revline-tx"><b>'+t('revision')+'</b><span>'+(L==='ar'?'خرائط ذهنية وملخصات واختبارات المادة':'Mind maps, summaries and quizzes for this subject')+'</span></span>'+(rc?'<span class="tag">'+z(rc)+' '+(L==='ar'?'عنصر':'items')+'</span>':'')+'<span class="revline-go">'+ARR+'</span></a>';
+
  ['books','lectures','sections','banks'].forEach(function(k){
   if(!s[k]||!s[k].length)return;
   h+='<section class="sec"><div class="sh"><h2 class="hbox c-white">'+t(k)+'</h2><span class="tag">'+z(s[k].length)+'</span></div>'+s[k].map(item).join('')+'</section>'});
@@ -473,6 +471,7 @@ function shell(){
   ['#/subjects','b','subjects',t('subjects')],
   ['#/calendar','cal','calendar',ar?'المواعيد':'Dates'],
   ['#/doctors','l','doctors',t('doctors')],
+  ['#/revision','r','revision',t('revision')],
   ['#/contact','m','contact',t('contact')]];
  var navHTML=MAIN.map(function(x){return '<a href="'+x[0]+'" data-r="'+x[2]+'">'+IC[x[1]]+'<span>'+e(x[3])+'</span></a>'}).join('');
  var verHTML='<a class="hd-ver" href="./" data-ver="new">'+IC.v+'<span>'+(ar?'النسخة الجديدة':'New version')+'</span></a>';

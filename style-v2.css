@@ -1202,7 +1202,7 @@ body.dark .hx-imgs figure{background:#1d2b2b;border-color:#3a4d4d}
 :root{
  --cream:#fbfcee;
  --ink:#34361b;--mut:#6b6c46;--bg:#e9efd6;--card:#fbfcee;--card2:#f6e6a5;
- --line:#dbe2c2;--track:#e3e9cd;
+ --line:#dbe2c2;--track:#e3e9cd;--wash:#f8f3dc;
  --dark:#34361b;--pink:#34361b;--acc:#3971b8;
  --py:#f6e6a5;--pp:#c8d69b;--pg:#d7e1b8;--pl:#e2e9c9;--pb:#eef2dd;--plime:#c8d69b;
  --shadow:0 1px 2px rgba(52,54,27,.08),0 8px 22px rgba(52,54,27,.06)
@@ -1338,28 +1338,9 @@ html,body{background:var(--bg);color:var(--ink)}
  .nx{grid-template-columns:1fr;gap:18px}
  .nx-side{min-width:0;padding-inline-start:0;border-inline-start:0;border-top:1px solid var(--line);padding-top:16px}
 }
-/* the subject's way into revision */
-.revline{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 18px;
-  text-decoration:none;color:var(--ink)}
-.revline-ic{width:40px;height:40px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none}
-.revline-ic svg{width:20px;height:20px}
-.revline-tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.revline-tx b{font-size:16px;font-weight:800}
-.revline-tx span{font-size:12.5px;font-weight:700;color:var(--mut);line-height:1.5}
-.revline-go{width:34px;height:34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;flex:none}
-.revline-go svg{width:18px;height:18px}
-.revline:hover .revline-go{background:var(--acc);color:var(--cream)}
 /* the row's action chip: tea, not a black slab */
 .rgo{background:var(--card2);color:var(--ink)}
 .rowc:hover .rgo{background:var(--acc);color:var(--cream)}
-/* revision, reached from inside the subjects */
-.subj-rev{display:flex;justify-content:flex-start;margin:0 0 14px}
-.subj-rev a{display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;
-  background:var(--card);border:1px solid var(--line);color:var(--ink);
-  font-weight:800;font-size:14.5px;text-decoration:none}
-.subj-rev a:hover{background:var(--card2)}
-.subj-rev svg{width:18px;height:18px}
-
 /* ---- night mode, same palette in the dark -------------------------------- */
 html[data-theme=dark]{
  --bg:#24260f;--card:#34361b;--card2:#4a4e26;--ink:#fbfcee;--mut:#c8d69b;
@@ -1376,3 +1357,13 @@ html[data-theme=dark] .hd{background:var(--dark);box-shadow:none}
 html[data-theme=dark] .ft .tsw{background:rgba(251,252,238,.1)}
 html[data-theme=dark] .ft .tsw-b.on{background:var(--card2);color:var(--ink)}
 html[data-theme=dark] .lsw-b.on,html[data-theme=dark] .tsw-b.on{background:var(--card2);color:var(--ink)}
+
+/* the home's three entry cards sit in one row when there is room */
+@media(min-width:1100px){.home-2{grid-template-columns:repeat(3,1fr)}}
+
+/* big surfaces stay a pale wash; the full vanilla is kept for markers and tags,
+   so the revision rows and the file pills do not turn into yellow slabs */
+.mm,.mn-d,.mn.l3>.mn-b,.fig-card,.dl,.yt a,.fsp-cls,.cf-f input,.cf-f textarea,.ng-card input{background:var(--wash)}
+html[data-theme=dark] .mm,html[data-theme=dark] .mn-d,html[data-theme=dark] .mn.l3>.mn-b,
+html[data-theme=dark] .fig-card,html[data-theme=dark] .dl,html[data-theme=dark] .yt a,
+html[data-theme=dark] .fsp-cls{background:#3b3e1d}
