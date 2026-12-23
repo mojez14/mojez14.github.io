@@ -255,7 +255,8 @@
     var ic = {
       files: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M7 12h8M7 16h6"/></svg>',
       guide: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
-      cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14"/><path d="M4 11h16M9 3v4M15 3v4"/></svg>'
+      cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14"/><path d="M4 11h16M9 3v4M15 3v4"/></svg>',
+      timer: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M9 3h6"/></svg>'
     };
     return '<div class="stats">' +
       '<a class="stat stat--go" href="#/subjects">' +
@@ -269,6 +270,11 @@
       '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'مين بيدرّس إيه، والمصادر اللي تذاكر منها.' : 'Who teaches what, and where to study from.') + '</span></a>' +
       nextExamCard(ic.cal) +
+      '<a class="stat stat--go" href="#/timer">' +
+      '<span class="stat__top"><span class="stat__icon">' + ic.timer + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
+      '<b class="stat__n">' + e(L === 'ar' ? 'المؤقت' : 'Timer') + '</b>' +
+      '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span></span>' +
+      '<span class="stat__line">' + e(L === 'ar' ? 'عداد بسيط لجلسة مذاكرة، ويحفظلك يومك.' : 'A simple countdown for a study block, and it keeps your day.') + '</span></a>' +
       '</div>';
   }
   /* ---- campus archive --------------------------------------------------- */
@@ -1679,6 +1685,291 @@
     });
   }
 
+  /* ---- study timer ------------------------------------------------------
+     One sheet: a clock, two presets, and the day's numbers. The milestones
+     are the break rewards: at each one the block ends and the break it earns
+     is named. The session log sits behind its own button. */
+  var TM_MILS = [
+    { ms: 30 * 60000, brk: 3, name: 'Stand up', when: 'at 30 min' },
+    { ms: 60 * 60000, brk: 5, name: 'Tea time', when: 'at 1 hour' },
+    { ms: 90 * 60000, brk: 5, name: 'Make the coffee', when: 'at 1.5 hours' },
+    { ms: 120 * 60000, brk: 5, name: 'Call it a day', when: 'at 2 hours' }
+  ];
+  function timerPage() {
+    var mils = TM_MILS.map(function (m, k) {
+      return '<li class="tml"><span class="tml__n">' + e(m.name) + '</span>' +
+        '<span class="tml__track"><i class="tml__fill" data-mf="' + k + '" style="width:0"></i></span>' +
+        '<span class="tml__w">' + e(m.when) + ' \u00b7 ' + m.brk + ' min break</span></li>';
+    }).join('');
+    var presets = [25, 50].map(function (m) {
+      return '<button type="button" class="tmp" data-m="' + m + '" aria-pressed="false">' + m + '<small>min</small></button>';
+    }).join('');
+    return '<div class="wrap page timer">' +
+      '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Timer</span></nav>' +
+      '<header class="chead"><h1 class="about__title">Study timer</h1>' +
+      '<p class="lead">Pick a block and start. The clock counts the session, and the page keeps the day for you.</p></header>' +
+      '<section class="paper tmsheet">' + CLIP +
+      '<div class="tmhead"><span class="tmstate" id="tm-state" data-phase="idle">Ready</span>' +
+      '<span class="tmcount"><b id="tm-sess">0</b> sessions today<span class="tmsep">\u00b7</span><b id="tm-streak">0</b> <span id="tm-days">days</span> streak</span></div>' +
+      '<div class="tmclock" id="tm-time" aria-live="off">25:00</div>' +
+      '<div class="tmpresets">' + presets +
+      '<span class="tmcustom"><label for="tm-custom">Custom</label>' +
+      '<input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="45">' +
+      '<span class="tmunit">min</span><button type="button" class="tmset" id="tm-set">Set</button></span></div>' +
+      '<div class="tmctl"><button type="button" class="tmgo" id="tm-go">Start</button>' +
+      '<button type="button" class="tmpause" id="tm-pause">Pause</button>' +
+      '<button type="button" class="tmicon" id="tm-rs" aria-label="Reset" title="Reset">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4.5V10h-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
+      '</section>' +
+      '<section class="grp"><div class="grp__head"><h2 class="grp__label">Milestones</h2>' +
+      '<span class="grp__n" id="tm-work">0 min today</span></div>' +
+      '<div class="paper gsheet"><ul class="tmlist">' + mils + '</ul></div></section>' +
+      '<details class="tmlog"><summary class="tmlog__b"><span>Session log</span><span class="tmlog__n" id="tm-map-n"></span></summary>' +
+      '<div class="paper gsheet tmlog__body"><div id="tm-map"></div></div></details>' +
+      '<p class="tmfoot"><button type="button" class="tmnf" id="tm-nf" data-state="off">Remind me when a block ends</button></p>' +
+      '</div>';
+  }
+
+  var TMR = (function () {
+    var K = 'mojez-timer-v1', KS = 'mojez-timer-set', HK = 'mojez-hist-v1';
+    var iv = null, st = null, dirty = true;
+    var run = { phase: 'idle', dur: 25 * 60000, remain: 25 * 60000, endAt: 0, startAt: 0 };
+    function dstr(t) { var d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+    function settings() {
+      try { var s = JSON.parse(localStorage.getItem(KS)); if (s && s.min) return s; } catch (x) {}
+      return { min: 25 };
+    }
+    function saveSettings(min) { try { localStorage.setItem(KS, JSON.stringify({ min: min })); } catch (x) {} }
+    function save() { st.run = run; try { localStorage.setItem(K, JSON.stringify(st)); } catch (x) {} }
+    function load() {
+      try { st = JSON.parse(localStorage.getItem(K)); } catch (x) { st = null; }
+      if (!st || typeof st !== 'object') st = {};
+      var today = dstr(Date.now());
+      if (st.d !== today) st = { d: today, work: 0, sess: 0, streak: st.streak || 0, streakDay: st.streakDay || '' };
+      if (st.streakDay && st.streakDay !== today && st.streakDay !== dstr(Date.now() - 864e5)) st.streak = 0;
+      if (st.run && st.run.phase && st.run.phase !== 'idle') run = st.run;
+      else { var s = settings(); run = { phase: 'idle', dur: s.min * 60000, remain: s.min * 60000, endAt: 0, startAt: 0 }; }
+      save();
+    }
+    function hLoad() { try { var h = JSON.parse(localStorage.getItem(HK)); if (h && typeof h === 'object') return h; } catch (x) {} return {}; }
+    function hAdd(ms, sess) {
+      var h = hLoad(), k = dstr(Date.now()), d = h[k] || (h[k] = { s: 0, m: 0 });
+      d.m += Math.max(0, ms); d.s += sess || 0;
+      try { localStorage.setItem(HK, JSON.stringify(h)); } catch (x) {}
+      dirty = true;
+    }
+    function workNow() {
+      return (st.work || 0) + ((run.phase === 'focus' && run.startAt && run.endAt) ? Math.max(0, Math.min(Date.now(), run.endAt) - run.startAt) : 0);
+    }
+    function streakCheck() {
+      if (workNow() >= 30 * 60000 && st.streakDay !== dstr(Date.now())) {
+        st.streak = (st.streak || 0) + 1; st.streakDay = dstr(Date.now());
+      }
+    }
+    function fmt(ms) {
+      ms = Math.max(0, Math.round(ms / 1000));
+      var h = Math.floor(ms / 3600), m = Math.floor(ms % 3600 / 60), s = ms % 60;
+      return (h > 0 ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
+    }
+    function mins(ms) { return Math.round(ms / 60000); }
+    function breakFor(ms) {
+      var brk = 5;
+      TM_MILS.forEach(function (m) { if (ms >= m.ms) brk = m.brk; });
+      return brk * 60000;
+    }
+    function chime() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
+        [0, 180, 360].forEach(function (d, i) {
+          var o = ac.createOscillator(), g = ac.createGain();
+          o.connect(g); g.connect(ac.destination);
+          o.type = 'sine'; o.frequency.value = i === 2 ? 880 : 660;
+          g.gain.setValueAtTime(0.10, ac.currentTime + d / 1000);
+          g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d / 1000 + 0.18);
+          o.start(ac.currentTime + d / 1000); o.stop(ac.currentTime + d / 1000 + 0.2);
+        });
+        setTimeout(function () { try { ac.close(); } catch (x) {} }, 1200);
+      } catch (x) {}
+    }
+    var SWP = null;
+    function nfPerm() { try { return (window.Notification && Notification.permission) || 'denied'; } catch (x) { return 'denied'; } }
+    function swReg() {
+      if (SWP) return SWP;
+      if (!('serviceWorker' in navigator)) return null;
+      try { SWP = navigator.serviceWorker.register('sw.js').then(function (r) { return navigator.serviceWorker.ready.then(function () { return r; }); }).catch(function () { SWP = null; return null; }); }
+      catch (x) { SWP = null; }
+      return SWP;
+    }
+    function nfPaint() {
+      var b = document.getElementById('tm-nf');
+      if (!b) return;
+      var p = nfPerm();
+      if (p === 'granted') { b.textContent = 'Reminder on for the end of every block'; b.setAttribute('data-state', 'on'); }
+      else if (p === 'denied') { b.textContent = 'Reminders are blocked in this browser'; b.setAttribute('data-state', 'blocked'); }
+      else { b.textContent = 'Remind me when a block ends'; b.setAttribute('data-state', 'off'); }
+    }
+    function askNf() {
+      if (!('Notification' in window)) { nfPaint(); return; }
+      var done = function () { swReg(); nfPaint(); };
+      try { var r = Notification.requestPermission(done); if (r && r.then) r.then(done); } catch (x) { done(); }
+    }
+    function nfShow(title, body, actions) {
+      if (nfPerm() !== 'granted') return;
+      var p = swReg();
+      if (!p) return;
+      p.then(function (reg) {
+        if (!reg || !reg.showNotification) return;
+        var o = { body: body, tag: 'mojez-timer', icon: 'icon-192.png', badge: 'favicon-32.png', requireInteraction: true, renotify: true, data: { url: './#/timer' } };
+        if (actions && actions.length) o.actions = actions;
+        try { reg.showNotification(title, o); } catch (x) {}
+      });
+    }
+    function start() {
+      run.phase = 'focus'; run.dur = settings().min * 60000; run.remain = run.dur;
+      run.endAt = Date.now() + run.dur; run.startAt = Date.now();
+      save(); paint(); arm();
+    }
+    function pause() {
+      if (!run.endAt) return;
+      run.remain = Math.max(0, run.endAt - Date.now());
+      if (run.phase === 'focus' && run.startAt) st.work += Math.max(0, Date.now() - run.startAt);
+      run.endAt = 0; run.startAt = 0;
+      streakCheck(); save(); paint();
+    }
+    function resume() {
+      if (run.phase === 'idle' || run.endAt) return;
+      run.endAt = Date.now() + run.remain;
+      if (run.phase === 'focus') run.startAt = Date.now();
+      save(); paint(); arm();
+    }
+    function reset() {
+      var m = settings().min * 60000;
+      run = { phase: 'idle', dur: m, remain: m, endAt: 0, startAt: 0 };
+      save(); paint();
+    }
+    function setLen(min) {
+      min = Math.max(1, Math.min(480, Math.round(min)));
+      saveSettings(min);
+      if (run.phase === 'idle') { run.dur = min * 60000; run.remain = run.dur; save(); }
+      paint();
+    }
+    function finish() {
+      if (run.phase === 'focus') {
+        st.sess = (st.sess || 0) + 1;
+        st.work = (st.work || 0) + run.dur;
+        hAdd(run.dur, 1);
+        streakCheck();
+        var brk = breakFor(run.dur);
+        var reward = 'Stand up';
+        TM_MILS.forEach(function (m) { if (run.dur >= m.ms) reward = m.name; });
+        run = { phase: 'break', dur: brk, remain: brk, endAt: Date.now() + brk, startAt: 0 };
+        chime();
+        nfShow('Focus block done', reward + '. ' + Math.round(brk / 60000) + ' minute break.',
+          [{ action: 'pause', title: 'Pause' }]);
+      } else {
+        run = { phase: 'idle', dur: run.dur, remain: settings().min * 60000, endAt: 0, startAt: 0 };
+        chime();
+        nfShow('Break over', 'Back to it when you are ready.', [{ action: 'pause', title: 'Pause' }]);
+      }
+      save(); paint(); arm();
+    }
+    var endT = null;
+    function arm() {
+      if (endT) { clearTimeout(endT); endT = null; }
+      if (!run.endAt) return;
+      var left = run.endAt - Date.now();
+      if (left <= 0) { finish(); return; }
+      endT = setTimeout(function () { if (run.endAt && Date.now() >= run.endAt) finish(); else arm(); }, Math.min(left, 2147000000));
+    }
+    function tick() {
+      if (run.endAt && Date.now() >= run.endAt) { finish(); return; }
+      paintTime();
+    }
+    function paintTime() {
+      var t = document.getElementById('tm-time');
+      if (t) t.textContent = fmt(run.endAt ? run.endAt - Date.now() : run.remain);
+    }
+    function paint() {
+      if (!document.getElementById('tm-time')) return;
+      paintTime();
+      var stt = document.getElementById('tm-state');
+      if (stt) {
+        stt.textContent = run.phase === 'focus' ? 'Focus' : (run.phase === 'break' ? 'Break' : 'Ready');
+        stt.setAttribute('data-phase', run.phase);
+      }
+      var running = !!run.endAt;
+      var go = document.getElementById('tm-go'), pa = document.getElementById('tm-pause');
+      if (go) { go.textContent = running ? 'Running' : (run.phase !== 'idle' && run.remain > 0 && run.remain < run.dur ? 'Resume' : 'Start'); go.setAttribute('data-on', running ? '0' : '1'); }
+      if (pa) { pa.setAttribute('data-on', running ? '1' : '0'); pa.textContent = (!running && run.phase !== 'idle' && run.remain > 0) ? 'Resume' : 'Pause'; }
+      var eS = document.getElementById('tm-sess'), eK = document.getElementById('tm-streak'), eD = document.getElementById('tm-days');
+      if (eS) eS.textContent = st.sess || 0;
+      if (eK) eK.textContent = st.streak || 0;
+      if (eD) eD.textContent = (st.streak || 0) === 1 ? 'day' : 'days';
+      var work = workNow();
+      var eW = document.getElementById('tm-work');
+      if (eW) eW.textContent = mins(work) + ' min today';
+      [].forEach.call(document.querySelectorAll('.tml__fill'), function (f, i) {
+        var m = TM_MILS[i];
+        if (m) f.style.width = Math.max(0, Math.min(100, work / m.ms * 100)).toFixed(1) + '%';
+      });
+      var cur = Math.round(settings().min);
+      [].forEach.call(document.querySelectorAll('.tmp'), function (b) {
+        b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-m')) === cur));
+      });
+      if (dirty) { paintMap(); dirty = false; }
+    }
+    function paintMap() {
+      var box = document.getElementById('tm-map');
+      if (!box) return;
+      var h = hLoad(), today = dstr(Date.now()), rows = '', studied = 0, totalMin = 0;
+      for (var i = 6; i >= 0; i--) {
+        var dt = new Date(Date.now() - i * 864e5), k = dstr(dt.getTime());
+        var rec = h[k] || { s: 0, m: 0 }, n = rec.s || 0;
+        if (!n) continue;
+        studied++; totalMin += rec.m || 0;
+        var dots = '', total = Math.max(4, n);
+        for (var d2 = 0; d2 < total; d2++) dots += '<i class="tmtdot' + (d2 < n ? ' on' : '') + '"></i>';
+        var label = k === today ? 'Today' : dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        rows += '<div class="tmday' + (k === today ? ' is-today' : '') + '"><span class="tmday__d">' + e(label) + '</span>' +
+          '<span class="tmday__dots">' + dots + '</span>' +
+          '<span class="tmday__v">' + n + (n === 1 ? ' block' : ' blocks') + ' \u00b7 ' + mins(rec.m || 0) + ' min</span></div>';
+      }
+      box.innerHTML = rows || '<p class="tmempty">No finished blocks yet. The first block you finish shows up here.</p>';
+      var n2 = document.getElementById('tm-map-n');
+      if (n2) n2.textContent = studied ? studied + (studied === 1 ? ' day' : ' days') + ' \u00b7 ' + mins(totalMin) + ' min in 7 days' : 'Nothing yet';
+    }
+    function bind() {
+      var go = document.getElementById('tm-go'), rs = document.getElementById('tm-rs'),
+        set = document.getElementById('tm-set'), cu = document.getElementById('tm-custom');
+      if (!go) return;
+      go.addEventListener('click', function () {
+        if (run.phase === 'idle') start();
+        else if (!run.endAt) resume();
+      });
+      var pa = document.getElementById('tm-pause');
+      if (pa) pa.addEventListener('click', function () { if (run.endAt) pause(); });
+      if (rs) rs.addEventListener('click', reset);
+      function setCustom() {
+        var v = Number(cu.value);
+        if (v) { setLen(v); cu.value = ''; }
+      }
+      if (set) set.addEventListener('click', setCustom);
+      if (cu) cu.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') setCustom(); });
+      [].forEach.call(document.querySelectorAll('.tmp'), function (b) {
+        b.addEventListener('click', function () { setLen(Number(b.getAttribute('data-m'))); });
+      });
+      var nfb = document.getElementById('tm-nf');
+      if (nfb) nfb.addEventListener('click', function () { if (nfPerm() === 'granted') { swReg(); return; } askNf(); });
+    }
+    function mount() {
+      load(); dirty = true; bind(); paint(); nfPaint();
+      if (iv) clearInterval(iv);
+      iv = setInterval(tick, 500);
+      arm();
+    }
+    return { mount: mount };
+  })();
+
   /* ---- routes ----------------------------------------------------------- */
   function parse() {
     var raw = (location.hash || '#/').slice(2);
@@ -1703,11 +1994,13 @@
       else if (r === 'histo') body = h[1] ? histoRun(decodeURIComponent(h[1]), h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : histoSetup();
       else if (r === 'bio') body = h[1] ? bioRun(h[1] === 'full' ? 'full' : 'name', h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : bioSetup();
       else if (r === 'doctors') body = guidePage();
+      else if (r === 'timer') body = timerPage();
       else if (r === 'contact') body = contactPage();
       else body = '<div class="wrap page"><p class="pending">404</p></div>';
       app.innerHTML = chrome('#' + '/' + r) + body + foot();
       window.scrollTo(0, 0);
       wire();
+      if (r === 'timer') TMR.mount();
       if (r === 's' && h[2]) {
         var sec = document.getElementById('g-' + h[2]);
         if (sec) setTimeout(function () { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { sec.scrollIntoView(); } }, 60);

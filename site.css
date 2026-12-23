@@ -1327,3 +1327,91 @@ html[dir="rtl"] .grp__label{font-size:15.5px}
   .gsheet .lecrow .srow__tag{display:none}
   .gsheet .lecrow .srow__title{font-size:15px}
 }
+
+/* ---- the study timer ----------------------------------------------------
+   One sheet with the clock on it, two presets and the day's numbers. The
+   milestones are the break rewards, and the session log sits behind its own
+   button so the page stays quiet. */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1080px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.stats{grid-template-columns:minmax(0,1fr)}}
+.timer{padding-top:8px}
+.tmsheet{max-width:none;margin:0;padding:26px 26px 22px}
+.tmhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tmstate{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--hl);color:var(--ink);padding:5px 9px}
+.tmstate[data-phase="focus"]{background:var(--ink);color:var(--on-ink)}
+.tmstate[data-phase="break"]{background:var(--ink);color:var(--on-ink)}
+.tmcount{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
+.tmcount b{color:var(--ink);font-weight:600}
+.tmsep{margin:0 7px}
+.tmclock{font-family:var(--display);font-size:clamp(64px,12vw,112px);line-height:1.05;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;margin:10px 0 4px;color:var(--ink)}
+.tmpresets{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tmp{border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;
+  font-family:var(--display);font-size:22px;line-height:1;padding:10px 16px;cursor:pointer;display:flex;align-items:baseline;gap:5px}
+.tmp small{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tmp:hover{border-color:var(--ink)}
+.tmp[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.tmp[aria-pressed="true"] small{color:var(--on-ink);opacity:.75}
+.tmcustom{display:flex;align-items:center;gap:8px;margin-inline-start:6px}
+.tmcustom label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tmcustom input{width:74px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);
+  font-family:var(--mono);font-size:13px;padding:8px 9px;border-radius:0}
+.tmcustom input:focus{outline:none;border-color:var(--ink)}
+.tmunit{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.tmset{border:1px solid var(--ink);background:none;color:var(--ink);font:600 12px var(--body);padding:7px 12px;cursor:pointer;border-radius:0}
+.tmset:hover{background:var(--ink);color:var(--on-ink)}
+.tmctl{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--rule-soft)}
+.tmgo{border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);font:600 14px var(--body);
+  padding:11px 26px;cursor:pointer;border-radius:0}
+.tmgo:hover{background:transparent;color:var(--ink)}
+.tmpause{border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:600 14px var(--body);
+  padding:11px 20px;cursor:pointer;border-radius:0}
+.tmpause:hover{border-color:var(--ink)}
+.tmicon{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--rule);background:var(--paper);
+  color:var(--ink);cursor:pointer;border-radius:0}
+.tmicon:hover{border-color:var(--ink)}
+.tmicon svg{width:17px;height:17px}
+.tmlist{list-style:none;margin:0;padding:0}
+.tml{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;align-items:center;gap:16px;
+  padding:13px 2px;border-bottom:1px solid var(--rule-soft)}
+.tml:last-child{border-bottom:0}
+.tml__n{font-size:14.5px;font-weight:500}
+.tml__track{height:6px;background:var(--rule-soft);position:relative;overflow:hidden}
+.tml__fill{position:absolute;inset-inline-start:0;top:0;bottom:0;background:var(--ink);width:0;transition:width .3s ease}
+.tml__w{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.tmlog{margin-top:26px}
+.tmlog__b{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;
+  border:1px solid var(--ink);padding:12px 16px;font:600 13.5px var(--body);color:var(--ink);list-style:none}
+.tmlog__b::-webkit-details-marker{display:none}
+.tmlog__b::after{content:"+";font-family:var(--mono);font-size:15px;color:var(--ink)}
+.tmlog[open] .tmlog__b::after{content:"\2212"}
+.tmlog[open] .tmlog__b{border-bottom:0}
+.tmlog__n{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-inline-start:auto}
+.tmlog__body{border:1px solid var(--ink);border-top:0;padding:6px 18px}
+.tmday{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;
+  padding:12px 0;border-bottom:1px solid var(--rule-soft)}
+.tmday:last-child{border-bottom:0}
+.tmday__d{font-size:13.5px;color:var(--ink)}
+.tmday.is-today .tmday__d{font-weight:600}
+.tmday__dots{display:flex;gap:5px;align-items:center}
+.tmtdot{width:9px;height:9px;border:1px solid var(--rule);display:block}
+.tmtdot.on{background:var(--ink);border-color:var(--ink)}
+.tmday__v{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.tmempty{font-size:13.5px;color:var(--muted);padding:14px 0}
+.tmfoot{margin-top:18px}
+.tmnf{border:1px solid var(--rule);background:none;color:var(--muted);font:500 12.5px var(--body);
+  padding:10px 14px;cursor:pointer;border-radius:0}
+.tmnf:hover{border-color:var(--ink);color:var(--ink)}
+.tmnf[data-state="on"]{border-color:var(--ink);color:var(--ink)}
+@media(max-width:760px){
+  .tmsheet{padding:20px 16px 18px}
+  .tmclock{font-size:clamp(56px,18vw,88px)}
+  .tml{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+  .tml__track{grid-column:1 / -1;order:3}
+  .tml__w{font-size:10px}
+  .tmp{font-size:20px;padding:9px 14px}
+  .tmday{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .tmday__dots{grid-column:1 / -1;order:3}
+}
