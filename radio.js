@@ -57,7 +57,7 @@ var KFS=[
     } catch (e) {}
   }
 
-  var A = null, cur = { kind: '', i: -1 }, root = null;
+  var A = null, cur = { kind: '', i: -1 }, root = null, randomStart = false;
 
   function audio() {
     if (A) return A;
@@ -102,7 +102,7 @@ var KFS=[
   function playStation(id) {
     var st = station(id); if (!st) return;
     var a = audio();
-    if (st.shuffle) { cur = { kind: 'mojez', i: -1 }; reshuffle(-1); nextTrack(); return; }
+    if (st.shuffle) { cur = { kind: 'mojez', i: -1 }; reshuffle(-1); randomStart = true; nextTrack(); return; }
     if (st.list) { playEpisode(cur.kind === 'kfs' && cur.i >= 0 ? cur.i : 0); return; }
     cur = { kind: id, i: -1 };
     a.src = st.url;
@@ -123,6 +123,24 @@ var KFS=[
     var a = audio();
     cur = { kind: 'mojez', i: i };
     if (a.getAttribute('data-u') !== list[i].file) { a.setAttribute('data-u', list[i].file); a.src = list[i].file; }
+    if (randomStart) {
+      /* tune in: once the song is actually playing, jump to a random point
+         inside it, so it feels like a station already on air */
+      randomStart = false;
+      var jumped = false;
+      var jump = function () {
+        if (jumped) return;
+        var d = a.duration;
+        if (!isFinite(d) || d < 40) return;
+        jumped = true;
+        a.removeEventListener('playing', jump);
+        var lo = d * 0.12, hi = d * 0.85;
+        var at = lo + Math.random() * (hi - lo);
+        try { a.currentTime = at; } catch (e) {}
+        paint();
+      };
+      a.addEventListener('playing', jump);
+    }
     var p = a.play(); if (p && p.catch) p.catch(blocked);
     paint(); fire();
   }
@@ -283,6 +301,7 @@ var KFS=[
     mount: function (el) { if (!el) return; if (el._built) { root = el; paint(); return; } el._built = 1; build(el); },
     stop: stop,
     now: now,
+    audio: function () { return audio(); },
     apply: apply,
     onchange: function (f) { changeFn = f; }
   };

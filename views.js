@@ -1782,6 +1782,13 @@
      loads it when someone asks for it, hands it the timer, and styles the sheet.
      ---------------------------------------------------------------------- */
   /* the radio block: one file, no room and no server needed */
+  /* the version the page was loaded with, so a changed radio.js or room.js
+     is fetched again instead of being served from the browser cache */
+  function assetVer() {
+    var t = document.querySelector('script[src*="views.js"]');
+    var m = t && /[?&]v=([^&]+)/.exec(t.src);
+    return m ? m[1] : '1';
+  }
   var RADIO = { loading: false, q: [] };
   function radioBoot() {
     var el = document.getElementById('tm-radio');
@@ -1791,7 +1798,7 @@
     if (RADIO.loading) return;
     RADIO.loading = true;
     var s = document.createElement('script');
-    s.src = 'radio.js';
+    s.src = 'radio.js?v=' + assetVer();
     s.onload = function () { RADIO.loading = false; RADIO.q.splice(0).forEach(function (f) { try { f(); } catch (x) {} }); };
     s.onerror = function () { RADIO.loading = false; };
     document.head.appendChild(s);
@@ -1808,7 +1815,8 @@
     ROOM.q.push(cb);
     if (ROOM.loading) return;
     ROOM.loading = true;
-    var files = ['radio.js', 'vendor/mqtt.min.js', 'player.js', 'room.js'];
+    var v = assetVer();
+    var files = ['radio.js?v=' + v, 'vendor/mqtt.min.js?v=' + v, 'player.js?v=' + v, 'room.js?v=' + v];
     (function next(i) {
       if (i >= files.length) {
         ROOM.loading = false;
