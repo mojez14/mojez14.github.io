@@ -504,9 +504,9 @@
   function pair(en, arText, cls) {
     var tag = cls || 'span';
     var k = String(en == null ? '' : en).trim();
-    /* English only: the English half of the pair, and the Arabic half only
-       where the data has no English at all, so a branch is never blank */
-    if (L !== 'ar') return k ? '<' + tag + '>' + e(k) + '</' + tag + '>' : ar(arText);
+    /* the study content keeps both languages: the English line, then the
+       Arabic under it in its own right-to-left run. Where the data has no
+       Arabic the English stands alone, and the other way round */
     var a = ar(arText);
     if (!a) return k ? '<' + tag + '>' + e(k) + '</' + tag + '>' : '';
     return '<' + tag + '>' + e(k) + '</' + tag + '>' + a;
@@ -578,14 +578,16 @@
       var opts = (q.o || []).map(function (o, j) {
         return '<li><button type="button" class="rq__opt" dir="auto" data-o="' + j + '" data-ok="' + (j === q.a ? '1' : '0') + '">' + e(o) + '</button></li>';
       }).join('');
-      var ex = pick(q.ex, q.ea);
+      var exEn = String(q.ex || '').trim(), exAr = String(q.ea || '').trim();
       return '<details class="rq" data-answered="0"><summary>' +
         '<span class="rq__n">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<span class="rq__q" dir="auto">' + e(q.q) + '</span>' +
         '<span class="rq__more" aria-hidden="true"></span>' +
         '</summary><div class="rq__b">' +
         '<ul class="rq__o">' + opts + '</ul>' +
-        (ex ? '<p class="rq__ex" dir="auto" hidden>' + e(ex) + '</p>' : '') +
+        ((exEn || exAr) ? '<div class="rq__ex" dir="auto" hidden>' +
+          (exEn ? '<p>' + e(exEn) + '</p>' : '') +
+          (exAr ? '<p class="ar" dir="rtl" lang="ar">' + e(exAr) + '</p>' : '') + '</div>' : '') +
         (q.src ? '<p class="rq__src" dir="auto">' + e(q.src) + '</p>' : '') +
         '</div></details>';
     }).join('');
