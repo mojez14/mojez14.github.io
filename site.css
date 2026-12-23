@@ -1418,8 +1418,8 @@ html[dir="rtl"] .grp__label{font-size:15.5px}
 /* ---- a mind map, a summary or a quiz on its own page ------------------- */
 .revpage{padding-top:8px}
 .revpage .chead{margin-bottom:18px}
-.revkind{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink);background:var(--hl);padding:5px 9px;margin-bottom:12px}
+.revkind{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:10px 0 0}
 .revsheet{max-width:none;margin:0;padding:24px 26px 26px}
 .revsheet .mm{margin:0}
 .revsheet .rq{border-bottom:1px solid var(--rule-soft);padding:14px 0}

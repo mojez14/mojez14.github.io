@@ -2009,8 +2009,8 @@
       '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span>' +
       (s ? '<a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a><span class="sep">/</span>' : '') +
       '<span>' + e(revTitle(item)) + '</span></nav>' +
-      '<header class="chead"><span class="revkind">' + e(kindLabel) + ' \u00b7 ' + e(count) + '</span>' +
-      '<h1 class="about__title">' + e(revTitle(item)) + '</h1>' +
+      '<header class="chead chead--rev"><h1 class="about__title">' + e(revTitle(item)) + '</h1>' +
+      '<p class="revkind">' + e(kindLabel) + ' \u00b7 ' + e(count) + '</p>' +
       (note ? '<p class="lead">' + e(note) + '</p>' : '') + '</header>' +
       '<div class="paper revsheet">' + body + '</div>' +
       (s ? '<p class="aside-link"><a href="#/s/' + e(s.id) + '">' + e(pick('Back to ', '\u0631\u062c\u0648\u0639 \u0644\u0640 ') + nm(s)) + '</a></p>' : '') +
