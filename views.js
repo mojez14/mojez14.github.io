@@ -10,22 +10,10 @@
   var app = document.getElementById('app');
 
   /* ---- language --------------------------------------------------------- */
-  var L = (function () {
-    try {
-      var saved = sessionStorage.getItem('mojez-lang');
-      if (saved === 'ar' || saved === 'en') return saved;
-      var ls = navigator.languages || [navigator.language || ''];
-      for (var i = 0; i < ls.length; i++) {
-        var v = String(ls[i] || '').toLowerCase();
-        if (v.indexOf('ar') === 0) return 'ar';
-        if (v.indexOf('en') === 0) return 'en';
-      }
-    } catch (e) {}
-    return 'en';
-  })();
-  /* the site opens in the language of the device every time. The switch in the
-     drawer writes its choice to sessionStorage, so it holds for this visit and
-     a fresh visit goes back to the device's own language */
+  /* English only: the site reads in English everywhere, with no switch and no
+     device-language guess. The Arabic half of the data is left in place, so
+     turning it back on is this one line. */
+  var L = 'en';
 
   document.documentElement.lang = L;
   document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
@@ -153,7 +141,6 @@
       '<div class="drawer__body"><div class="drawer__res srch__res" id="srch-res"></div>' +
       '<nav class="drawer__list">' + NAV.filter(function (n) { return n.key !== 'home' && n.key !== 'calendarTitle'; }).map(function (n) { return '<a href="' + n.href + '">' + e(navLabel(n)) + '</a>'; }).join('') +
       '<a href="#/contact">' + e(t('contact')) + '</a>' +
-      '<button class="drawer__lang" type="button" data-act="lang"><span>' + e(L === 'ar' ? 'English' : 'العربية') + '</span><span class="drawer__langtag">' + (L === 'ar' ? 'EN' : 'ع') + '</span></button>' +
       '<button class="drawer__lang drawer__ver" type="button" data-act="version"><span>' + e(L === 'ar' ? 'النسخة القديمة' : 'The old version') + '</span><span class="drawer__langtag">' + (L === 'ar' ? 'قديم' : 'old') + '</span></button></nav></div>' +
       '</aside>';
   }
@@ -510,9 +497,14 @@
     return v ? '<span class="ar" dir="rtl" lang="ar">' + e(v) + '</span>' : '';
   }
   function pair(en, arText, cls) {
-    var a = ar(arText), k = String(en == null ? '' : en).trim();
-    if (!a) return k ? '<' + (cls || 'span') + '>' + e(k) + '</' + (cls || 'span') + '>' : '';
-    return '<' + (cls || 'span') + '>' + e(k) + '</' + (cls || 'span') + '>' + a;
+    var tag = cls || 'span';
+    var k = String(en == null ? '' : en).trim();
+    /* English only: the English half of the pair, and the Arabic half only
+       where the data has no English at all, so a branch is never blank */
+    if (L !== 'ar') return k ? '<' + tag + '>' + e(k) + '</' + tag + '>' : ar(arText);
+    var a = ar(arText);
+    if (!a) return k ? '<' + tag + '>' + e(k) + '</' + tag + '>' : '';
+    return '<' + tag + '>' + e(k) + '</' + tag + '>' + a;
   }
   /* each branch is its own row: the first level is open, everything under it
      stays closed until the student taps it */
@@ -1743,12 +1735,6 @@
     }
     var drawer = document.getElementById('drawer');
     var scrim = document.getElementById('scrim');
-    [].forEach.call(app.querySelectorAll('[data-act="lang"]'), function (langBtn) {
-      langBtn.addEventListener('click', function () {
-        try { sessionStorage.setItem('mojez-lang', L === 'ar' ? 'en' : 'ar'); } catch (x) {}
-        location.reload();
-      });
-    });
     [].forEach.call(app.querySelectorAll('[data-act="version"]'), function (verBtn) {
       verBtn.addEventListener('click', function () {
         try {
