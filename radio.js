@@ -69,6 +69,11 @@ var KFS=[
       if (cur.kind === 'kfs') playEpisode(cur.i + 1);
       else if (cur.kind === 'mojez') nextTrack();
     });
+    /* a file that will not load must not leave the station stuck on it */
+    A.addEventListener('error', function () {
+      if (cur.kind === 'mojez') nextTrack();
+      else if (cur.kind === 'kfs') playEpisode(cur.i + 1);
+    });
     return A;
   }
   function fmt(s) { s = Math.max(0, Math.round(s || 0)); var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
@@ -91,18 +96,24 @@ var KFS=[
     if (n > 1 && idx[0] === avoid) { var a = idx[0]; idx[0] = idx[1]; idx[1] = a; }
     queue = idx;
   }
+  var lastTrack = -1;
   function nextTrack() {
     if (!trackList().length) return;
-    if (!queue.length) reshuffle(cur.i);
+    if (!queue.length) reshuffle(lastTrack >= 0 ? lastTrack : cur.i);
     var i = queue.shift();
-    if (i === cur.i && queue.length) { var j = queue.shift(); queue.push(i); i = j; }
+    if (i === lastTrack && queue.length) { var j = queue.shift(); queue.push(i); i = j; }
+    lastTrack = i;
     playTrack(i);
   }
 
   function playStation(id) {
     var st = station(id); if (!st) return;
     var a = audio();
-    if (st.shuffle) { cur = { kind: 'mojez', i: -1 }; reshuffle(-1); randomStart = true; nextTrack(); return; }
+    if (st.shuffle) {
+      /* every start is a fresh shuffle, so the first song is never the same one
+         twice running, and nothing about the order is stored anywhere */
+      cur = { kind: 'mojez', i: -1 }; lastTrack = -1; queue = []; reshuffle(-1); randomStart = true; nextTrack(); return;
+    }
     if (st.list) { playEpisode(cur.kind === 'kfs' && cur.i >= 0 ? cur.i : 0); return; }
     cur = { kind: id, i: -1 };
     a.src = st.url;
@@ -122,7 +133,7 @@ var KFS=[
     if (!list.length || !list[i]) return;
     var a = audio();
     cur = { kind: 'mojez', i: i };
-    if (a.getAttribute('data-u') !== list[i].file) { a.setAttribute('data-u', list[i].file); a.src = list[i].file; }
+    if (a.getAttribute('data-u') !== list[i].file) { a.setAttribute('data-u', list[i].file); a.src = list[i].file; try { a.currentTime = 0; } catch (e) {} }
     if (randomStart) {
       /* tune in: once the song is actually playing, jump to a random point
          inside it, so it feels like a station already on air */
@@ -279,6 +290,17 @@ var KFS=[
   function apply(st) {
     if (!st || !st.touched) return;
     if (!st.kind) { if (cur.kind) { stop(true); paint(); } return; }
+    /* the song station is shuffled on each phone: the room carries its start
+       and stop, never its index, so a phone is never pulled back to a song it
+       has already played */
+    if (st.kind === 'mojez') {
+      if (cur.kind !== 'mojez') { playStation('mojez'); return; }
+      var ma = audio();
+      if (st.playing && ma.paused) { var mp = ma.play(); if (mp && mp.catch) mp.catch(blocked); }
+      if (!st.playing && !ma.paused) ma.pause();
+      paint();
+      return;
+    }
     var a = audio();
     var drift = Math.max(0, Math.min(900, (Date.now() - (st.at || Date.now())) / 1000));
     var target = (st.pos || 0) + (st.playing ? drift : 0);
