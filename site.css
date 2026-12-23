@@ -85,17 +85,17 @@ body.drawer-open{overflow:hidden}
 html[dir="rtl"] .drawer{transform:translateX(-102%)}
 .drawer[data-open="true"]{transform:none;visibility:visible}
 @media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
-.drawer__head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--rule)}
-.drawer__search{display:flex;align-items:center;gap:10px;height:44px;margin-top:20px;padding:0 12px;border:1px solid var(--rule)}
+.drawer__head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.drawer__search{display:flex;align-items:center;gap:10px;height:44px;margin-top:14px;padding:0 12px;border:1px solid var(--rule)}
 .drawer__search:focus-within{border-color:var(--ink)}
 .drawer__ic{display:grid;place-items:center;flex:none}
 .drawer__ic svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.4}
 .drawer__search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:400 14.5px/1.5 var(--body);padding:0;outline:none;-webkit-appearance:none;appearance:none}
 .drawer__search input::-webkit-search-cancel-button{-webkit-appearance:none}
 .drawer__search input::placeholder{color:var(--muted)}
-.drawer__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:12px}
+.drawer__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:4px}
 .drawer__list{display:flex;flex-direction:column}
-.drawer__list a{padding:19px 2px;border-bottom:1px solid var(--rule-soft);font-size:17px;font-weight:600;color:var(--ink)}
+.drawer__list a{padding:15px 2px;border-bottom:1px solid var(--rule-soft);font-size:15.5px}
 .drawer__list a:last-child{border-bottom:0}
 .drawer[data-searching="false"] .drawer__res{display:none}
 .drawer[data-searching="true"] .drawer__list{display:none}
@@ -344,7 +344,7 @@ html[dir="rtl"] .chip{font-size:12px}
 .rowfile:hover{background:var(--rule-soft)}
 .rowfile__n{font-family:var(--mono);font-size:11px;color:var(--muted)}
 .rowfile__main{min-width:0}
-.rowfile__title{font-size:15.5px;font-weight:600;line-height:1.6}
+.rowfile__title{font-size:15.5px;font-weight:500;line-height:1.6}
 .rowfile__doc{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:3px;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere;line-height:1.6}
 .rowfile__badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:2px 6px;justify-self:end}
 .rowfile__act{display:grid;place-items:center;width:26px;height:26px;color:var(--muted)}
@@ -433,10 +433,10 @@ html[dir="ltr"] .rowfile__doc{text-align:left}
 .wrap{width:87.8%;max-width:1264px;padding-inline:0}
 @media(max-width:760px){.wrap{width:auto;margin-inline:6.1%;max-width:none}}
 
-.topbar__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;align-content:center;height:96px;gap:0;width:87.8%;max-width:1264px;padding-inline:0}
+.topbar__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:96px;gap:0;width:87.8%;max-width:1264px;padding-inline:0}
 .topbar__inner .brand{justify-self:start}
 .topbar__inner .nav{justify-self:center}
-.topbar__inner .tools{justify-self:end;align-self:center;position:relative;top:5px}
+.topbar__inner .tools{justify-self:end}
 @media(max-width:760px){.topbar__inner{height:64px;width:auto;margin-inline:6.1%}}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:56px;padding-top:155px;padding-bottom:0;border-bottom:0;min-height:670px}
@@ -871,7 +871,7 @@ h1,h2{display:inline;padding:0 .22em;margin-inline-start:-.22em;background:var(-
 .subrow[open]>summary .rowfile__title{font-weight:600}
 .subrow__body{padding:4px 2px 22px 52px}
 .lecblock__k{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.lecblock .rowfile{padding:16px 0}
+.lecblock .rowfile{padding:12px 0}
 .lecblock .rowfile:last-child{border-bottom:0}
 @media(max-width:640px){
   .lecrow>summary{grid-template-columns:24px minmax(0,1fr) 18px;gap:12px}
@@ -1027,7 +1027,7 @@ html[dir="rtl"] .chip{font-size:12.5px}
 .srow__ic{display:grid;place-items:center;width:22px;height:22px;color:var(--muted)}
 .srow__ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .srow__main{min-width:0}
-.srow__title{display:block;font-size:15px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+.srow__title{display:block;font-size:15px;font-weight:500;line-height:1.55;overflow-wrap:anywhere}
 .srow__doc{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px;line-height:1.6;
   unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
 .srow__tag{font-family:var(--body);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
@@ -1038,12 +1038,12 @@ html[dir="rtl"] .srow__tag{letter-spacing:0;text-transform:none;font-size:11px}
   transform:rotate(45deg);margin-inline-start:4px;transition:transform .18s ease}
 details.srow[open]>.srow__chev,details.srow[open]>summary .srow__chev{transform:rotate(-135deg)}
 details.srow>summary{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:12px;
-  padding:15px 2px;cursor:pointer;list-style:none}
+  cursor:pointer;list-style:none}
 details.srow>summary::-webkit-details-marker{display:none}
 details.srow[open]{background:none}
 /* the items inside a lecture sit indented behind a thin rule */
 .srow__body{padding:0 0 6px;margin-inline-start:34px;border-inline-start:2px solid var(--rule-soft);padding-inline-start:14px}
-.srow__body .srow{padding:15px 0}
+.srow__body .srow{padding:12px 0}
 .srow__body .srow__title{font-size:14px}
 /* revision items carry a quiet 2px edge so they read apart from the files */
 .srow[data-kind="map"],.srow[data-kind="quiz"],.srow[data-kind="summary"]{border-inline-start:2px solid var(--rule);padding-inline-start:10px}
@@ -1735,7 +1735,7 @@ html[dir="rtl"] .chip{font-size:12.5px}
 .srow__ic{display:grid;place-items:center;width:22px;height:22px;color:var(--muted)}
 .srow__ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .srow__main{min-width:0}
-.srow__title{display:block;font-size:15px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+.srow__title{display:block;font-size:15px;font-weight:500;line-height:1.55;overflow-wrap:anywhere}
 .srow__doc{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px;line-height:1.6;
   unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
 .srow__tag{font-family:var(--body);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
@@ -1746,12 +1746,12 @@ html[dir="rtl"] .srow__tag{letter-spacing:0;text-transform:none;font-size:11px}
   transform:rotate(45deg);margin-inline-start:4px;transition:transform .18s ease}
 details.srow[open]>.srow__chev,details.srow[open]>summary .srow__chev{transform:rotate(-135deg)}
 details.srow>summary{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:12px;
-  padding:15px 2px;cursor:pointer;list-style:none}
+  cursor:pointer;list-style:none}
 details.srow>summary::-webkit-details-marker{display:none}
 details.srow[open]{background:none}
 /* the items inside a lecture sit indented behind a thin rule */
 .srow__body{padding:0 0 6px;margin-inline-start:34px;border-inline-start:2px solid var(--rule-soft);padding-inline-start:14px}
-.srow__body .srow{padding:15px 0}
+.srow__body .srow{padding:12px 0}
 .srow__body .srow__title{font-size:14px}
 /* revision items carry a quiet 2px edge so they read apart from the files */
 .srow[data-kind="map"],.srow[data-kind="quiz"],.srow[data-kind="summary"]{border-inline-start:2px solid var(--rule);padding-inline-start:10px}
@@ -2318,7 +2318,7 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
    8px tall, centred on the capital height, and dark enough to read at arm's
    length. it is a pseudo-element because a border would span the whole box. */
 .nav__link{border-inline-start:0;position:relative}
-.nav__link + .nav__link::before{content:"";position:absolute;inset-inline-start:0;top:calc(50% - 3.5px);width:1px;height:8px;background:rgba(59,60,54,.45)}
+.nav__link + .nav__link::before{content:"";position:absolute;inset-inline-start:0;top:calc(50% - 5.5px);width:1px;height:8px;background:rgba(59,60,54,.45)}
 
 /* the wordmark in the side menu is the header's wordmark: same size, same
    tracking, same line-height, and the square at the same proportion, so it
@@ -2327,16 +2327,3 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
 .drawer__head .brand::after{width:8px;height:8px;margin-inline-start:2.5px}
 /* the menu's search field speaks the site's own UI font, not the display serif */
 .drawer__search input{font-family:Cairo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-
-/* the nav words ride the wordmark's middle, not its baseline: the nav's ink
-   middle is put on the wordmark's ink middle, taken from the cap top to the
-   baseline with the j's descender left out. the shift is not one number
-   because the two type sizes step differently at each breakpoint - it is
-   10px at desktop, 8px at 900, 5.5px at 700 and 5px at 390. the menu button
-   rode the nav's ink line already, so it moves with the nav by the same
-   amount and stays on that line. */
-.topbar__inner .nav{position:relative;top:-10px}
-.topbar__inner .tools{top:-5px}
-@media(max-width:980px){.topbar__inner .nav{top:-8px}.topbar__inner .tools{top:-3px}}
-@media(max-width:760px){.topbar__inner .nav{top:-5.5px}.topbar__inner .tools{top:-0.5px}}
-@media(max-width:420px){.topbar__inner .nav{top:-5px}.topbar__inner .tools{top:0}}
