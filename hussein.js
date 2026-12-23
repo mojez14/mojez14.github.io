@@ -30,7 +30,7 @@ var DID=(function(){var k='mojez-hs-id',v=null;try{var pm=/[?&]hsid=([a-f0-9-]{2
 var left=null,leftEl=null,idx=null,idxP=null,hist=[],busy=false,open=false;
 var CSS='\
 #hs-fab{position:fixed;inset-inline-end:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;\
-border:1px solid var(--ink,#3B3C36);border-radius:0;background:var(--paper,#FFFFFF);color:var(--ink,#3B3C36);\
+border:1px solid var(--ink,#3B3C36);border-radius:999px;background:var(--paper,#FFFFFF);color:var(--ink,#3B3C36);\
 font:600 13.5px/1 var(--body,Cairo),sans-serif;padding:13px 17px;cursor:pointer;box-shadow:0 10px 28px rgba(59,60,54,.16)}\
 #hs-fab:hover{background:var(--ink,#3B3C36);color:var(--on-ink,#F8F6F2)}\
 #hs-fab:focus-visible,#hs-box button:focus-visible,#hs-box textarea:focus-visible{outline:2px solid var(--ink,#3B3C36);outline-offset:3px}\

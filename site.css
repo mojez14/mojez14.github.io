@@ -2075,14 +2075,7 @@ html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
 .xgo:focus-visible,.ask:focus-visible,.tmx__start:focus-visible,.tmx__pause:focus-visible,
 .ra__btn:focus-visible,.gate__go:focus-visible{outline:2px solid rgba(23,59,54,.5);outline-offset:2px}
 
-/* ==========================================================================
-   home page only: the sketch_pad look
-   off-white paper with a faint dot grid, black hand-drawn borders, hard
-   offset shadows, a marker display face for English headings, a yellow
-   highlighter swipe, monospace labels and slightly tilted cards. the deep
-   green stays the colour of the main action. every rule is scoped to
-   body.is-home, so no other page changes.
-   ========================================================================== */
+
 /* ==========================================================================
    The pill, site-wide: every control a student taps is a capsule.
    The big actions keep the warm cream fill with ink text; the small ones
@@ -2141,3 +2134,123 @@ html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
 /* the floating helper sits over the footer, so the footer text keeps clear
    of it at every width */
 .foot{padding-bottom:78px}
+
+/* the answer-mode capsule: one component, two states.
+   No marker of its own (the fill carries the selection), the two lines sit
+   in one column at the same left edge, and the second line stays readable
+   on both the white and the ink fill. */
+.xmode{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:3px;padding:11px 18px;text-align:start}
+.xmode__t::before,.xmode[aria-pressed="true"] .xmode__t::before{content:none;display:none}
+.xmode__t{font-size:14.5px;line-height:1.3;font-weight:600}
+.xmode__h{font-size:11.5px;line-height:1.35;opacity:1;color:var(--muted)}
+.xmode[aria-pressed="true"] .xmode__h{color:rgba(255,255,255,.9)}
+/* both states share one box: same width, same padding, same left edge */
+.xmode{width:100%;box-sizing:border-box;margin:0}
+.xmodes{display:flex;flex-direction:column;gap:7px}
+
+/* ==========================================================================
+   The chosen state is cream, never green: a capsule with the warm fill and a
+   1.5px near-black edge. Nothing in a control is green; borders and labels
+   take the near-black, body text and headings stay as they are.
+   ========================================================================== */
+.xchip,.xmode,.filter,.chip,.subject .tab,.tmx__tab,.tool,.stat__go,.cell__go,
+.srow__dl,.srow__view,.revdl__btn,.tm__nf,.tm__room,.tm__set,.tmx__setgo,.tmx__pause,
+.ra__btn,.tm__btn,.exlink,.cbig,.ra-st,.xpart,.cal__nav button,#hs-fab{
+  border:1px solid rgba(26,26,24,.30);color:#1A1A18}
+.xchip[aria-pressed="true"],.xmode[aria-pressed="true"],.filter[aria-selected="true"],
+.subject .tab[aria-selected="true"],.tmx__tab[aria-selected="true"],
+.tmx__tab[aria-pressed="true"],.xmode[aria-pressed="true"]:hover{
+  background:#F8EFC6;color:#1A1A18;border:1.5px solid #1A1A18}
+.xmode[aria-pressed="true"] .xmode__t{color:#1A1A18}
+.xmode[aria-pressed="true"] .xmode__h{color:rgba(26,26,24,.72)}
+.xmode__h{color:rgba(26,26,24,.62)}
+.subject .tab[aria-selected="true"] .tab__n{color:#1A1A18}
+.filter[aria-selected="true"]{background:#F8EFC6;color:#1A1A18;border:1.5px solid #1A1A18}
+.tmx__tab[aria-selected="true"]{background:#F8EFC6;color:#1A1A18;border:1.5px solid #1A1A18}
+/* no marker glyph inside a chosen chip either: the fill carries it */
+.xchip::before,.xchip[aria-pressed="true"]::before{content:none;display:none}
+
+/* ==========================================================================
+   The wordmark: "Mojez" set as real text in a heavy geometric sans, tight
+   tracking, with a small rounded square after it in the same colour as the
+   word. It inherits its colour, so it reads ink on cream and cream on the
+   dark ground without a second rule.
+   ========================================================================== */
+@font-face{font-family:"Mojez Sans";src:url(assets/fonts/poppins-800.woff2) format("woff2");
+  font-weight:800;font-style:normal;font-display:swap}
+
+.brand,.foot__mark,.gate__mark{
+  font-family:"Mojez Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-weight:800;letter-spacing:-.03em;text-transform:none;color:inherit}
+.brand::after,.foot__mark::after,.gate__mark::after{
+  content:"";display:inline-block;width:10px;height:10px;border-radius:2px;
+  background:currentColor;margin-inline-start:3px;vertical-align:baseline;
+  transform:translateY(-1px)}
+
+/* the sketch home carries the same wordmark: the logo is one thing everywhere */
+body.is-home .brand,body.is-home .foot__mark{
+  font-family:"Mojez Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:-.03em}
+body.is-home .brand{font-size:24px}
+body.is-home .foot__mark{font-size:20px}
+/* the dot stays on the word's own line */
+.brand,.foot__mark,.gate__mark{white-space:nowrap;display:inline-block}
+/* on a wide screen the footer line runs under the floating pill: keep clear */
+@media(min-width:760px){.foot__inner{padding-inline-end:132px}}
+
+/* the answer-mode capsule: the text block sits centred in the capsule, both
+   states share one type scale, so only the fill and the edge differ */
+.xmode{align-items:center;justify-content:center;text-align:center;gap:3px;padding:11px 18px}
+.xmode__t{font-size:14.5px;font-weight:600;line-height:1.3;color:#1A1A18}
+.xmode__h{font-size:11.5px;font-weight:400;line-height:1.35;color:rgba(26,26,24,.62)}
+.xmode[aria-pressed="true"] .xmode__h{color:rgba(26,26,24,.72)}
+
+/* the part chip's own square marker goes too: the fill carries the choice */
+.xpart::before,.xpart[aria-pressed="true"]::before{content:none;display:none}
+
+/* the wordmark sits a touch smaller on a phone, with the dot scaled with it */
+@media(max-width:759px){
+  .topbar__inner .brand{font-size:21px}
+  html[dir="rtl"] .topbar__inner .brand{font-size:21px}
+  .topbar__inner .brand::after{width:8px;height:8px;margin-inline-start:2.5px;border-radius:1.6px}
+}
+
+/* the two answer-mode capsules are one component, so they must be one box:
+   the old `.xmode:first-child` rule (site.css:621) stripped the top padding
+   off the chosen one, which left it 11px short and pinned its first line to
+   the edge. equalise the padding, then give the chosen capsule's 1.5px edge
+   back as 0.5px less padding so the text lands in exactly the same place. */
+.xmodes .xmode{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;text-align:center;box-sizing:border-box;width:100%;margin:0;padding:11px 18px;
+  background:#FFFFFF;border:1px solid rgba(26,26,24,.30)}
+.xmodes .xmode:first-child{padding-top:11px}
+.xmodes .xmode:last-child{padding-bottom:11px;border-bottom-width:1px;border-bottom-color:rgba(26,26,24,.30)}
+.xmodes .xmode[aria-pressed="true"]{padding:10.5px 17.5px;background:#F8EFC6;
+  border-width:1.5px;border-style:solid;border-color:#1A1A18}
+.xmodes .xmode:hover{background:#FFFFFF;border-color:rgba(26,26,24,.55)}
+.xmodes .xmode:hover .xmode__t{color:#1A1A18}
+.xmodes .xmode:hover .xmode__h{color:rgba(26,26,24,.72)}
+.xmodes .xmode[aria-pressed="true"]:hover{background:#F8EFC6;border-color:#1A1A18}
+
+/* both capsules carry the same edge width, so their boxes and their text
+   land in exactly the same place: the chosen edge is the dark 1.5px, the
+   unselected one the same 1.5px in a light hairline tone. a 1px edge against
+   a 1.5px edge shifted the text by a quarter of a pixel a side. */
+.xmodes .xmode{padding:11px 18px;border-width:1.5px;border-style:solid;border-color:rgba(26,26,24,.16)}
+.xmodes .xmode:first-child{padding-top:11px}
+.xmodes .xmode:last-child{padding-bottom:11px;border-bottom-width:1.5px;border-bottom-color:rgba(26,26,24,.16)}
+.xmodes .xmode[aria-pressed="true"]{padding:11px 18px;border-width:1.5px;border-style:solid;border-color:#1A1A18;background:#F8EFC6}
+.xmodes .xmode:hover{border-color:rgba(26,26,24,.55)}
+.xmodes .xmode[aria-pressed="true"]:hover{border-color:#1A1A18}
+
+/* the phone wordmark steps with the header's own steps: 22px where the
+   header used 28px, 21px where it used 26px, dot scaled to match */
+@media(max-width:759px){
+  .topbar__inner .brand{font-size:22px}
+  html[dir="rtl"] .topbar__inner .brand{font-size:22px}
+}
+@media(max-width:420px){
+  .topbar__inner .brand{font-size:21px}
+  html[dir="rtl"] .topbar__inner .brand{font-size:21px}
+}
