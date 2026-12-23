@@ -1701,67 +1701,199 @@
     });
   }
 
-  /* ---- study timer ------------------------------------------------------
-     One sheet: a clock, two presets, and the day's numbers. The milestones
-     are the break rewards: at each one the block ends and the break it earns
-     is named. The session log sits behind its own button. */
+  /* ---- study timer ------------------------------------------------------ */
+
   var TM_MILS = [
-    { ms: 30 * 60000, brk: 3, name: 'Stand up', when: 'at 30 min' },
-    { ms: 60 * 60000, brk: 5, name: 'Tea time', when: 'at 1 hour' },
-    { ms: 90 * 60000, brk: 5, name: 'Make the coffee', when: 'at 1.5 hours' },
-    { ms: 120 * 60000, brk: 5, name: 'Call it a day', when: 'at 2 hours' }
+    { ms: 30 * 60000, brk: 3, name: 'Stand up', name_ar: 'قوم اتحرك', when: 'at 30 min', when_ar: 'بعد 30 دقيقة' },
+    { ms: 60 * 60000, brk: 5, name: 'Tea time', name_ar: 'وقت الشاي', when: 'at 1 hour', when_ar: 'بعد ساعة' },
+    { ms: 90 * 60000, brk: 5, name: 'Make the coffee', name_ar: 'اعمل قهوة', when: 'at 1.5 hours', when_ar: 'بعد ساعة ونص' },
+    { ms: 120 * 60000, brk: 5, name: 'Call it a day', name_ar: 'كفاية كده النهاردة', when: 'at 2 hours', when_ar: 'بعد ساعتين' }
   ];
-  function timerPage() {
-    var mils = TM_MILS.map(function (m, k) {
-      return '<li class="tml"><span class="tml__n">' + e(m.name) + '</span>' +
-        '<span class="tml__track"><i class="tml__fill" data-mf="' + k + '" style="width:0"></i></span>' +
-        '<span class="tml__w">' + e(m.when) + ' \u00b7 ' + m.brk + ' min break</span></li>';
-    }).join('');
-    var presets = [25, 50].map(function (m) {
-      return '<button type="button" class="tmp" data-m="' + m + '" aria-pressed="false">' + m + '<small>min</small></button>';
-    }).join('');
-    return '<div class="wrap page timer">' +
-      '<nav class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Timer</span></nav>' +
-      '<header class="chead"><h1 class="about__title">Study timer</h1>' +
-      '<p class="lead">Pick a block and start. The clock counts the session, and the page keeps the day for you.</p></header>' +
-      '<section class="paper tmsheet">' + CLIP +
-      '<div class="tmhead"><span class="tmstate" id="tm-state" data-phase="idle">Ready</span>' +
-      '<span class="tmcount"><b id="tm-sess">0</b> sessions today<span class="tmsep">\u00b7</span><b id="tm-streak">0</b> <span id="tm-days">days</span> streak</span></div>' +
-      '<div class="tmclock" id="tm-time" aria-live="off">25:00</div>' +
-      '<div class="tmpresets">' + presets +
-      '<span class="tmcustom"><label for="tm-custom">Custom</label>' +
+
+  /* one sheet: the clock on a ruled card, centred on the page */
+  var TM_MODES = [
+    { key: 'pomodoro', label: 'Pomodoro', label_ar: 'بومودورو', mins: 25, sub: 'Focus', sub_ar: 'تركيز' },
+    { key: 'short', label: 'Short break', label_ar: 'بريك قصير', mins: 5, sub: 'Five minutes', sub_ar: 'خمس دقايق' },
+    { key: 'long', label: 'Long break', label_ar: 'بريك طويل', mins: 15, sub: 'Fifteen minutes', sub_ar: 'ربع ساعة' }
+  ];
+  function tmTabs() {
+    return '<div class="tmx__tabs" role="tablist" aria-label="' + e(tx('Timer mode', 'نوع المؤقت')) + '">' +
+      TM_MODES.map(function (m) {
+        return '<button type="button" class="tmx__tab" role="tab" data-mode="' + m.key + '" data-m="' + m.mins + '" aria-pressed="false">' +
+          '<span class="tmx__tabt">' + e(tx(m.label, m.label_ar)) + '</span><span class="tmx__tabm">' + m.mins + '</span></button>';
+      }).join('') + '</div>';
+  }
+  function tmClock() {
+    return '<div class="tmx__clock"><span class="tm__state tmx__state" id="tm-state" data-phase="idle">' + e(tx('Ready', 'جاهز؟')) + '</span>' +
+      '<div class="tm__time tmx__time" id="tm-time" aria-live="off">25:00</div></div>';
+  }
+  function tmControls() {
+    return '<div class="tmx__ctl">' +
+      '<button type="button" class="tmx__start" id="tm-go" data-on="1">' + e(tx('Start', 'ابدأ')) + '</button>' +
+      '<button type="button" class="tmx__pause" id="tm-pause" data-on="0">' + e(tx('Pause', 'وقفة')) + '</button>' +
+      '<button type="button" class="tmx__icon" id="tm-rs" aria-label="' + e(tx('Reset', 'من الأول')) + '" title="' + e(tx('Reset', 'من الأول')) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4.5V10h-5.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button type="button" class="tmx__icon" id="tm-settings" aria-label="' + e(tx('Block length', 'طول الجلسة')) + '" title="' + e(tx('Block length', 'طول الجلسة')) + '" aria-expanded="false">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.4v2.2M12 18.4v2.2M4.6 12H2.4M21.6 12h-2.2M6.7 6.7 5.2 5.2M18.8 18.8l-1.5-1.5M6.7 17.3l-1.5 1.5M18.8 5.2l-1.5 1.5" stroke-linecap="round"/></svg></button>' +
+      '</div>' +
+      '<div class="tmx__set" id="tm-settings-panel" hidden>' +
+      '<label for="tm-custom">' + e(tx('Block length', 'طول الجلسة')) + '</label>' +
       '<input id="tm-custom" type="number" min="1" max="480" inputmode="numeric" placeholder="45">' +
-      '<span class="tmunit">min</span><button type="button" class="tmset" id="tm-set">Set</button></span></div>' +
-      '<div class="tmctl"><button type="button" class="tmgo" id="tm-go">Start</button>' +
-      '<button type="button" class="tmpause" id="tm-pause">Pause</button>' +
-      '<button type="button" class="tmicon" id="tm-rs" aria-label="Reset" title="Reset">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4.5V10h-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
-      '</section>' +
-      '<section class="grp"><div class="grp__head"><h2 class="grp__label">Milestones</h2>' +
-      '<span class="grp__n" id="tm-work">0 min today</span></div>' +
-      '<div class="paper gsheet"><ul class="tmlist">' + mils + '</ul></div></section>' +
-      '<details class="tmlog"><summary class="tmlog__b"><span>Session log</span><span class="tmlog__n" id="tm-map-n"></span></summary>' +
-      '<div class="paper gsheet tmlog__body"><div id="tm-map"></div></div></details>' +
-      '<p class="tmfoot"><button type="button" class="tmnf" id="tm-nf" data-state="off">Remind me when a block ends</button></p>' +
+      '<span class="tmx__unit">' + e(tx('min', 'دقيقة')) + '</span>' +
+      '<button type="button" class="tmx__setgo" id="tm-set">' + e(tx('Set', 'ظبط')) + '</button></div>';
+  }
+  function tmMeta() {
+    return '<span class="tm__meta tmx__meta">' + e(tx('Sessions today', 'جلسات النهاردة')) + ' <b id="tm-sess">0</b>' +
+      '<span class="tm__dot">\u00b7</span>' + e(tx('Streak', 'سلسلة')) + ' <b id="tm-streak">0</b> <span id="tm-days">' + e(tx('days', 'يوم')) + '</span></span>';
+  }
+  function tmFoot() {
+    return '<div class="tmx__foot"><button type="button" class="tm__nf" id="tm-nf" data-state="off">' + e(tx('Remind me when a block ends', 'فكّرني لما الجلسة تخلص')) + '</button>' +
+      '<button type="button" class="tm__room" id="tm-room" data-state="idle" aria-pressed="false"><i class="tm__roomdot" aria-hidden="true"></i>' + e(tx('Study room', 'غرفة المذاكرة')) + '</button></div>';
+  }
+  function timerPage() {
+    var v = 'a';
+    var mils = TM_MILS.map(function (m, k) {
+      return '<li class="tml">' +
+        '<span class="tml__name">' + e(tx(m.name, m.name_ar)) + '</span>' +
+        '<span class="tml__track"><i class="tml__fill" data-mf="' + k + '" style="width:0"></i></span>' +
+        '<span class="tml__when">' + e(tx(m.when, m.when_ar)) + ' \u00b7 ' + m.brk + ' ' + e(tx('min break', 'دقيقة بريك')) + '</span></li>';
+    }).join('');
+    var head = '<h1 class="about__title">' + e(tx('Study timer', 'مؤقت المذاكرة')) + '</h1>' +
+      '<p class="lead">' + e(tx('Pick a block and start. The clock counts the session, and the page keeps the day for you.',
+        'اختار جلسة وابدأ. العدّاد بيحسب الجلسة، والصفحة بتحفظلك يومك.')) + '</p>';
+    return '<div class="wrap page timer timer--' + v + '">' +
+      '<nav class="crumbs"><a href="#/">' + e(tx('Home', 'الرئيسية')) + '</a><span class="sep">/</span><span>' + e(tx('Timer', 'المؤقت')) + '</span></nav>' +
+      head +
+      '<section class="tm tm--a paper paper--rule" aria-label="' + e(tx('Study timer', 'مؤقت المذاكرة')) + '">' + CLIP + tmTabs() + tmClock() + tmControls() +
+      tmMeta() + tmFoot() + '</section>' +
+      '<section class="tmsec"><div class="tmsec__head"><h2>' + e(tx('Radio', 'الراديو')) + '</h2><span class="tmsec__n" id="ra-now">' + e(tx('Off', 'مقفول')) + '</span></div>' +
+      '<div class="ra" id="tm-radio"></div></section>' +
+      '<section class="tmsec"><div class="tmsec__head"><h2>' + e(tx('Milestones', 'محطات')) + '</h2><span class="tmsec__n" id="tm-work">' + e(tx('0 min today', '0 دقيقة النهاردة')) + '</span></div>' +
+      '<ul class="tmlist">' + mils + '</ul></section>' +
+      '<section class="tmsec"><div class="tmsec__head"><h2>' + e(tx('Activity', 'النشاط')) + '</h2><span class="tmsec__n" id="tm-map-n"></span></div>' +
+      '<div class="tmact" id="tm-map"></div>' +
+      '<p class="tmact__cap">' + e(tx('Each dot is one block. A filled dot is a block you finished.',
+        'كل نقطة جلسة. النقطة المليانة جلسة خلصتها.')) + '</p></section>' +
       '</div>';
+  }
+
+  /* ---- study room ---------------------------------------------------------
+     room.js owns the room itself (relay, sync, chat, photos). This page only
+     loads it when someone asks for it, hands it the timer, and styles the sheet.
+     ---------------------------------------------------------------------- */
+  /* the radio block: one file, no room and no server needed */
+  var RADIO = { loading: false, q: [] };
+  function radioBoot() {
+    var el = document.getElementById('tm-radio');
+    if (!el) return;
+    if (window.MOJ_RADIO) return window.MOJ_RADIO.mount(el);
+    RADIO.q.push(function () { try { window.MOJ_RADIO.mount(el); } catch (x) {} });
+    if (RADIO.loading) return;
+    RADIO.loading = true;
+    var s = document.createElement('script');
+    s.src = 'radio.js';
+    s.onload = function () { RADIO.loading = false; RADIO.q.splice(0).forEach(function (f) { try { f(); } catch (x) {} }); };
+    s.onerror = function () { RADIO.loading = false; };
+    document.head.appendChild(s);
+  }
+  function radioSleep() {
+    /* opening the room sheet or a re-render must not cut the radio */
+    if ((location.hash || '').indexOf('#/timer') === 0) return;
+    try { if (window.MOJ_RADIO) window.MOJ_RADIO.stop(); } catch (x) {}
+  }
+
+  var ROOM = { loading: false, q: [], ready: false }, roomIv = null;
+  function loadRoom(cb) {
+    if (window.MojezRoom) return cb();
+    ROOM.q.push(cb);
+    if (ROOM.loading) return;
+    ROOM.loading = true;
+    var files = ['radio.js', 'vendor/mqtt.min.js', 'player.js', 'room.js'];
+    (function next(i) {
+      if (i >= files.length) {
+        ROOM.loading = false;
+        ROOM.q.splice(0).forEach(function (f) { try { f(); } catch (x) {} });
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = files[i];
+      s.onload = function () { next(i + 1); };
+      s.onerror = function () { next(i + 1); };
+      document.head.appendChild(s);
+    })(0);
+  }
+  function roomPaint(state) {
+    var b = document.getElementById('tm-room');
+    if (!b) return;
+    b.setAttribute('data-state', state || 'idle');
+    b.setAttribute('aria-pressed', state === 'joined' ? 'true' : 'false');
+  }
+  function roomInit(cb) {
+    loadRoom(function () {
+      if (!window.MojezRoom) { roomPaint('failed'); return; }
+      if (!ROOM.ready) {
+        ROOM.ready = true;
+        try { window.MojezRoom.init({ lang: L, timer: TMR, songs: window.SongsPlayer || null }); } catch (x) {}
+        try { window.MojezRoom.refresh(); } catch (x) {}
+      }
+      cb();
+    });
+  }
+  function roomWatch() {
+    if (roomIv) return;
+    roomIv = setInterval(function () {
+      var j = false;
+      try { j = !!(window.MojezRoom && window.MojezRoom.isJoined && window.MojezRoom.isJoined()); } catch (x) {}
+      roomPaint(j ? 'joined' : 'idle');
+    }, 2000);
+  }
+  function openRoom() {
+    roomPaint('opening');
+    roomInit(function () {
+      if (!window.MojezRoom) return;
+      try { window.MojezRoom.open(); } catch (x) {}
+      roomWatch();
+    });
+  }
+  function roomBoot() {
+    var lc = /[?&]r=([A-Za-z0-9]{8})/.exec(location.hash || ''), saved = '';
+    try { saved = localStorage.getItem('mojez-room-v1') || ''; } catch (x) {}
+    if (!lc && !saved) return;
+    roomInit(function () {
+      try { window.MojezRoom.restore(); } catch (x) {}
+      roomWatch();
+    });
+  }
+  function roomSleep() {
+    if (roomIv) { clearInterval(roomIv); roomIv = null; }
+    try { if (window.MojezRoom) window.MojezRoom.close(); } catch (x) {}
   }
 
   var TMR = (function () {
     var K = 'mojez-timer-v1', KS = 'mojez-timer-set', HK = 'mojez-hist-v1';
     var iv = null, st = null, dirty = true;
     var run = { phase: 'idle', dur: 25 * 60000, remain: 25 * 60000, endAt: 0, startAt: 0 };
+    var mode = 'pomodoro';
+    function modeOf(key) { for (var i = 0; i < TM_MODES.length; i++) if (TM_MODES[i].key === key) return TM_MODES[i]; return TM_MODES[0]; }
+    function modeMin() { return modeOf(mode).mins; }
+
     function dstr(t) { var d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
     function settings() {
       try { var s = JSON.parse(localStorage.getItem(KS)); if (s && s.min) return s; } catch (x) {}
       return { min: 25 };
     }
     function saveSettings(min) { try { localStorage.setItem(KS, JSON.stringify({ min: min })); } catch (x) {} }
-    function save() { st.run = run; try { localStorage.setItem(K, JSON.stringify(st)); } catch (x) {} }
+    function save() { st.run = run; try { localStorage.setItem(K, JSON.stringify(st)); } catch (x) {} notify(); }
+    /* the room listens here: any local timer change is pushed to the other phone */
+    var chg = null;
+    function notify() { if (!chg) return; try { chg(); } catch (x) {} }
     function load() {
       try { st = JSON.parse(localStorage.getItem(K)); } catch (x) { st = null; }
       if (!st || typeof st !== 'object') st = {};
       var today = dstr(Date.now());
-      if (st.d !== today) st = { d: today, work: 0, sess: 0, streak: st.streak || 0, streakDay: st.streakDay || '' };
+      if (st.d !== today) {
+        st = { d: today, work: 0, sess: 0, streak: st.streak || 0, streakDay: st.streakDay || '' };
+      }
       if (st.streakDay && st.streakDay !== today && st.streakDay !== dstr(Date.now() - 864e5)) st.streak = 0;
       if (st.run && st.run.phase && st.run.phase !== 'idle') run = st.run;
       else { var s = settings(); run = { phase: 'idle', dur: s.min * 60000, remain: s.min * 60000, endAt: 0, startAt: 0 }; }
@@ -1804,30 +1936,40 @@
           g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d / 1000 + 0.18);
           o.start(ac.currentTime + d / 1000); o.stop(ac.currentTime + d / 1000 + 0.2);
         });
-        setTimeout(function () { try { ac.close(); } catch (x) {} }, 1200);
+        setTimeout(function () { ac.close(); }, 1200);
       } catch (x) {}
     }
-    var SWP = null;
-    function nfPerm() { try { return (window.Notification && Notification.permission) || 'denied'; } catch (x) { return 'denied'; } }
+
+    /* ---- end-of-block reminder (service worker notification) ---------------- */
+    var SWP = null, SWR = null;
+    function nfPerm() {
+      try { return (window.Notification && Notification.permission) || 'denied'; } catch (x) { return 'denied'; }
+    }
     function swReg() {
       if (SWP) return SWP;
       if (!('serviceWorker' in navigator)) return null;
-      try { SWP = navigator.serviceWorker.register('sw.js').then(function (r) { return navigator.serviceWorker.ready.then(function () { return r; }); }).catch(function () { SWP = null; return null; }); }
-      catch (x) { SWP = null; }
+      try {
+        SWP = navigator.serviceWorker.register('sw.js').then(function (r) {
+          return navigator.serviceWorker.ready.then(function () { SWR = r; return r; });
+        }).catch(function () { SWP = null; return null; });
+      } catch (x) { SWP = null; }
       return SWP;
     }
     function nfPaint() {
-      var b = document.getElementById('tm-nf');
+      var b = el('tm-nf');
       if (!b) return;
       var p = nfPerm();
-      if (p === 'granted') { b.textContent = 'Reminder on for the end of every block'; b.setAttribute('data-state', 'on'); }
-      else if (p === 'denied') { b.textContent = 'Reminders are blocked in this browser'; b.setAttribute('data-state', 'blocked'); }
-      else { b.textContent = 'Remind me when a block ends'; b.setAttribute('data-state', 'off'); }
+      if (p === 'granted') { b.textContent = tx('Reminder on for the end of every block', 'التذكير شغال في آخر كل جلسة'); b.setAttribute('data-state', 'on'); }
+      else if (p === 'denied') { b.textContent = tx('Reminders are blocked in this browser', 'التذكير مقفول في المتصفح ده'); b.setAttribute('data-state', 'blocked'); }
+      else { b.textContent = tx('Remind me when a block ends', 'فكّرني لما الجلسة تخلص'); b.setAttribute('data-state', 'off'); }
     }
     function askNf() {
       if (!('Notification' in window)) { nfPaint(); return; }
       var done = function () { swReg(); nfPaint(); };
-      try { var r = Notification.requestPermission(done); if (r && r.then) r.then(done); } catch (x) { done(); }
+      try {
+        var r = Notification.requestPermission(done);
+        if (r && r.then) r.then(done);
+      } catch (x) { done(); }
     }
     function nfShow(title, body, actions) {
       if (nfPerm() !== 'granted') return;
@@ -1835,12 +1977,21 @@
       if (!p) return;
       p.then(function (reg) {
         if (!reg || !reg.showNotification) return;
-        var o = { body: body, tag: 'mojez-timer', icon: 'icon-192.png', badge: 'favicon-32.png', requireInteraction: true, renotify: true, data: { url: './#/timer' } };
+        var o = {
+          body: body, tag: 'mojez-timer', icon: 'icon-192.png', badge: 'favicon-32.png',
+          requireInteraction: true, renotify: true, data: { url: './#/timer' }
+        };
         if (actions && actions.length) o.actions = actions;
         try { reg.showNotification(title, o); } catch (x) {}
       });
     }
+
     function start() {
+      if (mode !== 'pomodoro') {
+        var bm = modeMin() * 60000;
+        run = { phase: 'break', dur: bm, remain: bm, endAt: Date.now() + bm, startAt: 0 };
+        save(); paint(); arm(); return;
+      }
       run.phase = 'focus'; run.dur = settings().min * 60000; run.remain = run.dur;
       run.endAt = Date.now() + run.dur; run.startAt = Date.now();
       save(); paint(); arm();
@@ -1850,7 +2001,7 @@
       run.remain = Math.max(0, run.endAt - Date.now());
       if (run.phase === 'focus' && run.startAt) st.work += Math.max(0, Date.now() - run.startAt);
       run.endAt = 0; run.startAt = 0;
-      streakCheck(); save(); paint();
+      streakCheck(); save(); paint(); arm();
     }
     function resume() {
       if (run.phase === 'idle' || run.endAt) return;
@@ -1859,9 +2010,20 @@
       save(); paint(); arm();
     }
     function reset() {
-      var m = settings().min * 60000;
+      var m = (mode === 'pomodoro' ? settings().min : modeMin()) * 60000;
       run = { phase: 'idle', dur: m, remain: m, endAt: 0, startAt: 0 };
       save(); paint();
+    }
+    function addTime(ms) {
+      if (run.phase === 'idle') { run.dur += ms; run.remain += ms; }
+      else if (run.endAt) { run.dur += ms; run.endAt += ms; run.remain = Math.max(0, run.endAt - Date.now()); }
+      else { run.dur += ms; run.remain += ms; }
+      save(); paint(); arm();
+    }
+    function togglePause() {
+      if (run.phase === 'idle') return;
+      if (run.endAt) pause(); else resume();
+      arm();
     }
     function setLen(min) {
       min = Math.max(1, Math.min(480, Math.round(min)));
@@ -1876,118 +2038,191 @@
         hAdd(run.dur, 1);
         streakCheck();
         var brk = breakFor(run.dur);
-        var reward = 'Stand up';
-        TM_MILS.forEach(function (m) { if (run.dur >= m.ms) reward = m.name; });
         run = { phase: 'break', dur: brk, remain: brk, endAt: Date.now() + brk, startAt: 0 };
         chime();
-        nfShow('Focus block done', reward + '. ' + Math.round(brk / 60000) + ' minute break.',
-          [{ action: 'pause', title: 'Pause' }]);
+        nfShow(tx('Focus block done', 'خلصت جلسة التركيز'),
+          tx('Stand up. ' + Math.round(brk / 60000) + ' minute break.', 'قوم اتحرك. بريك ' + Math.round(brk / 60000) + ' دقيقة.'),
+          [{ action: 'add5', title: tx('+5 min', '+5 دقايق') }, { action: 'pause', title: tx('Pause', 'وقفة') }]);
       } else {
         run = { phase: 'idle', dur: run.dur, remain: settings().min * 60000, endAt: 0, startAt: 0 };
         chime();
-        nfShow('Break over', 'Back to it when you are ready.', [{ action: 'pause', title: 'Pause' }]);
+        nfShow(tx('Break over', 'خلص البريك'), tx('Back to it when you are ready.', 'ارجع كمّل لما تكون جاهز.'),
+          [{ action: 'pause', title: tx('Pause', 'وقفة') }]);
       }
       save(); paint(); arm();
     }
+    /* ---- room bridge: the same contract the old timer exposed --------------- */
+    function snapshot() {
+      return { run: { phase: run.phase, dur: run.dur, remain: run.remain, endAt: run.endAt, startAt: run.startAt }, min: settings().min };
+    }
+    function apply(x) {
+      if (!st || !x || !x.run || !x.run.phase) return;
+      var r = x.run;
+      run = { phase: r.phase, dur: +r.dur || run.dur, remain: +r.remain || 0, endAt: +r.endAt || 0, startAt: +r.startAt || 0 };
+      if (x.min && run.phase === 'idle') saveSettings(+x.min);
+      var c = chg; chg = null;
+      save(); paint(); arm();
+      chg = c;
+    }
+
     var endT = null;
     function arm() {
       if (endT) { clearTimeout(endT); endT = null; }
       if (!run.endAt) return;
       var left = run.endAt - Date.now();
       if (left <= 0) { finish(); return; }
+      /* a single shot at the end, so a throttled background tab still lands on time */
       endT = setTimeout(function () { if (run.endAt && Date.now() >= run.endAt) finish(); else arm(); }, Math.min(left, 2147000000));
     }
     function tick() {
       if (run.endAt && Date.now() >= run.endAt) { finish(); return; }
       paintTime();
     }
+
+    var el = function (id) { return document.getElementById(id); };
     function paintTime() {
-      var t = document.getElementById('tm-time');
-      if (t) t.textContent = fmt(run.endAt ? run.endAt - Date.now() : run.remain);
+      var t = el('tm-time');
+      if (!t) return;
+      t.textContent = fmt(run.endAt ? run.endAt - Date.now() : run.remain);
     }
     function paint() {
-      if (!document.getElementById('tm-time')) return;
+      if (!el('tm-time')) return;
       paintTime();
-      var stt = document.getElementById('tm-state');
-      if (stt) {
-        stt.textContent = run.phase === 'focus' ? 'Focus' : (run.phase === 'break' ? 'Break' : 'Ready');
-        stt.setAttribute('data-phase', run.phase);
-      }
+      var stt = el('tm-state');
+      stt.textContent = run.phase === 'focus' ? tx('Focus', 'تركيز')
+        : (run.phase === 'break' ? tx('Break', 'بريك')
+          : (mode === 'pomodoro' ? tx('Ready', 'جاهز؟') : tx(modeOf(mode).label, modeOf(mode).label_ar)));
+      stt.setAttribute('data-phase', run.phase);
+      var go = el('tm-go'), pa = el('tm-pause');
       var running = !!run.endAt;
-      var go = document.getElementById('tm-go'), pa = document.getElementById('tm-pause');
-      if (go) { go.textContent = running ? 'Running' : (run.phase !== 'idle' && run.remain > 0 && run.remain < run.dur ? 'Resume' : 'Start'); go.setAttribute('data-on', running ? '0' : '1'); }
-      if (pa) { pa.setAttribute('data-on', running ? '1' : '0'); pa.textContent = (!running && run.phase !== 'idle' && run.remain > 0) ? 'Resume' : 'Pause'; }
-      var eS = document.getElementById('tm-sess'), eK = document.getElementById('tm-streak'), eD = document.getElementById('tm-days');
-      if (eS) eS.textContent = st.sess || 0;
-      if (eK) eK.textContent = st.streak || 0;
-      if (eD) eD.textContent = (st.streak || 0) === 1 ? 'day' : 'days';
-      var work = workNow();
-      var eW = document.getElementById('tm-work');
-      if (eW) eW.textContent = mins(work) + ' min today';
-      [].forEach.call(document.querySelectorAll('.tml__fill'), function (f, i) {
-        var m = TM_MILS[i];
-        if (m) f.style.width = Math.max(0, Math.min(100, work / m.ms * 100)).toFixed(1) + '%';
+      if (go) go.setAttribute('data-on', running ? '0' : '1');
+      if (pa) {
+        pa.setAttribute('data-on', running ? '1' : '0');
+        /* a stopped block that still has time on it is paused, not idle */
+        pa.textContent = (!running && run.phase && run.phase !== 'idle' && run.remain > 0) ? tx('Resume', 'كمّل') : tx('Pause', 'وقفة');
+      }
+      app.querySelectorAll('.tmx__tab').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
       });
-      var cur = Math.round(settings().min);
-      [].forEach.call(document.querySelectorAll('.tmp'), function (b) {
-        b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-m')) === cur));
+      var eSess = el('tm-sess'), eStreak = el('tm-streak'), eDays = el('tm-days');
+      if (eSess) eSess.textContent = st.sess || 0;
+      if (eStreak) eStreak.textContent = st.streak || 0;
+      if (eDays) eDays.textContent = (st.streak || 0) === 1 ? tx('day', 'يوم') : tx('days', 'يوم');
+      var work = workNow();
+      var eWork = el('tm-work'); if (eWork) eWork.textContent = mins(work) + ' ' + tx('min today', 'دقيقة النهاردة');
+      app.querySelectorAll('.tml__fill').forEach(function (f, i) {
+        var m = TM_MILS[i];
+        f.style.width = Math.max(0, Math.min(100, work / m.ms * 100)).toFixed(1) + '%';
       });
       if (dirty) { paintMap(); dirty = false; }
     }
     function paintMap() {
-      var box = document.getElementById('tm-map');
+      var box = el('tm-map');
       if (!box) return;
-      var h = hLoad(), today = dstr(Date.now()), rows = '', studied = 0, totalMin = 0;
-      for (var i = 6; i >= 0; i--) {
-        var dt = new Date(Date.now() - i * 864e5), k = dstr(dt.getTime());
-        var rec = h[k] || { s: 0, m: 0 }, n = rec.s || 0;
+      var h = hLoad(), today = dstr(Date.now()), slots = 6, rows = '', studied = 0, totalMin = 0, i;
+      for (i = 6; i >= 0; i--) {
+        var dt = new Date(Date.now() - i * 864e5);
+        var k = dstr(dt.getTime());
+        var rec = h[k] || { s: 0, m: 0 };
+        var n = rec.s || 0;
+        /* a day with no finished block is not shown at all */
         if (!n) continue;
         studied++; totalMin += rec.m || 0;
-        var dots = '', total = Math.max(4, n);
-        for (var d2 = 0; d2 < total; d2++) dots += '<i class="tmtdot' + (d2 < n ? ' on' : '') + '"></i>';
+        var total = Math.max(slots, n);
+        var dots = '';
+        for (var d2 = 0; d2 < total; d2++) dots += '<i class="dot' + (d2 < n ? ' on' : '') + '"></i>';
         var label = k === today ? 'Today' : dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-        rows += '<div class="tmday' + (k === today ? ' is-today' : '') + '"><span class="tmday__d">' + e(label) + '</span>' +
+        rows += '<div class="tmday' + (k === today ? ' is-today' : '') + '">' +
+          '<span class="tmday__d">' + e(label) + '</span>' +
           '<span class="tmday__dots">' + dots + '</span>' +
-          '<span class="tmday__v">' + n + (n === 1 ? ' block' : ' blocks') + ' \u00b7 ' + mins(rec.m || 0) + ' min</span></div>';
+          '<span class="tmday__v">' + n + (n === 1 ? ' block' : ' blocks') + ' · ' + mins(rec.m || 0) + ' min</span>' +
+          '</div>';
       }
-      box.innerHTML = rows || '<p class="tmempty">No finished blocks yet. The first block you finish shows up here.</p>';
-      var n2 = document.getElementById('tm-map-n');
-      if (n2) n2.textContent = studied ? studied + (studied === 1 ? ' day' : ' days') + ' \u00b7 ' + mins(totalMin) + ' min in 7 days' : 'Nothing yet';
+      box.innerHTML = rows || '<p class="tmact__empty">' + e(tx('No finished blocks yet. The first block you finish shows up here.',
+        'لسه مفيش جلسات خلصت. أول جلسة تخلصها هتظهر هنا.')) + '</p>';
+      var n2 = el('tm-map-n');
+      if (n2) n2.textContent = studied
+        ? studied + ' ' + tx('day', 'يوم') + ' · ' + mins(totalMin) + ' ' + tx('min in 7 days', 'دقيقة في 7 أيام')
+        : tx('Nothing yet', 'لسه مفيش');
     }
+
     function bind() {
-      var go = document.getElementById('tm-go'), rs = document.getElementById('tm-rs'),
-        set = document.getElementById('tm-set'), cu = document.getElementById('tm-custom');
+      var go = el('tm-go'), rs = el('tm-rs'), set = el('tm-set'), cu = el('tm-custom');
       if (!go) return;
       go.addEventListener('click', function () {
         if (run.phase === 'idle') start();
         else if (!run.endAt) resume();
       });
-      var pa = document.getElementById('tm-pause');
+      var pa = el('tm-pause');
       if (pa) pa.addEventListener('click', function () { if (run.endAt) pause(); });
-      if (rs) rs.addEventListener('click', reset);
-      function setCustom() {
+      rs.addEventListener('click', reset);
+      set.addEventListener('click', function () {
         var v = Number(cu.value);
-        if (v) { setLen(v); cu.value = ''; }
-      }
-      if (set) set.addEventListener('click', setCustom);
-      if (cu) cu.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') setCustom(); });
-      [].forEach.call(document.querySelectorAll('.tmp'), function (b) {
-        b.addEventListener('click', function () { setLen(Number(b.getAttribute('data-m'))); });
+        if (v) { mode = 'pomodoro'; setLen(v); cu.value = ''; paint(); }
       });
-      var nfb = document.getElementById('tm-nf');
-      if (nfb) nfb.addEventListener('click', function () { if (nfPerm() === 'granted') { swReg(); return; } askNf(); });
+      cu.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { var v = Number(cu.value); if (v) { mode = 'pomodoro'; setLen(v); cu.value = ''; paint(); } }
+      });
+      app.querySelectorAll('.tmx__tab').forEach(function (b) {
+        b.addEventListener('click', function () {
+          mode = b.getAttribute('data-mode');
+          if (!run.endAt) {
+            var m2 = (mode === 'pomodoro' ? settings().min : modeMin()) * 60000;
+            run = { phase: 'idle', dur: m2, remain: m2, endAt: 0, startAt: 0 };
+            save();
+          }
+          paint();
+        });
+      });
+      var sb = el('tm-settings'), sp = el('tm-settings-panel');
+      if (sb && sp) sb.addEventListener('click', function () {
+        var open = sp.hidden;
+        sp.hidden = !open;
+        sb.setAttribute('aria-expanded', String(open));
+        if (open) { try { cu.focus(); } catch (x) {} }
+      });
+      var nfb = el('tm-nf');
+      if (nfb) nfb.addEventListener('click', function () {
+        if (nfPerm() === 'granted') { swReg(); return; }
+        askNf();
+      });
+      var rmb = el('tm-room');
+      if (rmb) rmb.addEventListener('click', function () { openRoom(); });
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.addEventListener('message', function (ev) {
+            var d = ev.data || {};
+            if (d.mojez === 'add5') addTime(5 * 60000);
+            else if (d.mojez === 'pause') togglePause();
+          });
+        }
+      } catch (x) {}
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && run.endAt && Date.now() >= run.endAt) finish();
+      });
     }
-    function mount() {
-      load(); dirty = true; bind(); paint(); nfPaint();
-      if (iv) clearInterval(iv);
-      iv = setInterval(tick, 500);
-      arm();
-    }
-    return { mount: mount };
+
+    return {
+      mount: function () {
+        load(); dirty = true; bind(); paint(); nfPaint(); arm(); radioBoot();
+        if (iv) clearInterval(iv);
+        iv = setInterval(tick, 250);
+        try {
+          var h = location.hash || '';
+          if (/[?&]add=5/.test(h)) { addTime(5 * 60000); history.replaceState(null, '', '#/timer'); }
+          else if (/[?&]act=pause/.test(h)) { togglePause(); history.replaceState(null, '', '#/timer'); }
+        } catch (x) {}
+        roomBoot();
+      },
+      unmount: function () { if (iv) { clearInterval(iv); iv = null; } roomSleep(); radioSleep(); },
+      snapshot: snapshot,
+      apply: apply,
+      onchange: function (f) { chg = f; },
+      addTime: addTime,
+      togglePause: togglePause
+    };
   })();
 
-  /* a mind map, a summary or a quiz on its own page: the whole thing, roomy,
-     with the subject it came from at the top and a way back at the foot */
   function revPage(kind, subject, id) {
     var R = C.revision || {};
     var pool = kind === 'map' ? (R.mindmaps || []) : kind === 'sum' ? (R.summaries || []) : kind === 'quiz' ? (R.quizzes || []) : [];
