@@ -2063,9 +2063,9 @@ html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
 .gate__go:hover,.tmx__start:hover,.tm__go:hover,.tm__btn:hover,.ra__btn:hover{
   background:#F3E4A8;color:#3B3C36;border:0}
 
-.srow__view,.revdl__btn,.ask,.shot__btn,.btn--quiet,.tmx__pause,.tmx__setgo,.tm__set{
+.srow__view,.revdl__btn,.ask,.btn--quiet,.tmx__pause,.tmx__setgo,.tm__set{
   background:#FFFFFF;color:#173B36;border:1px solid rgba(23,59,54,.25);border-radius:999px;box-shadow:none}
-.srow__view:hover,.srow:hover .srow__view,.revdl__btn:hover,.ask:hover,.shot__btn:hover,
+.srow__view:hover,.srow:hover .srow__view,.revdl__btn:hover,.ask:hover,
 .btn--quiet:hover,.tmx__pause:hover,.tmx__setgo:hover{
   background:#F4FBF7;color:#173B36;border:1px solid rgba(23,59,54,.45)}
 
@@ -2074,3 +2074,70 @@ html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
 .btn:focus-visible,.hero__cta:focus-visible,.srow__view:focus-visible,.revdl__btn:focus-visible,
 .xgo:focus-visible,.ask:focus-visible,.tmx__start:focus-visible,.tmx__pause:focus-visible,
 .ra__btn:focus-visible,.gate__go:focus-visible{outline:2px solid rgba(23,59,54,.5);outline-offset:2px}
+
+/* ==========================================================================
+   home page only: the sketch_pad look
+   off-white paper with a faint dot grid, black hand-drawn borders, hard
+   offset shadows, a marker display face for English headings, a yellow
+   highlighter swipe, monospace labels and slightly tilted cards. the deep
+   green stays the colour of the main action. every rule is scoped to
+   body.is-home, so no other page changes.
+   ========================================================================== */
+/* ==========================================================================
+   The pill, site-wide: every control a student taps is a capsule.
+   The big actions keep the warm cream fill with ink text; the small ones
+   are the white capsule with dark green text and a hairline edge. A control
+   that floats over the page keeps a solid ground so the content behind it
+   never shows through the label. Sizes and padding stay as they were.
+   ========================================================================== */
+
+/* the small controls: white capsule, hairline, dark green */
+.tool,#hs-fab,.stat__go,.cell__go,.srow__dl,.xchip,.xmode,.xpart,.exlink,.cbig,
+.ra-st,.tm__nf,.tm__room,.filter,.chip,.subject .tab,.cal__nav button{
+  border-radius:999px;border:1px solid rgba(23,59,54,.25);background:#FFFFFF;
+  color:#173B36;box-shadow:none}
+.tool:hover,.stat__go:hover,.cell__go:hover,.srow__dl:hover,.xchip:hover,.xmode:hover,
+.xpart:hover,.exlink:hover,.cbig:hover,.ra-st:hover,.tm__nf:hover,.tm__room:hover,
+.filter:hover,.chip:hover,.subject .tab:hover,.cal__nav button:hover{
+  background:#F4FBF7;border-color:rgba(23,59,54,.45);color:#173B36}
+
+/* the icon-only controls keep a round box with the icon centred in it */
+.tool,.stat__go,.cell__go,.srow__dl{display:inline-flex;align-items:center;justify-content:center}
+
+/* the floating helper: a solid ground and a soft lift, so the page behind
+   it never reads through the label */
+#hs-fab{box-shadow:0 4px 14px rgba(23,59,54,.20);font-weight:600}
+#hs-fab:hover{box-shadow:0 6px 18px rgba(23,59,54,.26)}
+
+/* the calendar's filter group: three capsules in a row, the chosen one filled */
+.filters{display:inline-flex;gap:8px;border:0;margin-bottom:34px}
+.filter{padding:9px 18px}
+.filter:last-child{border-inline-end:1px solid rgba(23,59,54,.25)}
+.filter[aria-selected="true"]{background:#173B36;color:#FFFFFF;border-color:#173B36}
+
+/* the subject page's tabs: capsules, no underline rail */
+.subject .tabs{border-bottom:0;gap:8px;padding-bottom:2px}
+.subject .tab{margin-bottom:0;border-bottom:1px solid rgba(23,59,54,.25)}
+.subject .tab[aria-selected="true"],.subject .tab:hover{background:#173B36;color:#FFFFFF;border-color:#173B36}
+
+/* a chosen chip or mode stays a capsule when it fills */
+.xchip[aria-pressed="true"],.xmode[aria-pressed="true"]{background:#173B36;color:#FFFFFF;border-color:#173B36}
+.xmode[aria-pressed="true"] .xmode__t{color:#FFFFFF}
+.xmode[aria-pressed="true"] .xmode__t::before{background:#FFFFFF}
+.xmode:last-child{border-bottom:1px solid rgba(23,59,54,.25)}
+
+/* the campus photograph cards are pictures, not buttons: no capsule ground */
+.shot__btn{border:0;background:none;border-radius:0}
+/* the caption clears the photograph's frame at every width, tilt included */
+.shot__cap{margin-top:6px}
+
+/* the chosen answer mode fills with ink, so its second line goes light too */
+.xmode[aria-pressed="true"] .xmode__h{color:rgba(255,255,255,.82)}
+
+/* the subject page's section labels and their counts take the same capsule */
+.grp__label{border-radius:999px}
+.grp__n{border-radius:999px}
+
+/* the floating helper sits over the footer, so the footer text keeps clear
+   of it at every width */
+.foot{padding-bottom:78px}
