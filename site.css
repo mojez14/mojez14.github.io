@@ -2319,3 +2319,11 @@ body:not(.is-home) .section__title{position:relative;inset-inline-start:2.3px}
    length. it is a pseudo-element because a border would span the whole box. */
 .nav__link{border-inline-start:0;position:relative}
 .nav__link + .nav__link::before{content:"";position:absolute;inset-inline-start:0;top:calc(50% - 5.5px);width:1px;height:8px;background:rgba(59,60,54,.45)}
+
+/* the wordmark in the side menu is the header's wordmark: same size, same
+   tracking, same line-height, and the square at the same proportion, so it
+   sits straight instead of riding high in a 27px line. */
+.drawer__head .brand{font-size:22px;letter-spacing:-.015em;line-height:1.1}
+.drawer__head .brand::after{width:8px;height:8px;margin-inline-start:2.5px}
+/* the menu's search field speaks the site's own UI font, not the display serif */
+.drawer__search input{font-family:Cairo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
