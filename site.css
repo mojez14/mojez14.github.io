@@ -2050,3 +2050,20 @@ html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:14px}
 .subject .paper.gsheet{background:transparent;border:0}
 .subject .paper.gsheet::before,.subject .paper.gsheet::after{display:none}
 
+
+/* ---- one button, everywhere -------------------------------------------
+   every action button on the site is the same shape: a fully rounded pill,
+   solid deep green with cream text, no border and no shadow. sizes and
+   padding stay exactly as they were, so the page keeps its rhythm. */
+.btn,.btn--quiet,.hero__cta,.srow__view,.revdl__btn,.xgo,.ask,.shot__btn,
+.tmx__start,.tmx__pause,.tmx__setgo,.tm__go,.tm__btn,.ra__btn,.gate__go{
+  background:#173B36;color:#F8F6F2;border:0;border-radius:999px;box-shadow:none}
+.btn:hover,.btn:focus-visible,.btn--quiet:hover,.hero__cta:hover,.hero__cta:focus-visible,
+.srow:hover .srow__view,.srow__view:hover,.revdl__btn:hover,.xgo:hover,.ask:hover,.shot__btn:hover,
+.tmx__start:hover,.tmx__pause:hover,.tmx__setgo:hover,.tm__go:hover,.tm__btn:hover,.ra__btn:hover,
+.gate__go:hover{background:#1E4C45;color:#F8F6F2;border:0}
+.btn:active,.hero__cta:active,.srow__view:active,.revdl__btn:active,.xgo:active,.ask:active,
+.tmx__start:active,.tmx__pause:active,.gate__go:active{transform:translateY(1px)}
+.btn:focus-visible,.hero__cta:focus-visible,.srow__view:focus-visible,.revdl__btn:focus-visible,
+.xgo:focus-visible,.ask:focus-visible,.tmx__start:focus-visible,.tmx__pause:focus-visible,
+.ra__btn:focus-visible,.gate__go:focus-visible{outline:2px solid rgba(23,59,54,.5);outline-offset:2px}
