@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script>try{var _lg0=localStorage.getItem('briefy-lang'),_lg1='';if(_lg0==='ar'||_lg0==='en'){_lg1=_lg0}else{var _ls=navigator.languages||[navigator.language||''];for(var _i=0;_i<_ls.length;_i++){var _t=String(_ls[_i]||'').toLowerCase();if(_t.indexOf('ar')===0){_lg1='ar';break}if(_t.indexOf('en')===0){_lg1='en';break}}if(!_lg1)_lg1='en'}window.__LANG=_lg1;document.documentElement.lang=_lg1;document.documentElement.dir=(_lg1==='ar'?'rtl':'ltr')}catch(e){}</script>
+<script>try{
+var LS=window.localStorage;
+/* the old build reads briefy-* keys; carry the new site's language and name across */
+if(!LS.getItem('briefy-lang')){var _l=LS.getItem('mojez-lang');if(_l)LS.setItem('briefy-lang',_l)}
+if(!LS.getItem('briefy-name')){var _n=LS.getItem('mojez-name');if(_n)LS.setItem('briefy-name',_n)}
+/* the new design is the default: only stay here if this device chose the old one */
+if(LS.getItem('mojez-version')!=='old'){location.replace('./');}
+}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mojez — مذكرات بيطري السادات الأهلية | أسئلة أناتومي وهستولوجي</title>
+<meta name="description" content="موجز (Mojez): مذكرات ومحاضرات وسكاشن كلية الطب البيطري بالسادات الأهلية، ومساعد يجاوب على أسئلة الأناتومي والهستولوجي وغيرها مع مصدر كل إجابة.">
+<meta name="theme-color" content="#17181f">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Mojez — مذكرات بيطري السادات الأهلية | أسئلة أناتومي وهستولوجي">
+<meta property="og:description" content="موجز (Mojez): مذكرات ومحاضرات وسكاشن كلية الطب البيطري بالسادات الأهلية، ومساعد يجاوب على أسئلة الأناتومي والهستولوجي وغيرها مع مصدر كل إجابة.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mojez14.github.io/og.png?v=20261223C1">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mojez — موجز">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mojez14.github.io/og.png?v=20261223C1">
+<link rel="canonical" href="https://mojez14.github.io/">
+<meta name="robots" content="noindex">
+<link rel="preload" href="assets/cairo.woff" as="font" type="font/woff" crossorigin>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("mojez-theme")==="dark"?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="style-v2.css?v=20261223C1" id="css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="dot"></span>Mojez</a>
+  <nav id="nav">
+    <a href="#/subjects" data-r="subjects">المواد</a>
+    <a href="#/calendar" data-r="calendar">المواعيد</a>
+    <a href="#/doctors" data-r="doctors">روشتة</a>
+    <a href="#/contact" data-r="contact">تواصل</a>
+  </nav>
+</header>
+<main id="app"><p class="loading">جاري التحميل…</p></main>
+<footer class="foot" id="foot"></footer>
+<script src="hussein.js?v=20261223C1" defer></script>
+<script src="fasciola.js?v=20261223C1" defer></script>
+<script src="app.js?v=20261223C1" defer onerror="document.getElementById('app').innerHTML='<p class=loading>الصفحة ماتحملتش صح، جرب تحديث الصفحة.</p>'"></script>
+
+<script>
+/* the switch in the header writes the choice and lets the link navigate */
+document.addEventListener('click', function (ev) {
+  var a = ev.target.closest && ev.target.closest('[data-ver]');
+  if (!a) return;
+  try {
+    var v = a.getAttribute('data-ver');
+    localStorage.setItem('mojez-version', v);
+    /* carry the language and the name to the other build's keys */
+    var l = localStorage.getItem('briefy-lang'); if (l) { localStorage.setItem('mojez-lang', l); try { sessionStorage.setItem('mojez-lang', l); } catch (x2) {} }
+    var n = localStorage.getItem('briefy-name'); if (n) localStorage.setItem('mojez-name', n);
+  } catch (x) {}
+}, true);
+</script>
+</body>
+</html>

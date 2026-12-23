@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var _lg=sessionStorage.getItem('mojez-lang'),_l='';if(_lg==='ar'||_lg==='en'){_l=_lg}else{var _ls=navigator.languages||[navigator.language||''];for(var _i=0;_i<_ls.length;_i++){var _t=String(_ls[_i]||'').toLowerCase();if(_t.indexOf('ar')===0){_l='ar';break}if(_t.indexOf('en')===0){_l='en';break}}if(!_l)_l='en'}window.__LANG=_l;document.documentElement.lang=_l;document.documentElement.dir=(_l==='ar'?'rtl':'ltr')}catch(e){}</script>
+<script>try{
+/* the old design is one switch away: only stay on the new one unless this device chose the old */
+if(localStorage.getItem('mojez-version')==='old'){location.replace('classic.html')}
+/* carry the language and the name back from the old build's keys */
+if(!localStorage.getItem('mojez-lang')){var _l2=localStorage.getItem('briefy-lang');if(_l2)localStorage.setItem('mojez-lang',_l2)}
+if(!localStorage.getItem('mojez-name')){var _n2=localStorage.getItem('briefy-name');if(_n2)localStorage.setItem('mojez-name',_n2)}
+}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>موجز Mojez — مواد الفرقة الأولى، بيطري السادات الأهلية</title>
 <meta name="description" content="موجز: ملفات ومحاضرات وملخصات وخرائط واختبارات مواد الفرقة الأولى، بيطري السادات الأهلية. Mojez is the first-year study archive for veterinary students at Sadat National University.">
@@ -32,7 +39,7 @@
 <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/amiri-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{localStorage.removeItem("mojez-palette");}catch(e){}document.documentElement.setAttribute("data-variant","c")</script>
-<link rel="stylesheet" href="site.css?v=20261223R072">
+<link rel="stylesheet" href="site.css?v=20261223R073">
 </head>
 <body>
 <div id="app" class="shell"></div>
@@ -45,11 +52,10 @@
 <p style="margin:0">This site needs JavaScript to open.</p>
 </div>
 </div></noscript>
-<script src="strings.js?v=20261223R072" defer></script>
-<script src="views.js?v=20261223R072" defer></script>
+<script src="strings.js?v=20261223R073" defer></script>
+<script src="views.js?v=20261223R073" defer></script>
 <script>
-/* the service worker keeps the heavy files on the device and carries the
-   timer's end-of-block notification with its Pause and +5 min buttons */
+/* the service worker keeps the heavy files on the device between releases */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () {});
