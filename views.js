@@ -269,7 +269,6 @@
       '<b class="stat__n">' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</b>' +
       '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'مين بيدرّس إيه، والمصادر اللي تذاكر منها.' : 'Who teaches what, and where to study from.') + '</span></a>' +
-      nextExamCard(ic.cal) +
       '<a class="stat stat--go" href="#/timer">' +
       '<span class="stat__top"><span class="stat__icon">' + ic.timer + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
       '<b class="stat__n">' + e(L === 'ar' ? 'المؤقت' : 'Timer') + '</b>' +

@@ -1332,9 +1332,8 @@ html[dir="rtl"] .grp__label{font-size:15.5px}
    One sheet with the clock on it, two presets and the day's numbers. The
    milestones are the break rewards, and the session log sits behind its own
    button so the page stays quiet. */
-.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:1080px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.stats{grid-template-columns:minmax(0,1fr)}}
 .timer{padding-top:8px}
 .tmsheet{max-width:none;margin:0;padding:26px 26px 22px}
 .tmhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
