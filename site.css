@@ -2430,6 +2430,13 @@ h1,h2{background:none}
    of one lands on the next card. 16px of air separates them at every width. */
 .stats{gap:16px;border:0}
 .stat{border:1.5px solid var(--ink)}
+/* the last card kept losing two of its sides: two rules written for the old
+   joined strip, .stat:last-child{border-inline-end:0} and
+   .stat:last-child{border-bottom:0}, out-specify the edge above, so the frame
+   closed on one side only - the left in Arabic, the right in English - and the
+   bottom bar came out a pixel thinner than its neighbours. one line, same
+   specificity, later in the file, gives the last card the same four sides. */
+.stat:last-child{border:1.5px solid var(--ink)}
 
 /* Arabic reads in Cairo everywhere now, headings included, at 700 so they hold
    the size the way Playfair does on the English side. Amiri stays on one word
