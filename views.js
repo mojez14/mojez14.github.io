@@ -467,7 +467,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R128';
+  var ASSET_V='20261224R129';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -1720,6 +1720,9 @@
     i.addEventListener('input', function () { err.hidden = true; ready(); });
     ready();
     d.querySelector('.gate__x').addEventListener('click', gateClose);
+    /* a tap on the backdrop closes it too. a full-screen gate must never be the
+       only thing between a phone and the page behind it. */
+    d.addEventListener('click', function (ev) { if (ev.target === d) gateClose(); });
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (!ready()) { err.hidden = false; i.focus(); return; }
@@ -1728,7 +1731,11 @@
       sendName(v);
       gateClose();
     });
-    setTimeout(function () { try { i.focus(); } catch (x) {} }, 80);
+    /* on a phone the field does not grab the cursor: focusing it on load opens
+       the soft keyboard over a fixed full-screen layer, and the page behind it
+       looks frozen. a desktop still gets the cursor in the field. */
+    var coarse = (window.matchMedia && window.matchMedia('(pointer:coarse)').matches) || ('ontouchstart' in window);
+    setTimeout(function () { if (!coarse) { try { i.focus(); } catch (x) {} } }, 80);
   }
 
   /* ---- contact ----------------------------------------------------------- */
