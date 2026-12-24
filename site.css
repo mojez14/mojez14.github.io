@@ -2582,3 +2582,33 @@ html[dir="rtl"] .exam__title{font-family:var(--body);font-weight:700;font-size:2
 .section__count,.subjects__count,.paper__no,.paper__meta,.rq__n,.rq__src,
 .rowfile__n,.rowfile__badge,.file__doc,.exam__top,.exam__l,.exam__mark{
   font-family:var(--body);letter-spacing:0;text-transform:none;font-size:11.5px}
+
+/* ==========================================================================
+   the lecture drawer rows: one shape at every width
+   Above 600px the row's "View" control came back, so the row had five items in
+   a four column grid: the download button wrapped onto a second line and sat
+   outside the row's own box, and the columns spread with a wide empty gap.
+   Inside a subject sheet the row is one link plus its control, so the extra
+   control is off at every width and the row keeps four columns. It also
+   carries a real inset now, so the circle never touches the row's border or
+   the label, in RTL and LTR alike.
+   ========================================================================== */
+.gsheet .srow--link .srow__view{display:none}
+.gsheet details.lecrow .srow__body .srow[data-kind]{
+  grid-template-columns:22px minmax(0,1fr) auto auto;
+  column-gap:10px;
+  padding:8px 12px;
+  margin-inline:-1.5px;
+  width:calc(100% + 3px);
+  border-radius:10px;
+  align-items:center;
+}
+.gsheet details.lecrow .srow__body .srow[data-kind] .srow__ic{align-self:center;margin-top:0}
+.gsheet details.lecrow .srow__body .srow[data-kind] .srow__dl{align-self:center;margin-top:0;margin-inline-start:4px;flex:none}
+.gsheet details.lecrow .srow__body .srow[data-kind="file"]{background:#FCFBF7;border:1px solid #EAE7DE}
+.gsheet details.lecrow .srow__body .srow[data-kind="summary"],
+.gsheet details.lecrow .srow__body .srow[data-kind="map"],
+.gsheet details.lecrow .srow__body .srow[data-kind="exam"]{
+  background:var(--paper);border:1px solid #d1d5db;height:64px;min-height:64px}
+.gsheet details.lecrow .srow__body .srow[data-kind="exam"]{margin-bottom:0}
+.gsheet details.lecrow .srow__body .srow[data-kind] .srow__tag:empty{display:none}

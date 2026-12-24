@@ -74,7 +74,7 @@
     var qa = (((C.revision || {}).assets || {})[s.id] || {}).questions || {};
     var qn = Object.keys(qa).length;
     var en = ((C.revision || {}).exams || []).filter(function (x) { return String(x.subject) === String(s.id); }).length;
-    return fileCount(s) + r.maps.length + r.sums.length + r.quizzes.length + qn + en;
+    return fileCount(s) + r.maps.length + r.sums.length + qn + en;
   }
   /* one word for every count on the site: Files, and ملف / ملفات in Arabic */
   function itemsLabel(n) {
@@ -470,7 +470,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R141';
+  var ASSET_V='20261224R142';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -733,7 +733,9 @@
     return linkRow('file', raw, '', String(f.type || 'pdf').toUpperCase(), fileHref(f));
   }
   function pdfRow(href, label, n) {
-    return linkRow('summary', label, pick('PDF summary', '\u0645\u0644\u062e\u0635 PDF'), 'PDF', withV(href));
+    /* one label only: the title says what the row is and the chip says PDF.
+       a second line repeating the same words read as a stutter. */
+    return linkRow('summary', label, '', 'PDF', withV(href));
   }
   /* the lecture's own question bank sits in the drawer as a PDF of its own:
      it opens in the browser and downloads from the row */
@@ -840,7 +842,6 @@
       var say = own || pick('Lecture ' + n, '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 ' + n);
       var sumPdf = ((assets || {}).summary || {})['lecture-' + n];
       var qPdf = ((assets || {}).questions || {})['lecture-' + n];
-      var quiz = revFind(rev.quizzes, ['lecture-' + n + '-quiz']);
       var exam = null;
       ((C.revision || {}).exams || []).forEach(function (x) { if (!exam && x.subject === s.id && String(x.id) === 'lecture-' + n + '-exam') exam = x; });
       var bits = [];
@@ -848,14 +849,12 @@
       if (sumPdf) bits.push(pick('Summary', 'ملخص'));
       if (qPdf) bits.push(pick('Questions', '\u0623\u0633\u0626\u0644\u0629'));
       if (map) bits.push(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'));
-      if (quiz) bits.push(pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'));
       if (exam) bits.push(pick('Exam', 'امتحان'));
       var rows = '';
       fs.forEach(function (ff) { rows += oneFileRow(ff, 0); });
-      if (sumPdf) rows += pdfRow(sumPdf, pick('Summary PDF', 'ملخص PDF'), 0);
+      if (sumPdf) rows += pdfRow(sumPdf, pick('Lecture summary', 'ملخص المحاضرة'), 0);
       if (qPdf) rows += qRow(qPdf);
       if (map) rows += revRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), revHref('map', s.id, map.id), true);
-      if (quiz) rows += revRow('quiz', pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), revHref('quiz', s.id, quiz.id), true);
       if (exam) rows += revRow('exam', pick('Exam', 'امتحان'), (exam.questions || []).length + ' ' + pick('questions', 'سؤال'), revHref('exam', s.id, exam.id), true);
       out += foldRow('lecture', title, bits.join(' \u00b7 '), rows, 'lecrow', pad2(n), say);
     });
