@@ -2612,3 +2612,22 @@ html[dir="rtl"] .exam__title{font-family:var(--body);font-weight:700;font-size:2
   background:var(--paper);border:1px solid #d1d5db;height:64px;min-height:64px}
 .gsheet details.lecrow .srow__body .srow[data-kind="exam"]{margin-bottom:0}
 .gsheet details.lecrow .srow__body .srow[data-kind] .srow__tag:empty{display:none}
+
+/* ---- the question file, downloadable from the exam itself ---------------
+   the drawer no longer carries a row for it, so the control sits on the
+   title's own line at the far end: small, quiet, and no extra height above
+   the question on a phone. */
+.exam__dl{display:inline-flex;align-items:center;gap:6px;flex:none;font-family:var(--body);
+  font-size:11.5px;line-height:1.4;color:var(--muted);text-decoration:none;white-space:nowrap;
+  border:1px solid rgba(59,60,54,.18);border-radius:999px;padding:5px 11px;background:#FFFFFF;
+  box-shadow:0 1px 2px rgba(59,60,54,.05)}
+.exam__dl svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.exam__dl:hover{color:var(--ink);border-color:rgba(59,60,54,.34)}
+@media (max-width:420px){.exam__dl{font-size:11px;padding:5px 9px;gap:5px}}
+
+/* the download control rides on the title's own line, at the far end, so the
+   question does not move down at all on a phone. the label is short enough to
+   leave the title its full width at 390. */
+.exam__titlerow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;margin:0 0 18px}
+.exam__titlerow .exam__title{margin:0;min-width:0}
+.exam__dl{margin:0;flex:none}

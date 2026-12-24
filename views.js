@@ -470,7 +470,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R142';
+  var ASSET_V='20261224R143';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -841,19 +841,16 @@
       var title = own || pick('Lecture', '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629');
       var say = own || pick('Lecture ' + n, '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 ' + n);
       var sumPdf = ((assets || {}).summary || {})['lecture-' + n];
-      var qPdf = ((assets || {}).questions || {})['lecture-' + n];
       var exam = null;
       ((C.revision || {}).exams || []).forEach(function (x) { if (!exam && x.subject === s.id && String(x.id) === 'lecture-' + n + '-exam') exam = x; });
       var bits = [];
       if (f) bits.push(pick('File', '\u0645\u0644\u0641'));
       if (sumPdf) bits.push(pick('Summary', 'ملخص'));
-      if (qPdf) bits.push(pick('Questions', '\u0623\u0633\u0626\u0644\u0629'));
       if (map) bits.push(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'));
       if (exam) bits.push(pick('Exam', 'امتحان'));
       var rows = '';
       fs.forEach(function (ff) { rows += oneFileRow(ff, 0); });
       if (sumPdf) rows += pdfRow(sumPdf, pick('Lecture summary', 'ملخص المحاضرة'), 0);
-      if (qPdf) rows += qRow(qPdf);
       if (map) rows += revRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), revHref('map', s.id, map.id), true);
       if (exam) rows += revRow('exam', pick('Exam', 'امتحان'), (exam.questions || []).length + ' ' + pick('questions', 'سؤال'), revHref('exam', s.id, exam.id), true);
       out += foldRow('lecture', title, bits.join(' \u00b7 '), rows, 'lecrow', pad2(n), say);
@@ -2427,11 +2424,23 @@
        the label under the title, the source line and the repeated score line
        stay off. the title, the progress line, the question, its options, the
        feedback and the button are all the page holds */
+    /* the lecture's question file is downloadable from the exam itself, so the
+       drawer no longer carries a row for it. the control sits on the title's
+       own line, at the far end, and adds no height to the top of the page */
+    var qFile = null, qN = null;
+    var lm = /^lecture-(\d+)-exam$/.exec(String(id || ''));
+    if (lm) {
+      var qAssets = ((((C.revision || {}).assets || {})[subject] || {}).questions || {})['lecture-' + lm[1]];
+      if (qAssets) { qFile = qAssets.file || qAssets; qN = lm[1]; }
+    }
     return '<div class="wrap page revpage exampage">' +
       '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span>' +
       (s ? '<a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a><span class="sep">/</span>' : '') +
       '<span>' + e(revTitle(item)) + '</span></nav>' +
-      '<h1 class="exam__title">' + e(revTitle(item)) + '</h1>' +
+      '<div class="exam__titlerow"><h1 class="exam__title">' + e(revTitle(item)) + '</h1>' +
+      (qFile ? '<a class="exam__dl" href="' + e(withV(qFile)) + '" download="lecture-' + qN + '-questions.pdf" title="' + e(pick('Download the question file (PDF)', '\u0646\u0632\u0651\u0644 \u0645\u0644\u0641 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 (PDF)')) + '" aria-label="' + e(pick('Download the question file (PDF)', '\u0646\u0632\u0651\u0644 \u0645\u0644\u0641 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 (PDF)')) + '">' +
+        DLICON + '<span>' + e(pick('Question file', '\u0645\u0644\u0641 \u0627\u0644\u0623\u0633\u0626\u0644\u0629')) + '</span></a>' : '') +
+      '</div>' +
       '<div class="examsheet" id="exam"></div>' +
       (s ? '<p class="aside-link"><a href="#/s/' + e(s.id) + '">' + e(pick('Back to ', 'رجوع لـ ') + nm(s)) + '</a></p>' : '') +
       '</div>';
