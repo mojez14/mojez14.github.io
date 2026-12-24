@@ -279,7 +279,7 @@ html[dir="rtl"] .stat__l{letter-spacing:0;text-transform:none;font-size:12.5px}
 
 /* ---- variant C: the reference's own warm cream ------------------------- */
 html[data-variant="c"]{
-  --ground:#F8F6F2;--ink:#3B3C36;--muted:#5F6058;--paper:#FFFFFF;
+  --ground:#FCFBF7;--ink:#3B3C36;--muted:#5F6058;--paper:#FFFFFF;
   --on-ink:#F8F6F2;--rule:rgba(59,60,54,.22);--rule-soft:rgba(59,60,54,.11);
 }
 /* hero drawing: transparent line art, no edge */
@@ -2475,55 +2475,110 @@ html[dir="rtl"] .gate__q{font-weight:700}
    other .paper (the lecture sheets, the paper blocks) keeps what it has. */
 .paper.phead{box-shadow:0 4px 0 var(--ink)}
 
-/* ---- the exam: one question at a time, checked on the spot --------------- */
-/* the sheet holds a single question, its answers, and then the verdict, the
-   right answer and the reason from the lecture. nothing advances on its own. */
-.examsheet{padding:20px 18px 22px}
+/* ==========================================================================
+   R141 — the ground, the surfaces and the buttons
+   The page ground is a warm white (#FCFBF7). White cards on it separate by
+   only 1.04:1, so every surface that carries content gets its own edge and a
+   soft shadow instead of relying on the fill. The buttons are untouched: the
+   site's butter pill stays exactly as it is, with only a hairline and a small
+   shadow so it still reads as a button on the near-white ground.
+   ========================================================================== */
+
+/* the exam has no frame at all: the question and its options sit on the page
+   ground, and the only surface is the feedback box that appears after a pick */
+.paper.examsheet{
+  border:0;box-shadow:none;background:transparent;background-image:none;
+  padding:0;margin:0;max-width:none}
+.paper.examsheet::after,.paper.examsheet::before{background:transparent;background-image:none;display:none}
 .exam__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
   font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
-.exam__prog{height:3px;background:var(--rule-soft);margin:9px 0 16px;overflow:hidden}
-.exam__prog i{display:block;height:100%;background:var(--ink);transition:width .25s ease}
-.exam__q{font-size:15px;line-height:1.85;margin:0 0 14px;font-weight:600;color:var(--ink)}
-.exam__opts{margin:0}
-.exam__opts--tf{grid-template-columns:1fr 1fr}
+.exam__prog{height:4px;border-radius:999px;background:rgba(39,58,51,.12);margin:10px 0 20px;overflow:hidden}
+.exam__prog i{display:block;height:100%;border-radius:999px;background:#2F3A33;transition:width .25s ease}
+.exam__q{font-size:16px;line-height:1.9;margin:4px 0 18px;font-weight:600;color:var(--ink)}
+.exam__opts{gap:9px;margin:0}
+.exam__opts li{border:0;padding:0}
+.exam__opts button{
+  width:100%;text-align:start;font:inherit;font-size:14.5px;line-height:1.6;
+  display:flex;gap:10px;align-items:baseline;cursor:pointer;
+  border:1px solid rgba(39,58,51,.17);border-radius:999px;background:#FFFFFF;
+  box-shadow:0 1px 2px rgba(39,58,51,.05);
+  color:var(--ink);padding:14px 16px;transition:background .15s ease,border-color .15s ease}
+.exam__opts button:hover:not(:disabled){border-color:rgba(39,58,51,.30);background:#FFFEFA}
+.exam__opts button:disabled{cursor:default}
+.exam__opts button.is-ok{border-color:rgba(39,58,51,.22);background:#E4EDE1;box-shadow:none}
+.exam__opts button.is-bad{border-color:rgba(122,64,52,.24);background:#F6ECE8;text-decoration:line-through;box-shadow:none}
+.exam__opts button.is-ok::after,.exam__opts button.is-bad::after{content:none}
 .exam__l{font-family:var(--mono);font-size:10.5px;color:var(--muted);min-width:13px}
-.exam__fb{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule-soft)}
-.exam__verdict{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+.exam__mark{margin-inline-start:auto;font-size:11px;color:var(--muted);text-decoration:none;white-space:nowrap}
+html[dir="rtl"] .exam__mark{font-family:var(--body);letter-spacing:0}
+
+/* the one surface on the page: the verdict, the right answer and the reason */
+.exam__fb{margin-top:18px;padding:16px 17px;border-radius:18px;background:#FFFFFF;
+  border:1px solid rgba(39,58,51,.14);
+  box-shadow:0 1px 2px rgba(39,58,51,.05),0 12px 24px -16px rgba(39,58,51,.28)}
+.exam__verdict{font-family:var(--body);font-size:12.5px;letter-spacing:0;text-transform:none;
   margin:0 0 8px;color:var(--ink)}
-.exam__verdict[data-ok="0"]{text-decoration:underline;text-underline-offset:3px}
-.exam__right{font-size:13.5px;line-height:1.7;margin:0 0 6px;color:var(--ink)}
-.exam__why{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
-.exam__src{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted);margin:9px 0 0}
-.exam__next{margin-top:16px;width:100%;justify-content:center}
+.exam__right{font-size:14px;line-height:1.75;margin:0 0 6px;color:var(--ink)}
+.exam__why{font-size:13.5px;line-height:1.95;color:var(--muted);margin:0}
+.exam__src{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted);margin:10px 0 0}
+html[dir="rtl"] .exam__verdict{font-size:13px}
+
+.exam__next{margin-top:18px;width:100%;justify-content:center}
 .exam__big{font-family:var(--display);font-size:46px;line-height:1;margin:2px 0 8px;color:var(--ink)}
 .exam__sub{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin:0 0 6px}
-.exam__wh{font-family:var(--display);font-weight:400;font-size:17px;margin:20px 0 4px;color:var(--ink)}
+.exam__wh{font-family:var(--display);font-weight:400;font-size:17px;margin:22px 0 10px;color:var(--ink)}
 .exam__wrong{list-style:none;padding:0;margin:0}
-.exam__wrong li{border-top:1px solid var(--rule-soft);padding:12px 0}
+.exam__wrong li{border:1px solid rgba(39,58,51,.14);border-radius:18px;background:#FFFFFF;
+  box-shadow:0 1px 2px rgba(39,58,51,.05),0 10px 20px -16px rgba(39,58,51,.26);
+  padding:15px 17px;margin:0 0 10px}
 .exam__wq{font-size:13.5px;line-height:1.75;margin:0 0 6px;font-weight:600}
 .exam__wy{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0 0 4px}
+.exam__wy b{color:var(--ink);font-weight:600}
 .exam__allgood{font-size:13.5px;color:var(--muted)}
 .exam__again{margin-top:18px;width:100%;justify-content:center}
+.exam__next[hidden],.exam__fb[hidden]{display:none}
 @media (max-width:600px){
-  .examsheet{padding:18px 14px 20px}
-  .exam__q{font-size:14.5px}
+  .exam__q{font-size:15px}
   .exam__big{font-size:40px}
 }
 
-/* the exam's own two rules: a control that has not been reached yet is not on
-   the page, and an option is one box, not a box inside a box */
-.exam__next[hidden],.exam__fb[hidden]{display:none}
-.exam__opts li{border:0;padding:0}
-.exam__opts button{padding:12px 13px}
-/* the exam writes its own two marks in Arabic: the stylesheet's English
-   "correct / your answer" labels are switched off inside this sheet only */
-.exam__opts button.is-ok::after,.exam__opts button.is-bad::after{content:none}
-.exam__mark{margin-inline-start:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
-  color:var(--muted);text-decoration:none;white-space:nowrap}
-.exam__verdict[data-ok="0"]{text-decoration:none}
-/* an Arabic label keeps its joins: the mono face and its letter spacing are for
-   the English labels only, so the Arabic half is set in the body face */
-html[dir="rtl"] .exam__verdict,html[dir="rtl"] .exam__mark{
-  font-family:var(--body);letter-spacing:0;font-size:11px;text-transform:none}
+/* ---- the buttons stay the site's own butter pill ------------------------
+   no colour change, no shape change. only a hairline and a small shadow were
+   added, because #F8EFC6 on a near-white ground is 1.02:1 and the pill needs
+   an edge to still look like a button. */
+.btn,.hero__cta,.xgo,.gate__go,.tmx__start,.tm__go,.tm__btn,.ra__btn{
+  background:#F8EFC6;color:#3B3C36;border:0;border-radius:999px;
+  box-shadow:inset 0 0 0 1px rgba(59,60,54,.14),0 1px 2px rgba(59,60,54,.10)}
+.btn:hover,.btn:focus-visible,.hero__cta:hover,.hero__cta:focus-visible,.xgo:hover,
+.gate__go:hover,.tmx__start:hover,.tm__go:hover,.tm__btn:hover,.ra__btn:hover{
+  background:#F3E4A8;color:#3B3C36;
+  box-shadow:inset 0 0 0 1px rgba(59,60,54,.18),0 1px 2px rgba(59,60,54,.12)}
 
-.exam__wy b{color:var(--ink);font-weight:600}
+/* ---- surfaces on the warm white ground ---------------------------------
+   white on white needs its own edge: every sheet, card and panel gets a soft
+   shadow so it lifts off the page instead of dissolving into it. */
+.paper{box-shadow:0 1px 2px rgba(59,60,54,.05),0 16px 30px -24px rgba(59,60,54,.40)}
+.band,.cal,.plate,.tm,.xbox,.gate__card,.exnotice,.xlist,.exlist,.stats,.cells,.duo,.entries{
+  box-shadow:0 1px 2px rgba(59,60,54,.04),0 12px 24px -20px rgba(59,60,54,.32)}
+.shot__frame,.gslide{box-shadow:0 1px 2px rgba(59,60,54,.06),0 10px 22px -16px rgba(59,60,54,.30)}
+.srow__view,.revdl__btn,.ask,.btn--quiet,.tmx__pause,.tmx__setgo,.tm__set{
+  box-shadow:0 1px 2px rgba(23,59,54,.06)}
+/* the row separators were tuned for a tinted ground; on near-white they need
+   a touch more ink to stay visible */
+.srow,.revrow,.file{border-color:rgba(59,60,54,.15)}
+.srow__body{border-inline-start-color:rgba(59,60,54,.15)}
+
+/* ---- the exam's title, now that the header block is gone ------------------ */
+.exampage{padding-top:6px}
+.exam__title{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.35;
+  margin:8px 0 18px;color:var(--ink)}
+html[dir="rtl"] .exam__title{font-family:var(--body);font-weight:700;font-size:22px}
+
+/* ---- no pixel type ------------------------------------------------------
+   the small captions and counters were set in the monospace face at 9 to 11px,
+   which reads as a bitmap on a phone. every one of them is now Cairo at a size
+   that reads, with the letter spacing dropped. */
+.crumbs,.crumbs__n,.subject__files,.grp__n,.srow__doc,.srow__tag,.revkind,
+.section__count,.subjects__count,.paper__no,.paper__meta,.rq__n,.rq__src,
+.rowfile__n,.rowfile__badge,.file__doc,.exam__top,.exam__l,.exam__mark{
+  font-family:var(--body);letter-spacing:0;text-transform:none;font-size:11.5px}

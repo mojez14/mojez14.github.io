@@ -470,7 +470,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R140';
+  var ASSET_V='20261224R141';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -2424,16 +2424,16 @@
       return '<div class="wrap page"><p class="empty">' + e(pick('That page is not here.', 'الصفحة دي مش موجودة.')) + '</p>' +
         (s ? '<p class="aside-link"><a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a></p>' : '') + '</div>';
     }
-    var note = langPart(item.note) || '';
-    var n = (item.questions || []).length;
-    return '<div class="wrap page revpage">' +
+    /* the breadcrumb is back at his request; the note on how the exam works,
+       the label under the title, the source line and the repeated score line
+       stay off. the title, the progress line, the question, its options, the
+       feedback and the button are all the page holds */
+    return '<div class="wrap page revpage exampage">' +
       '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span>' +
       (s ? '<a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a><span class="sep">/</span>' : '') +
       '<span>' + e(revTitle(item)) + '</span></nav>' +
-      '<header class="chead chead--rev"><h1 class="about__title">' + e(revTitle(item)) + '</h1>' +
-      '<p class="revkind">' + e(pick('Exam', 'امتحان')) + ' \u00b7 ' + num(n) + ' ' + e(pick('questions', 'سؤال')) + '</p>' +
-      (note ? '<p class="lead">' + e(note) + '</p>' : '') + '</header>' +
-      '<div class="paper examsheet" id="exam"></div>' +
+      '<h1 class="exam__title">' + e(revTitle(item)) + '</h1>' +
+      '<div class="examsheet" id="exam"></div>' +
       (s ? '<p class="aside-link"><a href="#/s/' + e(s.id) + '">' + e(pick('Back to ', 'رجوع لـ ') + nm(s)) + '</a></p>' : '') +
       '</div>';
   }
@@ -2491,8 +2491,7 @@
     fb.innerHTML =
       '<p class="exam__verdict" data-ok="' + (ok ? '1' : '0') + '">' + e(ok ? pick('Right answer', 'إجابة صح') : pick('Wrong answer', 'إجابة غلط')) + '</p>' +
       '<p class="exam__right" dir="auto">' + e(pick('The right answer: ', 'الإجابة الصح: ')) + '<b dir="auto">' + e(q.o[q.a]) + '</b></p>' +
-      (q.ea ? '<p class="exam__why" dir="rtl" lang="ar">' + e(q.ea) + '</p>' : '') +
-      (q.src ? '<p class="exam__src" dir="auto">' + e(q.src) + '</p>' : '');
+      (q.ea ? '<p class="exam__why" dir="rtl" lang="ar">' + e(q.ea) + '</p>' : '');
     fb.hidden = false;
     var right = examRight();
     var top = box.querySelector('.exam__top span:last-child');
@@ -2518,7 +2517,6 @@
     }).join('');
     return '<div class="exam__done">' +
       '<p class="exam__big">\u2066' + right + ' / ' + total + '\u2069</p>' +
-      '<p class="exam__sub">' + e(pick('Your score', 'نتيجتك')) + ' \u00b7 ' + e(pick('right ', 'صح ')) + num(right) + ' \u00b7 ' + e(pick('wrong ', 'غلط ')) + num(total - right) + '</p>' +
       (wrong.length
         ? '<h2 class="exam__wh">' + e(pick('The ones you got wrong', 'الأسئلة اللي غلطت فيها')) + '</h2><ol class="exam__wrong">' + list + '</ol>'
         : '<p class="exam__allgood">' + e(pick('All fifty right.', 'الخمسين كلهم صح.')) + '</p>') +
