@@ -2447,3 +2447,9 @@ html[dir="rtl"] .gate__q{font-weight:700}
    sentence stays pinned to the foot of each, so the numbers line up across all
    three. on a wide screen the row already did this. */
 @media(max-width:900px){.stats{grid-auto-rows:1fr}}
+
+/* ---- a faint butter wash behind the card and the subject titles ---------- */
+/* one step lighter than the hero pill: a wash behind the words, not a block.
+   the padding and the negative margin cancel, so nothing moves when it lands. */
+.hl-soft{background:rgba(248,239,198,.55);padding:0 .16em;margin-inline:-.16em;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}

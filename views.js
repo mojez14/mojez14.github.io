@@ -297,17 +297,17 @@
     return '<div class="stats">' +
       '<a class="stat stat--go" href="#/subjects">' +
       '<span class="stat__top"><span class="stat__icon">' + ic.files + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
-      '<b class="stat__n">' + files + '</b>' +
+      '<b class="stat__n"><span class="hl-soft">' + files + '</span></b>' +
       '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'ملف وملخص وخريطة واختبار' : (files === 1 ? 'file, summary, map and quiz' : 'files, summaries, maps and quizzes')) + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'على الموقع، كلها مفتوحة من صفحة المواد.' : 'on the site, all open from the subjects page.') + '</span></a>' +
       '<a class="stat stat--go" href="#/doctors">' +
       '<span class="stat__top"><span class="stat__icon">' + ic.guide + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
-      '<b class="stat__n">' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</b>' +
+      '<b class="stat__n"><span class="hl-soft">' + e(L === 'ar' ? 'الدليل' : 'Guide') + '</span></b>' +
       '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'الدكاترة والشروحات' : 'Doctors and explainers') + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'مين بيدرّس إيه، والمصادر اللي تذاكر منها.' : 'Who teaches what, and where to study from.') + '</span></a>' +
       '<a class="stat stat--go" href="#/timer">' +
       '<span class="stat__top"><span class="stat__icon">' + ic.timer + '</span>' + AR.replace('class="arrow"', 'class="stat__go"') + '</span>' +
-      '<b class="stat__n">' + e(L === 'ar' ? 'المؤقت' : 'Timer') + '</b>' +
+      '<b class="stat__n"><span class="hl-soft">' + e(L === 'ar' ? 'المؤقت' : 'Timer') + '</span></b>' +
       '<span class="stat__l"><span class="hl">' + e(L === 'ar' ? 'مؤقت المذاكرة' : 'Study timer') + '</span></span>' +
       '<span class="stat__line">' + e(L === 'ar' ? 'عداد بسيط لجلسة مذاكرة، ويحفظلك يومك.' : 'A simple countdown for a study block, and it keeps your day.') + '</span></a>' +
       '</div>';
@@ -467,7 +467,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R130';
+  var ASSET_V='20261224R131';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -892,7 +892,7 @@
       '<span class="crumbs__n">' + e(itemsLabel(total)) + '</span></nav>' +
       '<div class="paper phead paper--dots">' +
       '<header class="subject__head"><div class="subject__id">' +
-      '<div class="subject__titlerow"><h1 class="subject__name">' + e(nm(s)) + '</h1>' +
+      '<div class="subject__titlerow"><h1 class="subject__name"><span class="hl-soft">' + e(nm(s)) + '</span></h1>' +
       '<span class="subject__files">' + e(itemsLabel(total)) + '</span></div>' +
       (nm2(s) ? '<div class="subject__en">' + e(nm2(s)) + '</div>' : '') + '</div>' +
       (doctors ? '<div class="chips">' + doctors + '</div>' : '') + '</header>' +
