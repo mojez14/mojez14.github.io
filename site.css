@@ -2453,3 +2453,10 @@ html[dir="rtl"] .gate__q{font-weight:700}
    the padding and the negative margin cancel, so nothing moves when it lands. */
 .hl-soft{background:rgba(248,239,198,.55);padding:0 .16em;margin-inline:-.16em;
   box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ---- the card shadow sits square under the card -------------------------- */
+/* the offset shadow ran 4px past the card's side; on a phone, where the cards
+   stack one above the other, that reads as a line escaping the card. the
+   shadow now falls straight down, exactly the card's width, so nothing crosses
+   the card's edge. the buttons and the photo frames keep their offset. */
+.stat{box-shadow:0 4px 0 var(--ink)}
