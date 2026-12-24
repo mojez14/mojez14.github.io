@@ -119,7 +119,7 @@
         return r.json();
       });
     }
-    Promise.all([json('content.json'), json('revision.json', true).catch(function () { return {}; })])
+    Promise.all([json('content.json?v=' + ASSET_V), json('revision.json', true).catch(function () { return {}; })])
       .then(function (d) { C = d[0]; C.revision = d[1] || {}; cb(); })
       .catch(function () { app.innerHTML = '<p class="pending">' + e(t('loadErr') || 'Could not load the page.') + '</p>'; });
   }
@@ -467,7 +467,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R134';
+  var ASSET_V='20261224R135';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
