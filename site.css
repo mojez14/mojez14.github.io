@@ -3015,3 +3015,23 @@ html[data-variant="c"]{--hl:#F2EFE7}
 .btn:focus-visible,.hero__cta:focus-visible,.exam__next:focus-visible{outline:2px solid rgba(59,60,54,.35);outline-offset:2px}
 /* the last yellow on the site: the soft highlight behind the card titles */
 .hl-soft{background:rgba(59,60,54,.055)}
+
+/* ===== R146: the white chip must never run under the label.
+   the chip is 34px but the row's first grid column was still 22px, so on a long
+   label the chip overflowed its column and sat on the text. every row that
+   carries a chip gets a column as wide as the chip, the text column can shrink,
+   and a long line either wraps or ends in an ellipsis clear of the chip. */
+.srow__body .srow[data-kind],.gsheet .srow__body .srow[data-kind]{
+  grid-template-columns:34px minmax(0,1fr) auto auto}
+.srow,.rowfile,.srow--link{column-gap:var(--row-gap)}
+.srow__main,.rowfile__main{min-width:0;overflow:hidden}
+.srow__title,.rowfile__title{overflow-wrap:anywhere;word-break:normal;hyphens:none}
+.srow__doc,.rowfile__doc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.srow__ic,.rowfile__badge{flex:none;max-width:34px;overflow:hidden}
+/* the subjects card keeps its glyph clear of the name too */
+.cell{grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px}
+.cell__title,.cell__sub,.cell__meta{min-width:0;overflow-wrap:anywhere}
+/* the exam option chips: the letter never sits on the answer */
+.exam__opts button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;align-items:center}
+.exam__opts button .exam__l{flex:none}
+.exam__opts button .exam__q,.exam__opts button .exam__opt{min-width:0;overflow-wrap:anywhere}
