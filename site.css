@@ -2467,3 +2467,10 @@ html[dir="rtl"] .gate__q{font-weight:700}
    shadow now falls straight down, exactly the card's width, so nothing crosses
    the card's edge. the buttons and the photo frames keep their offset. */
 .stat{box-shadow:0 4px 0 var(--ink)}
+
+/* ---- the subject page's header card sits square too ---------------------- */
+/* the one card left carrying the diagonal shadow, so on the subject page its
+   shadow ran 4px past the right edge and stopped 4px short on the left while
+   the home cards sat inside their frames. aimed at this card alone: every
+   other .paper (the lecture sheets, the paper blocks) keeps what it has. */
+.paper.phead{box-shadow:0 4px 0 var(--ink)}
