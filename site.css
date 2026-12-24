@@ -2706,3 +2706,246 @@ html[dir="ltr"] .cell__title{
   line-height:1.35;
   letter-spacing:0;
 }
+
+/* ======================================================================
+   SOFT PASS - every surface joins the subject-card family.
+   cream ground, generous radius, soft shadow, quiet dividers, no hard ink
+   frames. this is a restyle: same layout, same positions, same content.
+   ====================================================================== */
+:root{
+  --soft-card:#F2EFE7;
+  --soft-card-2:#F7F4EC;
+  --soft-lift:0 1px 2px rgba(59,60,54,.05),0 14px 26px -22px rgba(59,60,54,.42);
+  --soft-line:rgba(59,60,54,.07);
+  --soft-line-2:rgba(59,60,54,.12);
+  --soft-r:18px;
+}
+
+/* ---- page chrome ------------------------------------------------------ */
+.topbar{border-bottom:1px solid var(--soft-line)}
+.nav__link{border-inline-start-color:var(--soft-line)}
+.tool{border:0;border-radius:999px;background:var(--soft-card);box-shadow:0 1px 2px rgba(59,60,54,.05)}
+.drawer{border-inline-start:0;box-shadow:-18px 0 48px -30px rgba(59,60,54,.45)}
+.drawer__head{border-bottom:1px solid var(--soft-line)}
+.drawer__search{border:0;border-radius:12px;background:var(--soft-card)}
+.foot{border-top:1px solid var(--soft-line)}
+.foot__mark{border:0;padding:0}
+.srch__top{border-bottom:1px solid var(--soft-line)}
+.srch__grp{border-bottom:1px solid var(--soft-line)}
+.srch__x{border:0;border-radius:999px;background:var(--soft-card)}
+
+/* ---- home ------------------------------------------------------------- */
+.hero{border-bottom:0}
+.count{border:0;border-radius:999px;background:var(--soft-card);padding:9px 15px}
+.section__head{border-bottom:1px solid var(--soft-line)}
+.plate{border:0;border-radius:var(--soft-r);background:var(--soft-card);box-shadow:var(--soft-lift);overflow:hidden}
+.plate__label{border-top:1px solid var(--soft-line)}
+.cal{border:0;border-radius:var(--soft-r);background:var(--soft-card);box-shadow:var(--soft-lift)}
+.cal__nav button{border:0;border-radius:999px;background:rgba(255,255,255,.65)}
+.cal__next{border-top:1px solid var(--soft-line)}
+.stats{border:0;gap:14px}
+.stat{border:0;border-radius:var(--soft-r);background:var(--soft-card);box-shadow:var(--soft-lift)}
+.entries{border:0;gap:14px}
+.entry{border:0;border-radius:var(--soft-r);background:var(--soft-card);box-shadow:var(--soft-lift)}
+.duo{border:0;gap:14px}
+.panel{border:0;border-radius:var(--soft-r);background:var(--soft-card);box-shadow:var(--soft-lift)}
+.band{border:0;border-radius:var(--soft-r);background:var(--soft-card);box-shadow:var(--soft-lift)}
+.file__type{border:0;border-radius:999px;background:rgba(59,60,54,.07);padding:2px 8px}
+.ask{border:0;border-radius:999px;background:var(--soft-card);padding:9px 16px}
+.btn--quiet{border:0;border-radius:999px;background:var(--soft-card)}
+
+/* ---- subject page ----------------------------------------------------- */
+.subject__head{border-bottom:1px solid var(--soft-line)}
+.chip{border:0;border-radius:999px;background:rgba(59,60,54,.06);padding:3px 10px}
+.tabs{border-bottom:1px solid var(--soft-line)}
+.rowfile__badge{border:0;border-radius:999px;background:rgba(59,60,54,.06)}
+.srow{border-bottom-color:var(--soft-line)}
+.srow__body{border-inline-start-color:var(--soft-line)}
+
+/* ---- exam dates ------------------------------------------------------- */
+.exnotice{border:0;border-radius:var(--soft-r);background:var(--soft-card);box-shadow:var(--soft-lift)}
+.filters{border:0;border-radius:999px;background:var(--soft-card);padding:4px;gap:4px}
+.filter{border:0;border-radius:999px;padding:8px 16px}
+.filter[aria-selected="true"]{border:0;background:#FFFDF8;box-shadow:0 1px 2px rgba(59,60,54,.08)}
+.exgroup__head{border-bottom:1px solid var(--soft-line)}
+.exlist{border:0;border-radius:var(--soft-r);background:var(--soft-card);box-shadow:var(--soft-lift);overflow:hidden}
+.exrow{border-bottom:1px solid var(--soft-line)}
+.exlist .exrow:last-child{border-bottom:0}
+.hall{border:0;border-radius:999px;background:rgba(59,60,54,.06);padding:3px 8px}
+.exlink{border:0;border-radius:999px;background:rgba(255,255,255,.6);padding:7px 12px}
+
+/* ---- revision + question screens -------------------------------------- */
+.xbox{border:0;border-radius:var(--soft-r);background:var(--soft-card);box-shadow:var(--soft-lift)}
+.xpart{border:0;border-radius:999px;background:rgba(255,255,255,.6)}
+.xrs{border-bottom:0}
+.exbar{border-bottom:1px solid var(--soft-line)}
+.qopt{border-bottom-color:var(--soft-line)}
+.qin{border-bottom-color:var(--soft-line-2)}
+.qin--area{border:0;border-radius:12px;background:var(--soft-card);padding:12px}
+.xfoot--run,.xreview{border-top-color:var(--soft-line)}
+.revtable th{border-bottom-color:var(--soft-line-2)}
+
+/* ---- the exam: the pill options and the verdict ------------------------ */
+.exam__opts button{border:0;border-radius:var(--soft-r);background:var(--soft-card);box-shadow:0 1px 2px rgba(59,60,54,.05)}
+.exam__opts button:hover:not(:disabled){background:var(--soft-card-2)}
+.exam__opts button.is-ok{background:#E4EDE1;box-shadow:none}
+.exam__opts button.is-bad{background:#F6ECE8;box-shadow:none}
+.exam__fb{border:0;border-radius:var(--soft-r);background:#FFFFFF;box-shadow:var(--soft-lift)}
+.exam__wrong li{border:0;border-radius:16px;background:#FFFFFF;box-shadow:var(--soft-lift)}
+
+/* ---- timer ------------------------------------------------------------ */
+.tm{border:0;border-radius:20px;background:var(--soft-card);box-shadow:var(--soft-lift)}
+.tm__presets{border-top:1px solid var(--soft-line)}
+.tm__foot{border-top:1px solid var(--soft-line)}
+.tm__custom input{border-bottom-color:var(--soft-line-2)}
+.tm__go{border-radius:999px}
+.tm__nf{border-bottom-color:var(--soft-line-2)}
+.tm__btn{border:0;border-radius:999px;background:rgba(255,255,255,.6)}
+.ra__btn{border:0;border-radius:999px;background:rgba(255,255,255,.6)}
+
+/* ---- gate, about, contact -------------------------------------------- */
+.gate__card{border:0;border-radius:20px;background:var(--soft-card);box-shadow:var(--soft-lift)}
+.about__grid{border-top:1px solid var(--soft-line)}
+.about__block{border-bottom:1px solid var(--soft-line)}
+.cgrid{border-top:1px solid var(--soft-line)}
+.cgrid>section{border-bottom:1px solid var(--soft-line)}
+.cgrid>section+section{border-inline-start-color:var(--soft-line)}
+.cf input,.cf textarea{border-bottom-color:var(--soft-line-2)}
+
+/* the one action button keeps its butter pill; only its frame softens */
+.btn{border-radius:999px}
+.revdl__btn{border:0;border-radius:999px;background:var(--soft-card);box-shadow:0 1px 2px rgba(59,60,54,.05)}
+
+/* ---- the sheets, the lecture drawer and the framed pieces -------------- */
+.paper{border:0;border-radius:20px;background:var(--soft-card);box-shadow:var(--soft-lift)}
+.paper::before,.paper::after{display:none}
+.stat{border:0;border-radius:18px;background:var(--soft-card);box-shadow:var(--soft-lift)}
+.shot__frame{border:0;border-radius:14px;box-shadow:var(--soft-lift)}
+.btn,.hero__cta,.ask,#hs-fab{box-shadow:none}
+.gsheet{background:transparent;border:0}
+.gsheet details.lecrow + details.lecrow{border-top:1px solid var(--soft-line)}
+.gsheet details.lecrow>summary{background:var(--soft-card);border-radius:14px}
+.gsheet details.lecrow .srow__body .srow[data-kind="file"]{background:var(--soft-card-2);border:0;border-radius:12px;box-shadow:0 1px 2px rgba(59,60,54,.04)}
+.gsheet details.lecrow .srow__body .srow[data-kind="summary"],
+.gsheet details.lecrow .srow__body .srow[data-kind="map"],
+.gsheet details.lecrow .srow__body .srow[data-kind="quiz"],
+.gsheet details.lecrow .srow__body .srow[data-kind="exam"]{background:var(--soft-card-2);border:0;border-radius:12px;box-shadow:0 1px 2px rgba(59,60,54,.04)}
+.gsheet > .srow--link{border-radius:14px}
+
+/* ---- the last hard frames: the timer's controls and the radio rows ----- */
+.stat,.stat--go,.stat.stat--go{border:0;box-shadow:var(--soft-lift)}
+.tmx__tab{border:0;background:var(--soft-card-2);color:var(--ink)}
+.tmx__tab[aria-selected="true"]{border:0;background:#F8EFC6;color:#1A1A18}
+.tmx__pause,.tmx__setgo,.tm__nf,.tm__room,.ra-st{border:0;background:var(--soft-card-2)}
+.tmx__icon{border:0;background:rgba(255,255,255,.7)}
+.filter[aria-selected="true"]{border:0;background:#F8EFC6;color:#1A1A18}
+.xmodes .xmode[aria-pressed="true"]{border:0;background:#F8EFC6;color:#1A1A18}
+.tmx__tab[aria-selected="true"],.tmx__tab[aria-pressed="true"]{border:0;background:#F8EFC6}
+.ra-st:first-child{border-top:0}
+.subject .tab[aria-selected="true"]{border:0;background:#F8EFC6;color:#1A1A18}
+
+/* the offset ink shadow that sat under the sheets and the number cards */
+.paper.phead{box-shadow:var(--soft-lift)}
+.stat,.stat--go,.stat.stat--go{box-shadow:var(--soft-lift)}
+.shot__frame{box-shadow:var(--soft-lift)}
+.tool{border:0;box-shadow:none;background:var(--soft-card)}
+.tool:hover{border:0;box-shadow:none}
+.hero__cta{box-shadow:0 1px 2px rgba(59,60,54,.06)}
+.exam__dl{border:0;background:var(--soft-card);box-shadow:0 1px 2px rgba(59,60,54,.05)}
+.exam__dl:hover{background:var(--soft-card-2)}
+
+/* R145b: the card surfaces move into the butter family of the TO SUBJECTS pill.
+   the fills that must read as chosen sit inside those butter cards, so they take
+   one step deeper than the button rather than the button's own tone. */
+.filter[aria-selected="true"]{background:var(--soft-sel);box-shadow:0 1px 2px rgba(59,60,54,.08)}
+.tmx__tab[aria-selected="true"],.tmx__tab[aria-pressed="true"]{background:var(--soft-sel)}
+.tm__btn,.xpart,.exlink,.ra__btn{background:rgba(255,255,255,.72)}
+.rowfile__badge,.hall{background:rgba(59,60,54,.05)}
+
+/* ===== R145c: one card system, in the butter family of the TO SUBJECTS pill.
+   one surface colour, one radius, one shadow, one row height, one icon box,
+   one set of label sizes. the cards, the lecture bands, the book and bank rows,
+   the drawer rows, the exam option pills and the home panels all take it. */
+:root{
+  --soft-card:#FAF3D9;
+  --soft-card-2:#FDF9EC;
+  --soft-sel:#F1E3AC;
+  --soft-r:18px;
+  --soft-r2:12px;
+  --soft-lift:0 1px 2px rgba(59,60,54,.06),0 16px 28px -20px rgba(59,60,54,.50);
+  --row-h:76px;
+  --row-gap:14px;
+}
+/* the surface */
+.cell,.entry,.plate,.cal,.stat,.panel,.band,.exlist,.xbox,.tm,.gate__card,.paper,
+.exam__opts button,.exam__fb,.exam__wrong li,
+.srow,.rowfile,.gsheet details.lecrow>summary,.gsheet>.srow--link{
+  background:var(--soft-card);border:0;border-radius:var(--soft-r);box-shadow:var(--soft-lift);
+}
+/* the row metric: same height, same padding, same gap, same icon box */
+.srow,.rowfile{min-height:var(--row-h);padding:14px 18px;column-gap:var(--row-gap);align-items:center}
+.srow--link{grid-template-columns:34px minmax(0,1fr) auto auto 26px;column-gap:var(--row-gap);padding:14px 18px;border-bottom:0}
+.srow--fold>summary{grid-template-columns:34px minmax(0,1fr) auto auto;column-gap:var(--row-gap);padding:14px 18px;min-height:var(--row-h)}
+.rowfile{grid-template-columns:34px minmax(0,1fr) auto 26px;column-gap:var(--row-gap)}
+.srow__ic,.rowfile__badge{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;
+  border-radius:var(--soft-r2);background:var(--soft-card-2);justify-self:start;color:var(--muted);
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;text-transform:uppercase}
+.srow__ic svg{width:17px;height:17px}
+/* one set of label sizes */
+.srow__title,.rowfile__title{font-size:15px;font-weight:600;line-height:1.45}
+.srow__doc,.rowfile__doc{font-family:var(--mono);font-size:11px;line-height:1.5;margin-top:2px;color:var(--muted)}
+.srow__tag,.srow__view,.rowfile__view{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.srow__view{color:var(--ink)}
+/* the rows sit as separate cards: the drawer body loses its rail and gains air */
+.gsheet details.lecrow>summary{border-radius:var(--soft-r)}
+.gsheet .srow__body{margin-inline-start:0;padding-inline-start:0;border:0;display:grid;gap:8px;padding-block:8px 4px}
+.gsheet .srow__body .srow[data-kind]{border:0;border-radius:var(--soft-r);min-height:68px;padding:12px 18px;
+  background:var(--soft-card);box-shadow:var(--soft-lift)}
+.gsheet .srow__body .srow__title{font-size:15px}
+.gsheet details.lecrow .srow__body .srow[data-kind="file"],
+.gsheet details.lecrow .srow__body .srow[data-kind="summary"],
+.gsheet details.lecrow .srow__body .srow[data-kind="map"],
+.gsheet details.lecrow .srow__body .srow[data-kind="quiz"],
+.gsheet details.lecrow .srow__body .srow[data-kind="exam"]{background:var(--soft-card);border:0;border-radius:var(--soft-r);
+  box-shadow:var(--soft-lift)}
+.gsheet>.srow--link{border-radius:var(--soft-r)}
+.gsheet details.lecrow + details.lecrow{border-top:0;margin-top:10px}
+/* the quiet controls inside a card */
+.srow__dl,.tool,.tm__btn,.xpart,.exlink,.ra__btn,.revdl__btn{background:var(--soft-card-2);box-shadow:0 1px 2px rgba(59,60,54,.05)}
+.srow__dl{border-radius:999px}
+.srow__dl:hover,.tool:hover{background:var(--soft-card-2)}
+/* the chosen fills sit on butter, so they take one step deeper than the button */
+.filter[aria-selected="true"],.tmx__tab[aria-selected="true"],.tmx__tab[aria-pressed="true"]{background:var(--soft-sel);color:var(--ink)}
+/* the home panels and the sheets share the radius */
+.paper,.paper.phead,.gate__card,.tm{border-radius:var(--soft-r)}
+.paper::before,.paper::after{display:none}
+/* the sheet header keeps its own line, but not a second frame */
+.exam__fb{box-shadow:var(--soft-lift)}
+.exam__wrong li{box-shadow:var(--soft-lift)}
+.exam__opts button{min-height:64px;padding:16px 20px}
+/* the exam title row's download pill joins the same family */
+.exam__dl{background:var(--soft-card-2);border:0;border-radius:999px;box-shadow:0 1px 2px rgba(59,60,54,.05)}
+
+/* R145d: the open lecture is butter all the way through, no white panel behind it */
+.gsheet details.lecrow,.gsheet details.lecrow[open],.gsheet details.lecrow .srow__body{background:transparent;box-shadow:none}
+.gsheet details.lecrow[open]{padding-bottom:6px}
+.gsheet details.lecrow>summary{padding:14px 18px;min-height:var(--row-h);margin-inline:0;width:100%;
+  grid-template-columns:34px minmax(0,1fr) auto auto;column-gap:var(--row-gap);border-radius:var(--soft-r);
+  background:var(--soft-card);box-shadow:var(--soft-lift)}
+.gsheet details.lecrow>summary .srow__title{font-size:16px;font-weight:700}
+.gsheet details.lecrow>summary .srow__doc{font-size:11px;margin-top:3px;margin-inline-start:0;color:var(--muted)}
+.gsheet details.lecrow>summary .lecno{font-size:16px}
+.gsheet .srow__body .srow .srow__title{font-size:15px;font-weight:600}
+/* the lecture band carries its number inside the title, so it has no icon column */
+.gsheet details.lecrow>summary{grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px}
+
+/* ===== R145e: the English headings leave the serif.
+   every page title, section heading and card name in English takes the same
+   Cairo the subjects page already uses, at 600 so it holds the size the way
+   the serif did. sizes are untouched. the Arabic was already Cairo. */
+html[dir="ltr"]{--display:Cairo,ui-sans-serif,system-ui,sans-serif}
+html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3,
+html[dir="ltr"] .hero__title,html[dir="ltr"] .exam__title,html[dir="ltr"] .cell__title,
+html[dir="ltr"] .paper__title,html[dir="ltr"] .section__title,html[dir="ltr"] .sec__title,
+html[dir="ltr"] .gate__title,html[dir="ltr"] .about__title{
+  font-family:Cairo,ui-sans-serif,system-ui,sans-serif;font-weight:600;letter-spacing:0}

@@ -33,7 +33,7 @@
 <script>try{localStorage.removeItem("mojez-palette");}catch(e){}document.documentElement.setAttribute("data-variant","c")</script>
 <script>/* the language is known before the first paint: a stored choice, else the device's own language. views.js does the same thing again, this only stops an Arabic phone flashing an English page first. */
 (function(){try{var s=localStorage.getItem("mojez-lang");var v=(s==="ar"||s==="en")?s:(/^ar\b/i.test(navigator.language||"")?"ar":"en");if(v==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}})();</script>
-<link rel="stylesheet" href="site.css?v=20261224R144">
+<link rel="stylesheet" href="site.css?v=20261224R145">
 </head>
 <body>
 <div id="app" class="shell"></div>
@@ -46,8 +46,8 @@
 </div>
 </div></noscript>
 <!-- the stamps move together on every release: site.css above, these two, CACHEx in sw.js and ASSET_V in views.js -->
-<script src="strings.js?v=20261224R144" defer></script>
-<script src="views.js?v=20261224R144" defer></script>
+<script src="strings.js?v=20261224R145" defer></script>
+<script src="views.js?v=20261224R145" defer></script>
 <!-- the assistant is off the site for now. its code stays in the repo: to bring it back,
      put this line back here with the current cache stamp:
      <script src="hussein.js?v=STAMP" defer></script> -->
