@@ -73,7 +73,8 @@
     var r = revShown(s, revFor(s.id));
     var qa = (((C.revision || {}).assets || {})[s.id] || {}).questions || {};
     var qn = Object.keys(qa).length;
-    return fileCount(s) + r.maps.length + r.sums.length + r.quizzes.length + qn;
+    var en = ((C.revision || {}).exams || []).filter(function (x) { return String(x.subject) === String(s.id); }).length;
+    return fileCount(s) + r.maps.length + r.sums.length + r.quizzes.length + qn + en;
   }
   /* one word for every count on the site: Files, and ملف / ملفات in Arabic */
   function itemsLabel(n) {
@@ -469,7 +470,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R139';
+  var ASSET_V='20261224R140';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -681,6 +682,7 @@
     summary: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></svg>',
     map: '<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/></svg>',
     quiz: '<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 12l2.5 2.5L16 9"/></svg>',
+    exam: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
     three: '<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>'
   };
   function sIcon(k) { return '<span class="srow__ic" aria-hidden="true">' + (SICON[k] || SICON.file) + '</span>'; }
@@ -839,18 +841,22 @@
       var sumPdf = ((assets || {}).summary || {})['lecture-' + n];
       var qPdf = ((assets || {}).questions || {})['lecture-' + n];
       var quiz = revFind(rev.quizzes, ['lecture-' + n + '-quiz']);
+      var exam = null;
+      ((C.revision || {}).exams || []).forEach(function (x) { if (!exam && x.subject === s.id && String(x.id) === 'lecture-' + n + '-exam') exam = x; });
       var bits = [];
       if (f) bits.push(pick('File', '\u0645\u0644\u0641'));
       if (sumPdf) bits.push(pick('Summary', 'ملخص'));
       if (qPdf) bits.push(pick('Questions', '\u0623\u0633\u0626\u0644\u0629'));
       if (map) bits.push(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'));
       if (quiz) bits.push(pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'));
+      if (exam) bits.push(pick('Exam', 'امتحان'));
       var rows = '';
       fs.forEach(function (ff) { rows += oneFileRow(ff, 0); });
       if (sumPdf) rows += pdfRow(sumPdf, pick('Summary PDF', 'ملخص PDF'), 0);
       if (qPdf) rows += qRow(qPdf);
       if (map) rows += revRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), revHref('map', s.id, map.id), true);
       if (quiz) rows += revRow('quiz', pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), revHref('quiz', s.id, quiz.id), true);
+      if (exam) rows += revRow('exam', pick('Exam', 'امتحان'), (exam.questions || []).length + ' ' + pick('questions', 'سؤال'), revHref('exam', s.id, exam.id), true);
       out += foldRow('lecture', title, bits.join(' \u00b7 '), rows, 'lecrow', pad2(n), say);
     });
     return out;
@@ -2396,6 +2402,129 @@
       '</div>';
   }
 
+
+  /* ---- the exam ---------------------------------------------------------- */
+  /* one question at a time: the answer is checked the moment it is picked, the
+     right answer and the reason follow, and the next question waits for a
+     press. the last screen is the score and the ones he got wrong. */
+  var EXAM = { item: null, i: 0, picks: [], done: false };
+  function examFind(subject, id) {
+    var hit = null;
+    ((C.revision || {}).exams || []).forEach(function (x) {
+      if (!hit && String(x.id) === String(id) && String(x.subject) === String(subject)) hit = x;
+    });
+    return hit;
+  }
+  function examLetter(j) { return String.fromCharCode(65 + j); }
+  function examPage(subject, id) {
+    var s = null;
+    (C.subjects || []).forEach(function (x) { if (x.id === subject) s = x; });
+    var item = examFind(subject, id);
+    if (!item) {
+      return '<div class="wrap page"><p class="empty">' + e(pick('That page is not here.', 'الصفحة دي مش موجودة.')) + '</p>' +
+        (s ? '<p class="aside-link"><a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a></p>' : '') + '</div>';
+    }
+    var note = langPart(item.note) || '';
+    var n = (item.questions || []).length;
+    return '<div class="wrap page revpage">' +
+      '<nav class="crumbs"><a href="#/subjects">' + e(t('subjects')) + '</a><span class="sep">/</span>' +
+      (s ? '<a href="#/s/' + e(s.id) + '">' + e(nm(s)) + '</a><span class="sep">/</span>' : '') +
+      '<span>' + e(revTitle(item)) + '</span></nav>' +
+      '<header class="chead chead--rev"><h1 class="about__title">' + e(revTitle(item)) + '</h1>' +
+      '<p class="revkind">' + e(pick('Exam', 'امتحان')) + ' \u00b7 ' + num(n) + ' ' + e(pick('questions', 'سؤال')) + '</p>' +
+      (note ? '<p class="lead">' + e(note) + '</p>' : '') + '</header>' +
+      '<div class="paper examsheet" id="exam"></div>' +
+      (s ? '<p class="aside-link"><a href="#/s/' + e(s.id) + '">' + e(pick('Back to ', 'رجوع لـ ') + nm(s)) + '</a></p>' : '') +
+      '</div>';
+  }
+  function examMount(subject, id) {
+    EXAM.item = examFind(subject, id); EXAM.i = 0; EXAM.picks = []; EXAM.done = false;
+    examDraw();
+  }
+  function examRight() { return EXAM.picks.filter(function (p) { return p.ok; }).length; }
+  function examDraw() {
+    var box = document.getElementById('exam');
+    if (!box || !EXAM.item) return;
+    var qs = EXAM.item.questions || [];
+    if (!qs.length) { box.innerHTML = '<p class="empty">' + e(pick('Nothing here yet.', 'لسه مفيش حاجة.')) + '</p>'; return; }
+    if (EXAM.done) { box.innerHTML = examResult(); examWire(); return; }
+    var q = qs[EXAM.i], total = qs.length, right = examRight();
+    var opts = (q.o || []).map(function (o, j) {
+      return '<li><button type="button" class="rq__opt" data-o="' + j + '">' +
+        (q.type === 'tf' ? '' : '<span class="exam__l">' + examLetter(j) + '</span>') +
+        '<span dir="auto">' + e(o) + '</span></button></li>';
+    }).join('');
+    box.innerHTML =
+      '<div class="exam__top"><span>' + e(pick('Question ', 'سؤال ')) + num(EXAM.i + 1) + ' ' + e(pick('of ', 'من ')) + num(total) + '</span>' +
+      '<span>' + e(pick('right ', 'صح ')) + num(right) + ' \u00b7 ' + e(pick('wrong ', 'غلط ')) + num(EXAM.i - right) + '</span></div>' +
+      '<div class="exam__prog"><i style="width:' + Math.round((EXAM.i / total) * 100) + '%"></i></div>' +
+      '<p class="exam__q" dir="auto">' + e(q.q) + '</p>' +
+      '<ul class="rq__o exam__opts' + (q.type === 'tf' ? ' exam__opts--tf' : '') + '">' + opts + '</ul>' +
+      '<div class="exam__fb" hidden></div>' +
+      '<button type="button" class="exam__next btn" hidden>' + e(pick('Next question', 'السؤال اللي بعده')) + '</button>';
+    examWire();
+  }
+  function examWire() {
+    var box = document.getElementById('exam');
+    if (!box) return;
+    [].forEach.call(box.querySelectorAll('.rq__opt'), function (b) {
+      b.addEventListener('click', function () { examPick(parseInt(b.getAttribute('data-o'), 10)); });
+    });
+    var next = box.querySelector('.exam__next');
+    if (next) next.addEventListener('click', examNext);
+    var again = box.querySelector('.exam__again');
+    if (again) again.addEventListener('click', function () { EXAM.i = 0; EXAM.picks = []; EXAM.done = false; examDraw(); });
+  }
+  function examPick(j) {
+    var qs = EXAM.item.questions, q = qs[EXAM.i];
+    if (EXAM.picks.filter(function (p) { return p.i === EXAM.i; }).length) return;
+    var ok = (j === q.a);
+    EXAM.picks.push({ i: EXAM.i, pick: j, ok: ok });
+    var box = document.getElementById('exam');
+    [].forEach.call(box.querySelectorAll('.rq__opt'), function (b) {
+      b.disabled = true;
+      var k = parseInt(b.getAttribute('data-o'), 10);
+      if (k === q.a) { b.classList.add('is-ok'); b.insertAdjacentHTML('beforeend', '<span class="exam__mark">' + pick('correct', 'الصح') + '</span>'); }
+      if (k === j && !ok) { b.classList.add('is-bad'); b.insertAdjacentHTML('beforeend', '<span class="exam__mark">' + pick('your answer', 'إجابتك') + '</span>'); }
+    });
+    var fb = box.querySelector('.exam__fb');
+    fb.innerHTML =
+      '<p class="exam__verdict" data-ok="' + (ok ? '1' : '0') + '">' + e(ok ? pick('Right answer', 'إجابة صح') : pick('Wrong answer', 'إجابة غلط')) + '</p>' +
+      '<p class="exam__right" dir="auto">' + e(pick('The right answer: ', 'الإجابة الصح: ')) + '<b dir="auto">' + e(q.o[q.a]) + '</b></p>' +
+      (q.ea ? '<p class="exam__why" dir="rtl" lang="ar">' + e(q.ea) + '</p>' : '') +
+      (q.src ? '<p class="exam__src" dir="auto">' + e(q.src) + '</p>' : '');
+    fb.hidden = false;
+    var right = examRight();
+    var top = box.querySelector('.exam__top span:last-child');
+    if (top) top.textContent = pick('right ', 'صح ') + right + ' \u00b7 ' + pick('wrong ', 'غلط ') + (EXAM.picks.length - right);
+    var next = box.querySelector('.exam__next');
+    next.hidden = false;
+    next.textContent = (EXAM.i === qs.length - 1) ? pick('See the result', 'النتيجة') : pick('Next question', 'السؤال اللي بعده');
+  }
+  function examNext() {
+    var qs = EXAM.item.questions;
+    if (EXAM.i >= qs.length - 1) { EXAM.done = true; examDraw(); return; }
+    EXAM.i++; examDraw();
+  }
+  function examResult() {
+    var qs = EXAM.item.questions, right = examRight(), total = qs.length;
+    var wrong = EXAM.picks.filter(function (p) { return !p.ok; });
+    var list = wrong.map(function (p) {
+      var q = qs[p.i];
+      return '<li><p class="exam__wq" dir="auto">' + num(p.i + 1) + '. ' + e(q.q) + '</p>' +
+        '<p class="exam__wy" dir="auto">' + e(pick('Your answer: ', 'إجابتك: ')) + '<b dir="auto">' + e(q.o[p.pick]) + '</b></p>' +
+        '<p class="exam__right" dir="auto">' + e(pick('The right answer: ', 'الإجابة الصح: ')) + '<b dir="auto">' + e(q.o[q.a]) + '</b></p>' +
+        (q.ea ? '<p class="exam__why" dir="rtl" lang="ar">' + e(q.ea) + '</p>' : '') + '</li>';
+    }).join('');
+    return '<div class="exam__done">' +
+      '<p class="exam__big">\u2066' + right + ' / ' + total + '\u2069</p>' +
+      '<p class="exam__sub">' + e(pick('Your score', 'نتيجتك')) + ' \u00b7 ' + e(pick('right ', 'صح ')) + num(right) + ' \u00b7 ' + e(pick('wrong ', 'غلط ')) + num(total - right) + '</p>' +
+      (wrong.length
+        ? '<h2 class="exam__wh">' + e(pick('The ones you got wrong', 'الأسئلة اللي غلطت فيها')) + '</h2><ol class="exam__wrong">' + list + '</ol>'
+        : '<p class="exam__allgood">' + e(pick('All fifty right.', 'الخمسين كلهم صح.')) + '</p>') +
+      '<button type="button" class="exam__again btn">' + e(pick('Start again', 'ابدأ من جديد')) + '</button></div>';
+  }
+
   /* ---- routes ----------------------------------------------------------- */
   function parse() {
     var raw = (location.hash || '#/').slice(2);
@@ -2420,6 +2549,7 @@
       else if (r === 'histo') body = h[1] ? histoRun(decodeURIComponent(h[1]), h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : histoSetup();
       else if (r === 'bio') body = h[1] ? bioRun(h[1] === 'full' ? 'full' : 'name', h[2] === 'type' ? 'type' : 'choice', parseInt(h[3], 10) || 0, h[4] === 'b' ? 'b' : 'r') : bioSetup();
       else if (r === 'doctors') body = guidePage();
+      else if (r === 'rev' && h[1] === 'exam') body = examPage(decodeURIComponent(h[2] || ''), decodeURIComponent(h[3] || ''));
       else if (r === 'rev') body = revPage(h[1], decodeURIComponent(h[2] || ''), decodeURIComponent(h[3] || ''));
       else if (r === 'timer') body = timerPage();
       else if (r === 'contact') body = contactPage();
@@ -2434,6 +2564,7 @@
       window.scrollTo(0, 0);
       wire();
       if (r === 'timer') TMR.mount();
+      if (r === 'rev' && h[1] === 'exam') examMount(decodeURIComponent(h[2] || ''), decodeURIComponent(h[3] || ''));
       if (r === 's' && h[2]) {
         var sec = document.getElementById('g-' + h[2]);
         if (sec) setTimeout(function () { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { sec.scrollIntoView(); } }, 60);

@@ -2474,3 +2474,56 @@ html[dir="rtl"] .gate__q{font-weight:700}
    the home cards sat inside their frames. aimed at this card alone: every
    other .paper (the lecture sheets, the paper blocks) keeps what it has. */
 .paper.phead{box-shadow:0 4px 0 var(--ink)}
+
+/* ---- the exam: one question at a time, checked on the spot --------------- */
+/* the sheet holds a single question, its answers, and then the verdict, the
+   right answer and the reason from the lecture. nothing advances on its own. */
+.examsheet{padding:20px 18px 22px}
+.exam__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.exam__prog{height:3px;background:var(--rule-soft);margin:9px 0 16px;overflow:hidden}
+.exam__prog i{display:block;height:100%;background:var(--ink);transition:width .25s ease}
+.exam__q{font-size:15px;line-height:1.85;margin:0 0 14px;font-weight:600;color:var(--ink)}
+.exam__opts{margin:0}
+.exam__opts--tf{grid-template-columns:1fr 1fr}
+.exam__l{font-family:var(--mono);font-size:10.5px;color:var(--muted);min-width:13px}
+.exam__fb{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule-soft)}
+.exam__verdict{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  margin:0 0 8px;color:var(--ink)}
+.exam__verdict[data-ok="0"]{text-decoration:underline;text-underline-offset:3px}
+.exam__right{font-size:13.5px;line-height:1.7;margin:0 0 6px;color:var(--ink)}
+.exam__why{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
+.exam__src{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted);margin:9px 0 0}
+.exam__next{margin-top:16px;width:100%;justify-content:center}
+.exam__big{font-family:var(--display);font-size:46px;line-height:1;margin:2px 0 8px;color:var(--ink)}
+.exam__sub{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin:0 0 6px}
+.exam__wh{font-family:var(--display);font-weight:400;font-size:17px;margin:20px 0 4px;color:var(--ink)}
+.exam__wrong{list-style:none;padding:0;margin:0}
+.exam__wrong li{border-top:1px solid var(--rule-soft);padding:12px 0}
+.exam__wq{font-size:13.5px;line-height:1.75;margin:0 0 6px;font-weight:600}
+.exam__wy{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0 0 4px}
+.exam__allgood{font-size:13.5px;color:var(--muted)}
+.exam__again{margin-top:18px;width:100%;justify-content:center}
+@media (max-width:600px){
+  .examsheet{padding:18px 14px 20px}
+  .exam__q{font-size:14.5px}
+  .exam__big{font-size:40px}
+}
+
+/* the exam's own two rules: a control that has not been reached yet is not on
+   the page, and an option is one box, not a box inside a box */
+.exam__next[hidden],.exam__fb[hidden]{display:none}
+.exam__opts li{border:0;padding:0}
+.exam__opts button{padding:12px 13px}
+/* the exam writes its own two marks in Arabic: the stylesheet's English
+   "correct / your answer" labels are switched off inside this sheet only */
+.exam__opts button.is-ok::after,.exam__opts button.is-bad::after{content:none}
+.exam__mark{margin-inline-start:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  color:var(--muted);text-decoration:none;white-space:nowrap}
+.exam__verdict[data-ok="0"]{text-decoration:none}
+/* an Arabic label keeps its joins: the mono face and its letter spacing are for
+   the English labels only, so the Arabic half is set in the body face */
+html[dir="rtl"] .exam__verdict,html[dir="rtl"] .exam__mark{
+  font-family:var(--body);letter-spacing:0;font-size:11px;text-transform:none}
+
+.exam__wy b{color:var(--ink);font-weight:600}
