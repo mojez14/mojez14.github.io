@@ -467,7 +467,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R129';
+  var ASSET_V='20261224R130';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -2414,6 +2414,12 @@
       else if (r === 'contact') body = contactPage();
       else body = '<div class="wrap page"><p class="pending">404</p></div>';
       app.innerHTML = chrome('#' + '/' + r) + body + foot();
+      /* a route change always lets go of the side menu and the picture viewer.
+         both are rebuilt with the page, so their own close never runs: the menu
+         left body.drawer-open behind, and that is overflow:hidden on the body,
+         which locked the page and stopped it scrolling until a reload. */
+      document.body.classList.remove('drawer-open');
+      if (shotBox) closeShot();
       window.scrollTo(0, 0);
       wire();
       if (r === 'timer') TMR.mount();
