@@ -71,7 +71,9 @@
      summaries and the quizzes, so one number covers everything openable */
   function itemCount(s) {
     var r = revShown(s, revFor(s.id));
-    return fileCount(s) + r.maps.length + r.sums.length + r.quizzes.length;
+    var qa = (((C.revision || {}).assets || {})[s.id] || {}).questions || {};
+    var qn = Object.keys(qa).length;
+    return fileCount(s) + r.maps.length + r.sums.length + r.quizzes.length + qn;
   }
   /* one word for every count on the site: Files, and ملف / ملفات in Arabic */
   function itemsLabel(n) {
@@ -467,7 +469,7 @@
      view is a PDF copy of a file that would otherwise download (docx, Odoo links). */
   /* every file link carries the build version, so a new upload is never
      served from a phone's old cache. Bump ASSET_V with each release. */
-  var ASSET_V='20261224R138';
+  var ASSET_V='20261224R139';
   function withV(href) {
     var h = String(href || '');
     if (!h || h.charAt(0) === '#' || /^(https?:)?\/\//i.test(h)) return h;
@@ -731,6 +733,12 @@
   function pdfRow(href, label, n) {
     return linkRow('summary', label, pick('PDF summary', '\u0645\u0644\u062e\u0635 PDF'), 'PDF', withV(href));
   }
+  /* the lecture's own question bank sits in the drawer as a PDF of its own:
+     it opens in the browser and downloads from the row */
+  function qRow(q) {
+    var n = (q && q.n) ? q.n + ' ' + pick('questions', '\u0633\u0624\u0627\u0644') : '';
+    return linkRow('file', pick('Question file', '\u0645\u0644\u0641 \u0623\u0633\u0626\u0644\u0629'), n, 'PDF', withV(q.file || q));
+  }
   /* a row that opens on press, for what the drawer holds itself: the mind map
      and the quiz. it sits in the same list as the file and summary rows */
   function subRow(kind, label, sub, body) {
@@ -829,15 +837,18 @@
       var title = own || pick('Lecture', '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629');
       var say = own || pick('Lecture ' + n, '\u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 ' + n);
       var sumPdf = ((assets || {}).summary || {})['lecture-' + n];
+      var qPdf = ((assets || {}).questions || {})['lecture-' + n];
       var quiz = revFind(rev.quizzes, ['lecture-' + n + '-quiz']);
       var bits = [];
       if (f) bits.push(pick('File', '\u0645\u0644\u0641'));
       if (sumPdf) bits.push(pick('Summary', 'ملخص'));
+      if (qPdf) bits.push(pick('Questions', '\u0623\u0633\u0626\u0644\u0629'));
       if (map) bits.push(pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'));
       if (quiz) bits.push(pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'));
       var rows = '';
       fs.forEach(function (ff) { rows += oneFileRow(ff, 0); });
       if (sumPdf) rows += pdfRow(sumPdf, pick('Summary PDF', 'ملخص PDF'), 0);
+      if (qPdf) rows += qRow(qPdf);
       if (map) rows += revRow('map', pick('Mind map', '\u062e\u0631\u064a\u0637\u0629'), mmCount(map.tree) + ' ' + pick('topics', '\u0646\u0642\u0637\u0629'), revHref('map', s.id, map.id), true);
       if (quiz) rows += revRow('quiz', pick('Quiz', '\u0627\u062e\u062a\u0628\u0627\u0631'), (quiz.questions || []).length + ' ' + pick('questions', '\u0633\u0624\u0627\u0644'), revHref('quiz', s.id, quiz.id), true);
       out += foldRow('lecture', title, bits.join(' \u00b7 '), rows, 'lecrow', pad2(n), say);
